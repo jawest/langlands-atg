@@ -1,0 +1,775 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching paper/addition-equivariant-atg.tex.
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm}
+\definecolor{ResearchLink}{HTML}{194778}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={Sym2 Audit, Off-Edge Crofton Filter, and Star-plus-K4 Obstructions for xy and H+J+D}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Flat}{Flat}
+\DeclareMathOperator{\vecop}{vec}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+\newcommand{\brestr}{\trianglelefteq}
+
+\title[$\Sym^2$ Audit and Network Obstructions for $xy$ and $H+J+D$]{$\Sym^2$ Audit, Off-Edge Crofton Filter, and Star-plus-$K_4$ Obstructions for $xy$ and $H+J+D$}
+\author{Standalone review note}
+\date{27 December 2026}
+
+\begin{document}
+\begin{abstract}
+We audit Sections~1 and~3 of
+\texttt{ideas/\allowbreak atg-algebraic-\allowbreak sublevels-\allowbreak and-wire-\allowbreak extraction.md}
+(commit \texttt{d7711ad}), confirming the Zariski-closed exact-minimum
+reduction and the two-copy diagonal-wire obstruction $ab\le 32$ (including
+the $6\times 6$ and $9\times a$ cases) while recording minor technical and
+wording caveats.
+We then analyze the off-edge asymptotic preparation route for
+$W_2=\Sym^2 V$ on the unit-radius square placement $y_{\mathrm{sq}}$.
+A single valid Crofton rank flat lower-bounds asymptotic preparation cost
+(not the value of every flat) and filters out every off-edge direction in
+$\PP(E_2)\setminus\ell_0$ except the two rank-drop lines $\ell_1,\ell_2$
+(meeting at $Q=xy$) and the isolated point $[H+J+D]$.
+Unconditionally, unit-tensor-plus-perimeter networks (exact or border,
+arbitrary slack) cost at least $2\sqrt{2}\log 4$ on~$Q$ and at least
+$2\sqrt{2}\log 6=5.0679\ldots$ on $H+J+D$.
+For arbitrary central tensors plus perimeter (or~$K_4$) wires, we prove two
+unconditional subspace-compression bounds: on $W_{13}^{\otimes n}$ for~$Q$
+(exponent $\alpha=\log 2/\log(3/2)$) and on $(\Sym^2\C^3)^{\otimes n}$ for
+$H+J+D$ (exponent $\beta=\log_3 6$).
+Under a \emph{clean-cut} (zero off-image cancellation) hypothesis---automatic
+for single-leg-tight or cut-tight realizations, including the exact cut-LP
+optima of both tensors---these force per-copy cost at least
+$2\sqrt{2}\log 4$ for~$Q$ and at least $4.131345\ldots>2\sqrt{2}\log 4$
+for $H+J+D$.
+We also prove the $O(\log k)$ shared-flag Lagrange interpolation reduction
+for fixed polynomial degenerations and isolate precisely where off-image
+cancellation blocks transferring the clean-cut obstruction to general
+arbitrary-slack or general border realizations, backed by explicit $n=1$
+routing counterexamples.
+The overall $\Sym^2$ addition interval $[4\log 3-2\sqrt{2}\log 4,(4-2\sqrt{2})\log 3]$
+remains unchanged.
+\end{abstract}
+\maketitle
+
+\section{Independent Audit of Sections~1 and~3 of \texttt{d7711ad}}
+
+We work with the flat axioms of Eto (Definition~3.1 and Theorem~3.5) on the
+four-leg square placement $y_{\mathrm{sq}}$ (edges $13,24,14,23$ of length
+$\sqrt{2}$, diagonals $12,34$ of length~$2$, center~$O$ at distance~$1$
+from each vertex, mean width $w=2\sqrt{2}$). For $W_2=\Sym^2 V$, write
+$L=2\sqrt{2}\log 3$, $M=4\log 3$, $\Delta=M-L$, and
+$c_0=4\log 3-2\sqrt{2}\log 4=0.47341658\ldots$.
+
+\subsection{Exact-minimum reduction (Section~1)}
+All substantive claims in Section~1 of \texttt{d7711ad} verify completely:
+\begin{enumerate}
+\item \emph{Algebraic sublevel principle.} Fix a positive-width placement of
+mean width~$w$, a flat~$F$, and a nonzero finite-dimensional rational subspace
+$E$ of placed tensors in a fixed format. Set $f([T])=F(T)$ on $\PP(E)(\Q)$ and
+$S_t=\{[T]\in\PP(E)(\Q): f([T])\le t\}$. If
+$P\in\overline{S}^{\mathrm{Zar}}\cap\PP(E)(\Q)$, then for every $n\ge 1$ the
+Veronese power $\tilde P^{\otimes n}$ lies in the rational linear span of at
+most $N_n=\binom{n+\dim E-1}{\dim E-1}$ powers $\tilde Q^{\otimes n}$
+($Q\in S$), since otherwise a linear separator gives a degree-$n$ homogeneous
+rational polynomial vanishing on~$S$ and nonvanishing at~$P$. Applying the
+spectral-point triangle inequality for $R=\exp(F/w)$ (with $R(0)=0$; this uses
+the \emph{flat} axioms, not merely preflat), scalar invariance, and
+multiplicativity yields $R(\tilde P)^n\le N_n\sup_{Q\in S} R(\tilde Q)^n$.
+Taking logarithms, dividing by~$n$, and letting $n\to\infty$ eliminates
+$(w/n)\log N_n$ and gives $f(P)\le\sup_{Q\in S}f(Q)$. Hence every $S_t$ is
+Zariski closed in $\PP(E)(\Q)$.
+\item \emph{Noetherianity and minimum attainment.} The induced Zariski topology
+on $\PP(E)(\Q)$ is Noetherian, so the descending chain $S_{t+1/n}$ stabilizes
+for every~$t$ and fixed~$F$: there exists $\varepsilon>0$ with
+$S_{t+\varepsilon}=S_t$. Since $f\ge 0$, applying the same stabilization to
+$X\cap S_{\inf_X f+1/n}$ shows every nonempty $X\subseteq\PP(E)(\Q)$ attains
+its minimum.
+\item \emph{Secant formulation and exact-minimum reduction.} Letting
+$\Sigma_k(S)$ be the Zariski closure of the union of rational linear spans of
+at most~$k$ points of~$S$ and $M_k(t)=\sup\{f(P):P\in\Sigma_k(S_t)(\Q)\}$,
+closure cannot raise the supremum by the algebraic sublevel principle, so
+$C^{\le k}(E,F)=\sup_{t\in[\min f,\sup f]}(M_k(t)-t)$. The map $t\mapsto M_k(t)-t$
+is upper semicontinuous (from below by monotonicity of~$M_k$; from above
+because $S_{t_*+\varepsilon}=S_{t_*}$ makes $M_k$ locally constant on
+$[t_*,t_*+\varepsilon]$), so it attains its maximum at some
+$t_*\in[\min f,\sup f]$. At saturation $C^{\le k}(E,F)=\Delta=\sup f-\min f$,
+the equality $M_k(t_*)-t_*=\sup f-\min f$ forces $t_*=\min f$ and
+$M_k(\min f)=\sup f$. For $k=2$, $C^{\le 2}(E,F)=C_2(F)$ since $r=1$ gives
+loss $0\le C_2(F)$. On $E_2$, the edge line $\ell_0$ cannot lie in the minimum
+set because $F(H-J)>L$; if infinitely many off-edge minimizers existed, secants
+through $H$ or $J$ would fill a Zariski-dense subset of $\PP(E_2)$, forcing
+$C_2(F)=\Delta$.
+\end{enumerate}
+
+\begin{remark}[Two minor technical caveats in Section~1 of \texttt{d7711ad}]
+\leavevmode
+\begin{enumerate}
+\item On line~28 (``For any off-edge~$T$, its line with~$D$ meets the edge line
+at~$P$''), one should restrict to $T\notin\ell_0\cup\{[D]\}$ so that the line
+$\overline{[T][D]}$ is well-defined; the bound
+$C_2(F)\ge\min\{\Delta/2,M-F(T)\}$ still holds trivially at $T=[D]$ since
+$M-F(D)=0$.
+\item On line~34 (Tychonoff compactness of the class of flats), one should work
+on a small skeleton of finite alphabets $\{1,\dots,d\}$ so that the product of
+central-preparation intervals $[0,\sum_i\dist(y_i,O)\log d_i]$ is a genuine
+set. All flat axioms are closed conditions and $F\mapsto C_2(F)$ is lower
+semicontinuous, so it attains its minimum over flats.
+\end{enumerate}
+\end{remark}
+
+\subsection{Sharp slice bound and two-copy obstruction (Section~3)}
+Let $T=uI+vs$ on $(\C^d)^{\otimes 2}$ with $uv\ne 0$, diagonal pairs $12,34$
+and edge pairs $13,24$ and $14,23$. All statements in Section~3 concern exact
+local restrictions over~$\C$ (hence also over~$\Q$). Every step verifies:
+\begin{enumerate}
+\item \emph{Sharp slice bound.} Simultaneous paired basis changes normalize a
+product covector at site~$1$ to $1^n$. An entry at row Hamming weight~$j$ and
+column Hamming weight~$k$ away from $1^n$ can be nonzero only when the changed
+coordinate sets are disjoint ($j+k\le n$). Rows of weight
+$\le\lfloor(n-1)/2\rfloor$ and columns of weight $\le\lfloor n/2\rfloor$ cover
+all nonzero entries, giving rank
+$\le R_{n,d}=\sum_{j=0}^n\binom{n}{j}(d-1)^{\min(j,n-j)}$. A generic rational
+second covector supported on $\{2,\dots,d\}^n$ decouples complementary changed
+sets into full-rank rectangular flattenings, attaining $R_{n,d}$. For
+$n=2,d=3$, $R_{2,3}=6$.
+\item \emph{The $6\times 6$ case (lines~63--67).} Suppose
+$\EPR_6(1,2)\otimes\EPR_6(3,4)\restr(uI+vs)^{\otimes 2}$ ($d=3,uv\ne 0$), with
+$6$-dimensional input dual subspaces $A,B\subset(\C^3)^*\otimes(\C^3)^*$ and
+output projections $L_3,L_4:\C^9\to\C^6$. Since
+$\dim\PP(A)+\dim\Sigma_{2,2}=5+4>8$, $\dim(\PP(A)\cap\Sigma_{2,2})\ge 1$.
+Fix a product covector $a=a_1\otimes a_2\in A\setminus\{0\}$ and normalize
+$a=e_1^*\otimes e_1^*$. Decomposing
+$\C^3\otimes\C^3=W_0\oplus W_{10}\oplus W_{01}\oplus W_2$ by Hamming weight
+away from $(1,1)$ (dimensions $1,2,2,4$; $W_1=W_{10}\oplus W_{01}$,
+$W_{\le 1}=W_0\oplus W_1$), the exact $9\times 9$ unprojected output matrix for
+$b'=(b'_{00},b'_{10},b'_{01},B'_{\mathrm{high}})$ is
+\[
+M(e_{11}^*,b') \;=\;
+\begin{pmatrix}
+(u+v)^2 b'_{00} & (u+v)u\,(b'_{10})^{\mathsf T} & (u+v)u\,(b'_{01})^{\mathsf T} & u^2\vecop(B'_{\mathrm{high}})^{\mathsf T} \\
+(u+v)v\,b'_{10} & 0 & uv\,B'_{\mathrm{high}} & 0 \\
+(u+v)v\,b'_{01} & uv\,(B'_{\mathrm{high}})^{\mathsf T} & 0 & 0 \\
+v^2\vecop(B'_{\mathrm{high}}) & 0 & 0 & 0
+\end{pmatrix}.
+\]
+Every nonzero entry outside the middle $4\times 4$ block lies in row~$W_0$ or
+column~$W_0$, so $\rk M(e_{11}^*,b')\le 2+2\rk(B'_{\mathrm{high}})\le 6$.
+Attaining projected rank~$6$ for some $b'\in B$ forces
+$\rk(B'_{\mathrm{high}})=2$, exact unprojected rank~$6$, and column and row
+spaces both equal to $W_{\le 1}\oplus\C\vecop(B'_{\mathrm{high}})$. Thus
+$L_3,L_4$ are injective on~$W_{\le 1}$. Put $\ell_3=L_3(W_0)$ and
+$\ell_4=L_4(W_0)$. Any $\xi\in\ell_3^\perp,\eta\in\ell_4^\perp$ satisfy
+$(L_3^{\mathsf T}\xi)_{W_0}=(L_4^{\mathsf T}\eta)_{W_0}=0$, annihilating
+row~$W_0$ and column~$W_0$ (including both $W_2$ blocks). Because
+$\pi_3 L_3|_{W_1}$ and $\pi_4 L_4|_{W_1}$ remain injective, their transposes
+surject onto~$W_1^*$, so $L_3 M(e_{11}^*,b'')L_4^{\mathsf T}=0$ forces
+$B''_{\mathrm{high}}=0$, i.e.\
+$b''\in K_a=(a_1\otimes(\C^3)^*)+((\C^3)^*\otimes a_2)$ ($\dim K_a=5$). The
+$5$-dimensional kernel $B_0(a)\subset B$ of the nondegenerate bilinear form of
+the first target wire evaluated at~$a$ therefore satisfies $B_0(a)\subseteq K_a$,
+hence $K_a=B_0(a)\subseteq B$. Picking two distinct product points
+$[a],[a']\in\PP(A)\cap\Sigma_{2,2}$, their annihilators
+$K_a^\perp=H_1\otimes H_2$ and $K_{a'}^\perp=H'_1\otimes H'_2$ meet in
+dimension at most~$2$, giving $\dim(K_a+K_{a'})\ge 7>6=\dim B$, contradiction.
+\emph{Wording slip (line~63):} ``the rank-one bilinear form of the first target
+wire'' should be ``the nondegenerate bilinear form of the first target wire
+(whose $12|34$ tensor flattening has rank one)'', and $K_a$ sits in
+$(\C^3)^*\otimes(\C^3)^*$.
+\item \emph{The $9\times a$ case (line~68) and conclusion $ab\le 32$.}
+For $u\ne\pm v$, $12|34$-invertibility gives $a\le 1$; for $u=v$,
+multiplication in a polynomial domain gives $a\le 1$. For $u=-v$, the polarized
+cofactor map $C(A,B)$ induces output rank $4,6,9$ when $\rk(C)=1,2,3$
+respectively. Rank~$9$ requires $\det C\ne 0$; $\rk(A)=1$ yields
+$\rk(C)\le 2$; invertible~$A$ makes $B\mapsto C(A,B)$ invertible (at $A=I_3$,
+$C(I_3,B)=\tr(B)I_3-B^{\mathsf T}$ has eigenvalues $2,-1,1$), incompatible with
+off-diagonal orthogonality when $a>1$. Hence every nonzero $A$ has constant
+rank~$2$, giving a rank-$2$ map $\mathcal{O}(-1)^3\to\mathcal{O}^3$ on
+$\PP^{a-1}$ with kernel $\mathcal{O}(-p)$ and cokernel $\mathcal{O}(q)$. The
+Chern identity $(1-h)^3(1+qh)=1-ph$ forces $q=1$ in degree~$2$ and $2h^3=0$ in
+degree~$3$, so $a\le 3$ ($ab\le 27$). Combining all regimes gives $ab\le 32$.
+\end{enumerate}
+
+\section{Off-Edge Crofton Filter and Unit-Tensor-plus-Perimeter Floor}
+
+\begin{proposition}[Crofton rank flat on $\PP(E_2)\setminus\ell_0$]\label{prop:crofton}
+On placed four-leg tensors over $y_{\mathrm{sq}}$, the functional
+\begin{equation}\label{eq:crofton}
+F_{\mathrm{Crofton}}(T) \;=\; (\sqrt{2}-1)\sum_{i=1}^4\log\rk_i(T)
+\;+\; (2-\sqrt{2})\bigl(\log\rk_{13|24}(T)+\log\rk_{14|23}(T)\bigr)
+\end{equation}
+is a valid flat. Consequently, $F_{\mathrm{Crofton}}(T)$ is an unconditional
+lower bound on the asymptotic preparation cost of~$T$ across all preparations
+(exact or border, in any multi-node planar network). On $\PP(E_2)\setminus\ell_0$,
+$F_{\mathrm{Crofton}}(T)<2\sqrt{2}\log 4=3.92103257\ldots$ holds if and only
+if $\rk_{13|24}(T)\rk_{14|23}(T)\le 36$, which occurs precisely on the two
+rank-drop lines $\ell_1=\{b=-c\}$, $\ell_2=\{a=-c\}$ (meeting at $[Q]=[-1:-1:1]$)
+and the single isolated point $[H+J+D]=[1:1:1]$ (Table~\ref{tab:crofton}).
+\end{proposition}
+
+\begin{proof}
+The weights in \eqref{eq:crofton} are nonnegative, sum to
+$4(\sqrt{2}-1)+2(2-\sqrt{2})=2\sqrt{2}=w$ (making $\exp(F_{\mathrm{Crofton}}/w)$
+subadditive by H\"older's inequality and rank subadditivity), and evaluate to
+$\sqrt{2}$ on edges, $2$ on diagonals, and~$4$ on central stars from~$O$.
+Thus $F_{\mathrm{Crofton}}$ is a valid flat (realized by a Crofton line measure
+on $\R^2$). Since any asymptotic preparation of $T$ upper-bounds $F(T)$ for
+every flat $F$, it is lower-bounded by $F_{\mathrm{Crofton}}(T)$.
+
+For $T=aH+bJ+cD\in E_2$, the $\SL_2$-decomposition
+$\Sym^2 V\otimes\Sym^2 V=\mathbf{1}\oplus\Sym^2 V\oplus\Sym^4 V$
+(dimensions $1,3,5$) yields the exact block vanishing forms
+\begin{align*}
+13|24: &\quad \lambda_1^{(13)}=3a+b+c\;\;(\text{mult.\ }1), &
+\lambda_3^{(13)}&=b-c\;\;(\text{mult.\ }3), &
+\lambda_5^{(13)}&=b+c\;\;(\text{mult.\ }5),\\
+14|23: &\quad \lambda_1^{(14)}=a+3b+c\;\;(\text{mult.\ }1), &
+\lambda_3^{(14)}&=a-c\;\;(\text{mult.\ }3), &
+\lambda_5^{(14)}&=a+c\;\;(\text{mult.\ }5).
+\end{align*}
+For every $T\in E_2\setminus\ell_0$ ($c\ne 0$), all single-leg ranks equal~$3$.
+At $\rk_{13|24}\rk_{14|23}=36$, $F_{\mathrm{Crofton}}=3.919417\ldots<2\sqrt{2}\log 4$;
+the next achievable product from $\{1,3,4,5,6,8,9\}$ is~$40$, giving
+$3.981104\ldots>2\sqrt{2}\log 4$. Exhausting all intersections of the vanishing
+lines produces Table~\ref{tab:crofton}.
+\end{proof}
+
+\begin{remark}[Scope of one Crofton flat]
+Proposition~\ref{prop:crofton} bounds \emph{asymptotic preparation cost} from
+below, not the value $F(T)$ of an arbitrary flat~$F$ (different flats need not
+satisfy $F\ge F_{\mathrm{Crofton}}$). In particular, the overall $\Sym^2$
+addition interval $[4\log 3-2\sqrt{2}\log 4,(4-2\sqrt{2})\log 3]$ is unchanged.
+Notice also that $F_{\mathrm{Crofton}}(Q)=4\log(4/3)+4\sqrt{2}\log(3/2)=3.444385\ldots$
+matches the star-plus-perimeter cut capacity of \texttt{d7711ad}, \S 4.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Complete classification of off-edge points $[a:b:1]\in\PP(E_2)\setminus\ell_0$ with $F_{\mathrm{Crofton}}(T)<2\sqrt{2}\log 4 = 3.921033\ldots$.}\label{tab:crofton}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Off-edge locus ($c=1$) & $(\rk_{13|24},\,\rk_{14|23})$ & $F_{\mathrm{Crofton}}(T)$ & Margin below $2\sqrt{2}\log 4$ \\
+\midrule
+$[Q]=[-1:-1:1]$ ($\ell_1\cap\ell_2$) & $(4,4)$ & $3.444385$ & $0.476647$ \\
+$[1:-1:1]$ and $[-1:1:1]$ & $(4,6),(6,4)$ & $3.681901$ & $0.239131$ \\
+$[D-J]=[0:-1:1]$ and $[D-H]=[-1:0:1]$ & $(3,9),(9,3)$ & $3.750897$ & $0.170136$ \\
+$[2:-1:1]$ and $[-1:2:1]$ & $(4,8),(8,4)$ & $3.850422$ & $0.070611$ \\
+Generic points on $\ell_1$ or $\ell_2$ & $(4,9),(9,4)$ & $3.919417$ & $0.001615$ \\
+Isolated point $[H+J+D]=[1:1:1]$ & $(6,6)$ & $3.919417$ & $0.001615$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Unconditional unit-tensor-plus-perimeter floor]\label{prop:unit-perim}
+Let $T\in E_2\setminus\ell_0$ and $n\ge 1$. If $T^{\otimes n}\brestr\unit{q}_{1234}\otimes\mathrm{Perim}_{\mathbf{r}}$
+is an exact or border restriction over~$\C$ (arbitrary slack), where
+$\mathrm{Perim}_{\mathbf{r}}=\EPR_{r_{13}}(13)\otimes\EPR_{r_{24}}(24)\otimes\EPR_{r_{14}}(14)\otimes\EPR_{r_{23}}(23)$,
+then
+\[
+\frac{1}{n}\mathrm{cost}\bigl(\unit{q}_{1234}\otimes\mathrm{Perim}_{\mathbf{r}}\bigr)
+\;\ge\; \sqrt{2}\log\bigl(\rk_{13|24}(T)\rk_{14|23}(T)\bigr).
+\]
+This equals $2\sqrt{2}\log 4=3.921033\ldots$ at $[Q]$, equals
+$2\sqrt{2}\log 6=5.067861\ldots$ at $[H+J+D]$, and strictly exceeds
+$2\sqrt{2}\log 4$ for every $T\in E_2\setminus(\ell_0\cup\C Q)$.
+\end{proposition}
+
+\begin{proof}
+By lower semicontinuity of flattening ranks, $q r_{14}r_{23}\ge\rk_{13|24}(T)^n$
+and $q r_{13}r_{24}\ge\rk_{14|23}(T)^n$. Multiplying gives
+$q^2 r_{13}r_{24}r_{14}r_{23}\ge(\rk_{13|24}(T)\rk_{14|23}(T))^n$. On
+$y_{\mathrm{sq}}$, $\unit{q}_{1234}$ costs $w\log q=2\sqrt{2}\log q$ and each
+perimeter edge costs $\sqrt{2}\log r_e$, so the total cost is
+$\sqrt{2}\log(q^2 r_{13}r_{24}r_{14}r_{23})$. By Table~\ref{tab:crofton},
+$\rk_{13|24}(T)\rk_{14|23}(T)\ge 16$ on $E_2\setminus\ell_0$, with equality
+uniquely at $[Q]$ and value $36$ at $[H+J+D]$.
+\end{proof}
+
+\section{Unconditional Subspace-Compression Theorems for \texorpdfstring{$Q=xy$}{Q = xy} and \texorpdfstring{$H+J+D$}{H + J + D}}
+
+To beat $2\sqrt{2}\log 4$ on $Q$ or $H+J+D$, a star-plus-perimeter network must
+therefore use a genuinely entangled four-leg central tensor
+$C\in\C^{q_1}\otimes\C^{q_2}\otimes\C^{q_3}\otimes\C^{q_4}$ (cost
+$\sum_{i=1}^4\log q_i$) rather than a unit tensor $\unit{q}_{1234}$. We next
+establish sharp unconditional subspace-compression bounds for the $2|2$
+flattening images of both $Q=xy$ and the isolated Crofton survivor $H+J+D$.
+
+\subsection{Subspace-compression bound for \texorpdfstring{$Q=xy$}{Q = xy}}
+
+In the monomial basis $\{u^2,uv,v^2\}$ of $\Sym^2 V$,
+\[
+Q \;=\; \sum_{a,b,c,d\in\{0,1\}} (-1)^{a+b+c+d}\, e_{a+c}\otimes e_{b+d}\otimes e_{2-a-d}\otimes e_{2-b-c}.
+\]
+Because $a+b+c+d=(a+c)+(b+d)$, applying $S=\operatorname{diag}(1,-1,1)$ on
+legs $1,2$ and the reversal $R(e_k)=e_{2-k}$ on legs $3,4$ identifies $Q$
+over~$\Q$ with the positive combinatorial tensor
+$\widetilde Q=\sum_{a,b,c,d\in\{0,1\}} e_{a+c}\otimes e_{b+d}\otimes e_{a+d}\otimes e_{b+c}$.
+Identifying $\C^3_1\cong\C[t]_{\le 2}$ and $\C^3_3\cong\C[s]_{\le 2}$, the
+$4$-dimensional image $W_{13}=\im(\Flat_{13|24}(\widetilde Q))$ is
+$W_{13}=(1+ts)\cdot\Span\{1,s,t,ts\}$, and
+\[
+W_{13}^{\otimes n} \;=\; \Bigl(\prod_{k=1}^n(1+t_k s_k)\Bigr)\cdot
+\bigl(\C[t_1,\dots,t_n]_{\le 1}\otimes\C[s_1,\dots,s_n]_{\le 1}\bigr)
+\;\subset\; \C[t_1,\dots,t_n]_{\le 2}\otimes\C[s_1,\dots,s_n]_{\le 2}.
+\]
+Set
+\begin{equation}\label{eq:alpha}
+\alpha \;=\; \frac{\log 2}{\log(3/2)} \;\approx\; 1.70951129
+\qquad\Bigl(\text{so } \bigl(\tfrac{3}{2}\bigr)^\alpha=2,\;\; 1+\frac{1}{\alpha}=\log_2 3\Bigr).
+\end{equation}
+
+\begin{theorem}[Subspace-compression bound for $W_{13}^{\otimes n}$]\label{thm:compress-xy}
+For every $n\ge 1$ and every pair of linear subspaces $L_1,L_3\subseteq\C^{3^n}$,
+\[
+\dim\Bigl(W_{13}^{\otimes n}\cap(L_1\otimes L_3)\Bigr) \;\le\;
+\left(\frac{\dim L_1\cdot\dim L_3}{4^n}\right)^\alpha.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Torus degeneration).} Set $w_k=3^{k-1}$ ($1\le k\le n$), so
+$\mathbf{a}\mapsto\langle w,\mathbf{a}\rangle=\sum_{k=1}^n a_k 3^{k-1}$ is a
+bijection $\{0,1,2\}^n\to\{0,\dots,3^n-1\}$. Define a $\C^*$-action
+$\rho(z)=\rho_1(z)\otimes\rho_3(z)$ by
+$\rho_1(z)(t^{\mathbf{a}})=z^{\langle w,\mathbf{a}\rangle}t^{\mathbf{a}}$ and
+$\rho_3(z)(s^{\mathbf{b}})=z^{-\langle w,\mathbf{b}\rangle}s^{\mathbf{b}}$.
+Since $(z^{w_k}t_k)(z^{-w_k}s_k)=t_k s_k$, $\rho(z)$ fixes
+$\prod_{k=1}^n(1+t_k s_k)$ and preserves $\C[t]_{\le 1}\otimes\C[s]_{\le 1}$,
+hence fixes $W_{13}^{\otimes n}$ setwise for all $z\in\C^*$. As $z\to 0$ in the
+Grassmannian, $\rho_1(z)(L_1)$ converges to the coordinate subspace
+$L_{1,0}=\Span\{t^{\mathbf{a}}:\mathbf{a}\in S_1\}$ of minimal-$w$-weight
+leading monomials ($|S_1|=\dim L_1$), $\rho_3(z)(L_3)$ converges to the
+coordinate subspace $L_{3,0}=\Span\{s^{\mathbf{b}}:\mathbf{b}\in S_3\}$ of
+maximal-$w$-weight leading monomials ($|S_3|=\dim L_3$), and
+$V=W_{13}^{\otimes n}\cap(L_1\otimes L_3)$ degenerates to a subspace
+$V_0\subseteq W_{13}^{\otimes n}\cap(L_{1,0}\otimes L_{3,0})$ with
+$\dim V_0=\dim V$. It therefore suffices to bound $V(S_1,S_3)$, the space of
+factors $G\in\C[t]_{\le 1}\otimes\C[s]_{\le 1}$ with
+$\prod_{k=1}^n(1+t_k s_k)\,G\in\Span(S_1)\otimes\Span(S_3)$.
+
+\emph{Step 2 (Base case $n=1$).} For
+$F=(1+ts)(g_{00}+g_{01}s+g_{10}t+g_{11}ts)$,
+\[
+F \;=\; \begin{pmatrix} g_{00} & g_{01} & 0 \\ g_{10} & g_{00}+g_{11} & g_{01} \\ 0 & g_{10} & g_{11} \end{pmatrix}.
+\]
+Since $1+ts$ is irreducible in $\C[t,s]$ and depends on both variables, every
+nonzero $F\in W_{13}$ has matrix rank $\ge 2$, so $\dim V(S_1,S_3)=0$ if
+$|S_1|\le 1$ or $|S_3|\le 1$. Deleting any single row of~$F$ imposes at least
+two independent linear equations (row~$0$: $g_{00}=g_{01}=0$; row~$2$:
+$g_{10}=g_{11}=0$; row~$1$: $g_{10}=g_{01}=0$ and $g_{00}+g_{11}=0$), giving
+$\dim V\le 2=(6/4)^\alpha$ whenever $\{|S_1|,|S_3|\}=\{2,3\}$. Deleting one row
+and one column imposes at least three independent equations, giving
+$\dim V\le 1=(4/4)^\alpha$ when $|S_1|=|S_3|=2$. At $|S_1|=|S_3|=3$,
+$\dim V=4=(9/4)^\alpha$.
+
+\emph{Step 3 (Inductive decomposition $n-1\to n$).} Assume $n\ge 2$ and
+$|S_1|,|S_3|>0$. Slice $S_1=\bigsqcup_{i=0}^2 (A_i\times\{i\})$ and
+$S_3=\bigsqcup_{j=0}^2 (B_j\times\{j\})$ by the last coordinate. Write
+$G=G_{00}+G_{01}s_n+G_{10}t_n+G_{11}t_n s_n$ and
+$F_{ab}=\prod_{k=1}^{n-1}(1+t_k s_k)\,G_{ab}$. Expanding
+$(1+t_n s_n)\prod_{k=1}^{n-1}(1+t_k s_k)\,G\in\Span(S_1)\otimes\Span(S_3)$ by
+$(t_n^i,s_n^j)$ gives seven coordinate inclusions:
+\begin{gather*}
+F_{00}\in\Span(A_0)\otimes\Span(B_0),\qquad
+F_{01}\in\Span(A_0)\otimes\Span(B_1),\qquad
+F_{10}\in\Span(A_1)\otimes\Span(B_0),\\
+F_{00}+F_{11}\in\Span(A_1)\otimes\Span(B_1),\qquad
+F_{01}\in\Span(A_1)\otimes\Span(B_2),\\
+F_{10}\in\Span(A_2)\otimes\Span(B_1),\qquad
+F_{11}\in\Span(A_2)\otimes\Span(B_2).
+\end{gather*}
+Since $G_{01}$, $G_{10}$, and $(G_{00},G_{11})$ appear in disjoint equations,
+$V(S_1,S_3)=V_{01}\oplus V_{10}\oplus V_{\mathrm{diag}}$ with
+$V_{01}=V(A_0\cap A_1,B_1\cap B_2)$ and $V_{10}=V(A_1\cap A_2,B_0\cap B_1)$.
+For $V_{\mathrm{diag}}$, projecting $(G_{00},G_{11})\mapsto G_{00}$ has image
+in $V(A_0,B_0)$ and kernel $V(A_1\cap A_2,B_1\cap B_2)$, while projecting onto
+$G_{11}$ has image in $V(A_2,B_2)$ and kernel $V(A_0\cap A_1,B_0\cap B_1)$.
+
+Put $x_i=|A_i|/|S_1|$, $y_j=|B_j|/|S_3|$ ($x,y\in\Delta_2$), and
+$x_{ij}=\min(x_i,x_j)$, $y_{ij}=\min(y_i,y_j)$. By the induction hypothesis,
+$\dim V(S_1,S_3)\le(|S_1||S_3|/4^{n-1})^\alpha\min(b_1,b_2)$, where (using
+$x_{01}\le x_0,y_{01}\le y_0$ in $b_1$ and $x_{12}\le x_2,y_{12}\le y_2$ in
+$b_2$)
+\begin{align*}
+b_1 &= (x_{01}y_{12})^\alpha+(x_{12}y_{01})^\alpha+(x_0 y_0)^\alpha+(x_{12}y_{12})^\alpha
+\;\le\; (x_0^\alpha+x_{12}^\alpha)(y_0^\alpha+y_{12}^\alpha),\\
+b_2 &= (x_{01}y_{12})^\alpha+(x_{12}y_{01})^\alpha+(x_2 y_2)^\alpha+(x_{01}y_{01})^\alpha
+\;\le\; (x_2^\alpha+x_{01}^\alpha)(y_2^\alpha+y_{01}^\alpha).
+\end{align*}
+
+\emph{Step 4 (Simplex inequality).} Define
+$P(x)=(x_0^\alpha+x_{12}^\alpha)(x_2^\alpha+x_{01}^\alpha)$ on $\Delta_2$, so
+$b_1 b_2\le P(x)P(y)$. By $x_0\leftrightarrow x_2$ symmetry, assume
+$x_0\le x_2$. Since $1<\alpha<2$:
+(i) for fixed $t\ge 0$, $h(u)=\log(u^\alpha+t^\alpha)$ has
+$h''(u)=\alpha u^{\alpha-2}[(\alpha-1)t^\alpha-u^\alpha]/(u^\alpha+t^\alpha)^2<0$
+on $[t,\infty)$ (as $\alpha-1<1$), hence is strictly concave on $[t,\infty)$;
+(ii) $\phi(t)=t^\alpha+((1-t)/2)^\alpha$ is convex on $[0,1/3]$ with
+$\phi(0)=2^{-\alpha}$ and $\phi(1/3)=2\cdot 3^{-\alpha}=2^{-\alpha}$, hence
+$\phi(t)\le 2^{-\alpha}$ on $[0,1/3]$.
+Now check all three orderings of~$x_1$:
+\begin{itemize}
+\item $x_1\le x_0\le x_2$: with $t=x_1\in[0,1/3]$, $x_0,x_2\ge t$ and
+$x_0+x_2=1-t$, so concavity of~$h$ gives
+$P(x)=(x_0^\alpha+t^\alpha)(x_2^\alpha+t^\alpha)\le\phi(t)^2\le 4^{-\alpha}$.
+\item $x_0\le x_1\le x_2$: with $t=x_0\in[0,1/3]$, $x_1,x_2\ge t$ and
+$x_1+x_2=1-t$, so concavity of~$h$ gives
+$P(x)=(x_1^\alpha+t^\alpha)(x_2^\alpha+t^\alpha)\le\phi(t)^2\le 4^{-\alpha}$.
+\item $x_0\le x_2\le x_1$: $x_0\le 1/3$ and $2x_2\le x_2+x_1=1-x_0$, so
+$P(x)=(x_0^\alpha+x_2^\alpha)^2\le\phi(x_0)^2\le 4^{-\alpha}$.
+\end{itemize}
+Thus $b_1 b_2\le P(x)P(y)\le(4^{-\alpha})^2$, whence
+$\min(b_1,b_2)\le\sqrt{b_1 b_2}\le 4^{-\alpha}$.
+\end{proof}
+
+\subsection{Subspace-compression bound for \texorpdfstring{$H+J+D$}{H + J + D}}
+
+In the monomial basis $\{u^2,uv,v^2\}$, the pairing matrix of $(u_1 v_2-v_1 u_2)^2$
+is $B_{\mathrm{mon}}=\mathrm{antidiag}(1,-2,1)=P^{\mathsf T}P$ over~$\C$, with
+\[
+P \;=\; \begin{pmatrix}
+1/\sqrt{2} & 0 & 1/\sqrt{2} \\
+i/\sqrt{2} & 0 & -i/\sqrt{2} \\
+0 & i\sqrt{2} & 0
+\end{pmatrix}.
+\]
+Applying $(P^{-\mathsf T})^{\otimes 4}$ identifies $H,J,D$ over~$\C$ with the
+three identity pairings $\delta_{ik}\delta_{jl}$, $\delta_{il}\delta_{jk}$,
+$\delta_{ij}\delta_{kl}$, and therefore identifies $H+J+D$ with the
+$S_4$-symmetric polarized $4$-tensor of $(x^2+y^2+z^2)^2$:
+\[
+(T_{\mathrm{SO}(3)})_{i,j,k,l} \;=\; \delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}+\delta_{ij}\delta_{kl}.
+\]
+Every $2|2$ flattening ($13|24$, $14|23$, and $12|34$) of $T_{\mathrm{SO}(3)}$
+has exact $6$-dimensional image $\Sym^2(\C^3)\subset\C^3\otimes\C^3$ (all
+symmetric $3\times 3$ matrices; eigenvalues $5$ with multiplicity~$1$ and $2$
+with multiplicity~$5$). Set
+\begin{equation}\label{eq:beta}
+\beta \;=\; \log_3 6 \;=\; \frac{\log 6}{\log 3} \;\approx\; 1.63092975.
+\end{equation}
+
+\begin{theorem}[Subspace-compression bound for $(\Sym^2\C^3)^{\otimes n}$]\label{thm:compress-hjd}
+For every $n\ge 1$ and every pair of linear subspaces $L_1,L_3\subseteq\C^{3^n}$,
+\[
+\dim\Bigl((\Sym^2\C^3)^{\otimes n}\cap(L_1\otimes L_3)\Bigr)
+\;\le\; \bigl(\dim(L_1\cap L_3)\bigr)^{\beta}
+\;\le\; \min(\dim L_1,\dim L_3)^{\beta}.
+\]
+\end{theorem}
+
+\begin{proof}
+Every $M\in(\Sym^2\C^3)^{\otimes n}$ is a symmetric $3^n\times 3^n$ matrix
+($M=M^{\mathsf T}$), so $M\in L_1\otimes L_3$ forces
+$\operatorname{row}(M)=\operatorname{col}(M)\subseteq L_1\cap L_3$, hence
+$M\in L\otimes L$ where $L=L_1\cap L_3$. Apply the diagonal torus action
+$\rho_1(z)\otimes\rho_1(z)$ with base-$3$ weights $w_k=3^{k-1}$: it scales
+each basis tensor $\bigotimes_{k=1}^n(e_{a_k}\otimes e_{b_k}+e_{b_k}\otimes e_{a_k})$
+by $z^{\langle w,\mathbf{a}+\mathbf{b}\rangle}$, hence fixes
+$(\Sym^2\C^3)^{\otimes n}$ setwise, while degenerating $L$ as $z\to 0$ to a
+coordinate subspace $\Span(S)$ ($S\subseteq\{0,1,2\}^n$, $|S|=\dim L$).
+A basis tensor $\bigotimes_{k=1}^n(e_{a_k}\otimes e_{b_k}+e_{b_k}\otimes e_{a_k})$
+lies in $\Span(S)\otimes\Span(S)$ if and only if the subcube
+$\prod_{k=1}^n\{a_k,b_k\}$ is contained in~$S$. Letting $f(S)$ count such
+unordered-pair subcubes in~$S$, we prove $f(S)\le|S|^\beta$ by induction on~$n$.
+
+At $n=1$, $f(S)=\binom{|S|+1}{2}$ gives $1=1^\beta$, $3\le 2^\beta\approx 3.097$,
+and $6=3^\beta$. For $n\ge 2$, slice $S=\bigsqcup_{i=0}^2 (A_i\times\{i\})$ by
+the last coordinate, with $x_i=|A_i|/|S|$ and $x_{ij}=\min(x_i,x_j)$. Counting
+by the last unordered pair $\{a_n,b_n\}$ gives
+\begin{align*}
+f(S) &\;=\; f(A_0)+f(A_1)+f(A_2)+f(A_0\cap A_1)+f(A_1\cap A_2)+f(A_0\cap A_2)\\
+&\;\le\; |S|^\beta\bigl(x_0^\beta+x_1^\beta+x_2^\beta+x_{01}^\beta+x_{12}^\beta+x_{02}^\beta\bigr).
+\end{align*}
+By $S_3$-symmetry, assume $0\le x_0\le x_1\le x_2$ ($x_0+x_1+x_2=1$). Then
+$x_{01}=x_{02}=x_0$ and $x_{12}=x_1$, so the bracket equals
+$g(x)=3x_0^\beta+2x_1^\beta+x_2^\beta$. Since $\beta>1$, $g$ is convex on the
+triangle $\{0\le x_0\le x_1\le x_2,\;\sum x_i=1\}$ and attains its maximum at a
+vertex: $g(0,0,1)=1$, $g(0,\frac{1}{2},\frac{1}{2})=3\cdot 2^{-\beta}<1$, and
+$g(\frac{1}{3},\frac{1}{3},\frac{1}{3})=6\cdot 3^{-\beta}=1$. Thus
+$f(S)\le|S|^\beta$.
+\end{proof}
+
+\section{Clean-Cut Network Obstructions, Off-Image Cancellation, and Border Degenerations}
+
+Let $C\in\C^{q_1}\otimes\C^{q_2}\otimes\C^{q_3}\otimes\C^{q_4}$ ($q_i\ge 1$)
+and $N=C\otimes\mathrm{Perim}_{\mathbf{r}}$. Write
+$U_{13}=\im(\Flat_{13|24}(C))\otimes\C^{r_{14}}_1\otimes\C^{r_{23}}_3\otimes\C|\Phi_{r_{13}}\rangle_{13}$
+for the ambient $(1,3)$-column space of $\Flat_{13|24}(N)$, and similarly
+$U_{24},U_{14},U_{23}$ for the other three edge pairs.
+
+\begin{definition}[Clean-cut realization]\label{def:clean-cut}
+An exact local restriction $T^{\otimes n}=(A_1\otimes A_2\otimes A_3\otimes A_4)(N)$
+is \emph{clean-cut} if $(A_1\otimes A_3)(U_{13})=W_{13}(T)^{\otimes n}$ and
+analogously on $24$, $14$, and $23$ (where $W_{13}(T)=\im(\Flat_{13|24}(T))$,
+etc.). Two automatic sufficient conditions for being clean-cut are:
+\begin{enumerate}
+\item \emph{Single-leg tight:} $q_i r_{e_1}r_{e_2}=3^n$ at all four vertices
+(each $A_i:\C^{3^n}\to\C^{3^n}$ is invertible, so $(A_2\otimes A_4)^{\mathsf T}$
+and its three edge symmetries are surjective); or
+\item \emph{Cut-tight:} $\rk_{13|24}(C)r_{14}r_{23}=\rk_{13|24}(T)^n$ and
+$\rk_{14|23}(C)r_{13}r_{24}=\rk_{14|23}(T)^n$ (forcing equality by dimension
+count since $W_{13}(T)^{\otimes n}\subseteq(A_1\otimes A_3)(U_{13})$).
+\end{enumerate}
+\end{definition}
+
+Note that the exact cut-LP optima of both $Q=xy$ ($q=(4/3)^n,r=(3/2)^n$;
+$qr^2=3^n$, $q^2r^2=4^n$) and $H+J+D$ ($q=2^n,r=(3/2)^{n/2}$; $qr^2=3^n$,
+$q^2r^2=6^n$) are both single-leg tight and cut-tight; at $n=3$ for~$Q$, both
+$(q,r)=(3,3)$ (single-leg tight: $3\cdot 9=27$) and $(q,r)=(2,4)$ (cut-tight:
+$4\cdot 16=64$) are clean-cut.
+
+\subsection{Clean-cut obstructions for \texorpdfstring{$Q=xy$}{Q = xy} and \texorpdfstring{$H+J+D$}{H + J + D}}
+
+\begin{theorem}[Clean-cut star-plus-$K_4$ obstruction for $Q=xy$]\label{thm:clean-xy}
+Let $Q^{\otimes n}=(A_1\otimes A_2\otimes A_3\otimes A_4)(C\otimes\mathrm{Perim}_{\mathbf{r}})$
+be a clean-cut exact restriction over~$\C$ ($n\ge 1$). Set
+$A=\sum_{i=1}^4\log q_i$ and $B=\sum_{e\in\{13,24,14,23\}}\log r_e$. Then
+\begin{equation}\label{eq:xy-tradeoff}
+A \;+\; (\log_2 3)\,B \;\ge\; 4n\log 3.
+\end{equation}
+Consequently, on $y_{\mathrm{sq}}$ (including arbitrary diagonal wires
+$\EPR_{d_{12}}(12)\otimes\EPR_{d_{34}}(34)$, which have length $2=1+1$ and
+absorb into~$C$ at exact cost $2\log d_{12}+2\log d_{34}$):
+\begin{enumerate}
+\item Every clean-cut exact star-plus-perimeter (or star-plus-$K_4$)
+preparation of $Q^{\otimes n}$ satisfies
+\[
+\frac{A+\sqrt{2}\,B}{n} \;\ge\; 2\sqrt{2}\log 4 \;+\; \left(1-\frac{\sqrt{2}}{\log_2 3}\right)\frac{A}{n}
+\;\ge\; 2\sqrt{2}\log 4.
+\]
+\item The same lower bound $2\sqrt{2}\log 4$ holds if the central star is
+replaced by a uniform Euclidean Steiner H-tree (total length
+$\sqrt{2}(1+\sqrt{3})\approx 3.8637$; per-leg ratio
+$0.9659>\sqrt{2}/\log_2 3\approx 0.8923$), and also for clean-cut symmetric
+non-uniform two-node Steiner H-trees plus perimeter across all node positions
+$s\in[0,1/2]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Absorb the local isomorphisms $S,R$ into $A_i$. By the clean-cut hypothesis,
+for every basis pair $(a,b)\in[r_{14}]\times[r_{23}]$,
+$(A_1\otimes A_3)(S_{C,13}\otimes e_a\otimes e_b\otimes|\Phi_{r_{13}}\rangle_{13})$
+lies in $W_{13}^{\otimes n}\cap(L_1(a)\otimes L_3(b))$, where
+$L_1(a)=A_1(\C^{q_1}\otimes\C^{r_{13}}\otimes\{e_a\})$ ($\dim\le q_1 r_{13}$)
+and $L_3(b)=A_3(\C^{q_3}\otimes\C^{r_{13}}\otimes\{e_b\})$ ($\dim\le q_3 r_{13}$).
+Summing dimensions over $(a,b)$ and applying Theorem~\ref{thm:compress-xy} yields
+$4^n\le r_{14}r_{23}(q_1 q_3 r_{13}^2/4^n)^\alpha$. Multiplying this with its
+three edge-symmetric counterparts on $24,14,23$, taking the square root,
+taking logarithms, dividing by~$\alpha$, and using $1+1/\alpha=\log_2 3$ gives
+\eqref{eq:xy-tradeoff}. The cost bound follows from
+$A+\sqrt{2}\,B=\frac{\sqrt{2}}{\log_2 3}(A+(\log_2 3)B)+(1-\frac{\sqrt{2}}{\log_2 3})A$.
+For symmetric non-uniform two-node Steiner H-trees with node parameter
+$s\in[0,1/2]$ (leg length $d_L(s)=\sqrt{(1-s)^2+s^2}$, middle edge length
+$d_M(s)=2\sqrt{2}\,s$, middle rank $m_{\mathrm{mid}}$), combining the separate
+$13|24$ and $14|23$ subspace bounds
+$\alpha\alpha_q+\alpha\beta_{13}+\beta_{14}\ge\alpha\log 3$ and
+$\alpha\alpha_q+\beta_{13}+\alpha\beta_{14}\ge\alpha\log 3$ with the $13|24$
+cut bound $\alpha_m+2\beta_{14}\ge 2\log 2$ gives an explicit dual certificate
+$(u,v,w)$ of value $2\sqrt{2}\log 4$ for every $s\in[0,1/2]$ (verified in the
+accompanying checker).
+\end{proof}
+
+\begin{theorem}[Clean-cut star-plus-$K_4$ obstruction for $H+J+D$]\label{thm:clean-hjd}
+Let $(H+J+D)^{\otimes n}=(A_1\otimes A_2\otimes A_3\otimes A_4)(C\otimes\mathrm{Perim}_{\mathbf{r}})$
+be a clean-cut exact restriction over~$\C$ ($n\ge 1$). With
+$A=\sum_{i=1}^4\log q_i$ and $B=\sum_{e\in\{13,24,14,23\}}\log r_e$,
+\begin{equation}\label{eq:hjd-tradeoff}
+A + \left(1+\frac{\log 3}{\log 6}\right)B \;\ge\; 4n\log 3
+\qquad\text{and}\qquad A + B \;\ge\; 2n\log 6.
+\end{equation}
+Consequently, every clean-cut exact star-plus-perimeter (or star-plus-$K_4$)
+preparation of $(H+J+D)^{\otimes n}$ on $y_{\mathrm{sq}}$ satisfies
+\[
+\frac{A+\sqrt{2}\,B}{n} \;\ge\; 2\log 6 + \frac{2(\sqrt{2}-1)\log 6\,\log(3/2)}{\log 3}
+\;=\; 4.13134546\ldots \;>\; 2\sqrt{2}\log 4 \;=\; 3.92103257\ldots,
+\]
+exceeding $2\sqrt{2}\log 4$ by a strict margin of $+0.21031289\ldots$ nats per copy.
+\end{theorem}
+
+\begin{proof}
+Absorb $(P^{-\mathsf T})^{\otimes 4}$ into $A_i$ so the target is
+$T_{\mathrm{SO}(3)}^{\otimes n}$ with $2|2$ flattening images
+$(\Sym^2\C^3)^{\otimes n}$. The cut bound $A+B\ge 2n\log 6$ follows from
+$q_1 q_3 r_{14}r_{23}\ge 6^n$, $q_2 q_4 r_{14}r_{23}\ge 6^n$,
+$q_1 q_4 r_{13}r_{24}\ge 6^n$, $q_2 q_3 r_{13}r_{24}\ge 6^n$.
+For the compression bound, by the clean-cut hypothesis each $(a,b)$-slice lies
+in $(\Sym^2\C^3)^{\otimes n}\cap(L_1(a)\otimes L_3(b))$. Because every matrix
+in $(\Sym^2\C^3)^{\otimes n}$ is symmetric, every $(a,b)$-slice lies in
+$(\Sym^2\C^3)^{\otimes n}\cap(L_1(a)\otimes L_1(a))$, which is
+\emph{independent of~$b$}. Summing over~$b$ therefore produces no factor of
+$r_{23}$:
+\[
+(\Sym^2\C^3)^{\otimes n} \;\subseteq\; \sum_{a=1}^{r_{14}}\Bigl((\Sym^2\C^3)^{\otimes n}\cap(L_1(a)\otimes L_1(a))\Bigr).
+\]
+Taking dimensions and applying Theorem~\ref{thm:compress-hjd} yields
+$6^n\le r_{14}(q_1 r_{13})^\beta$. Symmetrically dropping $a$ gives
+$6^n\le r_{23}(q_3 r_{13})^\beta$, and applying the same argument on $(2,4)$,
+$(1,4)$, and $(2,3)$ yields eight inequalities whose product's square root is
+$6^{4n}\le (r_{13}r_{24}r_{14}r_{23})(q_1 q_2 q_3 q_4 r_{13}r_{24}r_{14}r_{23})^\beta$.
+Taking logs and dividing by $\beta=\log 6/\log 3$ yields the first inequality
+in \eqref{eq:hjd-tradeoff}. Since $1<\sqrt{2}<1+\frac{\log 3}{\log 6}\approx 1.6131$,
+the linear program $\min\{A+\sqrt{2}\,B : A,B\ge 0,\;\eqref{eq:hjd-tradeoff}\}$
+is minimized uniquely at the intersection
+$B_*=2n\log 6\log(3/2)/\log 3$, $A_*=2n\log 6-B_*$, giving the stated value.
+\end{proof}
+
+\subsection{Shared-flag border reduction and the exact off-image cancellation gap}
+
+\begin{theorem}[Shared-flag border-interpolation reduction]\label{thm:border}
+Let $K\subseteq\C$ be an infinite field (e.g.\ $\Q$ or $\C$), and suppose a
+fixed polynomial degeneration over~$K$ of total degree~$D$ and leading
+order~$d\le D$ produces $T^{\otimes n}$ from a star-plus-perimeter (or
+star-plus-$K_4$) network:
+\begin{equation}\label{eq:poly-deg}
+\varepsilon^d\, T^{\otimes n} + \sum_{j=d+1}^D \varepsilon^j\, T_j
+\;=\; \Bigl(\bigotimes_{i=1}^4 A_i(\varepsilon)\Bigr)\bigl(C(\varepsilon)\otimes\mathrm{Perim}_{\mathbf{r}}\bigr),
+\end{equation}
+where $C(\varepsilon)\in K[\varepsilon]\otimes(\bigotimes_{i=1}^4\C^{q_i})$
+and $A_i(\varepsilon)$ are matrix polynomials (any diagonal wires are absorbed
+into $C(\varepsilon)$ at exact cost $2\log d_{12}+2\log d_{34}$).
+\begin{enumerate}
+\item \emph{Exact shared-flag realization with $O(\log k)$ overhead.} For every
+$k\ge 1$, tensoring \eqref{eq:poly-deg} $k$ times and applying Lagrange
+interpolation to $p(\varepsilon)=\varepsilon^{-kd}\mathrm{RHS}(\varepsilon)$
+(degree $\le k(D-d)$) at $m_k=k(D-d)+1$ distinct nonzero nodes
+$\varepsilon_1,\dots,\varepsilon_{m_k}\in K^\times$ produces an exact
+star-plus-perimeter realization
+$T^{\otimes kn}=(\widehat A_1\otimes\widehat A_2\otimes\widehat A_3\otimes\widehat A_4)(\widehat C_k\otimes\mathrm{Perim}_{\mathbf{r}^k})$
+with central tensor
+\[
+\widehat C_k \;=\; \sum_{s=1}^{m_k} c_s\varepsilon_s^{-kd}(e_s^{\otimes 4})\otimes C(\varepsilon_s)^{\otimes k}
+\;\in\; \bigotimes_{i=1}^4(\C^{m_k}\otimes\C^{q_i^k}),
+\qquad \widehat A_i(e_s\otimes u)=A_i(\varepsilon_s)^{\otimes k}(u),
+\]
+using $\widehat q_i=m_k q_i^k$ and $\widehat r_e=r_e^k$ (\emph{zero} added
+perimeter wires, added central cost $4\log(k(D-d)+1)=O(\log k)$, hence
+$O((\log k)/k)\to 0$ per copy).
+\item \emph{Fixed vs.\ growing sequences.} Consequently, any exact all-copy
+lower bound on star-plus-$K_4$ realizations that holds for arbitrary slack
+transfers with zero asymptotic loss to every fixed polynomial degeneration, and
+(by taking $k\to\infty$ at each fixed~$n$ and invoking the Curve Selection
+Lemma over~$\C$) to arbitrary growing sequences of border degenerations of
+unbounded degree~$D_n$. (By contrast, single-shot $k=1$ interpolation at~$n$
+adds $\frac{4}{n}\log(D_n-d_n+1)$, requiring subexponential degree
+$\log D_n=o(n)$.)
+\item \emph{Precisely where clean-cut transfer fails (and where it succeeds).}
+In $\widehat C_k\otimes\mathrm{Perim}_{\mathbf{r}^k}$, the individual flag
+slice $s\in\{1,\dots,m_k\}$ maps onto the perturbed cut image
+$W(\varepsilon_s)^{\otimes k}$, so
+$(\widehat A_1\otimes\widehat A_3)(\widehat U_{13})=\sum_{s=1}^{m_k} W(\varepsilon_s)^{\otimes k}$.
+Whenever the error terms $T_j$ leave $W_{13}(T)^{\otimes n}$, this sum strictly
+contains $W_{13}(T)^{\otimes kn}$ and only the weighted sum over~$s$ cancels
+the $O(\varepsilon_s)$ off-image terms; hence $\widehat C_k\otimes\mathrm{Perim}_{\mathbf{r}^k}$
+\emph{violates the clean-cut hypothesis} of Theorems~\ref{thm:clean-xy}
+and~\ref{thm:clean-hjd}. Conversely, if \eqref{eq:poly-deg} is
+\emph{image-preserving clean-cut} along the curve (i.e.\ clean-cut at generic
+$\varepsilon$ and $\im(\Flat_{13|24}(T_j))\subseteq W_{13}(T)^{\otimes n}$ for
+all~$j$ and all four edges), then
+$(\widehat A_1\otimes\widehat A_3)(\widehat U_{13})=W_{13}(T)^{\otimes kn}$ is
+preserved and Theorems~\ref{thm:clean-xy}--\ref{thm:clean-hjd} transfer
+verbatim with $O((\log k)/k)\to 0$ overhead.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding the shared four-leg flag $e_s^{\otimes 4}$ inside $\widehat C_k$ gives
+\begin{align*}
+(\widehat A_1\otimes\widehat A_2\otimes\widehat A_3\otimes\widehat A_4)(\widehat C_k\otimes\mathrm{Perim}_{\mathbf{r}^k})
+&\;=\; \sum_{s=1}^{m_k} c_s\varepsilon_s^{-kd}\Bigl(\bigotimes_{i=1}^4 A_i(\varepsilon_s)^{\otimes k}\Bigr)\bigl(C(\varepsilon_s)^{\otimes k}\otimes\mathrm{Perim}_{\mathbf{r}^k}\bigr)\\
+&\;=\; p(0) \;=\; T^{\otimes kn}.
+\end{align*}
+The Lagrange nodes exist because $K$ is infinite (if $K$ is finite, pass to
+$\overline K$; in characteristic~$0$, $K\subseteq\C$ embeds over~$\C$). Parts
+(2) and (3) follow immediately from inspecting $\widehat q_i=m_k q_i^k$,
+$\widehat r_e=r_e^k$, and the flag-slice images
+$(\widehat A_1\otimes\widehat A_3)(\widehat U_{13})=\sum_{s=1}^{m_k}(A_1(\varepsilon_s)\otimes A_3(\varepsilon_s))(U_{13}(\varepsilon_s))^{\otimes k}$.
+\end{proof}
+
+Finally, we exhibit why the clean-cut hypothesis is genuinely required in the
+proofs of Theorems~\ref{thm:clean-xy} and~\ref{thm:clean-hjd}: without it,
+even at $n=1$, the individual-edge compression inequality fails strictly.
+
+\begin{proposition}[Explicit $n=1$ off-image cancellation counterexamples]\label{prop:counterexample}
+Let $T\in\{Q,\,H+J+D\}$ and $r_{24}=\rk_{14|23}(T)$ ($r_{24}=4$ for~$Q$,
+$r_{24}=6$ for $H+J+D$). Setting $q_1=q_2=q_3=q_4=1$ and
+$(r_{13},r_{24},r_{14},r_{23})=(1,r_{24},3,3)$ gives an \emph{exact} local
+restriction $T\restr\mathrm{Perim}_{\mathbf{r}}$ in which:
+\begin{enumerate}
+\item $(A_1\otimes A_3)(U_{13})=\C^9\supsetneq W_{13}(T)$ (because $A_2,A_4$
+have nontrivial kernels of dimension $3r_{24}-3>0$);
+\item the individual $(1,3)$-edge compression inequality of
+Theorems~\ref{thm:clean-xy} and~\ref{thm:clean-hjd} fails strictly: for~$Q$,
+$4>r_{14}r_{23}(1/4)^\alpha=0.841423\ldots$; for $H+J+D$,
+$6>r_{14}\cdot 1^\beta=3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Factor $\Flat_{14|23}(T)=\sum_{c=1}^{r_{24}} u_c\otimes v_c$ with
+$u_c\in\C^3_1\otimes\C^3_4$ and $v_c\in\C^3_2\otimes\C^3_3$. Take $A_1=I_3$
+(routing leg~$1$ to vertex~$4$ via $\EPR_3(14)$), $A_3=I_3$ (routing leg~$3$ to
+vertex~$2$ via $\EPR_3(23)$), and define $A_4,A_2$ by contracting the routed
+leg with $u_c,v_c$ across $\EPR_{r_{24}}(24)$. This reproduces~$T$ identically,
+while $U_{13}=\C^3_1\otimes\C^3_3=\C^9$ maps onto all of~$\C^9$ under
+$A_1\otimes A_3=I_9$.
+\end{proof}
+
+\begin{remark}[Concrete remaining gap]
+The routing examples of Proposition~\ref{prop:counterexample} have large cost
+($\sqrt{2}\log 36=5.068$ for~$Q$; $\sqrt{2}\log 54=5.641$ for $H+J+D$) and still
+obey the combined inequality \eqref{eq:xy-tradeoff}. The smallest integer
+parameter points strictly below $2\sqrt{2}\log 4$ that have slack on all four
+legs and both cuts---and thus lie outside Theorems~\ref{thm:clean-xy} and
+\ref{thm:clean-hjd}---are $(n,q,r)=(3,4,3)$ for $Q=xy$ ($qr^2=36>27$,
+$q^2r^2=144>64$, cost $3.919956\ldots$) and $(n,q,r)=(13,8164,14)$ for $H+J+D$
+(cost $3.919902\ldots$). Deciding whether arbitrary off-image cancellation
+($X_{13}\supsetneq W_{13}(T)^{\otimes n}$) can be ruled out for all $(q_i,r_e)$
+(which by Theorem~\ref{thm:border} would immediately close both exact and
+general border star-plus-$K_4$ preparations) or exploited to construct a
+sub-$2\sqrt{2}\log 4$ preparation is the sharp remaining question.
+\end{remark}
+
+\end{document}
