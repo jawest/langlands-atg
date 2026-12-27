@@ -1,5 +1,7 @@
 # Langlands and arithmetic tensor geometry
 
+**Editorial review:** [Consolidated manuscript](paper/addition-equivariant-atg.pdf) ([LaTeX](paper/addition-equivariant-atg.tex)) · [Research roadmap](ROADMAP.md). The companion Markdown and scripts are retained for provenance and replay.
+
 **How much more can the sum of two equivariant maps cost than either summand?** The first open case here is the irreducible symmetric square of the standard representation of $\mathrm{SL}_2$. The notes bound the optimal loss between **0.473416 and 1.287105 nats**. The exact value is open.
 
 The connection to Langlands comes through [integral geometric Satake](https://arxiv.org/abs/math/0401222) for $\mathrm{PGL}_2$, whose dual group is $\mathrm{SL}_2$. We study the representation side with four tensor legs placed at specified points in the plane. An intrinsic construction compatible with Hecke convolution remains a longer-term goal.
@@ -27,8 +29,8 @@ where $A,B$ are equivariant endomorphisms of $W^{\otimes 2}$ and $A,B,A+B$ are n
 |---|---|
 | Standard $V$ | Exactly $(4-w)\log 2$ |
 | Full tensor power $V^{\otimes n}$, $n\ge2$ | Exactly $w\log 2$, the largest loss the sum axiom allows |
-| Irreducible $\operatorname{Sym}^2 V$ | From $4\log 3-w\log 4$ to $(4-w)\log 3$ |
-| Irreducible $\operatorname{Sym}^m V$, $m\ge1$, $d=m+1$ | From $(4-\sqrt6-\sqrt2)\log 2$ to $\min\{(4-w)\log d,w\log 2\}$ |
+| Irreducible $\mathrm{Sym}^2 V$ | From $4\log 3-w\log 4$ to $(4-w)\log 3$ |
+| Irreducible $\mathrm{Sym}^m V$, $m\ge1$, $d=m+1$ | From $(4-\sqrt6-\sqrt2)\log 2$ to $\min\{(4-w)\log d,w\log 2\}$ |
 
 For the irreducible family the minimum and maximum **individual** costs are exactly $w\log d$ and $4\log d$. To attain their difference as the optimal loss, two input costs must approach the minimum while their sum approaches the maximum. In dimension three the two edge pairings alone no longer span the diagonal pairing.
 

@@ -2,14 +2,14 @@
 \usepackage{amsmath,amssymb,amsthm}
 % Compact single-column A4 layout matching tor-lifting.tex.
 \usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 \linespread{0.95}
 \setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{etoolbox}
-\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+% Computer Modern text and AMS math, matching the consolidated lifting paper.
 \definecolor{ResearchLink}{HTML}{194778}
 \definecolor{WarmAccent}{HTML}{9C4221}
 \usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
@@ -65,6 +65,9 @@
 \author{Working research note}
 \date{27 December 2026}
 
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\labelitemii}{\ensuremath{-}}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \begin{abstract}
 We study how much the cost of the sum of two $\SL_2$-equivariant endomorphisms
@@ -146,7 +149,7 @@ rational tensor $T$ with placement $y\colon V_0\to\R^2$ satisfying:
 \end{enumerate}
 These laws automatically imply \textup{(const)}: $F(T;y)=0$ whenever $y$ is
 constant, as well as $F\ge0$ on nonzero tensors and $F(\lambda T;y)=F(T;y)$
-for $\lambda\in\Q^\times$ \cite[\S3.1]{Eto2026}.
+for $\lambda\in\Q^\times$ \cite[Section~3.1]{Eto2026}.
 A \emph{flat} is a preflat that additionally satisfies the entrywise sum law:
 \begin{enumerate}
  \item[\textup{(add)}] if $S$, $T$, and $S+T$ are nonzero of the same format,
@@ -536,7 +539,7 @@ equivariant map has trivial kernel by Schur's lemma.
 
 To prove Theorem~\ref{thm:extrema} when neither edge flattening is invertible,
 we adapt the tight-support collision-rank method of Christandl, Vrana, and
-Zuiddam~\cite[\S3]{CVZ2019}.
+Zuiddam~\cite[Section~3]{CVZ2019}.
 Two ingredients drive the proof: counting collisions against competitors of
 \emph{arbitrary} joint type, and introducing both edge pairings as auxiliary
 wire tensors whose costs cancel exactly.
@@ -2305,7 +2308,7 @@ outside the scope of this note.
 \paragraph{Provenance.}
 This manuscript is a standalone, independently audited draft derived from the
 research repository \href{https://github.com/jawest/langlands-atg}{\texttt{jawest/langlands-atg}}
-at commit \texttt{ca36e99} (\texttt{ca36e99ee2ffb6e494ff3ea26068cdbb59c7f0d4}),
+at commit \href{https://github.com/jawest/langlands-atg/commit/ca36e99ee2ffb6e494ff3ea26068cdbb59c7f0d4}{\texttt{ca36e99}},
 using \texttt{Symmetric-powers-ATG.md} as mathematical source of record, with
 background from \cite{Eto2026,MV2007,CVZ2019,OAIATG2026}.
 Proposition~\ref{prop:ranks}(c), Theorem~\ref{thm:upper-audit},
@@ -2315,7 +2318,7 @@ Propositions~\ref{prop:modular-locus}, \ref{prop:higher-modular},
 and~\ref{prop:full-modular}, Remark~\ref{rem:modular}, and
 Appendices~\ref{app:higher-modular}--\ref{app:orbit-family} (with replay script
 \texttt{verify\_fixed\_lattice\_mod2.py}) were developed during the independent
-audit and its symmetric-square and higher-power revisions.
+audit and its symmetric-square and higher-power revisions. Appendix~\ref{app:extra-gauges} incorporates the additional public Pass 8 gauge calculations. This editorial draft adds no new cost theorem.
 
 \appendix
 
@@ -2717,8 +2720,7 @@ entries in the polynomial monomial basis.
   \;\in\; (2\Z_{(2)})[s,t].
  \]
  Comparing coefficients of the distinct monomials $s^{m-k}t^k$ forces
- $\lambda c_k\equiv (-1)^k\binom{m}{k}\equiv 1\pmod{2\Z_{(2)}}$ for every
- $0\le k\le m$.
+ \[ \lambda c_k\equiv (-1)^k\binom{m}{k}\equiv 1\pmod{2\Z_{(2)}}\qquad(0\le k\le m).\]
 \end{itemize}
 Finally, $\lambda c_k\equiv 1\pmod{2\Z_{(2)}}$ for all $k$ holds for some
 $\lambda\in\Q^\times$ if and only if $v_2(\lambda c_k)=0$ for all $k$, i.e.\
@@ -2823,8 +2825,8 @@ whose determinant is $-3\in\Z_{(2)}^\times$ (subtracting row~$1$ from row~$5$
 and row~$3$ from row~$4$ gives diagonal $(1,1,-1,-3,-1)$).
 Hence this product lies in $\GL_5(\Z_{(2)})$, so
 $\Phi_{\mathrm{sym}}(T)\in\Z_{(2)}^{625}$ forces
-$M_{\mathcal{R}}^{\mathrm{HJD}}(a,b,c,d_1,d_2)^{\mathsf T}\in\Z_{(2)}^5$ and
-hence $(a,b,c,d_1/8,d_2/4)^{\mathsf T}\in\Z_{(2)}^5$, proving
+\[M_{\mathcal{R}}^{\mathrm{HJD}}(a,b,c,d_1,d_2)^{\mathsf T}\in\Z_{(2)}^5.\]
+It follows that $(a,b,c,d_1/8,d_2/4)^{\mathsf T}\in\Z_{(2)}^5$, proving
 \eqref{eq:Lambda4} (cross-checked by exact Hermite normal form over $\Z$ on all
 $625$ rows).
 
@@ -3067,11 +3069,7 @@ certificates.
 $\GL_d(\Z)^4$ lifter to scrambled copies of $X_4$ and $X_5$.)
 This negative result is an exact boundary of the fixed-lattice mod-$2$ method,
 not a bound on $f(P)$ for any uncertified tensor.
-(In a separate companion note \texttt{diagonal-gauge-m3.md}, with replay script
-\texttt{verify\_diagonal\_gauge\_m3.py}, we show further that for every
-$m=2^j-1$ even arbitrary rational diagonal leg changes with an overall scalar
-followed by any $\GL_d(\F_2)^4$-orbit change in $\Psi_m$ or $\widehat{\Psi}_m$
-certify no new points outside $\mathcal{V}_2^{(m)}$.)
+See Appendix~\ref{app:extra-gauges} for the rational diagonal and paired-change tests.
 
 \subsection*{C.3. One-parameter \texorpdfstring{$m=4$}{m=4} frame family and projective optimality of \texorpdfstring{$u=1$}{u=1}}
 
@@ -3265,6 +3263,43 @@ rule out larger or incomparable projective certificate sets arising from
 genuinely different changes of $2$-adic lattice in $\GL_5(\Q)^4$ (for instance,
 frames that change the Gram matrix~$G$ or mix the three weight blocks), nor
 does it say anything beyond modular flats.
+
+\section{Further congruence tests in the normalized frames}\label{app:extra-gauges}
+These tests concern the modular-flat certificate of Proposition~\ref{prop:orbit-test}; failure of a test does not bound the actual cost. Write \(R_2=\Z_{(2)}\), \(T=\sum c_r x^{m-r}y^r\), \(U=\Psi_m(T)\), and \(v=v_2\), with \(v(0)=+\infty\).
+
+\begin{theorem}[Rational diagonal changes]\label{thm:extra-diagonal}
+Let \(m=2^j-1\), \(j\ge1\). In any unrescaled normalizing frame, arbitrary rational diagonal leg changes and a scalar can produce an integral representative in the mod-\(2\) orbit of \(X_d\) if and only if the \(c_r\) have a common finite valuation. Any such diagonal change already reduces to \(X_d\); the sums of the leg valuations on each diagonal pair are constant across its coordinates.
+\end{theorem}
+\begin{proof}
+Endpoint swaps reduce to \(\Psi_m\), up to interchanging \(x,y\) and a sign. Torus weights give \(U_{ijkl}=0\) unless \(i-j=l-k\). An orbit tensor has the form \(M_{ij}N_{kl}\) for invertible residue matrices. The Cartesian product of their supports lies in the weight hyperplane, so each is supported on one fixed offset. Invertibility forces offset zero, and over \(\F_2\) both diagonal matrices are identity.
+
+Let \(a_i,b_k\) be the paired valuation sums and \(g\) the scalar valuation. The diagonal entries satisfy \(v(U_{iikk})=-g-a_i-b_k\). The symmetries \((i,k)\mapsto(m-i,m-k)\) and \((i,k)\mapsto(k,i)\) give \(a_i-a_0=b_i-b_0=\delta_i=\delta_{m-i}\). Put \(v_0=-g-a_0-b_0\). The bracket expansion gives \(U_{00,m-r,m-r}=(-1)^r c_r/\binom mr\), since the first index zero forces both incident bracket indices to vanish. All denominators are odd, so \(v(c_r)=v_0-\delta_r\). Every entry is an \(R_2\)-linear combination of the \(c_r\). Applying this at the diagonal position with both indices maximizing \(\delta\) gives \(v_0-2\delta_{\max}\ge v_0-\delta_{\max}\); hence \(v(c_r)\ge v_0\).
+
+For \(a=m-r>0\) and \(b=r\), the unnormalized coefficient at \(i,m-i,i,m-i\) is
+\[
+ (-1)^m\sum_{s=0}^a\binom as^2\binom b{i-s}\binom b{m-i-s}.
+\]
+The involution \(s\mapsto a-s\) pairs summands modulo two, and the only possible central binomial coefficient is even. Thus the sole unit contribution to \(U_{iiii}\) is \((-1)^m c_m\), of valuation \(v_0\). This forces all \(\delta_i=0\). Conversely the common valuation normalizes the coefficients to the all-odd locus of Appendix B, without a further leg change.
+\end{proof}
+
+\paragraph{A non-diagonal frame at \(m=3\).}
+Let \(P\) have rows \((1,0,0,1),(1,0,0,-1),(0,1,1,0),(0,1,-1,0)\), and apply \((P,P^{-\mathsf T},P,P^{-\mathsf T})\) to \(U\). The exact integral lattice is \(R_2H_3+R_2J_3+R_2D_3+2R_2x^2y\). Substitution gives integral entries for the four generators. On tuples \((0,0,0,0),(0,0,1,1),(0,0,2,2),(0,1,0,1)\), nine times their evaluation matrix is
+\[
+ \begin{pmatrix}0&-9&9&-9\\9&0&9&9\\0&0&9&-3\\0&0&0&9\end{pmatrix}.
+\]
+Its unscaled determinant is \(1\), proving necessity. Binary elimination on the fifteen nonzero residue combinations gives \(12|34\) ranks with multiplicities \(1{:}1,3{:}1,4{:}1,6{:}2,7{:}2,16{:}8\). Only \(D_3\) lies in the orbit. Its generator-basis residue is the third unit vector, which translates to all-odd normalized coefficients and \(c_1+c_2\equiv0\bmod 4R_2\). This is a proper subset of the old certificate set, as the all-ones vector shows.
+
+\paragraph{Paired changes reaching the identity residue.}
+Set \(F=\mathrm{Flat}_{13|24}(U)\) and \(F'=\mathrm{Flat}_{14|23}(U)\). The paired changes \((P,P^{-\mathsf T},Q,Q^{-\mathsf T})\) act on the flattenings by conjugations by \(P\otimes Q\) and \(P\otimes Q^{-\mathsf T}\), respectively. Both flattenings of \(X_d\) are identity. A direct hit by \(\gamma U\) forces \((\gamma F-I)/2\) and \((\gamma F'-I)/2\) to be rationally similar to integral matrices. Consequently all their rational eigenvalues are integral, so the eigenvalues of \(\gamma F,\gamma F'\) must all be odd units.
+
+At \(m=3\) put \(v_r=\sum_{i=0}^r(-1)^i\binom ri e_i\otimes e_{r-i}\) for \(r=0,\ldots,3\), a highest-weight vector in the block of dimension \(7-2r\). Its eigenvalue is its \((0,r)\) output coordinate \(\sum_i(-1)^i\binom ri U_{0,i,r,r-i}\). Bracket expansion gives
+\[
+ -c_3,\quad c_3+\tfrac23 c_2,\quad -c_3-\tfrac{10}9(c_1+c_2),\quad c_3+\tfrac43c_2+2c_1+4c_0.
+\]
+For \(F'\), reverse coefficients and negate the list: swapping legs \(3,4\) reverses the coefficients, and if \(S=(B^{-1})^{\mathsf T}\) the additional action on those two legs is \((S,S^{-1})\). Since \(S^{-1}\) is skew, this is minus the similarity by \(I\otimes S\) in the swapped flattening. For the first test normalize \(v(c_3)=0\); successive oddness forces \(v(c_2)\ge0,\ v(c_1)\ge0,\ v(c_0)\ge-1\). With one scalar for both lists, the locus of the eigenvalue tests is precisely \(v(c_0)=v(c_3)<+\infty\) and \(v(c_1),v(c_2)\ge v(c_0)\). These conditions alone are not sufficient: \(x^3+y^3\) passes both tests and fails the contraction obstruction. Coefficients \((1,2,1,1)\) and \((3,-6,6,-1)\) provide further test cases outside the all-odd locus. For a general orbit representative the reduction is a Kronecker product of invertible matrices, not necessarily identity, so this proof does not address that case.
+
+\paragraph{Replay.}
+The bracket expansions, unit minor, binary rank histogram, and exact rational eigenvalue identities can be replayed with \texttt{verify\_diagonal\_gauge\_m3.py}. The finite tests supplement rather than replace the all-\(m\) diagonal proof.
 
 \bibliographystyle{amsplain}
 \bibliography{references}
