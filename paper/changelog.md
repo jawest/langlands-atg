@@ -1,50 +1,40 @@
 # Changelog — Revisions on `review/sym2-dichotomy`
 
 **Base commit on `main`:** `5d7d90ff3a97f1251444168ca5d36a66d0b86016` (`main` untouched at `89003be`; README macro fixes on `main` preserved)  
-**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: updated here)  
+**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: `b20a526`; Pass 4: updated here)  
 **Status label:** Retained as *Working research note*.
 
 ---
 
-## Pass 3 (following `c544be7`): Higher-Power Modular Congruence Loci on the Pairing Span $\Pi_m$
+## Pass 4 (following `b20a526`): Full-Space Modular Congruence Certificates for $m = 2^j - 1$ and $m = 4$
 
-All results from `c544be7` (Proposition 12, Theorem 14 strict cutoffs, Theorem 15 dichotomy, Theorem 16 quantitative error bound, Proposition 17 curve theorem, and Proposition 18 / Remark 19 symmetric-square modular-locus tests) are preserved intact.
+All results from `b20a526` (including the denominator-free pairing-plane locus $\mathcal{U}_2^{(m)}$ and all scope caveats) are preserved intact. No private two-copy entropy proof was folded in.
 
-### 1. Clarification on Theorem 16
-- Explicitly stated right after Theorem 16 that (26)–(27) is a non-constructive effective **error bound**, not an algorithm (since neither the exceptional set $\mathcal{F}(\tau,\eta)$ nor the line suprema $s(\overline{PQ})$ are computed explicitly for an arbitrary flat).
+### 1. Proved Additions (Proposition 21 in §6, full proofs & witness matrices in Appendix B)
+**Scope:** *Modular flats ONLY* (sufficient congruence certificates via Eto, Theorem 7.11); failure of a certificate implies no bound on cost, certified loci do not characterize all maximizers, and none of the results extend to arbitrary flats.
 
-### 2. Proved Additions (Proposition 20 in §6, full lattice calculations in Appendix A)
-**Scope:** *Modular flats ONLY* (deduced from Eto, Theorem 7.11, exact mod-$2$ congruence to $X_d$); explicitly distinguished as **sufficient congruence certificates**, not characterizations of all maximum-cost maps, and not claimed for arbitrary flats.
-
-Let $m\ge 2$, $d=m+1$, $\Pi_m := \Span_\Q\{H_m, J_m, D_m\} \subset E_m$ ($H_m=x^m$, $J_m=y^m$, $D_m=(x-y)^m$; $\dim\Pi_m=3$), $h_m := \max_{0\le i\le m} v_2\binom{m}{i}$, and $\mathcal{U}_{r,s}^{(m)} := \{[a:b:c]\in\PP(\Pi_m) : v_2(a)\ge v_2(c)+r,\ v_2(b)\ge v_2(c)+s\}$, with $\mathcal{U}_2^{(m)} := \mathcal{U}_{1,1}^{(m)}$.
-
-1. **Exact unrescaled inverse-pair-matrix frames (Proposition 20(a), Appendix A.2):**
-   - In the polynomial monomial basis where $[u,v]^m$ has antidiagonal matrix $B_{i,m-i}=(-1)^i\binom{m}{i}$ ($B^{\mathsf T}=(-1)^m B$), applying $(I,(B^{-1})^{\mathsf T},I,(B^{-1})^{\mathsf T})$ on legs $(2,4)$ yields $\widetilde{D}_m = X_d$ (no sign even for odd $m$), $\widetilde{J}_m = (-1)^m \delta_{i,l}\delta_{j,k}$ (integral with sign $(-1)^m$, zero denominators), and $\widetilde{H}_m = B \otimes (-1)^m B^{-1}$ (one inverse cancels on the doubled edge $(2,4)$, leaving exact entries $(-1)^{i+j}\binom{m}{i}/\binom{m}{j}$ of minimum $2$-adic valuation $-h_m$).
-   - Proved **exact sufficiency and necessity** in this frame: for $c=1$, $a\widetilde{H}_m+b\widetilde{J}_m+\widetilde{D}_m\equiv X_d\pmod{2\Z_{(2)}}$ **iff** $v_2(a)\ge 1+h_m$ and $v_2(b)\ge 1$ (and symmetrically $v_2(a)\ge 1$, $v_2(b)\ge 1+h_m$ for the swapped endpoint choice $(2,3)$, where $\widehat{H}_m = \delta_{i,k}\delta_{j,l}$ has no sign).
-   - Worked checks: $m=2$ ($h_2=1$, giving $\mathcal{U}_{2,1}^{(2)}\cup\mathcal{U}_{1,2}^{(2)}\subsetneq\mathcal{U}_2^{(2)}$, without overwriting Proposition 18); $m=3$ and all-odd binomials $m=2^j-1$ ($h_{2^j-1}=0$, already certifying $\mathcal{U}_2^{(m)}$ with sign $-\delta_{i,l}\delta_{j,k}$ on $\widetilde{J}_m$); $m=4$ ($h_4=2$, exact denominator $4$ at $(0,1,4,3)$ and $(0,3,4,1)$, giving $\mathcal{U}_{3,1}^{(4)}\cup\mathcal{U}_{1,3}^{(4)}$).
-2. **Balanced and orthogonal upgrade to $\mathcal{U}_2^{(m)}$ for all $m\ge2$ (Proposition 20(b), Appendix A.3):**
-   - Eliminated the $h_m$ denominator penalty for every $m\ge2$: pure diagonal $2$-adic balancing $S=\operatorname{diag}(s_i)$ when $m$ is odd or $m=2k$ has $v_2\binom{2k}{k}$ even, and the orthogonal frame $P$ generalizing $m=2$ ($PBP^{\mathsf T}=2\operatorname{diag}(\omega_i)$ with $\omega_i\in\Z_{(2)}^\times$) when $m=2k$ has $v_2\binom{2k}{k}$ odd (e.g., $m=2,4,8$, certifying $[2:2:1]\in\PP(\Pi_4)$).
-   - Recovers Proposition 18 identically at $m=2$.
-3. **Weighted rational-line intersection test (Proposition 20(c), Appendix A.4):**
-   - For any weights $r,s\ge1$, a rational line $\ell=\{ua+vb+wc=0\}\subset\PP(\Pi_m)$ meets $\mathcal{U}_{r,s}^{(m)}$ **iff** $v_2(w)\ge\min\{v_2(u)+r,\,v_2(v)+s\}$ (with $\ell_0$ failing and $[D_m]\in\ell$ passing explicitly).
-   - Across the unrescaled union $\mathcal{U}_{1+h_m,1}^{(m)}\cup\mathcal{U}_{1,1+h_m}^{(m)}$—and a fortiori across $\mathcal{U}_2^{(m)}$—the disjunction collapses independently of $h_m$ to $v_2(w)\ge 1+\min\{v_2(u),v_2(v)\}$, certifying $s(\ell)=M_m$ (attained on $\ell$).
-4. **Off-edge addition loss and modular lower gap for $m\ge5$ (Proposition 20(d), Appendix A.4):**
-   - Every off-edge point $P=[a:b:c]\in\PP(\Pi_m)\setminus\ell_0$ with $v_2(b)>v_2(c)$ or $v_2(a)>v_2(c)$ satisfies $C_m(F)\ge C(\Pi_m,F)\ge M_m-f(P)$ (via $[0:b:c]$ or $[a:0:c]$).
-   - For $2\le m\le 4$, any exact minimizer in this region saturates $C_m(F)=\Delta_m$ (attained in $\Pi_m$).
-   - For $m\ge5$ (where $\Delta_m>w\log 2$), the universal sum-axiom bound $C_m(F)\le w\log 2$ forces the strictly positive modular lower gap $f(P)-L_m \ge (4-2\sqrt{2})\log(m+1)-2\sqrt{2}\log 2 > 0$ throughout $\{v_2(a)>v_2(c)\}\cup\{v_2(b)>v_2(c)\}$.
-
-### 3. Explicit Scope Limits
-- **Sufficient certificate only:** mod-$2$ congruence to $X_d$ does not characterize all maximum-cost maps.
-- **Pairing span vs full space:** for $m\ge3$, $\Pi_m$ has codimension $m-2$ in $E_m$; Proposition 20 does not control the extra $m-2$ mixed basis directions or settle Conjectures B or C even for modular flats.
-- **Uncovered loci & non-modular flats:** $\ell_0$ and off-edge points with $v_2(a),v_2(b)\le v_2(c)$ remain outside the certificate, and none of Proposition 20 extends to arbitrary flats.
+1. **Exact full-space criterion for $m = 2^j - 1$ ($j \ge 1$) and $m = 3$ checks (Proposition 21(a), Appendix B.1):**
+   - Because every $\binom{2^j-1}{i}$ is odd, the unrescaled normalizing operator $\Psi_m = I \otimes (B^{-1})^{\mathsf T} \otimes I \otimes (B^{-1})^{\mathsf T}$ lies in $\GL_d(\Z_{(2)})^4$.
+   - Proved that $\Psi_m(\lambda T(\mathbf{c})) \equiv X_d \pmod{2\Z_{(2)}}$ holds for some $\lambda \in \Q^\times$ **if and only if** $\lambda\mathbf{c}$ is congruent to $(x-y)^m$ modulo $2\Z_{(2)}$, equivalently $v_2(c_0) = v_2(c_1) = \dots = v_2(c_m) < +\infty$ (locus $\mathcal{V}_2^{(m)} \subset \PP(E_m)$). Necessity is proved by specializing $v_1=(1,0)$, $v_2=(0,1)$, $v_3=(1,1)$, $v_4=(s,t)$ (so $x=-s, y=-t$).
+   - Explicit $m = 3$ checks in $E_3 \setminus \Pi_3$ (verified on all $256$ entries): $T_+ = x^3 + x^2y + xy^2 + y^3 \in \mathcal{V}_2^{(3)}$ certifies $F(T_+) = 4\log 4$ for every modular flat; $T_- = x^3 + 2x^2y + xy^2 + y^3$ fails ($\Psi_3(T_-)_{0,0,2,2} = -2/3 \not\equiv 1 \pmod{2\Z_{(2)}}$), giving no bound on $F(T_-)$.
+2. **Exact $\Z_{(2)}$-lattice and mod-$2$ congruence class for $m = 4$ (Proposition 21(b), Appendix B.2):**
+   - In the symmetric balanced orthogonal frame $P_{\mathrm{sym}}$ ($u_1 = \tfrac{1}{2}e_1 + \tfrac{1}{2}e_3$, $v_1 = \tfrac{1}{2}e_1 - \tfrac{1}{2}e_3$, preserving $G = 2\operatorname{diag}(1,-1,-1,1,3)$ and $\mathcal{U}_2^{(4)}$ on $\Pi_4$), proved by exact $\Z$-Hermite normal form on all $625$ entries and by an explicit checkable $5 \times 5$ submatrix $M_{\mathcal{R}}^{\mathrm{HJD}}$ (with $\det(M_{\mathcal{R}}^{\mathrm{HJD}}\operatorname{diag}(1,1,1,8,4)) = -3 \in \Z_{(2)}^\times$) that in $T = aH_4 + bJ_4 + cD_4 + d_1 x^3y + d_2 x^2y^2$:
+     $$\Lambda_4^{\mathrm{sym}} = \Z_{(2)}H_4 \oplus \Z_{(2)}J_4 \oplus \Z_{(2)}D_4 \oplus 8\Z_{(2)}x^3y \oplus 4\Z_{(2)}x^2y^2, \qquad \mathcal{C}_4^{\mathrm{sym}} = D_4 + 2\Lambda_4^{\mathrm{sym}}$$
+     (i.e. $v_2(c)=0$, $v_2(a),v_2(b)\ge 1$, $v_2(d_1)\ge 4$, $v_2(d_2)\ge 3$; explicit monomial-coordinate form also given).
+   - Compared with the asymmetric Appendix A.3 split ($s_1 = 1/4, s_3 = 1$), where exact HNF gives $64\Z_{(2)}x^3y \oplus 32\Z_{(2)}x^2y^2$ (and $v_2(d_1)\ge 7, v_2(d_2)\ge 6$ for $X_5$): symmetrizing shrinks the extra-direction denominator allowances by $8\times$.
+   - Explicit cancellation & boundary checks: $4(x^3y+xy^3)$ and $6x^2y^2$ individually have denominator $2$ at $(0,2,0,2)$ ($5/2$ and $3/2$), while $4(x^3y+xy^3)-6x^2y^2 = H_4+J_4-D_4$ cancels to $1 \in \Z$; outside $\Pi_4$, $D_4+8x^2y^2$ and $D_4+16x^3y$ certify $X_5$, $D_4+4x^2y^2$ and $D_4+8x^3y$ are integral but fail mod-$2$, and $D_4+2x^2y^2$, $D_4+4x^3y$ fail integrality.
+3. **Full-space rational-line criterion ($m = 2^j - 1$, in particular $m = 3$) and $m = 7$ non-pairing-plane lower gap (Proposition 21(c), Appendix B.3):**
+   - For $m = 2^j - 1$ ($j \ge 2$) and $P = [c_0:\dots:c_m] \in \PP(E_m)$, $\overline{[H_m]P}$ ($P \ne [H_m]$) meets $\mathcal{V}_2^{(m)}$ **iff** $v_2(c_1)=\dots=v_2(c_m)<\infty$, and $\overline{[J_m]P}$ ($P \ne [J_m]$) meets $\mathcal{V}_2^{(m)}$ **iff** $v_2(c_0)=\dots=v_2(c_{m-1})<\infty$; either yields $f(P) \ge M_m - C_m(F)$ for every modular flat (at $m = 3$, $f(P) \ge 4\log 4 - C_3(F)$, so $f(P) = L_3$ saturates $C_3(F) = \Delta_3$).
+   - At $m = 7$ (verified on all $8^4 = 4096$ entries), combining with $C_7(F) \le 2\sqrt{2}\log 2$ forces $F(T_7(u)) - L_7 \ge 4(3-2\sqrt{2})\log 2 = 0.47570102\ldots > 0$ on the explicit non-pairing-plane family $T_7(u) := u x^7 + \sum_{k=1}^7 x^{7-k}y^k \in E_7 \setminus \Pi_7$ ($u \in \Q$, outside $\mathcal{V}_2^{(7)}$ whenever $u \in 2\Z_{(2)}$, e.g. $u = 0$).
 
 ---
 
 ## Earlier Passes on `review/sym2-dichotomy` (preserved)
-- **Pass 2 (`c544be7`):** Theorem 16 quantitative finite-exception error bound (all flats) and Proposition 18 / Remark 19 symmetric-square modular-locus line and conic tests (modular flats only, preserving $b^2+2c^2=3a^2$).
-- **Pass 1 (`8101ed1`):** Fixed Proposition 12 and Theorem 14 strict cutoffs; proved Theorem 15 cofinite-infimum dichotomy and Proposition 17 irreducible-curve interpolation (eliminating all linear components).
+- **Pass 3 (`b20a526`):** Proposition 20 & Appendix A (higher-power modular congruence loci on $\Pi_m$, weighted line test, $m \ge 5$ modular gap on $\Pi_m$); clarified Theorem 16 as a non-constructive error bound.
+- **Pass 2 (`c544be7`):** Theorem 16 quantitative finite-exception error bound (all flats) and Proposition 18 / Remark 19 symmetric-square modular-locus line and conic tests.
+- **Pass 1 (`8101ed1`):** Fixed Proposition 12 and Theorem 14 strict cutoffs; proved Theorem 15 dichotomy and Proposition 17 curve interpolation.
 
 ---
 
 ## Build Check
-Rebuilt `paper/addition-equivariant-atg.pdf` via `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` (**21 pages**, **0 errors, 0 warnings, 0 undefined references/citations, 0 overfull/underfull `\hbox`/`\vbox`es**); all new/changed pages visually inspected.
+Rebuilt `paper/addition-equivariant-atg.pdf` via `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` (**24 pages**, **0 errors, 0 warnings, 0 undefined references/citations, 0 overfull/underfull `\hbox`/`\vbox`es**); all new/changed pages visually inspected.

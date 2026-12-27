@@ -96,10 +96,10 @@ loci, prove Lagrange, Veronese, and curve interpolation bounds, establish a
 uniform lower bound above $2\sqrt{2}\log 3$ on the punctured coordinate lines
 through the diagonal pairing, and prove a dichotomy and quantitative
 finite-exception error bound via the cofinite off-edge infimum $\alpha_\infty$.
-Separately, for modular flats, we prove $2$-adic congruence certificates and
-line/conic tests on $\Sym^2 V$ and extend them to the pairing span of $W_m$
-($m\ge2$), keeping all-flat results distinct from modular-flat consequences and
-geometric Satake motivation.
+Separately, for modular flats, we establish $2$-adic congruence certificates
+and line/conic tests on $\Sym^2 V$, on the pairing span of $W_m$ ($m\ge2$), and
+on the full equivariant space for $m=2^j-1$ and $m=4$, keeping all-flat results
+distinct from modular-flat consequences and geometric Satake motivation.
 \end{abstract}
 \maketitle
 
@@ -390,10 +390,10 @@ Section~\ref{sec:plane} investigates the projective plane $\PP(E_2)$ on the
 upper-bound side, establishing interpolation constraints, uniform lower bounds
 on coordinate lines, a sharp dichotomy and quantitative finite-exception error
 bound via the cofinite infimum $\alpha_\infty$, and explicit modular-flat
-congruence certificates (on $\PP(E_2)$ and on the three-dimensional pairing
-span for all $m\ge2$, with detailed lattice calculations in
-Appendix~\ref{app:higher-modular}) kept strictly separate from the all-flat
-theorems.
+congruence certificates (on $\PP(E_2)$, on the pairing span $\Pi_m$ for all
+$m\ge2$, and on the full equivariant space $E_m$ for $m=2^j-1$ and $m=4$, with
+detailed lattice calculations in Appendices~\ref{app:higher-modular}
+and~\ref{app:full-modular}) kept strictly separate from the all-flat theorems.
 Section~\ref{sec:satake} places the results in the context of integral
 geometric Satake \cite{MV2007} and records provenance.
 
@@ -2125,6 +2125,88 @@ Four sharp limitations remain:
  Proposition~\ref{prop:higher-modular} extends to arbitrary flats or preflats.
 \end{enumerate}
 
+\subsection*{Full equivariant space: modular certificates for \texorpdfstring{$m=2^j-1$}{m=2\^{}j-1} and \texorpdfstring{$m=4$}{m=4}}
+We now move off the three-dimensional pairing span $\Pi_m$ into the full
+$(m+1)$-dimensional equivariant space $E_m$, writing a general element in the
+monomial basis as
+\[
+ T(\mathbf{c}) \;:=\; \sum_{k=0}^m c_k\, x^{m-k} y^k \;\in\; E_m,
+ \qquad \mathbf{c}=(c_0,\dots,c_m)\in\Q^{m+1}.
+\]
+Again, every statement below is a \emph{sufficient} congruence certificate for
+\emph{modular} flats via \cite[Theorem~7.11]{Eto2026}; failure of a certificate
+yields no bound on cost, and none of the conclusions characterize all
+maximizers or extend to arbitrary flats.
+Full lattice proofs, the checkable $5\times5$ witness matrix for $m=4$, and all
+explicit examples are collected in Appendix~\ref{app:full-modular}.
+
+\begin{proposition}[Full-space modular certificates for $m=2^j-1$ and $m=4$]\label{prop:full-modular}
+Let $F$ be a \emph{modular} flat.
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{Exact frame criterion for $m=2^j-1$ \textup{(}$j\ge1$\textup{)}.}
+ When $m=2^j-1$ \textup{(}$d=m+1$\textup{)}, every binomial coefficient
+ $\binom{m}{i}$ is odd, so the unrescaled normalizing frame
+ $(I,(B^{-1})^{\mathsf T},I,(B^{-1})^{\mathsf T})$ lies in
+ $\GL_d(\Z_{(2)})^4$.
+ In this frame, a nonzero tensor $T(\mathbf{c})\in E_m$ becomes congruent to
+ $X_d\pmod{2\Z_{(2)}}$ after a rational scalar normalization if and only if
+ $\lambda\mathbf{c}$ is congruent to the coefficient vector of $(x-y)^m$
+ modulo~$2\Z_{(2)}$ for some $\lambda\in\Q^\times$, equivalently
+ \begin{equation}\label{eq:Vm-locus}
+  v_2(c_0) \;=\; v_2(c_1) \;=\; \dots \;=\; v_2(c_m) \;<\; +\infty.
+ \end{equation}
+ Writing $\mathcal{V}_2^{(m)}\subset\PP(E_m)$ for the projective locus defined
+ by \eqref{eq:Vm-locus}, we have $f(P)=M_m=4\log d$ for every
+ $P\in\mathcal{V}_2^{(m)}$.
+ At $m=3$, $x^3+x^2y+xy^2+y^3\in E_3\setminus\Pi_3$ lies in
+ $\mathcal{V}_2^{(3)}$ \textup{(}hence has cost $4\log 4$\textup{)}, whereas
+ $x^3+2x^2y+xy^2+y^3\in E_3\setminus\Pi_3$ fails \eqref{eq:Vm-locus}.
+ \item[\textup{(b)}] \emph{Exact $\Z_{(2)}$-lattice and congruence class for $m=4$.}
+ In the symmetric balanced orthogonal frame on $W_4$
+ \textup{(}$u_0=e_0+e_4$, $v_0=e_0-e_4$, $u_1=\tfrac{1}{2}e_1+\tfrac{1}{2}e_3$,
+ $v_1=\tfrac{1}{2}e_1-\tfrac{1}{2}e_3$, $w_2=e_2$, still giving
+ $G=2\operatorname{diag}(1,-1,-1,1,3)$ and $\mathcal{U}_2^{(4)}$ on $\Pi_4$\textup{)},
+ write $T=aH_4+bJ_4+cD_4+d_1 x^3y+d_2 x^2y^2\in E_4$.
+ The exact $\Z_{(2)}$-lattice of tensors whose transformed tensor
+ $\Phi_{\mathrm{sym}}(T)$ is $2$-adically integral is
+ \begin{equation}\label{eq:Lambda4}
+  \Lambda_4^{\mathrm{sym}} \;=\;
+  \Z_{(2)}H_4 \oplus \Z_{(2)}J_4 \oplus \Z_{(2)}D_4
+  \oplus 8\Z_{(2)}\,x^3y \oplus 4\Z_{(2)}\,x^2y^2,
+ \end{equation}
+ and $\Phi_{\mathrm{sym}}(T)\equiv X_5\pmod{2\Z_{(2)}}$ holds if and only if
+ $T\in D_4+2\Lambda_4^{\mathrm{sym}}$ \textup{(}i.e.\ $v_2(c)=0$,
+ $v_2(a),v_2(b)\ge1$, $v_2(d_1)\ge4$, $v_2(d_2)\ge3$\textup{)}.
+ In the asymmetric Appendix~\ref{app:higher-modular} split
+ \textup{(}$s_1=1/4$, $s_3=1$\textup{)}, the extra-direction allowances widen
+ by a factor of~$8$ to $64\Z_{(2)}x^3y\oplus 32\Z_{(2)}x^2y^2$
+ \textup{(}and $v_2(d_1)\ge7$, $v_2(d_2)\ge6$ for congruence to $X_5$\textup{)}.
+ \item[\textup{(c)}] \emph{Rational-line criterion on $E_m$ \textup{(}$m=2^j-1$\textup{)} and an $m=7$ non-pairing-plane gap.}
+ Let $m=2^j-1$ \textup{(}$j\ge2$\textup{)} and
+ $P=[c_0:\dots:c_m]\in\PP(E_m)$.
+ A rational line $\overline{[H_m]P}$ \textup{(}$P\ne[H_m]$\textup{)} meets
+ $\mathcal{V}_2^{(m)}$ if and only if
+ $v_2(c_1)=\dots=v_2(c_m)<+\infty$, and $\overline{[J_m]P}$
+ \textup{(}$P\ne[J_m]$\textup{)} meets $\mathcal{V}_2^{(m)}$ if and only if
+ $v_2(c_0)=\dots=v_2(c_{m-1})<+\infty$.
+ Whenever either condition holds,
+ \begin{equation}\label{eq:full-line-loss}
+  f(P) \;\ge\; M_m - C_m(F)
+  \qquad\text{\textup{(}equivalently } C_m(F)\ge M_m-f(P)\text{\textup{)}}.
+ \end{equation}
+ At $m=3$, any such $P$ satisfies $f(P)\ge 4\log 4-C_3(F)$ \textup{(}and
+ $f(P)=L_3$ forces $C_3(F)=\Delta_3$\textup{)}.
+ At $m=7$, combining \eqref{eq:full-line-loss} with $C_7(F)\le 2\sqrt{2}\log 2$
+ forces a strictly positive modular lower gap on the explicit non-pairing-plane
+ family $T_7(u):=u x^7+\sum_{k=1}^7 x^{7-k}y^k\in E_7\setminus\Pi_7$
+ \textup{(}$u\in\Q$, outside $\mathcal{V}_2^{(7)}$ whenever
+ $u\in 2\Z_{(2)}$\textup{)}:
+ \begin{equation}\label{eq:m7-gap}
+  F\bigl(T_7(u)\bigr) - L_7 \;\ge\; 4(3-2\sqrt{2})\log 2 \;=\; 0.47570102\ldots \;>\; 0.
+ \end{equation}
+\end{enumerate}
+\end{proposition}
+
 \subsection*{What remains open for Conjecture~A and higher symmetric powers}
 Proposition~\ref{prop:ranks}, Theorem~\ref{thm:upper-audit},
 Theorems~\ref{thm:dichotomy} and~\ref{thm:finite-exception}, and
@@ -2221,8 +2303,9 @@ background from \cite{Eto2026,MV2007,CVZ2019,OAIATG2026}.
 Proposition~\ref{prop:ranks}(c), Theorem~\ref{thm:upper-audit},
 Theorems~\ref{thm:dichotomy} and~\ref{thm:finite-exception},
 Proposition~\ref{prop:remaining}, and the modular-flat analysis in
-Propositions~\ref{prop:modular-locus} and~\ref{prop:higher-modular},
-Remark~\ref{rem:modular}, and Appendix~\ref{app:higher-modular} were developed
+Propositions~\ref{prop:modular-locus}, \ref{prop:higher-modular},
+and~\ref{prop:full-modular}, Remark~\ref{rem:modular}, and
+Appendices~\ref{app:higher-modular}--\ref{app:full-modular} were developed
 during the independent audit and its symmetric-square and higher-power
 revisions.
 
@@ -2569,6 +2652,277 @@ For $m\ge5$ ($d=m+1\ge6$), Theorem~\ref{thm:general} gives
 $C_m(F)\le w\log 2=2\sqrt{2}\log 2$, so \eqref{eq:higher-mod-loss} yields
 $f(P)\ge M_m-w\log 2=L_m+\Delta_m-w\log 2$, proving \eqref{eq:higher-mod-gap}
 (strict positivity holds because $(4-2\sqrt{2})\log 6-2\sqrt{2}\log 2=0.138660\ldots>0$).
+
+\section{Full-space modular congruence lattices for \texorpdfstring{$m=2^j-1$}{m=2\^{}j-1} and \texorpdfstring{$m=4$}{m=4}}\label{app:full-modular}
+
+This appendix gives the full proofs, exact $\Z_{(2)}$-lattice computations,
+checkable witness matrix, and explicit examples for
+Proposition~\ref{prop:full-modular}.
+
+\subsection*{B.1. Exact criterion for \texorpdfstring{$m=2^j-1$}{m=2\^{}j-1} and explicit \texorpdfstring{$m=3$}{m=3} checks}
+We prove Proposition~\ref{prop:full-modular}(a).
+Let $m=2^j-1$ ($j\ge1$, $d=m+1$).
+By Kummer's theorem, every binomial coefficient $\binom{m}{i}$ ($0\le i\le m$)
+is odd, so the antidiagonal pair matrix $B$ of \eqref{eq:app-B} has
+$\det B=\pm\prod_{i=0}^m\binom{m}{i}\in\Z_{(2)}^\times$.
+Hence $B,B^{-1},(B^{-1})^{\mathsf T}\in\GL_d(\Z_{(2)})$, and the unrescaled
+normalizing operator
+\[
+ \Psi_m \;:=\; I\otimes (B^{-1})^{\mathsf T}\otimes I\otimes (B^{-1})^{\mathsf T}
+\]
+belongs to $\GL_d(\Z_{(2)})^4$ and satisfies $\Psi_m(D_m)=X_d$ (Appendix~A.2).
+Because $\Psi_m$ and $\Psi_m^{-1}$ both preserve the lattice $\Z_{(2)}^{d^4}$
+and its submodule $(2\Z_{(2)})^{d^4}$, for any $T\in E_m$ and $\lambda\in\Q^\times$,
+\begin{equation}\label{eq:appB-equiv}
+ \Psi_m(\lambda T) \equiv X_d \pmod{2\Z_{(2)}}
+ \quad\Longleftrightarrow\quad
+ \lambda T \equiv D_m \pmod{2\Z_{(2)}}
+\end{equation}
+in the polynomial monomial basis $\{u_1^{m-i}u_2^i\}$ on all four legs.
+
+Write $T(\mathbf{c})=\sum_{k=0}^m c_k x^{m-k}y^k$ and
+$D_m=(x-y)^m=\sum_{k=0}^m(-1)^k\binom{m}{k}x^{m-k}y^k$.
+Because $x=[13][24]$ and $y=[14][23]$ are integer polynomials in the
+coordinates of $v_1,v_2,v_3,v_4$, every basis tensor $x^{m-k}y^k$ has integer
+entries in the polynomial monomial basis.
+\begin{itemize}
+ \item \emph{Sufficiency.}
+ If $\lambda\mathbf{c}$ satisfies
+ $\lambda c_k\equiv (-1)^k\binom{m}{k}\equiv 1\pmod{2\Z_{(2)}}$ for all
+ $0\le k\le m$, then $\lambda T(\mathbf{c})-D_m=\sum_{k=0}^m\bigl(\lambda c_k-(-1)^k\binom{m}{k}\bigr)x^{m-k}y^k$
+ has every entry in $2\Z_{(2)}$, so $\Psi_m(\lambda T(\mathbf{c}))\equiv X_d\pmod{2\Z_{(2)}}$
+ by \eqref{eq:appB-equiv}.
+ \item \emph{Necessity.}
+ Suppose $\Psi_m(\lambda T(\mathbf{c}))\equiv X_d\pmod{2\Z_{(2)}}$.
+ By \eqref{eq:appB-equiv}, the multihomogeneous polynomial
+ $Q_{\lambda T(\mathbf{c})-D_m}(v_1,v_2,v_3,v_4)$ has all coefficients in
+ $2\Z_{(2)}$.
+ Specialize the first two vectors to the standard basis $v_1=(1,0)$,
+ $v_2=(0,1)$, the third to $v_3=(1,1)$, and leave $v_4=(s,t)$ variable.
+ Since the specialized coordinates are integers, the resulting binary form lies
+ in $(2\Z_{(2)})[s,t]$.
+ Direct determinant evaluation gives $[13]=1$, $[24]=-s$, $[14]=t$, $[23]=-1$,
+ so $x=-s$ and $y=-t$ become independent signed coordinates and
+ \[
+  Q_{\lambda T(\mathbf{c})-D_m}\bigl((1,0),(0,1),(1,1),(s,t)\bigr)
+  \;=\; (-1)^m\sum_{k=0}^m\Bigl(\lambda c_k-(-1)^k\binom{m}{k}\Bigr)s^{m-k}t^k
+  \;\in\; (2\Z_{(2)})[s,t].
+ \]
+ Comparing coefficients of the distinct monomials $s^{m-k}t^k$ forces
+ $\lambda c_k\equiv (-1)^k\binom{m}{k}\equiv 1\pmod{2\Z_{(2)}}$ for every
+ $0\le k\le m$.
+\end{itemize}
+Finally, $\lambda c_k\equiv 1\pmod{2\Z_{(2)}}$ for all $k$ holds for some
+$\lambda\in\Q^\times$ if and only if $v_2(\lambda c_k)=0$ for all $k$, i.e.\
+$v_2(c_0)=v_2(c_1)=\dots=v_2(c_m)=-v_2(\lambda)<+\infty$, establishing
+\eqref{eq:Vm-locus}.
+Clearing odd denominators and applying \cite[Theorem~7.11]{Eto2026} yields
+$f(P)=M_m$ for every $P\in\mathcal{V}_2^{(m)}$ and every modular flat~$F$.
+
+\paragraph{Explicit $m=3$ checks outside $\Pi_3$.}
+Every element $aH_3+bJ_3+cD_3=(a+c)x^3-3cx^2y+3cxy^2+(b-c)y^3\in\Pi_3$
+satisfies $c_1+c_2=0$.
+Consider two explicit tensors in $E_3\setminus\Pi_3$:
+\begin{itemize}
+ \item \emph{Certifying example:}
+ $T_+:=x^3+x^2y+xy^2+y^3$ has $\mathbf{c}=(1,1,1,1)$ ($c_1+c_2=2\ne0$, so
+ $T_+\notin\Pi_3$) and $v_2(c_0)=\dots=v_2(c_3)=0$.
+ Direct computation of all $4^4=256$ entries confirms
+ $\Psi_3(T_+)\in\Z_{(2)}^{256}$ with $\Psi_3(T_+)\equiv X_4\pmod{2\Z_{(2)}}$
+ (clearing the odd denominator~$3$), so $F(T_+)=4\log 4$ for every modular
+ flat~$F$.
+ \item \emph{Failing example:}
+ $T_-:=x^3+2x^2y+xy^2+y^3$ has $\mathbf{c}=(1,2,1,1)$ ($c_1+c_2=3\ne0$,
+ $T_-\notin\Pi_3$) and $v_2(c_1)=1\ne0=v_2(c_0)$, so $T_-\notin\mathcal{V}_2^{(3)}$.
+ Directly, $\Psi_3(T_-)_{0,0,2,2}=-2/3\not\equiv 1=(X_4)_{0,0,2,2}\pmod{2\Z_{(2)}}$.
+ Failure of this certificate implies no upper or lower bound on $F(T_-)$.
+\end{itemize}
+
+\subsection*{B.2. Exact \texorpdfstring{$\Z_{(2)}$}{Z\_(2)}-lattice and congruence class for \texorpdfstring{$m=4$}{m=4}}
+We prove Proposition~\ref{prop:full-modular}(b).
+For $m=4$ ($d=5$), $B$ has antidiagonal entries $(1,-4,6,-4,1)$.
+Splitting the $2$-adic weight $v_2\binom{4}{1}=2$ symmetrically across the
+hyperbolic pair $\{e_1,e_3\}$ defines the \emph{symmetric balanced orthogonal
+frame} $P_{\mathrm{sym}}\in\GL_5(\Q)$ with rows $(u_0,v_0,u_1,v_1,w_2)$ given
+by $u_0=e_0+e_4$, $v_0=e_0-e_4$, $u_1=\tfrac{1}{2}e_1+\tfrac{1}{2}e_3$,
+$v_1=\tfrac{1}{2}e_1-\tfrac{1}{2}e_3$, $w_2=e_2$.
+Then $G:=P_{\mathrm{sym}}B P_{\mathrm{sym}}^{\mathsf T}=2\operatorname{diag}(1,-1,-1,1,3)$
+is unchanged from Appendix~A.3, and
+\[
+ \Phi_{\mathrm{sym}}(T)
+ \;:=\; \tfrac{1}{4}\bigl(P_{\mathrm{sym}}\otimes P_{\mathrm{sym}}
+ \otimes 2G^{-1}P_{\mathrm{sym}}\otimes 2G^{-1}P_{\mathrm{sym}}\bigr)T
+\]
+still satisfies $\Phi_{\mathrm{sym}}(H_4)=\delta_{i,k}\delta_{j,l}$,
+$\Phi_{\mathrm{sym}}(J_4)=\delta_{i,l}\delta_{j,k}$, and
+$\Phi_{\mathrm{sym}}(D_4)\equiv X_5\pmod{2\Z_{(2)}}$ (hence certifies
+$\mathcal{U}_2^{(4)}$ on $\Pi_4$).
+
+Write a general tensor $T\in E_4$ in the basis $\{H_4,J_4,D_4,x^3y,x^2y^2\}$ as
+$T=aH_4+bJ_4+cD_4+d_1x^3y+d_2x^2y^2$ (related to monomial coordinates
+$\mathbf{c}=(c_0,c_1,c_2,c_3,c_4)$ via $c=-c_3/4$, $a=c_0+c_3/4$,
+$b=c_4+c_3/4$, $d_1=c_1-c_3$, $d_2=c_2+\tfrac{3}{2}c_3$).
+Evaluating all $5^4=625$ entries of $\Phi_{\mathrm{sym}}$ on each basis tensor
+shows that $\Phi_{\mathrm{sym}}(H_4)$, $\Phi_{\mathrm{sym}}(J_4)$,
+$\Phi_{\mathrm{sym}}(D_4)$ have minimum $2$-adic valuation~$0$, while
+$\Phi_{\mathrm{sym}}(x^3y)$ has exact minimum $2$-adic valuation~$-3$ (attained
+at $(0,0,2,2)$ with value $1/8$) and $\Phi_{\mathrm{sym}}(x^2y^2)$ has exact
+minimum $2$-adic valuation~$-2$ (attained at $(0,2,0,2)$ with value $1/4$).
+Hence every element of the right-hand side of \eqref{eq:Lambda4} maps into
+$\Z_{(2)}^{625}$ under $\Phi_{\mathrm{sym}}$.
+
+For the reverse inclusion (necessity), restrict $\Phi_{\mathrm{sym}}$ to the
+five $4$-tuples
+\[
+ \mathcal{R} \;:=\; \bigl\{(0,1,0,1),\;(0,1,1,0),\;(0,0,1,1),\;(0,0,2,2),\;(0,2,0,2)\bigr\}.
+\]
+In the basis $\{H_4,J_4,D_4,x^3y,x^2y^2\}$ (left) and in the monomial basis
+$\{x^4,x^3y,x^2y^2,xy^3,y^4\}$ (right), the exact $5\times5$ evaluation
+submatrices on $\mathcal{R}$ are
+\begin{equation}\label{eq:M5x5}
+ M_{\mathcal{R}}^{\mathrm{HJD}} \;=\;
+ \begin{pmatrix}
+  1 & 0 & 0 & 1/2 & 1/2 \\
+  0 & 1 & 0 & 1/2 & 1/2 \\
+  0 & 0 & -1 & 1/2 & 1/2 \\
+  0 & 0 & -1 & 1/8 & 0 \\
+  1 & 0 & 0 & 1/2 & 1/4
+ \end{pmatrix},
+ \qquad
+ M_{\mathcal{R}}^{\mathrm{mon}} \;=\;
+ \begin{pmatrix}
+  1 & 1/2 & 1/2 & 1/2 & 0 \\
+  0 & 1/2 & 1/2 & 1/2 & 1 \\
+  0 & 1/2 & 1/2 & 1/2 & 0 \\
+  0 & 1/8 & 0 & 1/8 & 0 \\
+  1 & 1/2 & 1/4 & 1/8 & 0
+ \end{pmatrix}.
+\end{equation}
+Multiplying $M_{\mathcal{R}}^{\mathrm{HJD}}$ on the right by
+$\operatorname{diag}(1,1,1,8,4)$ yields the integer matrix
+\[
+ M_{\mathcal{R}}^{\mathrm{HJD}}\operatorname{diag}(1,1,1,8,4)
+ \;=\;
+ \begin{pmatrix}
+  1 & 0 & 0 & 4 & 2 \\
+  0 & 1 & 0 & 4 & 2 \\
+  0 & 0 & -1 & 4 & 2 \\
+  0 & 0 & -1 & 1 & 0 \\
+  1 & 0 & 0 & 4 & 1
+ \end{pmatrix},
+\]
+whose determinant is $-3\in\Z_{(2)}^\times$ (subtracting row~$1$ from row~$5$
+and row~$3$ from row~$4$ gives diagonal $(1,1,-1,-3,-1)$).
+Hence this product lies in $\GL_5(\Z_{(2)})$, so
+$\Phi_{\mathrm{sym}}(T)\in\Z_{(2)}^{625}$ forces
+$M_{\mathcal{R}}^{\mathrm{HJD}}(a,b,c,d_1,d_2)^{\mathsf T}\in\Z_{(2)}^5$ and
+hence $(a,b,c,d_1/8,d_2/4)^{\mathsf T}\in\Z_{(2)}^5$, proving
+\eqref{eq:Lambda4} (cross-checked by exact Hermite normal form over $\Z$ on all
+$625$ rows).
+
+Because $\Phi_{\mathrm{sym}}(D_4)\equiv X_5\pmod{2\Z_{(2)}}$ and
+$\Phi_{\mathrm{sym}}$ is $\Q$-linear,
+\[
+ \Phi_{\mathrm{sym}}(T)\equiv X_5\pmod{2\Z_{(2)}}
+ \;\Longleftrightarrow\;
+ \Phi_{\mathrm{sym}}\bigl(\tfrac{1}{2}(T-D_4)\bigr)\in\Z_{(2)}^{625}
+ \;\Longleftrightarrow\;
+ T\in D_4 + 2\Lambda_4^{\mathrm{sym}}.
+\]
+In monomial coordinates $(c_0,c_1,c_2,c_3,c_4)$, \eqref{eq:Lambda4} and the
+congruence class $\mathcal{C}_4^{\mathrm{sym}}:=D_4+2\Lambda_4^{\mathrm{sym}}$
+read explicitly:
+\begin{align*}
+ \Lambda_4^{\mathrm{sym}} &= \bigl\{\mathbf{c}\in\Q^5 :
+  c_0,c_4\in\Z_{(2)},\ c_3\in 4\Z_{(2)},\ c_1\equiv c_3\!\!\pmod{8\Z_{(2)}},\
+  c_2\equiv -\tfrac{3}{2}c_3\!\!\pmod{4\Z_{(2)}}\bigr\},\\
+ \mathcal{C}_4^{\mathrm{sym}} &= \bigl\{\mathbf{c}\in\Q^5 :
+  v_2(c_0)=v_2(c_4)=0,\ v_2(c_3)=2,\ c_1\equiv c_3\!\!\pmod{16\Z_{(2)}},\
+  c_2\equiv -\tfrac{3}{2}c_3\!\!\pmod{8\Z_{(2)}}\bigr\}.
+\end{align*}
+By contrast, the same exact Hermite normal form calculation for the asymmetric
+Appendix~A.3 split ($u_1=\tfrac{1}{4}e_1+e_3$, $v_1=\tfrac{1}{4}e_1-e_3$)
+gives $\Lambda_4^{\mathrm{asym}}=\Z_{(2)}H_4\oplus\Z_{(2)}J_4\oplus\Z_{(2)}D_4\oplus 64\Z_{(2)}x^3y\oplus 32\Z_{(2)}x^2y^2$
+(witnessed by $\Phi_{\mathrm{asym}}(x^3y)_{0,2,2,4}=17/64$ and
+$\Phi_{\mathrm{asym}}(x^2y^2)_{0,2,2,4}=17/96$), so symmetrizing the scaling
+on $\{e_1,e_3\}$ shrinks the extra-direction denominator allowances by a factor
+of~$8$.
+
+\paragraph{Explicit cancellation and sharp boundary checks for $m=4$.}
+Reading row~$5$ (entry $(0,2,0,2)$) and row~$4$ (entry $(0,0,2,2)$) of
+$M_{\mathcal{R}}^{\mathrm{mon}}$ in \eqref{eq:M5x5} directly exhibits both
+denominator cancellation and the sharp thresholds outside $\Pi_4$:
+\begin{itemize}
+ \item \emph{Explicit cancellation:} Neither $4(x^3y+xy^3)$ nor $6x^2y^2$ lies
+ in $\Lambda_4^{\mathrm{sym}}$—at $(0,2,0,2)$,
+ $\Phi_{\mathrm{sym}}(4(x^3y+xy^3))_{0,2,0,2}=4(\tfrac{1}{2}+\tfrac{1}{8})=\tfrac{5}{2}$
+ and $\Phi_{\mathrm{sym}}(6x^2y^2)_{0,2,0,2}=6(\tfrac{1}{4})=\tfrac{3}{2}$—yet
+ their difference $4(x^3y+xy^3)-6x^2y^2=H_4+J_4-D_4$ cancels the denominator~$2$
+ ($\tfrac{5}{2}-\tfrac{3}{2}=1$) and lies in $\Lambda_4^{\mathrm{sym}}$ across
+ all $625$ entries.
+ \item \emph{Sharp thresholds on $x^2y^2$ and $x^3y$:} Outside $\Pi_4$,
+ $D_4+8x^2y^2$ and $D_4+16x^3y$ both lie in $\mathcal{C}_4^{\mathrm{sym}}$
+ (certifying $F=4\log 5$ for every modular flat); $D_4+4x^2y^2$ and $D_4+8x^3y$
+ lie in $\Lambda_4^{\mathrm{sym}}$ but fail mod-$2$ congruence to $X_5$ (at
+ $(0,2,0,2)\mapsto 1\not\equiv0$ and $(0,0,2,2)\mapsto 0\not\equiv1$,
+ respectively); and $D_4+2x^2y^2$, $D_4+4x^3y$ fail even $2$-adic integrality
+ (with $(0,0,2,2)\mapsto -1/2$ for $D_4+4x^3y$).
+\end{itemize}
+
+\subsection*{B.3. Rational-line criterion and the \texorpdfstring{$m=7$}{m=7} non-pairing-plane family}
+We prove Proposition~\ref{prop:full-modular}(c).
+Let $m=2^j-1$ ($j\ge2$) and $P=[c_0:\dots:c_m]\in\PP(E_m)\setminus\{[H_m]\}$.
+The rational line $\ell=\overline{[H_m]P}$ consists of $[H_m]=[1:0:\dots:0]$
+(not in $\mathcal{V}_2^{(m)}$) together with the points
+$Q_t:=[c_0+t:c_1:\dots:c_m]$ ($t\in\Q$).
+By \eqref{eq:Vm-locus}, $Q_t\in\mathcal{V}_2^{(m)}$ if and only if
+$v_2(c_0+t)=v_2(c_1)=\dots=v_2(c_m)<+\infty$.
+Because $(c_1,\dots,c_m)$ is independent of~$t$, the condition
+$v_2(c_1)=\dots=v_2(c_m)<+\infty$ is necessary; conversely, if it holds with
+common finite value $r\in\Z$, setting $t:=2^r-c_0\in\Q$ gives
+$v_2(c_0+t)=r$, so $Q_t\in\ell\cap\mathcal{V}_2^{(m)}$.
+The characterization for $\overline{[J_m]P}$ is identical with $c_0$ and $c_m$
+exchanged.
+(On the pairing plane $\Pi_3$, where $c_1=-3c$, $c_2=3c$, $c_3=b-c$,
+$v_2(c_1)=v_2(c_2)=v_2(c_3)<+\infty$ reduces to $v_2(b)>v_2(c)$, recovering
+Proposition~\ref{prop:higher-modular}(d).)
+
+Whenever $P$ satisfies $v_2(c_1)=\dots=v_2(c_m)=r<+\infty$ (the $J_m$ case is
+symmetric): if $v_2(c_0)=r$, then $P\in\mathcal{V}_2^{(m)}$ already has
+$f(P)=M_m$ and \eqref{eq:full-line-loss} holds trivially; if $v_2(c_0)\ne r$,
+then $t:=2^r-c_0\ne0$, so $T(\mathbf{c})$, $tH_m$, and $T(\mathbf{c})+tH_m$ are
+all nonzero in $E_m$ with $[T(\mathbf{c})+tH_m]\in\mathcal{V}_2^{(m)}$.
+By part~(a), Theorem~\ref{thm:extrema}, and \eqref{eq:CW},
+\[
+ M_m = F\bigl(T(\mathbf{c})+tH_m\bigr)
+ \;\le\; \max\{f(P),L_m\} + C_m(F)
+ \;=\; f(P) + C_m(F),
+\]
+proving \eqref{eq:full-line-loss}.
+At $m=3$, $\Delta_3=(4-2\sqrt{2})\log 4<w\log 2$, so $f(P)=L_3$ forces
+$C_3(F)=\Delta_3$ (attained by $T(\mathbf{c})+tH_3$).
+
+Finally, take $m=7=2^3-1$ ($d=8$) and consider
+$T_7(u):=u x^7+\sum_{k=1}^7 x^{7-k}y^k\in E_7$ ($u\in\Q$).
+Every tensor in $\Pi_7=\Span\{x^7,y^7,(x-y)^7\}$ has middle coefficients
+$(c_1,\dots,c_6)$ proportional to $(-7,21,-35,35,-21,7)$ (in particular
+$c_1+c_6=0$), whereas $T_7(u)$ has $c_1=\dots=c_7=1$ ($c_1+c_6=2\ne0$), so
+$T_7(u)\notin\Pi_7$ for all $u\in\Q$.
+Moreover, whenever $u\in 2\Z_{(2)}$ (including $u=0$, where
+$T_7(0)=y(x^6+x^5y+\dots+y^6)$), $v_2(u)\ge1\ne0$, so
+$[T_7(u)]\notin\mathcal{V}_2^{(7)}$.
+Yet $v_2(c_1)=\dots=v_2(c_7)=0$ (explicitly
+$T_7(u)+(1-u)H_7=\sum_{k=0}^7 x^{7-k}y^k\in\mathcal{V}_2^{(7)}$, verified on all
+$8^4=4096$ entries), so \eqref{eq:full-line-loss} and the sum-axiom bound
+$C_7(F)\le 2\sqrt{2}\log 2$ (Theorem~\ref{thm:general}) give
+\[
+ F\bigl(T_7(u)\bigr) - L_7
+ \;\ge\; M_7 - L_7 - 2\sqrt{2}\log 2
+ \;=\; (12-8\sqrt{2})\log 2
+ \;=\; 4(3-2\sqrt{2})\log 2
+ \;=\; 0.47570102\ldots \;>\; 0
+\]
+for every modular flat~$F$ and every $u\in\Q$, proving \eqref{eq:m7-gap}.
 
 \bibliographystyle{amsplain}
 \bibliography{references}
