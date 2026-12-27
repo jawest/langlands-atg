@@ -1,12 +1,26 @@
 # Changelog — Revisions on `review/sym2-dichotomy`
 
 **Base commit on `main`:** `5d7d90ff3a97f1251444168ca5d36a66d0b86016` (`main` untouched at `89003be`; README macro fixes on `main` preserved)  
-**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: `b20a526`; Pass 4: `eadfc6a`; Pass 5: `af2ffff`; Pass 6: updated here)  
+**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: `b20a526`; Pass 4: `eadfc6a`; Pass 5: `af2ffff`; Pass 6: `d925a08`; Pass 7: updated here)  
 **Status label:** Retained as *Working research note*.
 
 ---
 
-## Pass 6 (following `af2ffff`): Diagonal $X_4$-Fixing Gauges on $E_3$ (Separate Note)
+## Pass 7 (following `d925a08`): Closing Arbitrary Rational Diagonal Changes + Mod-2 Orbits for $m = 2^j - 1$
+
+Preserves both obstructions from `d925a08` intact and upgrades the companion note `paper/diagonal-gauge-m3.md` and replay script `paper/verify_diagonal_gauge_m3.py` to close the entire rational diagonal + $\GL_d(\F_2)^4$-orbit family on all four unrescaled normalizing frames ($\Psi_m$, $\widehat{\Psi}_m$, and their $(1,3)$, $(1,4)$ twins) for every $m = 2^j - 1$ ($j \ge 1$). The main paper stays at **27 pages**, with only the one-sentence pointer in Appendix C.2 sharpened.
+
+### 1. Proved Additions (`paper/diagonal-gauge-m3.md`, `paper/verify_diagonal_gauge_m3.py`)
+**Scope:** *Modular flats ONLY* (sufficient congruence certificates via Eto, Theorem 7.11); closes arbitrary rational diagonal leg changes + overall scalar + $\GL_d(\F_2)^4$-orbit changes in the unrescaled normalizing frames for $m = 2^j - 1$, without exhausting non-diagonal changes of $2$-adic lattice in $\GL_d(\Q)^4$, arbitrary flats, or actual maximizers.
+
+1. **Orbit reduction via torus-weight support (Lemma 4):** In $\Psi_m$ ($i - j = -(k - l)$) and swapped $\widehat{\Psi}_m$ ($i - j = +(k - l)$), arbitrary rational diagonal scaling + scalar + clearing odd denominators preserves all support zeros. If the mod-$2$ residue $\bar{W}$ lies in $\GL_d(\F_2)^4 \cdot X_d$, Proposition 23(a) writes $\bar{W} = M_{12} \otimes_{12|34} M_{34}$ with invertible $M_{12}, M_{34}$; rectangular support forces $i - j = s$ constant on $\operatorname{supp}(M_{12})$ and $k - l = \varepsilon s$ constant on $\operatorname{supp}(M_{34})$. Invertibility rules out $s \ne 0$, forcing $M_{12} = M_{34} = I_d$ and $\bar{W} = X_d$ already over $\F_2$.
+2. **Constant paired valuation sums and full closure for $m = 2^j - 1$ (Lemma 5 and Theorem 6):** Using reversal and $(1,2) \leftrightarrow (3,4)$ symmetries on $U_{i,i,k,k}$, the ultrametric bound on $\Psi_m \in \GL_d(\Z_{(2)})^4$, and the elementary diagonal-support parity identity $(x^{m-r}y^r)_{i,m-i,i,m-i} \equiv 0 \pmod 2$ ($0 \le r \le m - 1$), proved that being odd on all diagonal-support entries forces both paired valuation sums $\alpha_i = v_2(a_i) + v_2(b_i)$ and $\beta_k = v_2(c_k) + v_2(d_k)$ to be constants $\alpha_0, \beta_0$ with $v_2(\gamma) + \alpha_0 + \beta_0 = -v_2(c_0)$ ($= 0$ once $T(\mathbf{c})$ is normalized to $\min_r v_2(c_r) = 0$). Normalizing away $\alpha_0, \beta_0$ reduces directly to an $X_d$-fixing gauge and proves $[T(\mathbf{c})] \in \mathcal{V}_2^{(m)}$ across all four unrescaled frames (including swapped $\widehat{\Psi}_m$).
+3. **Negative control $T_- = x^3 + 2x^2y + xy^2 + y^3$:** Verified the gauge-invariant $2 \times 2$ cross-difference $v_2(W_{0,0,2,2}) + v_2(W_{1,1,3,3}) - v_2(W_{0,0,3,3}) - v_2(W_{1,1,2,2}) = 1 + 1 - 0 - 0 = 2 \ne 0$, ruling out every rational diagonal rescaling + scalar directly.
+4. **Proposed single non-diagonal test (no blind search):** Proposed the symplectic sum-and-difference frame $P_{\mathrm{sd}}$ on $\{e_0, e_3\}$ and $\{e_1, e_2\}$ of $W_3$ ($\Phi_{\mathrm{sd}} = (P_{\mathrm{sd}} \otimes (P_{\mathrm{sd}}^{-1})^{\mathsf T} \otimes P_{\mathrm{sd}} \otimes (P_{\mathrm{sd}}^{-1})^{\mathsf T}) \circ \Psi_3$), which changes the $2$-adic lattice ($\det P_{\mathrm{sd}} = 4$), breaks both the torus-weight support law and isolated monomial fixed support, and preserves $\mathcal{U}_2^{(3)}$ on $\Pi_3$ with zero $2$-adic denominators because $P_{\mathrm{sd}} B_3 P_{\mathrm{sd}}^{\mathsf T} = 2\Omega$ with $\det\Omega = 9 \in \Z_{(2)}^\times$.
+
+---
+
+## Pass 6 (`d925a08`): Diagonal $X_4$-Fixing Gauges on $E_3$ (Separate Note)
 
 All results from `af2ffff` (including Proposition 24 and Appendix C) are preserved intact. To keep the main manuscript at 27 pages, Pass 6 puts the full calculation and replay in a short separate note `paper/diagonal-gauge-m3.md` and `paper/verify_diagonal_gauge_m3.py`, adding only a one-sentence pointer in Appendix C.2.
 

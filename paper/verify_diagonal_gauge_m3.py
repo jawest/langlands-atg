@@ -1,29 +1,31 @@
 #!/usr/bin/env python3
 """
 Standalone exact verification script for paper/diagonal-gauge-m3.md:
-Diagonal power-of-two gauges fixing X_4 on the full m = 3 equivariant space E_3
-(and general all-odd binomial powers m = 2^j - 1).
+Arbitrary rational diagonal leg changes + overall scalar + GL_d(F_2)^4-orbit
+test in the unrescaled normalizing frame Psi_m (and swapped frame Psi_hat_m)
+for m = 3 and general all-odd binomial powers m = 2^j - 1.
 
 Verifies symbolically and concretely:
-  1. For m = 3 in the unrescaled normalizing frame Psi_3 = I otimes (B_3^{-1})^T
-     otimes I otimes (B_3^{-1})^T (where Psi_3(D_3) = X_4):
-       - All 16 fixed-support entries U_{i,i,k,k}(c) as exact linear forms,
-         in particular U_{0,0,3-r,3-r} = (-1)^r c_r / binom(3, r) (r = 0..3).
-       - All 28 nonzero off-support entries U_{i,j,k,l}(c) and their partition
-         into 14 opposite pairs {(i,j,k,l), (j,i,l,k)} satisfying the exact
-         symmetry identity U_{j,i,l,k} = (binom(3,j) binom(3,l)) /
-         (binom(3,i) binom(3,k)) * U_{i,j,k,l}, hence identical 2-adic valuation.
-  2. The same exact fixed-support formula U_{0,0,m-r,m-r} = (-1)^r c_r / binom(m,r)
-     and opposite-pair symmetry U_{j,i,l,k} = (binom(m,j) binom(m,l)) /
-     (binom(m,i) binom(m,k)) * U_{i,j,k,l} for all m in {1, 2, 3, 4, 5}, plus
-     the swapped (2,3) frame at m = 3.
-  3. Explicit audit of the old failing example T_- = x^3 + 2 x^2 y + x y^2 + y^3,
-     showing its obstruction is already on the fixed support (at 4 entries
-     including (0,0,2,2) -> -2/3 vs (0,0,3,3) -> 1) and also on opposite
-     off-support pairs (e.g. (0,1,3,2) -> -5/9, (1,0,2,3) -> -5, both odd).
-  4. Confirmation that on V_2^(3) (all c_r odd units), all 16 fixed-support
-     entries are odd units and all 28 off-support entries are already even
-     (so the trivial gauge lambda = mu = 0 already reaches X_4 mod 2).
+  1. Torus-weight support zero law:
+       - U_{i,j,k,l} = 0 whenever i + k != j + l in Psi_m (m = 1..5),
+       - U_{i,j,k,l} = 0 whenever i + l != j + k in swapped Psi_hat_3 (m = 3).
+  2. Exact fixed-support and opposite-pair identities for m = 1..5:
+       - U_{0,0,m-r,m-r} = (-1)^r c_r / binom(m, r),
+       - U_{j,i,l,k} = (binom(m,j) binom(m,l) / (binom(m,i) binom(m,k))) U_{i,j,k,l}.
+  3. Diagonal-support parity identity for m = 1, 3, 7 (and m = 2, 4, 5):
+       - (x^{m-r} y^r)_{i, m-i, i, m-i} == 0 (mod 2) for all 0 <= r <= m - 1,
+       - (Psi_m(y^m))_{i,i,i,i} = (-1)^m (odd).
+  4. Full m = 3 audit:
+       - Symmetries U_{3-i,3-i,3-k,3-k} = U_{i,i,k,k} and U_{k,k,i,i} = U_{i,i,k,k},
+       - All 16 fixed-support entries (6 distinct linear forms) and 28 off-support
+         entries (14 opposite pairs), plus swapped (2,3) frame,
+       - Negative control T_- = x^3 + 2 x^2 y + x y^2 + y^3: gauge-invariant 2x2
+         cross-difference v2(U_{0,0,2,2}) + v2(U_{1,1,3,3}) - v2(U_{0,0,3,3})
+         - v2(U_{1,1,2,2}) = 1 + 1 - 0 - 0 = 2 != 0 (ruling out ALL arbitrary
+         rational diagonal factors + scalar), plus 6 odd opposite off-support pairs,
+       - Confirmation that on V_2^(3), the trivial gauge reaches X_4 mod 2.
+  5. Algebraic sanity check for the proposed non-diagonal symplectic sum-difference
+     frame P_sd on W_3: P_sd B_3 P_sd^T = 2 Omega with det(Omega) = 9 (2-adic unit).
 
 Dependencies: Python 3 standard library + SymPy.
 """
@@ -127,29 +129,49 @@ def apply_4legs(T, A1, A2, A3, A4):
 
 
 def verify_general_identities():
-    """Verify fixed-support and opposite-pair identities for m = 1, 2, 3, 4, 5."""
+    """Verify support law, fixed-support, opposite-pair, and diagonal parity identities."""
     for m in (1, 2, 3, 4, 5):
         d = m + 1
         B = make_B(m)
         Binv = B.inv()
         A1, A2, A3, A4 = sp.eye(d), Binv.T, sp.eye(d), Binv.T
         for r in range(d):
-            Ur = apply_4legs(poly_to_4tensor(m, r), A1, A2, A3, A4)
+            Tr = poly_to_4tensor(m, r)
+            Ur = apply_4legs(Tr, A1, A2, A3, A4)
             # 1. Fixed-support identity at i = j = 0, k = l
             for k in range(d):
                 exp_val = sp.Rational((-1) ** r, math.comb(m, r)) if k == m - r else 0
                 assert Ur[0][0][k][k] == exp_val
-            # 2. Opposite-pair symmetry across all d^4 entries
+            # 2. Diagonal-support parity identity on (x^{m-r} y^r)_{i, m-i, i, m-i}
+            for i in range(d):
+                if r < m:
+                    assert Tr[i][m - i][i][m - i] % 2 == 0
+                else:
+                    assert Ur[i][i][i][i] == (-1) ** m
+            # 3. Torus-weight support law (i + k == j + l) and opposite-pair symmetry
             for i in range(d):
                 for j in range(d):
                     for k in range(d):
                         for l in range(d):
+                            if i + k != j + l:
+                                assert Ur[i][j][k][l] == 0
                             ratio = sp.Rational(
                                 math.comb(m, j) * math.comb(m, l),
                                 math.comb(m, i) * math.comb(m, k),
                             )
                             assert sp.expand(Ur[j][i][l][k] - ratio * Ur[i][j][k][l]) == 0
-    print("Verified fixed-support and opposite-pair identities identically for m = 1, 2, 3, 4, 5.")
+    # Also verify diagonal-support parity directly for m = 7 (2^3 - 1)
+    m = 7
+    for r in range(m):
+        a, b = m - r, r
+        for i in range(m + 1):
+            val = sum(
+                math.comb(a, s) ** 2 * math.comb(b, i - s) * math.comb(b, m - i - s)
+                for s in range(a + 1)
+                if 0 <= i - s <= b and 0 <= m - i - s <= b
+            )
+            assert val % 2 == 0
+    print("Verified support law, fixed-support, opposite-pair (m=1..5), and diagonal parity (m=1..5, 7).")
 
 
 def verify_m3_full():
@@ -164,14 +186,19 @@ def verify_m3_full():
     U = [[[[sp.expand(sum(cs[r] * Us[r][i][j][k][l] for r in range(4)))
             for l in range(4)] for k in range(4)] for j in range(4)] for i in range(4)]
 
-    # Verify Psi_3(D_3) = X_4 exactly (D_3 has c = (1, -3, 3, -1))
+    # Verify Psi_3(D_3) = X_4 exactly
     D3_subs = {c0: 1, c1: -3, c2: 3, c3: -1}
     for i in range(4):
         for j in range(4):
             for k in range(4):
                 for l in range(4):
-                    target = 1 if (i == j and k == l) else 0
-                    assert U[i][j][k][l].subs(D3_subs) == target
+                    assert U[i][j][k][l].subs(D3_subs) == (1 if (i == j and k == l) else 0)
+
+    # Verify fixed-support symmetries U_{3-i,3-i,3-k,3-k} == U_{i,i,k,k} == U_{k,k,i,i}
+    for i in range(4):
+        for k in range(4):
+            assert sp.expand(U[3 - i][3 - i][3 - k][3 - k] - U[i][i][k][k]) == 0
+            assert sp.expand(U[k][k][i][i] - U[i][i][k][k]) == 0
 
     # Fixed-support entries (16 total, 6 distinct linear forms)
     fixed_forms = {}
@@ -204,49 +231,52 @@ def verify_m3_full():
                         math.comb(3, i) * math.comb(3, k),
                     )
                     assert sp.expand(U[j][i][l][k] - ratio * U[i][j][k][l]) == 0
-                    assert v2_frac(ratio) == 0  # odd 2-adic unit!
+                    assert v2_frac(ratio) == 0
                     pairs.append(((i, j, k, l), (j, i, l, k), U[i][j][k][l], ratio))
     assert len(pairs) == 14
-    print(f"\n=== m = 3 off-support entries: {2 * len(pairs)} nonzero entries = {len(pairs)} opposite pairs ===")
-    for t1, t2, expr, ratio in pairs:
-        print(f"  {t1} <-> {t2} (ratio {str(ratio):>3s}): {expr}")
+    print(f"\n=== m = 3 off-support entries: {2 * len(pairs)} nonzero = {len(pairs)} opposite pairs ===")
 
-    # Check swapped (2,3) frame at m = 3
+    # Check swapped (2,3) frame at m = 3: support law i + l == j + k and fixed-support formula
     Us_23 = [apply_4legs(poly_to_4tensor(3, r), sp.eye(4), B3inv.T, B3inv, sp.eye(4))
              for r in range(4)]
     U23 = [[[[sp.expand(sum(cs[r] * Us_23[r][i][j][k][l] for r in range(4)))
               for l in range(4)] for k in range(4)] for j in range(4)] for i in range(4)]
+    for i in range(4):
+        for j in range(4):
+            for k in range(4):
+                for l in range(4):
+                    if i + l != j + k:
+                        assert U23[i][j][k][l] == 0
     assert U23[0][0][0][0] == c0
     assert U23[0][0][1][1] == -c1 / 3
     assert U23[0][0][2][2] == c2 / 3
     assert U23[0][0][3][3] == -c3
-    print("\nVerified swapped (2,3) frame gives U23_{0,0,r,r} = (-1)^r c_r / binom(3,r).")
+    print("Verified swapped (2,3) frame: support law i + l == j + k and U23_{0,0,r,r} = (-1)^r c_r / binom(3,r).")
 
-    # Audit old failing example T_- = x^3 + 2 x^2 y + x y^2 + y^3
+    # Negative control: T_- = x^3 + 2 x^2 y + x y^2 + y^3
     Tm_subs = {c0: 1, c1: 2, c2: 1, c3: 1}
-    fixed_v2_Tm = {(i, k): (Fraction(U[i][i][k][k].subs(Tm_subs)),
-                            v2_frac(U[i][i][k][k].subs(Tm_subs)))
-                   for i in range(4) for k in range(4)}
-    bad_fixed = [(loc, val, v) for loc, (val, v) in fixed_v2_Tm.items() if v != 0]
-    assert len(bad_fixed) == 4
-    assert fixed_v2_Tm[(0, 3)] == (Fraction(1, 1), 0)
-    assert fixed_v2_Tm[(0, 2)] == (Fraction(-2, 3), 1)
-    # Also check odd off-support opposite pairs on T_-
-    odd_off_pairs = []
-    for t1, t2, expr, _ in pairs:
-        v1 = Fraction(expr.subs(Tm_subs))
-        v2_val = Fraction(U[t2[0]][t2[1]][t2[2]][t2[3]].subs(Tm_subs))
-        if v1 != 0 and v2_frac(v1) == 0:
-            assert v2_frac(v2_val) == 0
-            odd_off_pairs.append((t1, v1, t2, v2_val))
+    V_Tm = [[v2_frac(U[i][i][k][k].subs(Tm_subs)) for k in range(4)] for i in range(4)]
+    assert V_Tm == [
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+    ]
+    # Gauge-invariant 2x2 cross-difference (invariant under ALL rational diagonal factors + scalar)
+    cross_diff = V_Tm[0][2] + V_Tm[1][3] - V_Tm[0][3] - V_Tm[1][2]
+    assert cross_diff == 2
+    odd_off_pairs = [
+        (t1, Fraction(expr.subs(Tm_subs)), t2, Fraction(U[t2[0]][t2[1]][t2[2]][t2[3]].subs(Tm_subs)))
+        for t1, t2, expr, _ in pairs
+        if v2_frac(expr.subs(Tm_subs)) == 0
+    ]
     assert len(odd_off_pairs) == 6
-    print(f"\n=== Old failing example T_- = x^3 + 2 x^2 y + x y^2 + y^3 ===")
-    print(f"  Fixed-support entries with v2 != 0 (out of 16): {len(bad_fixed)} -> {bad_fixed}")
-    print(f"  Odd opposite off-support pairs (out of 14): {len(odd_off_pairs)}")
-    for t1, v1, t2, v2_val in odd_off_pairs:
-        print(f"    {t1} -> {v1},  {t2} -> {v2_val}")
+    print(f"\n=== Negative control T_- = x^3 + 2 x^2 y + x y^2 + y^3 ===")
+    print(f"  Fixed-support v2 matrix V_{{i,k}} = {V_Tm}")
+    print(f"  Gauge-invariant cross-difference V[0,2] + V[1,3] - V[0,3] - V[1,2] = {cross_diff} != 0")
+    print(f"  Odd opposite off-support pairs: {len(odd_off_pairs)}")
 
-    # Verify that on V_2^(3) (c_r = 2 a_r + 1), all 16 fixed entries are odd and all 28 off-support entries are even
+    # Verify V_2^(3) already reaches X_4 mod 2 at trivial gauge
     a0, a1, a2, a3 = sp.symbols("a0 a1 a2 a3")
     odd_subs = {c0: 2 * a0 + 1, c1: 2 * a1 + 1, c2: 2 * a2 + 1, c3: 2 * a3 + 1}
     for i in range(4):
@@ -255,7 +285,6 @@ def verify_m3_full():
                 for l in range(4):
                     expr = sp.expand(U[i][j][k][l].subs(odd_subs))
                     poly = sp.Poly(expr, a0, a1, a2, a3)
-                    # Check constant term and all linear coefficients mod 2
                     target = 1 if (i == j and k == l) else 0
                     const_term = Fraction(expr.subs({a0: 0, a1: 0, a2: 0, a3: 0}))
                     assert const_term.denominator % 2 == 1 and (const_term.numerator % 2) == target
@@ -263,7 +292,24 @@ def verify_m3_full():
                         if sum(monom) > 0:
                             cf = Fraction(coeff)
                             assert cf.denominator % 2 == 1 and (cf.numerator % 2) == 0
-    print("\nConfirmed: on V_2^(3) (all c_r odd units), all 16 fixed entries are odd and all 28 off-support entries are even (lambda = mu = 0 already succeeds).")
+
+    # Algebraic check of proposed non-diagonal symplectic sum-difference frame P_sd on W_3
+    P_sd = sp.Matrix([
+        [1, 0, 0,  1],
+        [1, 0, 0, -1],
+        [0, 1, 1,  0],
+        [0, 1, -1, 0],
+    ])
+    G_sd = P_sd * B3 * P_sd.T
+    Omega = G_sd / 2
+    assert Omega == sp.Matrix([
+        [0, -1, 0,  0],
+        [1,  0, 0,  0],
+        [0,  0, 0,  3],
+        [0,  0, -3, 0],
+    ])
+    assert int(Omega.det()) == 9 and int(P_sd.det()) == 4
+    print("\nVerified algebraic Gram identity for proposed P_sd: P_sd B_3 P_sd^T = 2 Omega, det(Omega) = 9, det(P_sd) = 4.")
     print("\nAll assertions passed.")
 
 
