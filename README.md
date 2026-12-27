@@ -1,2 +1,62 @@
-# langlands-atg
-Some new results applying ATG to the Langlands Program 
+# Langlands and arithmetic tensor geometry
+
+**How much more can the sum of two equivariant maps cost than either summand?** The first open case here is the irreducible symmetric square of the standard representation of $\mathrm{SL}_2$. The notes bound the optimal loss between **0.473416 and 1.287105 nats**. The exact value is open.
+
+The connection to Langlands comes through [integral geometric Satake](https://arxiv.org/abs/math/0401222) for $\mathrm{PGL}_2$, whose dual group is $\mathrm{SL}_2$. We study the representation side with four tensor legs placed at specified points in the plane. An intrinsic construction compatible with Hecke convolution remains a longer-term goal.
+
+## Reading order
+
+| Note | What to read it for |
+|---|---|
+| [Symmetric powers](Symmetric-powers-ATG.md) | Current proofs, reproducible bounds and Conjectures A–C. Start with §§1–2 and §6. |
+| [Langlands with ATG](Langlands-with-ATG.md) | The original square experiment, the reducible tensor-power calculation and six proposed research directions. |
+| [One hundred problems and constructions](Langlands-100.md) | Broader research agenda. Ideas [5](Langlands-100.md#idea5) and [34](Langlands-100.md#idea34) led to this problem. Ideas [33](Langlands-100.md#idea33) and [99](Langlands-100.md#idea99) concern contraction and Hecke compatibility. |
+
+## Results in the notes
+
+Fix a flat $F$ in the sense of [Eto, Definition 3.1](https://arxiv.org/pdf/2612.39031). It assigns a cost to a tensor with specified positions for its legs. Use a square with diagonals of length 2, opposite inputs and opposite outputs. All logs are natural. For a representation $W$, define
+
+$$
+C(W,F)=\sup_{A,B}\left(F(A+B)-\max\{F(A),F(B)\}\right),
+$$
+
+where $A,B$ are equivariant endomorphisms of $W^{\otimes 2}$ and $A,B,A+B$ are nonzero. We write the representation explicitly because the two notes use different subscripts. Put $V=\mathbb Q^2$ and $w=2\sqrt2$.
+
+| Representation on each leg | Optimal loss or proved bounds |
+|---|---|
+| Standard $V$ | Exactly $(4-w)\log 2$ |
+| Full tensor power $V^{\otimes n}$, $n\ge2$ | Exactly $w\log 2$, the largest loss the sum axiom allows |
+| Irreducible $\operatorname{Sym}^2 V$ | From $4\log 3-w\log 4$ to $(4-w)\log 3$ |
+| Irreducible $\operatorname{Sym}^m V$, $m\ge1$, $d=m+1$ | From $(4-\sqrt6-\sqrt2)\log 2$ to $\min\{(4-w)\log d,w\log 2\}$ |
+
+For the irreducible family the minimum and maximum **individual** costs are exactly $w\log d$ and $4\log d$. To attain their difference as the optimal loss, two input costs must approach the minimum while their sum approaches the maximum. In dimension three the two edge pairings alone no longer span the diagonal pairing.
+
+These are research arguments awaiting independent scrutiny. The symmetric-powers note includes numerical checks and code in §5. Its proofs use no recent claims about the Riemann hypothesis.
+
+## Two independent research lanes
+
+Both lanes can start from the committed notes. Use separate branches and keep the first results in separate files so neither investigation depends on the other.
+
+### Codex — construct a better lower bound
+
+First, improve the two-test bound in [§2](Symmetric-powers-ATG.md#2-the-symmetric-square) using a single explicit pair. Let $s$ exchange the factors and put $U_3=I-s$ on the three-dimensional representation.
+
+1. Reproduce the block calculation in §7.1. It gives $F(U_3)\ge 3.47428474\ldots$. To improve the current lower bound for the optimum, prove $F(U_3)>w\log3+4\log3-w\log4$, approximately $3.58076138$.
+2. Try two or three copies together. For each nonzero entry of $U_3$ the input and output pairs omit the same third letter. Use that constraint to search for larger independent blocks or a construction with an auxiliary central site. Account for every auxiliary wire.
+3. Provide the restriction maps and an exact check of the surviving support. If the search fails, record the class of maps and copy counts excluded. Section 7.2 already rules out direct full-size congruence to diagonal wires under invertible local changes, even for tensor powers.
+
+Suggested output on `codex/alternating-witness` is `research/codex/alternating-witness.md` with a reproducible check beside it.
+
+### Neon — test the upper bound and look for a counterexample
+
+First, decide whether the upper endpoint in [Conjecture A](Symmetric-powers-ATG.md#conjecture-a-sharpness-for-the-symmetric-square) can be approached. Work from the flat axioms independently of the Codex search.
+
+1. Audit the entropy proof in §3, particularly the rank-one collision count against competitors of arbitrary joint type and the cancellation of the auxiliary costs. Report the first gap if one exists.
+2. Use §6 to study the whole projective plane of equivariant maps. With $L=w\log3$ and $M=4\log3$, seek a positive gap above $L$ off the edge line and a positive gap below $M$ on it **for the same flat**. Together these would refute Conjecture A by equation (8).
+3. Start with the two edge flattenings in §6.3. Both must eventually have rank at least five along a sequence of near-maximal outputs. Classify the remaining coefficient families. A finite search needs a uniform argument before it can exclude a limiting sequence.
+
+Suggested output on `neon/square-upper-bound` is `research/neon/square-upper-bound.md` with the proof audit and any explicit bounds or counterexamples.
+
+## Comparing the results
+
+State whether each conclusion holds for every flat, only for modular flats, or for one constructed example. Distinguish a proof from a numerical experiment. Once both lanes have independent write-ups, cross-check the strongest inequality from each and update the interval only where the hypotheses agree.
