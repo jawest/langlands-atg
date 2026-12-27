@@ -43,6 +43,7 @@
 \DeclareMathOperator{\im}{im}
 \DeclareMathOperator{\Flat}{Flat}
 \DeclareMathOperator{\vecop}{vec}
+\DeclareMathOperator{\Gr}{Gr}
 
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -74,20 +75,27 @@ $\PP(E_2)\setminus\ell_0$ except the two rank-drop lines $\ell_1,\ell_2$
 Unconditionally, unit-tensor-plus-perimeter networks (exact or border,
 arbitrary slack) cost at least $2\sqrt{2}\log 4$ on~$Q$ and at least
 $2\sqrt{2}\log 6=5.0679\ldots$ on $H+J+D$.
-For arbitrary central tensors plus perimeter (or~$K_4$) wires, we prove two
-unconditional subspace-compression bounds: on $W_{13}^{\otimes n}$ for~$Q$
+For arbitrary central tensors plus perimeter (or~$K_4$) wires, we prove
+unconditional subspace-compression bounds on $W_{13}^{\otimes n}$ for~$Q$
 (exponent $\alpha=\log 2/\log(3/2)$) and on $(\Sym^2\C^3)^{\otimes n}$ for
 $H+J+D$ (exponent $\beta=\log_3 6$).
 Under a \emph{clean-cut} (zero off-image cancellation) hypothesis---automatic
-for single-leg-tight or cut-tight realizations, including the exact cut-LP
-optima of both tensors---these force per-copy cost at least
-$2\sqrt{2}\log 4$ for~$Q$ and at least $4.131345\ldots>2\sqrt{2}\log 4$
-for $H+J+D$.
-We also prove the $O(\log k)$ shared-flag Lagrange interpolation reduction
-for fixed polynomial degenerations and isolate precisely where off-image
-cancellation blocks transferring the clean-cut obstruction to general
-arbitrary-slack or general border realizations, backed by explicit $n=1$
-routing counterexamples.
+for single-leg-tight or cut-tight realizations---these force per-copy cost at
+least $2\sqrt{2}\log 4$ for~$Q$ (including an analytic proof for symmetric
+non-uniform two-node Steiner H-trees plus perimeter) and at least
+$4.131345\ldots>2\sqrt{2}\log 4$ for $H+J+D$.
+We prove the $O(\log k)$ shared-flag Lagrange interpolation reduction for
+fixed polynomial degenerations and exhibit explicit exact rational $n=1$
+routing counterexamples showing where off-image cancellation breaks clean-cut
+transfer.
+Finally, keeping the opposite local kernels explicitly in play without any
+clean-cut or symmetry assumptions, we prove an unconditional one-edge
+pure-slice compression theorem (exponent $\kappa=\log 3/\log(3/2)$), a
+quantitative slack inequality $3^n-q_4 r_{24}(r_{14}-1)\le(q_1 r_{13}/2^n)^\kappa$,
+a $13|24$ cross-slice correlation bound, and an exact algebraic rigidity
+theorem. Together these rule out $(n,q,r)=(3,4,3)$ and every other symmetric
+cut-feasible $n=3$ star-plus-perimeter realization of $Q^{\otimes 3}$ below
+$2\sqrt{2}\log 4$ over~$\C$.
 The overall $\Sym^2$ addition interval $[4\log 3-2\sqrt{2}\log 4,(4-2\sqrt{2})\log 3]$
 remains unchanged.
 \end{abstract}
@@ -348,7 +356,7 @@ over~$\Q$ with the positive combinatorial tensor
 $\widetilde Q=\sum_{a,b,c,d\in\{0,1\}} e_{a+c}\otimes e_{b+d}\otimes e_{a+d}\otimes e_{b+c}$.
 Identifying $\C^3_1\cong\C[t]_{\le 2}$ and $\C^3_3\cong\C[s]_{\le 2}$, the
 $4$-dimensional image $W_{13}=\im(\Flat_{13|24}(\widetilde Q))$ is
-$W_{13}=(1+ts)\cdot\Span\{1,s,t,ts\}$, and
+$W_{13}=(1+ts)\cdot\Span\{1,s,t,ts\}$ (and identically for $W_{14}=\im(\Flat_{14|23}(\widetilde Q))$), and
 \[
 W_{13}^{\otimes n} \;=\; \Bigl(\prod_{k=1}^n(1+t_k s_k)\Bigr)\cdot
 \bigl(\C[t_1,\dots,t_n]_{\le 1}\otimes\C[s_1,\dots,s_n]_{\le 1}\bigr)
@@ -556,13 +564,11 @@ count since $W_{13}(T)^{\otimes n}\subseteq(A_1\otimes A_3)(U_{13})$).
 
 Note that the exact cut-LP optima of both $Q=xy$ ($q=(4/3)^n,r=(3/2)^n$;
 $qr^2=3^n$, $q^2r^2=4^n$) and $H+J+D$ ($q=2^n,r=(3/2)^{n/2}$; $qr^2=3^n$,
-$q^2r^2=6^n$) are both single-leg tight and cut-tight; at $n=3$ for~$Q$, both
-$(q,r)=(3,3)$ (single-leg tight: $3\cdot 9=27$) and $(q,r)=(2,4)$ (cut-tight:
-$4\cdot 16=64$) are clean-cut.
+$q^2r^2=6^n$) are both single-leg tight and cut-tight.
 
 \subsection{Clean-cut obstructions for \texorpdfstring{$Q=xy$}{Q = xy} and \texorpdfstring{$H+J+D$}{H + J + D}}
 
-\begin{theorem}[Clean-cut star-plus-$K_4$ obstruction for $Q=xy$]\label{thm:clean-xy}
+\begin{theorem}[Clean-cut star-plus-$K_4$ and Steiner H-tree obstruction for $Q=xy$]\label{thm:clean-xy}
 Let $Q^{\otimes n}=(A_1\otimes A_2\otimes A_3\otimes A_4)(C\otimes\mathrm{Perim}_{\mathbf{r}})$
 be a clean-cut exact restriction over~$\C$ ($n\ge 1$). Set
 $A=\sum_{i=1}^4\log q_i$ and $B=\sum_{e\in\{13,24,14,23\}}\log r_e$. Then
@@ -579,12 +585,10 @@ preparation of $Q^{\otimes n}$ satisfies
 \frac{A+\sqrt{2}\,B}{n} \;\ge\; 2\sqrt{2}\log 4 \;+\; \left(1-\frac{\sqrt{2}}{\log_2 3}\right)\frac{A}{n}
 \;\ge\; 2\sqrt{2}\log 4.
 \]
-\item The same lower bound $2\sqrt{2}\log 4$ holds if the central star is
-replaced by a uniform Euclidean Steiner H-tree (total length
-$\sqrt{2}(1+\sqrt{3})\approx 3.8637$; per-leg ratio
-$0.9659>\sqrt{2}/\log_2 3\approx 0.8923$), and also for clean-cut symmetric
-non-uniform two-node Steiner H-trees plus perimeter across all node positions
-$s\in[0,1/2]$.
+\item The same lower bound $2\sqrt{2}\log 4$ holds for every clean-cut
+symmetric two-node Euclidean Steiner H-tree plus perimeter (with arbitrary
+node parameter $s\in[0,1/2]$ and arbitrary unequal leg rank~$q$, middle-edge
+rank $m_{\mathrm{mid}}$, and edge ranks $r_{13}=r_{24}$, $r_{14}=r_{23}$).
 \end{enumerate}
 \end{theorem}
 
@@ -599,17 +603,38 @@ Summing dimensions over $(a,b)$ and applying Theorem~\ref{thm:compress-xy} yield
 $4^n\le r_{14}r_{23}(q_1 q_3 r_{13}^2/4^n)^\alpha$. Multiplying this with its
 three edge-symmetric counterparts on $24,14,23$, taking the square root,
 taking logarithms, dividing by~$\alpha$, and using $1+1/\alpha=\log_2 3$ gives
-\eqref{eq:xy-tradeoff}. The cost bound follows from
+\eqref{eq:xy-tradeoff}. Part~(1) follows from
 $A+\sqrt{2}\,B=\frac{\sqrt{2}}{\log_2 3}(A+(\log_2 3)B)+(1-\frac{\sqrt{2}}{\log_2 3})A$.
-For symmetric non-uniform two-node Steiner H-trees with node parameter
-$s\in[0,1/2]$ (leg length $d_L(s)=\sqrt{(1-s)^2+s^2}$, middle edge length
-$d_M(s)=2\sqrt{2}\,s$, middle rank $m_{\mathrm{mid}}$), combining the separate
-$13|24$ and $14|23$ subspace bounds
-$\alpha\alpha_q+\alpha\beta_{13}+\beta_{14}\ge\alpha\log 3$ and
-$\alpha\alpha_q+\beta_{13}+\alpha\beta_{14}\ge\alpha\log 3$ with the $13|24$
-cut bound $\alpha_m+2\beta_{14}\ge 2\log 2$ gives an explicit dual certificate
-$(u,v,w)$ of value $2\sqrt{2}\log 4$ for every $s\in[0,1/2]$ (verified in the
-accompanying checker).
+
+For part~(2), a symmetric two-node Steiner H-tree places internal nodes at
+$u=(-s,s)$ and $v=(s,-s)$ ($s\in[0,1/2]$) on the square with vertices
+$(\pm 1,0),(0,\pm 1)$, giving leg length $d_L(s)=\sqrt{(1-s)^2+s^2}$ and
+middle-edge length $d_M(s)=2\sqrt{2}\,s$. Normalized per copy ($\alpha_q=\frac{1}{n}\log q$,
+$\alpha_m=\frac{1}{n}\log m_{\mathrm{mid}}$, $\beta_{13}=\frac{1}{n}\log r_{13}$,
+$\beta_{14}=\frac{1}{n}\log r_{14}$), the separate $13|24$ and $14|23$
+subspace bounds and the $13|24$ cut bound read
+\[
+\alpha\alpha_q+\alpha\beta_{13}+\beta_{14}\ge\alpha\log 3,\qquad
+\alpha\alpha_q+\beta_{13}+\alpha\beta_{14}\ge\alpha\log 3,\qquad
+\alpha_m+2\beta_{14}\ge 2\log 2.
+\]
+We exhibit an explicit dual certificate $(u,v,w)\ge 0$ of value $2\sqrt{2}\log 4$
+for every $s\in[0,1/2]$.
+If $d_L(s)\ge\sqrt{2}/\log_2 3$, take $u=v=2\sqrt{2}/(\alpha+1)$ and $w=0$.
+If $d_L(s)<\sqrt{2}/\log_2 3$ (note $d_L(s)\ge 1/\sqrt{2}$ on $[0,1/2]$), set
+$S=4d_L(s)/\alpha$, $u=(2\sqrt{2}-S)/(\alpha-1)$, $v=(\alpha S-2\sqrt{2})/(\alpha-1)$,
+and $w=2\sqrt{2}-2d_L(s)\log_2 3$. Then $u,v,w\ge 0$ (since
+$2\sqrt{2}\le 4d_L(s)=\alpha S\le 4\sqrt{2}/\log_2 3$ implies
+$S\le 4\sqrt{2}/(\alpha+1)<2\sqrt{2}$), $\alpha(u+v)=4d_L(s)$,
+$\alpha u+v=2\sqrt{2}$, and identically
+\[
+u+\alpha v+2w \;=\; \bigl((\alpha+1)S-2\sqrt{2}\bigr)+2\bigl(2\sqrt{2}-2d_L(s)\log_2 3\bigr) \;=\; 2\sqrt{2}.
+\]
+Finally, $w\le d_M(s)$ is equivalent to
+$\sqrt{2}(1-s)\le(\log_2 3)\sqrt{(1-s)^2+s^2}$, whose square
+$2(1-s)^2\le(\log_2 3)^2((1-s)^2+s^2)$ holds strictly on $[0,1/2]$ because
+$(\log_2 3)^2\approx 2.5121>2$. The dual objective is
+$\alpha(\log 3)(u+v)+2(\log 2)w=4d_L(s)\log 3+2(\log 2)(2\sqrt{2}-2d_L(s)\log_2 3)=2\sqrt{2}\log 4$.
 \end{proof}
 
 \begin{theorem}[Clean-cut star-plus-$K_4$ obstruction for $H+J+D$]\label{thm:clean-hjd}
@@ -656,7 +681,7 @@ is minimized uniquely at the intersection
 $B_*=2n\log 6\log(3/2)/\log 3$, $A_*=2n\log 6-B_*$, giving the stated value.
 \end{proof}
 
-\subsection{Shared-flag border reduction and the exact off-image cancellation gap}
+\subsection{Shared-flag border reduction and explicit off-image cancellation counterexamples}
 
 \begin{theorem}[Shared-flag border-interpolation reduction]\label{thm:border}
 Let $K\subseteq\C$ be an infinite field (e.g.\ $\Q$ or $\C$), and suppose a
@@ -728,15 +753,11 @@ $\widehat r_e=r_e^k$, and the flag-slice images
 $(\widehat A_1\otimes\widehat A_3)(\widehat U_{13})=\sum_{s=1}^{m_k}(A_1(\varepsilon_s)\otimes A_3(\varepsilon_s))(U_{13}(\varepsilon_s))^{\otimes k}$.
 \end{proof}
 
-Finally, we exhibit why the clean-cut hypothesis is genuinely required in the
-proofs of Theorems~\ref{thm:clean-xy} and~\ref{thm:clean-hjd}: without it,
-even at $n=1$, the individual-edge compression inequality fails strictly.
-
-\begin{proposition}[Explicit $n=1$ off-image cancellation counterexamples]\label{prop:counterexample}
+\begin{proposition}[Explicit exact rational $n=1$ off-image cancellation counterexamples]\label{prop:counterexample}
 Let $T\in\{Q,\,H+J+D\}$ and $r_{24}=\rk_{14|23}(T)$ ($r_{24}=4$ for~$Q$,
 $r_{24}=6$ for $H+J+D$). Setting $q_1=q_2=q_3=q_4=1$ and
 $(r_{13},r_{24},r_{14},r_{23})=(1,r_{24},3,3)$ gives an \emph{exact} local
-restriction $T\restr\mathrm{Perim}_{\mathbf{r}}$ in which:
+restriction $T\restr\mathrm{Perim}_{\mathbf{r}}$ over~$\Q$ in which:
 \begin{enumerate}
 \item $(A_1\otimes A_3)(U_{13})=\C^9\supsetneq W_{13}(T)$ (because $A_2,A_4$
 have nontrivial kernels of dimension $3r_{24}-3>0$);
@@ -748,28 +769,359 @@ $6>r_{14}\cdot 1^\beta=3$.
 \end{proposition}
 
 \begin{proof}
-Factor $\Flat_{14|23}(T)=\sum_{c=1}^{r_{24}} u_c\otimes v_c$ with
-$u_c\in\C^3_1\otimes\C^3_4$ and $v_c\in\C^3_2\otimes\C^3_3$. Take $A_1=I_3$
-(routing leg~$1$ to vertex~$4$ via $\EPR_3(14)$), $A_3=I_3$ (routing leg~$3$ to
-vertex~$2$ via $\EPR_3(23)$), and define $A_4,A_2$ by contracting the routed
-leg with $u_c,v_c$ across $\EPR_{r_{24}}(24)$. This reproduces~$T$ identically,
-while $U_{13}=\C^3_1\otimes\C^3_3=\C^9$ maps onto all of~$\C^9$ under
-$A_1\otimes A_3=I_9$.
+Because $\Flat_{14|23}(T)$ is an integer $9\times 9$ matrix of rank $r_{24}$,
+reduced row echelon form over~$\Q$ yields an exact rational factorization
+$\Flat_{14|23}(T)=\sum_{c=1}^{r_{24}} u_c\otimes v_c$ with
+$u_c\in\Q^3_1\otimes\Q^3_4$ and $v_c\in\Q^3_2\otimes\Q^3_3$ (verified exactly
+in \texttt{verify\_sym2\_xy\_obstruction.py}). Taking $A_1=I_3$, $A_3=I_3$,
+and defining $A_4,A_2$ by contracting the routed legs with $u_c,v_c$ across
+$\EPR_{r_{24}}(24)$ reproduces~$T$ identically over~$\Q$, while
+$U_{13}=\C^3_1\otimes\C^3_3$ maps onto all of~$\C^9$.
 \end{proof}
 
-\begin{remark}[Concrete remaining gap]
-The routing examples of Proposition~\ref{prop:counterexample} have large cost
-($\sqrt{2}\log 36=5.068$ for~$Q$; $\sqrt{2}\log 54=5.641$ for $H+J+D$) and still
-obey the combined inequality \eqref{eq:xy-tradeoff}. The smallest integer
-parameter points strictly below $2\sqrt{2}\log 4$ that have slack on all four
-legs and both cuts---and thus lie outside Theorems~\ref{thm:clean-xy} and
-\ref{thm:clean-hjd}---are $(n,q,r)=(3,4,3)$ for $Q=xy$ ($qr^2=36>27$,
-$q^2r^2=144>64$, cost $3.919956\ldots$) and $(n,q,r)=(13,8164,14)$ for $H+J+D$
-(cost $3.919902\ldots$). Deciding whether arbitrary off-image cancellation
-($X_{13}\supsetneq W_{13}(T)^{\otimes n}$) can be ruled out for all $(q_i,r_e)$
-(which by Theorem~\ref{thm:border} would immediately close both exact and
-general border star-plus-$K_4$ preparations) or exploited to construct a
-sub-$2\sqrt{2}\log 4$ preparation is the sharp remaining question.
+\section{Quantitative Slack Bounds and Unconditional Exclusion of \texorpdfstring{$(n,q,r)=(3,4,3)$}{(n, q, r) = (3, 4, 3)}}
+
+We now drop the clean-cut hypothesis completely and keep the opposite local
+maps $A_2,A_4$ (and their kernels $K_i=\ker A_i$) explicitly in play, with no
+symmetry or label-preservation assumptions.
+
+\subsection{One-edge pure-slice compression and quantitative slack bounds}
+
+For any subspace $L_1\subseteq\C^{3^n}$ and any subspace
+$Z\subseteq(\C^{3^n})^*_4$, define
+\[
+Z_4(L_1) \;=\; \bigl\{\xi\in(\C^{3^n})^*_4 : M(\xi)\in L_1\;\;\forall M\in W_{14}^{\otimes n}\bigr\},
+\qquad
+L_{\min}^{(n)}(Z) \;=\; \Span\bigl\{M(\xi) : M\in W_{14}^{\otimes n},\;\xi\in Z\bigr\}.
+\]
+Notice that $Z\subseteq Z_4(L_1)\iff L_{\min}^{(n)}(Z)\subseteq L_1$. Set
+\begin{equation}\label{eq:kappa}
+\kappa \;=\; \frac{\log 3}{\log(3/2)} \;\approx\; 2.70951129
+\qquad\Bigl(\text{so } \bigl(\tfrac{3}{2}\bigr)^\kappa=3\Bigr).
+\end{equation}
+
+\begin{theorem}[Unconditional one-edge pure-slice compression bound]\label{thm:z4-compress}
+For every $n\ge 1$ and every linear subspace $L_1\subseteq\C^{3^n}$,
+\[
+\dim Z_4(L_1) \;\le\; \left(\frac{\dim L_1}{2^n}\right)^\kappa,
+\qquad\text{equivalently}\qquad
+\dim L_{\min}^{(n)}(Z) \;\ge\; 2^n\,(\dim Z)^{\log(3/2)/\log 3}
+\]
+for every linear subspace $Z\subseteq(\C^{3^n})^*_4$.
+\end{theorem}
+
+\begin{proof}
+Apply the base-$3$ torus action $\rho(z)=\rho_1(z)\otimes\rho_4(z)$ from
+Theorem~\ref{thm:compress-xy} (which fixes $W_{14}^{\otimes n}$ setwise for all
+$z\in\C^*$, acting on $(\C^{3^n})^*_4$ contragrediently via
+$\rho_4(z)^{-\mathsf T}(s^{\mathbf{b}})=z^{\langle w,\mathbf{b}\rangle}s^{\mathbf{b}}$).
+As $z\to 0$, $L_1$ degenerates to a coordinate subspace $\Span(S_1)$ with
+$|S_1|=\dim L_1$, and $Z_4(L_1)$ degenerates to a subspace of $Z_4(\Span(S_1))$
+of the same dimension. Thus it suffices to bound $\dim Z_4(\Span(S_1))$ for
+coordinate sets $S_1\subseteq\{0,1,2\}^n$.
+
+For a basis matrix $M_{\mathbf{u},\mathbf{v}}=\sum_{\mathbf{d}\in\{0,1\}^n}e_{\mathbf{u}+\mathbf{d}}\otimes e_{\mathbf{v}+\mathbf{d}}$
+of $W_{14}^{\otimes n}$, the condition $M_{\mathbf{u},\mathbf{v}}(\xi)\in\Span(S_1)$
+for all $\mathbf{u},\mathbf{v}\in\{0,1\}^n$ means that for every
+$\mathbf{t}\notin S_1$ and every $\mathbf{u},\mathbf{v}\in\{0,1\}^n$,
+$\sum_{\mathbf{d}\in\{0,1\}^n}\xi_{\mathbf{v}+\mathbf{d}}\,\delta_{\mathbf{t},\mathbf{u}+\mathbf{d}}=0$.
+Since $\mathbf{d}=\mathbf{t}-\mathbf{u}$ is unique whenever it lies in
+$\{0,1\}^n$, this is a pure single-coordinate vanishing condition:
+$\xi_{\mathbf{s}}$ survives if and only if $\mathbf{d}+\{0,1\}^n\subseteq S_1$
+for every $\mathbf{d}\in\{0,1\}^n$ with $\mathbf{s}-\mathbf{d}\in\{0,1\}^n$.
+Defining $I(0)=\{0,1\}$, $I(2)=\{1,2\}$, $I(1)=\{0,1,2\}$ and
+$I(\mathbf{s})=\prod_{k=1}^n I(s_k)$, we obtain the exact combinatorial formula
+\[
+\dim Z_4(\Span(S_1)) \;=\; \bigl|Z(S_1)\bigr|, \qquad
+Z(S_1) \;:=\; \bigl\{\mathbf{s}\in\{0,1,2\}^n : I(\mathbf{s})\subseteq S_1\bigr\}.
+\]
+We prove $|Z(S_1)|\le(|S_1|/2^n)^\kappa$ by induction on~$n$. At $n=1$,
+$|S_1|\le 1\implies 0$; $|S_1|=2\implies 1$ (for $\{0,1\},\{1,2\}$) or $0$
+(for $\{0,2\}$), bounded by $1=(2/2)^\kappa$; $|S_1|=3\implies 3=(3/2)^\kappa$.
+For $n\ge 2$ and $|S_1|>0$, slice $S_1=\bigsqcup_{i=0}^2 (A_i\times\{i\})$ by
+the last coordinate, with $x_i=|A_i|/|S_1|\in\Delta_2$. Slicing $Z(S_1)$ by
+$s_n\in\{0,1,2\}$ gives
+\[
+|Z(S_1)| \;=\; |Z(A_0\cap A_1)| + |Z(A_1\cap A_2)| + |Z(A_0\cap A_1\cap A_2)|
+\;\le\; \left(\frac{|S_1|}{2^{n-1}}\right)^\kappa g(x),
+\]
+where $g(x)=\min(x_0,x_1)^\kappa+\min(x_1,x_2)^\kappa+\min(x_0,x_1,x_2)^\kappa$.
+By $x_0\leftrightarrow x_2$ symmetry, assume $x_0\le x_2$.
+If $x_1\le x_0\le x_2$, then $x_1\le 1/3$ and $g(x)=3x_1^\kappa\le 3\cdot 3^{-\kappa}=2^{-\kappa}$.
+If $x_0\le x_1$, then $x_0\le 1/3$ and $\min(x_1,x_2)\le(1-x_0)/2$, so
+$g(x)\le\psi(x_0):=2x_0^\kappa+((1-x_0)/2)^\kappa$. Since $\kappa>1$, $\psi$
+is strictly convex on $[0,1/3]$ with $\psi(0)=2^{-\kappa}$ and
+$\psi(1/3)=3\cdot 3^{-\kappa}=2^{-\kappa}$, giving $g(x)\le 2^{-\kappa}$ and
+closing the induction.
+\end{proof}
+
+\begin{corollary}[Unconditional quantitative one-edge slack inequality]\label{cor:slack}
+Let $Q^{\otimes n}=(A_1\otimes A_2\otimes A_3\otimes A_4)(C\otimes\mathrm{Perim}_{\mathbf{r}})$
+be \emph{any} exact star-plus-perimeter restriction over~$\C$ (arbitrary maps
+$A_i$, arbitrary central tensor~$C$, no clean-cut or symmetry assumptions).
+Then on edge $(1,4)$,
+\begin{equation}\label{eq:one-edge-slack}
+3^n - q_4 r_{24}(r_{14}-1) \;\le\; \left(\frac{q_1 r_{13}}{2^n}\right)^\kappa,
+\end{equation}
+and the analogous inequality holds on all eight directed square edges.
+\end{corollary}
+
+\begin{proof}
+Since $\rk_4(Q^{\otimes n})=3^n$, $A_4:\C^{q_4 r_{24} r_{14}}\to\C^{3^n}$ is
+surjective, so $A_4^{\mathsf T}:(\C^{3^n})^*\hookrightarrow(\C^{q_4 r_{24}}\otimes\C^{r_{14}})^*$
+is injective with image $K_4^\perp$ of codimension $k_4=q_4 r_{24}r_{14}-3^n$.
+For any nonzero $\alpha\in(\C^{r_{14}})^*$, the pure-slice space
+$P_4(\alpha)=\{z\in(\C^{q_4 r_{24}})^* : z\otimes\alpha\in K_4^\perp\}$ has
+dimension
+\[
+\dim P_4(\alpha) \;\ge\; q_4 r_{24} - k_4 \;=\; 3^n - q_4 r_{24}(r_{14}-1).
+\]
+Set $Z(\alpha)=(A_4^{\mathsf T})^{-1}(P_4(\alpha)\otimes\alpha)\subseteq(\C^{3^n})^*_4$
+(so $\dim Z(\alpha)=\dim P_4(\alpha)$) and
+$L_1(\alpha)=A_1(\C^{q_1}\otimes\C^{r_{13}}\otimes\{\alpha\})\subseteq\C^{3^n}$
+($\dim L_1(\alpha)\le q_1 r_{13}$). For every $\xi\in Z(\alpha)$, contracting
+leg~$4$ of $Q^{\otimes n}=(A_1\otimes A_2\otimes A_3\otimes A_4)(N)$ with~$\xi$
+evaluates $\EPR_{r_{14}}(1,4)$ against~$\alpha$, forcing the leg-$1$ image of
+$\langle\xi,Q^{\otimes n}\rangle_4$ to lie in $L_1(\alpha)$. Equivalently
+(after absorbing $S,R$), $Z(\alpha)\subseteq Z_4(L_1(\alpha))$. Applying
+Theorem~\ref{thm:z4-compress} yields \eqref{eq:one-edge-slack}.
+\end{proof}
+
+Before resolving the boundary point $(3,4,3)$, we also record the explicit
+$13|24$ cross-slice correlation bound keeping both opposite kernels $K_2,K_4$
+in the calculation.
+
+\begin{proposition}[Quantitative $13|24$ cross-slice correlation bound]\label{prop:corr-1324}
+In any exact star-plus-perimeter restriction
+$Q^{\otimes n}=(A_1\otimes A_2\otimes A_3\otimes A_4)(C\otimes\mathrm{Perim}_{\mathbf{r}})$
+over~$\C$, fix any basis of $\C^{r_{23}}$ and define the pure-slice subspace
+$P_2=\bigoplus_{b=1}^{r_{23}}(P_2(b)\otimes e_b^*)\subseteq K_2^\perp$ and a
+complement $K_2^\perp=P_2\oplus E_2$, where
+$t_2:=\dim E_2=\sum_{b=1}^{r_{23}}\dim\pi_b(K_2)-k_2\le(r_{23}-1)k_2$ measures
+how $K_2$ correlates crossing-label slices. Letting
+$\Psi=(A_1\otimes A_3)\circ\Flat_{13|24}(N)$, we have
+\[
+4^n \;\le\; r_{23}\left(\frac{3^n q_3 r_{13}}{4^n}\right)^\alpha + \dim\Psi(E_2\otimes K_4^\perp).
+\]
+In particular, at $(n,q,r)=(3,4,3)$ ($k_2=k_4=9$),
+$\dim\Psi(E_2\otimes K_4^\perp)\ge 64-48=16$ (and symmetrically
+$\dim\Psi(K_2^\perp\otimes E_4)\ge 16$), so neither $K_2$ nor $K_4$ can split
+along the crossing labels ($t_2,t_4\ge 1$).
+\end{proposition}
+
+\begin{proof}
+Since $W_{13}^{\otimes n}=\Psi(K_2^\perp\otimes K_4^\perp)=\Psi(P_2\otimes K_4^\perp)+\Psi(E_2\otimes K_4^\perp)$
+and every $b$-slice $(P_2(b)\otimes e_b^*)\otimes K_4^\perp\subseteq K_2^\perp\otimes K_4^\perp$
+maps unconditionally into $W_{13}^{\otimes n}\cap(\C^{3^n}\otimes L_3(b))$,
+Theorem~\ref{thm:compress-xy} with $\dim L_3(b)\le q_3 r_{13}$ gives
+$\dim\Psi(P_2\otimes K_4^\perp)\le r_{23}(3^n q_3 r_{13}/4^n)^\alpha$. At
+$(3,4,3)$, $3\cdot(27\cdot 12/64)^\alpha=3\cdot(81/16)^\alpha=3\cdot 16=48$.
+\end{proof}
+
+\subsection{Exact rigidity and unconditional exclusion of \texorpdfstring{$(n,q,r)=(3,4,3)$}{(n, q, r) = (3, 4, 3)}}
+
+Notice that at $(n,q,r)=(3,4,3)$, Corollary~\ref{cor:slack} gives
+$27-4\cdot 3\cdot 2=3\le(12/8)^\kappa=3$---exact boundary equality for
+\emph{every} $\alpha\in\PP^2$. To rule out $(3,4,3)$, we classify all extremal
+$3$-dimensional subspaces $Z\subseteq(\C^3)^{\otimes n}$ attaining
+$\dim L_{\min}^{(n)}(Z)=3\cdot 2^{n-1}$.
+
+Recall that on copy~$1$, the $W_{14}$-contraction of a vector
+$\xi=e_0\otimes u_0+e_1\otimes u_1+e_2\otimes u_2\in\C^3_1\otimes W$ ($W=(\C^3)^{\otimes(n-1)}$)
+produces the four outputs
+\begin{equation}\label{eq:four-cols}
+\begin{pmatrix} u_0 \\ u_1 \\ 0 \end{pmatrix},\qquad
+\begin{pmatrix} u_1 \\ u_2 \\ 0 \end{pmatrix},\qquad
+\begin{pmatrix} 0 \\ u_0 \\ u_1 \end{pmatrix},\qquad
+\begin{pmatrix} 0 \\ u_1 \\ u_2 \end{pmatrix}
+\qquad\text{(acted on by $W_{14}^{\otimes(n-1)}$ in copies $2,\dots,n$)}.
+\end{equation}
+Moreover, for every $\lambda\in\C$, the shear pair
+\[
+G_1(\lambda)=\begin{pmatrix} 1&0&0\\ 2\lambda&1&0\\ \lambda^2&\lambda&1\end{pmatrix},\qquad
+G_4(\lambda)=\begin{pmatrix} 1&-\lambda&\lambda^2\\ 0&1&-2\lambda\\ 0&0&1\end{pmatrix}
+\]
+and the Weyl swap $(R,R)$ ($R=\mathrm{antidiag}(1,1,1)$) satisfy
+$G_1(\lambda)F G_4(\lambda)^{\mathsf T}\in W_{14}$ and $RFR^{\mathsf T}\in W_{14}$
+for all $F\in W_{14}$, hence preserve $\dim L_{\min}^{(n)}$ when acting on
+copy~$1$ of~$Z$ via $G_4(\lambda)^{\mathsf T}$ and $R$. Note that
+$(R\,G_4(\lambda)^{\mathsf T}\xi)_0=\lambda^2 u_0-2\lambda u_1+u_2$ and
+$G_4(\lambda)^{-\mathsf T}e_0=(1,\lambda,\lambda^2)^{\mathsf T}$ lies on the
+conic $\mathcal{C}=\{(\xi_0,\xi_1,\xi_2)\ne 0 : \xi_0\xi_2=\xi_1^2\}\subset\C^3$.
+
+\begin{theorem}[Exact rigidity of extremal subspaces for $Z_4$]\label{thm:rigidity}
+Let $n\ge 1$.
+\begin{enumerate}
+\item If $w\in(\C^3)^{\otimes n}\setminus\{0\}$ satisfies
+$\dim L_{\min}^{(n)}(\C w)=2^n$, then $w=v_1\otimes\cdots\otimes v_n$ with
+every $v_k\in\mathcal{C}$.
+\item If $Z\subseteq(\C^3)^{\otimes n}$ has $\dim Z=3$ and
+$\dim L_{\min}^{(n)}(Z)=3\cdot 2^{n-1}$, then there exist a unique copy index
+$j\in\{1,\dots,n\}$ and vectors $v_k\in\mathcal{C}$ ($k\ne j$) such that
+\[
+Z \;=\; \Bigl(\bigotimes_{k<j}\C v_k\Bigr)\otimes\C^3_j\otimes\Bigl(\bigotimes_{k>j}\C v_k\Bigr),
+\qquad
+L_{\min}^{(n)}(Z) \;=\; \Bigl(\bigotimes_{k<j}H_k\Bigr)\otimes\C^3_j\otimes\Bigl(\bigotimes_{k>j}H_k\Bigr),
+\]
+where $H_k=L_{\min}^{(1)}(\C v_k)\subset\C^3$ is the $2$-dimensional plane
+associated to $v_k\in\mathcal{C}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on~$n$ for both parts; at $n=1$, part~(1) is the
+rank-$2$ condition $\xi_0\xi_2-\xi_1^2=0$ on the $3\times 4$ matrix of
+\eqref{eq:four-cols}, and part~(2) is trivial ($Z=\C^3$, $j=1$). Assume $n\ge 2$
+and grade $L_{\min}^{(n)}(Z)\subseteq\C^3_1\otimes W$ top-down by $t_1\in\{0,1,2\}$:
+\[
+A_0=\pi_{t_1=0}\bigl(L_{\min}^{(n)}(Z)\bigr),\qquad
+A_1=\pi_{t_1=1}\bigl(L_{\min}^{(n)}(Z)\cap(t_1\ge 1)\bigr),\qquad
+A_2=L_{\min}^{(n)}(Z)\cap(t_1=2),
+\]
+so $\dim L_{\min}^{(n)}(Z)=\dim A_0+\dim A_1+\dim A_2$. Filtering $Z$ in
+copy~$1$ as $U_0=\{u_0:\xi\in Z\}$ (dim~$d_0$),
+$U_1=\{u_1:\xi\in Z,\,u_0=0\}$ (dim~$d_1$), and
+$U_2=\{u_2:\xi\in Z,\,u_0=u_1=0\}$ (dim~$d_2$), the four columns in
+\eqref{eq:four-cols} immediately give
+\begin{equation}\label{eq:three-slices}
+A_0\supseteq L_{\min}^{(n-1)}(U_0+U_1),\qquad
+A_1\supseteq L_{\min}^{(n-1)}(U_0+U_1+U_2),\qquad
+A_2\supseteq L_{\min}^{(n-1)}(U_1+U_2).
+\end{equation}
+
+\emph{Part~(1).} Write $w=e_0\otimes w_0+e_1\otimes w_1+e_2\otimes w_2$.
+If $w_0=w_1=0$, then $w=e_2\otimes w_2$ ($e_2\in\mathcal{C}$) with
+$\dim L_{\min}^{(n-1)}(\C w_2)=2^{n-1}$, done by induction.
+If $w_0=0,w_1\ne 0$, then \eqref{eq:three-slices} gives
+$\dim A_i\ge 2^{n-1}$ for all $i=0,1,2$, contradicting $\dim L_{\min}^{(n)}=2^n$.
+If $w_0\ne 0$, then \eqref{eq:three-slices} gives $\dim A_0\ge 2^{n-1}$ and
+$\dim A_1\ge 2^{n-1}$, forcing $A_2=\{0\}$ and
+$A_0=A_1=L_{\min}^{(n-1)}(\C w_0)$ (dim~$2^{n-1}$). Since $A_2=\{0\}$, the
+projection $L_{\min}^{(n)}(\C w)\cap(t_1\ge 1)\to A_1$ is an isomorphism,
+defining a unique linear map $T:A_1\to W$ whose graph is
+$L_{\min}^{(n)}(\C w)\cap(t_1\ge 1)$. From columns~3 and~4 of \eqref{eq:four-cols},
+$T(M(w_0))=M(w_1)\in A_0=A_1$ (hence $T(A_1)\subseteq A_1$) and
+$T(M(w_1))=M(w_2)$ for all $M\in W_{14}^{\otimes(n-1)}$. Pick a nonzero
+eigenvector $\eta\in A_1^*$ of $T^{\mathsf T}$ with eigenvalue $\lambda\in\C$.
+Then $\eta(M(\lambda^2 w_0-2\lambda w_1+w_2))=0$ for all $M\in W_{14}^{\otimes(n-1)}$,
+while $M(\lambda^2 w_0-2\lambda w_1+w_2)\in A_1$. Thus
+$\dim L_{\min}^{(n-1)}(\C(\lambda^2 w_0-2\lambda w_1+w_2))\le 2^{n-1}-1$,
+forcing $\lambda^2 w_0-2\lambda w_1+w_2=0$ by Theorem~\ref{thm:z4-compress}.
+Replacing $w$ by $(R\,G_4(\lambda)^{\mathsf T})w$ kills the $e_0$-component,
+reducing to the already settled case $w_0=0$ (and $G_4(\lambda)^{-\mathsf T}e_0\in\mathcal{C}$).
+
+\emph{Part~(2).} By Theorem~\ref{thm:z4-compress}, any subspace $U\subseteq W$
+of dimension $1,2,3$ satisfies $\dim L_{\min}^{(n-1)}(U)\ge c_m 2^{n-1}$ with
+$c_1=1$, $c_2=2^{\log(3/2)/\log 3}>1.2916$, $c_3=3/2$. Testing all ten triples
+$(d_0,d_1,d_2)$ with $d_0+d_1+d_2=3$ in \eqref{eq:three-slices}:
+$(0,3,0)$ gives $\ge 4.5\cdot 2^{n-1}$; $(1,2,0),(0,2,1)$ give
+$\ge 3c_2\cdot 2^{n-1}>3.87\cdot 2^{n-1}$; $(2,1,0),(0,1,2),(2,0,1),(1,0,2)$
+give $\ge (2c_2+1)\cdot 2^{n-1}>3.58\cdot 2^{n-1}$---all strictly above
+$3\cdot 2^{n-1}$. Only $(0,0,3)$, $(1,1,1)$, and $(3,0,0)$ can occur:
+\begin{itemize}
+\item \emph{Case $(0,0,3)$:} $Z=\C e_2\otimes U_2$ ($e_2\in\mathcal{C}$) with
+$\dim L_{\min}^{(n-1)}(U_2)=3\cdot 2^{n-2}$, done by induction.
+\item \emph{Case $(1,1,1)$:} \eqref{eq:three-slices} forces
+$\dim(U_0+U_1+U_2)=1$ (else $\dim A_1\ge c_2 2^{n-1}$, giving
+$\dim L_{\min}^{(n)}\ge(2+c_2)2^{n-1}>3\cdot 2^{n-1}$), so
+$U_0=U_1=U_2=\C w$ with $\dim L_{\min}^{(n-1)}(\C w)=2^{n-1}$ and
+$A_0=A_1=A_2=L_{\min}^{(n-1)}(\C w)$. Write an echelon basis of~$Z$ as
+$\xi_2=e_2\otimes w$, $\xi_1=e_1\otimes w+e_2\otimes w_{12}$,
+$\xi_0=e_0\otimes w+e_1\otimes w_{01}+e_2\otimes w_{02}$.
+Column~2 of \eqref{eq:four-cols} on $\xi_0$ puts $L_{\min}^{(n-1)}(\Span\{w,w_{01}\})\subseteq A_0$,
+forcing $w_{01}\in\C w$ (by $c_2>1$); subtracting a multiple of $\xi_1$ sets
+$w_{01}=0$ and replaces $w_{02}$ by $\tilde w_{02}$. Column~4 on $\xi_0$ then
+puts $L_{\min}^{(n-1)}(\Span\{w,\tilde w_{02}\})\subseteq A_2$, forcing
+$\tilde w_{02}\in\C w$. Subtracting column~1 on $\xi_0$ from column~2 on
+$\xi_1$ yields $(0,M(w_{12}),0)^{\mathsf T}\in L_{\min}^{(n)}(Z)\cap(t_1\ge 1)$,
+so $L_{\min}^{(n-1)}(\Span\{w,w_{12}\})\subseteq A_1$, forcing $w_{12}\in\C w$.
+Thus $Z=\C^3_1\otimes\C w$, and part~(1) on~$w$ completes this case with $j=1$.
+\item \emph{Case $(3,0,0)$:} \eqref{eq:three-slices} gives
+$\dim A_0\ge 3\cdot 2^{n-2}$ and $\dim A_1\ge 3\cdot 2^{n-2}$, forcing
+$A_2=\{0\}$ and $A_0=A_1=L_{\min}^{(n-1)}(U_0)$ (dim~$3\cdot 2^{n-2}$).
+Exactly as in part~(1), $L_{\min}^{(n)}(Z)\cap(t_1\ge 1)$ is the graph of a
+unique operator $T:A_1\to A_1$ satisfying $T(M(u_0))=M(u_1)$ and
+$T(M(u_1))=M(u_2)$ for all $\xi\in Z$ and $M\in W_{14}^{\otimes(n-1)}$.
+Picking a nonzero eigenvector $\eta\in A_1^*$ of $T^{\mathsf T}$ with
+eigenvalue $\lambda\in\C$ gives
+$\eta(M(\lambda^2 u_0-2\lambda u_1+u_2))=0$ for all $\xi\in Z$ and $M$, so
+for $Z'=(R\,G_4(\lambda)^{\mathsf T})Z$ the subspace $U'_0=\pi_{e_0}(Z')$
+satisfies $L_{\min}^{(n-1)}(U'_0)\subseteq\ker\eta\cap A_1$ of dimension
+$\le 3\cdot 2^{n-2}-1$. By Theorem~\ref{thm:z4-compress}, $\dim U'_0\le 2$,
+so $Z'$ falls into case $(0,0,3)$ or $(1,1,1)$ above. Translating back via
+$(R\,G_4(\lambda)^{\mathsf T})^{-1}$ (which preserves $\mathcal{C}$ and
+$\C^3_1$) completes the induction. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Unconditional exclusion of $(n,q,r)=(3,4,3)$ and all symmetric $n=3$ realizations of $Q$ below $2\sqrt{2}\log 4$]\label{thm:n3-exclusion}
+Over~$\C$, there is no exact star-plus-perimeter restriction
+$Q^{\otimes 3}=(A_1\otimes A_2\otimes A_3\otimes A_4)(C\otimes\mathrm{Perim}_r)$
+with $C\in(\C^q)^{\otimes 4}$ (arbitrary $A_i,C$, no clean-cut or symmetry
+assumptions) whose per-copy cost $\frac{4\log q+4\sqrt{2}\log r}{3}$ is
+strictly less than $2\sqrt{2}\log 4=3.92103257\ldots$. In particular,
+$(n,q,r)=(3,4,3)$ is impossible.
+\end{theorem}
+
+\begin{proof}
+Direct enumeration of integer pairs $(q,r)$ satisfying the cut inequalities
+$qr^2\ge 27$, $q^2r^2\ge 64$, and $\frac{4\log q+4\sqrt{2}\log r}{3}<2\sqrt{2}\log 4$
+yields exactly four symmetric cut-feasible candidates:
+$(7,2)$ (cost $3.901558$), $(3,3)$ ($3.536380$), $(2,4)$ ($3.538218$), and
+$(4,3)$ ($3.919956$). Corollary~\ref{cor:slack} strictly eliminates the first
+three:
+$(7,2)$ gives $27-14=13>(14/8)^\kappa\approx 4.555$;
+$(3,3)$ gives $27-18=9>(9/8)^\kappa\approx 1.376$;
+$(2,4)$ gives $27-24=3>(8/8)^\kappa=1$.
+
+Now suppose $(n,q,r)=(3,4,3)$ exists. In the notation of
+Corollary~\ref{cor:slack}, for every $\alpha\in\PP(\C^3_{14})=\PP^2$,
+\[
+3 \;=\; 27 - 4\cdot 3\cdot 2 \;\le\; \dim Z(\alpha) \;\le\; \left(\frac{\dim L_1(\alpha)}{8}\right)^\kappa \;\le\; \left(\frac{12}{8}\right)^\kappa \;=\; 3.
+\]
+Hence every inequality is an equality for every $\alpha\in\PP^2$:
+$\dim Z(\alpha)=3$, $\dim L_1(\alpha)=12$, and $L_{\min}^{(3)}(Z(\alpha))=L_1(\alpha)$.
+Because $\dim L_1(\alpha)=12$ is constant across all $\alpha\in\PP^2$, the map
+$\psi:\PP^2\to\Gr(12,27)$, $\alpha\mapsto L_1(\alpha)$, is a regular morphism
+of projective varieties. By Theorem~\ref{thm:rigidity}(2), $\psi(\PP^2)$ lies
+in the union $\mathcal{X}_1\sqcup\mathcal{X}_2\sqcup\mathcal{X}_3\subset\Gr(12,27)$
+of the three pairwise disjoint closed subvarieties parametrizing
+$\C^3\otimes H_2\otimes H_3$, $H_1\otimes\C^3\otimes H_3$, and
+$H_1\otimes H_2\otimes\C^3$ (disjoint because the three single-copy spans of
+$L_1(\alpha)$ have dimensions $(3,2,2)$, $(2,3,2)$, $(2,2,3)$ respectively).
+Each $\mathcal{X}_j\cong\mathcal{C}\times\mathcal{C}\cong\PP^1\times\PP^1$.
+Because $\PP^2$ is connected, $\psi$ maps $\PP^2$ into a single component
+$\mathcal{X}_j\cong\PP^1\times\PP^1$. Every regular morphism $\PP^2\to\PP^1$
+is constant (two distinct fibers would be disjoint nonempty hypersurfaces in
+$\PP^2$, contradicting B\'ezout's theorem). Therefore $\psi$ is constant:
+$L_1(\alpha)=L_1(\alpha_0)$ is the same $12$-dimensional subspace for all
+$\alpha\in\PP^2$. Consequently $\im(A_1)=\sum_{\alpha\in\PP^2}L_1(\alpha)=L_1(\alpha_0)$
+has dimension $12<27$, contradicting $\rk_1(Q^{\otimes 3})=27$.
+\end{proof}
+
+\begin{remark}[Scope, border separation, and remaining symmetric cut-feasible candidates]
+\leavevmode
+\begin{enumerate}
+\item Corollary~\ref{cor:slack} is nontrivial only when $k_4<q_4 r_{24}$ (i.e.\
+$q_4 r_{24}(r_{14}-1)<3^n$). Multiplying $q_i^k$ by $m_k=O(k)$ in
+Theorem~\ref{thm:border} drives $q_4 r_{24}(r_{14}-1)$ above $3^{kn}$, so the
+exact exclusion of $(3,4,3)$ in Theorem~\ref{thm:n3-exclusion} does \emph{not}
+automatically transfer to border degenerations at $(3,4,3)$; we keep the border
+question separate.
+\item At $n=4$, Corollary~\ref{cor:slack} additionally excludes the symmetric
+cut-feasible candidates $(q,r)=(9,3)$, $(10,3)$, and $(6,4)$, while
+$(q,r)=(2,8)$ is cut-tight ($q^2r^2=256=4^4$) and excluded by
+Theorem~\ref{thm:clean-xy}. The remaining $n=4$ \emph{symmetric cut-feasible
+candidates} strictly below $2\sqrt{2}\log 4$ (neither constructions nor a
+classification of unequal capacities) are $(q,r)=(7,4)$, $(4,5)$, $(5,5)$,
+$(3,6)$, $(4,6)$, $(3,7)$, and $(2,9)$ for $Q=xy$; for $H+J+D$, the smallest
+symmetric cut-feasible candidate is $(n,q,r)=(13,8164,14)$ (cost
+$3.919902\ldots$).
+\item Deciding whether arbitrary off-image cancellation ($k_i\ge q_i r$) can
+be ruled out across all powers---or exploited to construct a sub-$2\sqrt{2}\log 4$
+preparation---and determining the actual values $F(Q)$, $F(H+J+D)$ for
+arbitrary flats remain open.
+\end{enumerate}
 \end{remark}
 
 \end{document}
