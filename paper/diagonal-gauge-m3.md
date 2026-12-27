@@ -1,8 +1,8 @@
 # Diagonal Changes and Mod-2 Orbits on $E_3$ (and $E_{2^j-1}$)
 
-**Companion note to:** `paper/addition-equivariant-atg.tex` (Appendix C, following commits `af2ffff` and `d925a08` on `review/sym2-dichotomy`)  
+**Companion note to:** `paper/addition-equivariant-atg.tex` (Appendix C, following commits `af2ffff`, `d925a08`, and `1103de0` on `review/sym2-dichotomy`)  
 **Exact replay script:** `paper/verify_diagonal_gauge_m3.py`  
-**Scope:** *Modular flats only* (sufficient congruence certificates via Eto, Theorem 7.11). This note closes the **entire rational diagonal family** on the unrescaled normalizing frames $\Psi_m$ and $\widehat{\Psi}_m$ for $m = 3$ and all $m = 2^j - 1$ ($j \ge 1$), even allowing an arbitrary overall scalar and an arbitrary invertible mod-$2$ orbit change in $\mathrm{GL}_d(\mathbb{F}_2)^4$ after clearing odd denominators. It does **not** exhaust non-diagonal changes of $2$-adic lattice in $\mathrm{GL}_d(\mathbb{Q})^4$, does **not** characterize actual maximum-cost maps, and makes no claim about non-modular flats.
+**Scope:** *Modular flats only* (sufficient congruence certificates via Eto, Theorem 7.11). Sections 1–4 close the **entire rational diagonal family** on the unrescaled normalizing frames $\Psi_m$ and $\widehat{\Psi}_m$ for $m = 3$ and all $m = 2^j - 1$ ($j \ge 1$), even allowing an arbitrary overall scalar and an arbitrary invertible mod-$2$ orbit change in $\mathrm{GL}_d(\mathbb{F}_2)^4$ after clearing odd denominators. Section 5 closes the non-diagonal symplectic sum-and-difference frame $P_{\mathrm{sd}}$ at $m = 3$. Section 6 develops a frame-independent Clebsch–Gordan eigenvalue necessary test on the $13|24$ and $14|23$ flattenings for arbitrary rational paired changes $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ aiming directly at $X_4$ (keeping arbitrary final mod-$2$ orbit changes distinct). Nothing here exhausts general changes of $2$-adic lattice in $\mathrm{GL}_d(\mathbb{Q})^4$, characterizes actual maximum-cost maps, or extends to non-modular flats.
 
 ---
 
@@ -141,18 +141,90 @@ Because Theorem 6 certifies **zero** new projective points outside $\mathcal{V}_
 
 ---
 
-## 5. Exact Scope and One Specific Non-Diagonal Next Test
+## 5. Closing the Symplectic Sum-and-Difference Frame $P_{\mathrm{sd}}$ at $m = 3$
 
-**Exact scope established.** For every all-odd binomial power $m = 2^j - 1$ ($j \ge 1$, in particular $m = 3$) and all four unrescaled normalizing frames ($\Psi_m$, $\widehat{\Psi}_m$, and their $(1,3)$, $(1,4)$ twins), **arbitrary rational diagonal leg changes plus an overall scalar followed by an arbitrary $\mathrm{GL}_d(\mathbb{F}_2)^4$-orbit change certify precisely $\mathcal{V}_2^{(m)}$ and nothing more**. (This closes the entire diagonal family in these frames; it makes no claim about non-diagonal changes of $2$-adic lattice in $\mathrm{GL}_d(\mathbb{Q})^4$, non-modular flats, or actual maximum-cost maps.)
-
-**Proposed non-diagonal test for $m = 3$ (without blind search).** To bypass both the torus-weight zero law $i + k = j + l$ (Lemma 4) and the isolated monomial diagonal support $U_{0,0,3-r,3-r} = (-1)^r c_r/\binom{3}{r}$ (Lemma 2), we propose testing the single **symplectic sum-and-difference (Hadamard) frame** on the two symplectic pairs $\{e_0, e_3\}$ and $\{e_1, e_2\}$ of $W_3$:
+To test a genuinely non-diagonal $2$-adic lattice change that breaks both the torus-weight zero law $i + k = j + l$ (Lemma 4) and the isolated monomial fixed support (Lemma 2) while keeping $G$ a $2$-adic unit multiple of $2$ on $\Pi_3$, consider the symplectic sum-and-difference (Hadamard) frame on $\{e_0, e_3\}$ and $\{e_1, e_2\}$ of $W_3$:
 $$P_{\mathrm{sd}} \;:=\; \begin{pmatrix} 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & -1 \\ 0 & 1 & 1 & 0 \\ 0 & 1 & -1 & 0 \end{pmatrix} \in \mathrm{GL}_4(\mathbb{Q}),
 \qquad
 \Phi_{\mathrm{sd}} \;:=\; \bigl(P_{\mathrm{sd}} \otimes (P_{\mathrm{sd}}^{-1})^{\mathsf T} \otimes P_{\mathrm{sd}} \otimes (P_{\mathrm{sd}}^{-1})^{\mathsf T}\bigr)\circ \Psi_3.$$
+Here $\det P_{\mathrm{sd}} = 4 \notin \mathbb{Z}_{(2)}^\times$ and $P_{\mathrm{sd}} B_3 P_{\mathrm{sd}}^{\mathsf T} = 2\Omega$ with $\det\Omega = 9 \in \mathbb{Z}_{(2)}^\times$, so $\Phi_{\mathrm{sd}}(D_3) = X_4$ and $\Phi_{\mathrm{sd}}(H_3), \Phi_{\mathrm{sd}}(J_3) \in \mathbb{Z}_{(2)}^{256}$.
 
-*Why this specific non-diagonal frame is worth testing:*
-1. **Genuine $2$-adic lattice change:** $\det P_{\mathrm{sd}} = 4 \notin \mathbb{Z}_{(2)}^\times$ and $(P_{\mathrm{sd}}^{-1})^{\mathsf T} = \tfrac{1}{2} P_{\mathrm{sd}}$, so $\Phi_{\mathrm{sd}}$ lies outside both the fixed-lattice $\mathrm{GL}_4(\mathbb{Z}_{(2)})^4$ limit (Appendix C.2) and the rational diagonal family closed by Theorem 6.
-2. **Breaks both diagonal obstructions simultaneously:** Mixing $e_0 \leftrightarrow e_3$ (weights $\pm 3$) and $e_1 \leftrightarrow e_2$ (weights $\pm 1$) destroys the sharp torus-weight zero law $i + k = j + l$ (removing the rectangular-support obstruction of Lemma 4) and replaces isolated coordinates $c_r$ on the fixed support with mixed linear combinations, so a single even monomial coordinate no longer forces an even diagonal-support entry.
-3. **Zero denominator penalty on the pairing span $\Pi_3$:** Direct matrix algebra gives
-   $$P_{\mathrm{sd}} B_3 P_{\mathrm{sd}}^{\mathsf T} \;=\; 2\,\Omega, \qquad \Omega := \begin{pmatrix} 0 & -1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 3 \\ 0 & 0 & -3 & 0 \end{pmatrix}, \qquad \det\Omega = 9 \in \mathbb{Z}_{(2)}^\times.$$
-   Because $G_{\mathrm{sd}} = 2\Omega$ has uniform $2$-adic factor $2$ times a unit-determinant matrix in $\mathrm{GL}_4(\mathbb{Z}_{(2)})$, the exact pairing formulas of Appendix A.1 give $\Phi_{\mathrm{sd}}(D_3) = X_4$, $\Phi_{\mathrm{sd}}(J_3)_{ijkl} = -\delta_{i,l}\delta_{j,k}$, and $\Phi_{\mathrm{sd}}(H_3)_{ijkl} = -\Omega_{i,k}(\Omega^{-1})_{j,l} \in \mathbb{Z}_{(2)}$ — preserving the entire pairing-plane locus $\mathcal{U}_2^{(3)}$ with **zero** $2$-adic denominators on $\Pi_3$ while changing the lattice on $E_3 \setminus \Pi_3$, where both $X_4$ and all $15$ mod-$2$ residue classes can then be tested via Proposition 23.
+**Proposition 7 (Exact lattice and orbit enumeration for $P_{\mathrm{sd}}$).** *Let $\Lambda_3^{\mathrm{sd}} := \{T \in E_3 : \Phi_{\mathrm{sd}}(T) \in \mathbb{Z}_{(2)}^{256}\}$.*
+1. *Exact $\mathbb{Z}_{(2)}$-lattice:*
+   $$\Lambda_3^{\mathrm{sd}} \;=\; \mathbb{Z}_{(2)} H_3 \oplus \mathbb{Z}_{(2)} J_3 \oplus \mathbb{Z}_{(2)} D_3 \oplus 2\mathbb{Z}_{(2)}\, x^2 y \;=\; \bigl\{T(\mathbf{c}) : c_0, c_1, c_2, c_3 \in \mathbb{Z}_{(2)},\; c_1 \equiv c_2 \!\!\pmod{2\mathbb{Z}_{(2)}}\bigr\}.$$
+   *Equivalently, $\Lambda_3^{\mathrm{sd}} \subsetneq \Lambda_3$ has index $2$.*
+2. *Checkable unit-minor witness:* *In the basis $(H_3, J_3, D_3, 2x^2y)$, the $4 \times 4$ evaluation submatrix $M_{\mathrm{wit}}$ of $\Phi_{\mathrm{sd}}$ on the four $4$-tuples $(0,0,0,0)$, $(0,0,1,1)$, $(0,0,2,2)$, $(0,1,0,1)$ satisfies $\det M_{\mathrm{wit}} = 1 \in \mathbb{Z}_{(2)}^\times$ and*
+   $$9 M_{\mathrm{wit}} \;=\; \begin{pmatrix} 0 & -9 & 9 & -9 \\ 9 & 0 & 9 & 9 \\ 0 & 0 & 9 & -3 \\ 0 & 0 & 0 & 9 \end{pmatrix}.$$
+3. *Exhaustive $15$-class $12|34$ orbit enumeration:* *Across the $15$ nonzero residue classes of $\Lambda_3^{\mathrm{sd}} / 2\Lambda_3^{\mathrm{sd}}$ under $\Phi_{\mathrm{sd}} \bmod 2$, the $12|34$ flattening $\mathbb{F}_2$-rank histogram is*
+   $$1{:}1,\quad 3{:}1,\quad 4{:}1,\quad 6{:}2,\quad 7{:}2,\quad 16{:}8,$$
+   *and **only** the class $D_3 + 2\Lambda_3^{\mathrm{sd}}$ has rank $1$ and lies in $\mathrm{GL}_4(\mathbb{F}_2)^4 \cdot X_4$.*
+4. *Strict shrinkage of the projective certificate:* *The resulting projective certificate set is*
+   $$\mathcal{P}_3^{\mathrm{sd}} \;=\; \bigl\{[T(\mathbf{c})] \in \mathcal{V}_2^{(3)} : c_1 + c_2 \equiv 0 \!\!\pmod{2^{v_2(c_0)+2}\mathbb{Z}_{(2)}}\bigr\} \;\subsetneq\; \mathcal{V}_2^{(3)}.$$
+   *In particular, $P_{\mathrm{sd}}$ is **not** an enlargement of $\mathcal{V}_2^{(3)}$: for example, $T_+ = x^3 + x^2y + xy^2 + y^3 \in \mathcal{V}_2^{(3)}$ lies in $\Lambda_3^{\mathrm{sd}}$ (since $c_1 \equiv c_2 \pmod 2$) but fails mod-$2$ congruence to $X_4$ (with off-support entry $\Phi_{\mathrm{sd}}(T_+)_{0,1,0,1} = 1 \not\equiv 0$).*
+
+*Verification.* Independently confirmed by full $256$-row exact $\mathbb{Z}$-HNF, direct determinant check $\det(9M_{\mathrm{wit}}) = 9^4$, and exhaustive $15$-class rank computation in `paper/verify_diagonal_gauge_m3.py`. $\square$
+
+---
+
+## 6. Frame-Independent Eigenvalue Necessary Test for Arbitrary Paired Changes
+
+Rather than searching over individual non-diagonal matrices, we now obtain a **frame-independent necessary condition** for arbitrary rational paired changes preserving $X_d$, using the other two flattenings ($13|24$ and $14|23$).
+
+### 6.1. Similarity invariance on $13|24$ and $14|23$
+
+For any $m \ge 1$ ($d = m + 1$) and $U = \Psi_m(T)$ ($T \in E_m$), write $F := \operatorname{Flat}_{13|24}(U) \in \mathbb{Q}^{d^2 \times d^2}$ (entry $U_{i,j,k,l}$ in row $(i,k)$ and column $(j,l)$) and $F' := \operatorname{Flat}_{14|23}(U) \in \mathbb{Q}^{d^2 \times d^2}$ (entry $U_{i,j,k,l}$ in row $(i,l)$ and column $(j,k)$). In **both** flattenings, $X_d = (\delta_{i,j}\delta_{k,l})$ is literally the $d^2 \times d^2$ identity matrix $I_{d^2}$.
+
+Now let $P, Q \in \mathrm{GL}_d(\mathbb{Q})$ be **arbitrary** invertible rational matrices, and apply the $X_d$-preserving paired change $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T}) \in \mathrm{GL}_d(\mathbb{Q})^4$ together with a scalar $\gamma \in \mathbb{Q}^\times$, setting $W := \gamma (P \otimes P^{-\mathsf T} \otimes Q \otimes Q^{-\mathsf T}) U$. Then
+$$\operatorname{Flat}_{13|24}(W) \;=\; (P \otimes Q)(\gamma F)(P \otimes Q)^{-1},
+\qquad
+\operatorname{Flat}_{14|23}(W) \;=\; (P \otimes Q^{-\mathsf T})(\gamma F')(P \otimes Q^{-\mathsf T})^{-1}.$$
+
+**Proposition 8 (Eigenvalue necessary test for paired changes aiming directly at $X_d$).** *Suppose there exist $\gamma \in \mathbb{Q}^\times$ and $P, Q \in \mathrm{GL}_d(\mathbb{Q})$ such that $W = \gamma (P \otimes P^{-\mathsf T} \otimes Q \otimes Q^{-\mathsf T}) \Psi_m(T) \in \mathbb{Z}_{(2)}^{d^4}$ satisfies $W \equiv X_d \pmod{2\mathbb{Z}_{(2)}}$. Then both $(P \otimes Q)\bigl(\tfrac{1}{2}(\gamma F - I_{d^2})\bigr)(P \otimes Q)^{-1}$ and $(P \otimes Q^{-\mathsf T})\bigl(\tfrac{1}{2}(\gamma F' - I_{d^2})\bigr)(P \otimes Q^{-\mathsf T})^{-1}$ lie in $M_{d^2}(\mathbb{Z}_{(2)})$. Consequently, every rational eigenvalue $\lambda$ of $F$ and every rational eigenvalue $\mu$ of $F'$ must satisfy*
+$$\frac{\gamma \lambda - 1}{2} \;\in\; \mathbb{Z}_{(2)}, \qquad \frac{\gamma \mu - 1}{2} \;\in\; \mathbb{Z}_{(2)},$$
+*i.e., after one common scalar normalization $\gamma \in \mathbb{Q}^\times$, **all rational eigenvalues of $F$ and $F'$ must be odd $2$-adic units** (all nonzero with identical $2$-adic valuation).*
+
+*Proof.* Every matrix in $M_{d^2}(\mathbb{Z}_{(2)})$ has a monic characteristic polynomial in $\mathbb{Z}_{(2)}[t]$, which is invariant under rational similarity. Since $\mathbb{Z}_{(2)}$ is integrally closed in $\mathbb{Q}$, every rational root $(\gamma\lambda - 1)/2$ (resp. $(\gamma\mu - 1)/2$) must lie in $\mathbb{Z}_{(2)}$, i.e. $\gamma\lambda \equiv 1 \pmod{2\mathbb{Z}_{(2)}}$ (equivalently $v_2(\gamma\lambda) = 0$). $\square$
+
+*(Scope distinction: Proposition 8 applies to arbitrary rational paired changes $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ aiming **directly at $X_d \pmod{2\mathbb{Z}_{(2)}}$**. It does **not** automatically cover an arbitrary final mod-$2$ orbit change $A \in \mathrm{GL}_d(\mathbb{F}_2)^4$ after conjugation, since a general element $M_{12} \otimes_{12|34} M_{34}$ of $\mathrm{GL}_d(\mathbb{F}_2)^4 \cdot X_d$ has $13|24$ flattening $M_{12} \otimes M_{34}$ rather than $I_{d^2}$.)*
+
+### 6.2. Exact Clebsch–Gordan eigenvalues for $m = 3$ and comparison with $\mathcal{V}_2^{(3)}$
+
+For $m = 3$, the decomposition $W_3^{\otimes 2} \cong W_6 \oplus W_4 \oplus W_2 \oplus W_0$ (dimensions $7, 5, 3, 1$) is multiplicity-free over $\mathbb{Q}$, so $F = \operatorname{Flat}_{13|24}(\Psi_3(T(\mathbf{c})))$ and $F' = \operatorname{Flat}_{14|23}(\Psi_3(T(\mathbf{c})))$ are each simultaneously diagonalizable over $\mathbb{Q}$ with four rational linear-form eigenvalues (verified by exact symbolic minimal polynomials and trace checks in `paper/verify_diagonal_gauge_m3.py`):
+
+| Clebsch–Gordan block | Multiplicity | $13|24$ eigenvalue $\lambda_{2j}(\mathbf{c})$ | $14|23$ eigenvalue $\mu_{2j}(\mathbf{c})$ |
+| :--- | :---: | :--- | :--- |
+| $W_6$ | $7$ | $-c_3$ | $c_0$ |
+| $W_4$ | $5$ | $c_3 + \tfrac{2}{3}c_2$ | $-c_0 - \tfrac{2}{3}c_1$ |
+| $W_2$ | $3$ | $-c_3 - \tfrac{10}{9}(c_1 + c_2)$ | $c_0 + \tfrac{10}{9}(c_1 + c_2)$ |
+| $W_0$ | $1$ | $c_3 + \tfrac{4}{3}c_2 + 2c_1 + 4c_0$ | $-c_0 - \tfrac{4}{3}c_1 - 2c_2 - 4c_3$ |
+
+**Proposition 9 (Exact valuation loci of the $m = 3$ eigenvalue tests).** *Let $T(\mathbf{c}) \in E_3$ be nonzero.*
+1. ***$13|24$ test alone:*** *There exists $\gamma \in \mathbb{Q}^\times$ making all four $\gamma\lambda_{2j}(\mathbf{c})$ odd $2$-adic units if and only if*
+   $$c_3 \ne 0, \qquad v_2(c_1),\, v_2(c_2) \ge v_2(c_3), \qquad v_2(c_0) \ge v_2(c_3) - 1.$$
+2. ***Combined $13|24$ and $14|23$ test (one common scalar $\gamma$):*** *There exists $\gamma \in \mathbb{Q}^\times$ making all eight $\gamma\lambda_{2j}(\mathbf{c}), \gamma\mu_{2j}(\mathbf{c})$ odd $2$-adic units if and only if*
+   $$v_2(c_0) \;=\; v_2(c_3) \;<\; +\infty \qquad\text{and}\qquad v_2(c_1),\, v_2(c_2) \;\ge\; v_2(c_0).$$
+
+*Proof.* For (1), absorb $\gamma$ into $\mathbf{c}$. Then $v_2(\lambda_6) = 0 \iff v_2(c_3) = 0$. Given $v_2(c_3) = 0$: $v_2(c_3 + \tfrac{2}{3}c_2) = 0 \iff v_2(\tfrac{2}{3}c_2) \ge 1 \iff v_2(c_2) \ge 0$ (if $v_2(\tfrac{2}{3}c_2) = 0$, the sum of two odd units is even; if $< 0$, the ultrametric valuation is negative). Next, $v_2(-c_3 - \tfrac{10}{9}(c_1 + c_2)) = 0 \iff v_2(\tfrac{10}{9}(c_1 + c_2)) \ge 1 \iff v_2(c_1 + c_2) \ge 0$, which given $v_2(c_2) \ge 0$ is equivalent to $v_2(c_1) \ge 0$. Finally, $c_3 + \tfrac{4}{3}c_2 + 2c_1$ is then an odd unit, so $v_2(\lambda_0) = 0 \iff v_2(4c_0) \ge 1 \iff v_2(c_0) \ge -1$. Restoring $\gamma$ gives (1). Applying the symmetric reduction to $\mu_{2j}$ ($c_0 \leftrightarrow c_3$, $c_1 \leftrightarrow c_2$) with the same scalar $\gamma$ yields (2). $\square$
+
+### 6.3. Comparison with $\mathcal{V}_2^{(3)}$, explicit survivors, and next constructive test
+
+- **What the eigenvalue test rules out (frame-independently across all paired changes):** Any $T(\mathbf{c})$ failing $v_2(c_0) = v_2(c_3) \le \min\{v_2(c_1), v_2(c_2)\}$—for instance $2x^3 + x^2y + xy^2 + 2y^3$ (where $v_2(c_1) = 0 < 1 = v_2(c_0)$) or $2x^3 + x^2y + xy^2 + y^3$ ($v_2(c_0) \ne v_2(c_3)$)—cannot be carried directly to $X_4 \pmod{2\mathbb{Z}_{(2)}}$ by **any** rational paired change $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T}) \in \mathrm{GL}_4(\mathbb{Q})^4$.
+- **Why the eigenvalue test is strictly weaker than $\mathcal{V}_2^{(3)}$ (and strictly necessary, not sufficient):**
+  - On $13|24$ alone, even $J_3 = y^3$ ($\mathbf{c} = (0,0,0,1)$, cost $2\sqrt{2}\log 4 < 4\log 4$) passes, because $\operatorname{Flat}_{13|24}(\Psi_3(J_3)) = -S$ has eigenvalues $(-1, 1, -1, 1)$ (while failing $14|23$, where its rank is $1$).
+  - On **both** $13|24$ and $14|23$ together, $H_3 + J_3 = x^3 + y^3$ ($\mathbf{c} = (1,0,0,1)$) passes with eigenvalues $(-1,1,-1,5)$ and $(1,-1,1,-5)$, even though Proposition 11 of the main paper proves that $H_3 + J_3$ admits **no** $\mathrm{GL}_4(\mathbb{Q})^4$ congruence to $X_4 \pmod 2$.
+- **Isolated explicit survivor for future constructive testing:** Our existing negative control
+  $$T_- \;=\; x^3 + 2x^2y + xy^2 + y^3 \;\in\; E_3 \setminus \Pi_3 \qquad \bigl(\mathbf{c} = (1, 2, 1, 1)\bigr)$$
+  survives **every** known general obstruction while lying outside $\mathcal{V}_2^{(3)}$:
+  - $13|24$ eigenvalues: $(-1,\; 5/3,\; -13/3,\; 31/3)$ (all odd $2$-adic units);
+  - $14|23$ eigenvalues: $(1,\; -7/3,\; 13/3,\; -29/3)$ (all odd $2$-adic units);
+  - escapes Proposition 11 (contracting leg $1$ with each basis vector $e_0, e_1, e_2, e_3$ yields a non-identically-zero $4\times 4$ determinant in the leg-$2$ covector, in contrast to $H_3 + J_3$ where all four vanish identically);
+  - yet fails $\mathcal{V}_2^{(3)}$, fails all rational diagonal + mod-$2$ orbit changes (Theorem 6), and fails $P_{\mathrm{sd}}$ (Proposition 7).
+  *(A second clean survivor on the pairing plane $\Pi_3$ itself, with pure odd integer eigenvalues $(1,3,1,7)$ on $13|24$ and $(3,1,3,-3)$ on $14|23$, is $H_3 + J_3 + 2D_3 = 3x^3 - 6x^2y + 6xy^2 - y^3$.)*
+
+Because $F(T_-)$ is diagonalizable over $\mathbb{Q}$ with eigenvalues in $1 + 2\mathbb{Z}_{(2)}$, the matrix $\tfrac{1}{2}(F(T_-) - I_{16})$ always preserves an abstract $\mathbb{Z}_{(2)}$-lattice in $\mathbb{Q}^{16}$. Deciding whether $T_-$ (or $H_3 + J_3 + 2D_3$) can be certified by a paired change $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ directly to $X_4 \pmod{2\mathbb{Z}_{(2)}}$ therefore reduces cleanly to a single concrete lattice question: *does $\tfrac{1}{2}(F(T_-) - I_{16})$ preserve a decomposable (rank-$1$ tensor product) $\mathbb{Z}_{(2)}$-lattice $L_1 \otimes L_3 \subset W_3 \otimes W_3$?*
+
+---
+
+## 7. Exact Replay
+
+Running `py paper/verify_diagonal_gauge_m3.py` (Python 3 stdlib + SymPy) verifies from scratch all results of Sections 1–6: torus-weight support laws, fixed-support and opposite-pair identities ($m = 1,\dots,5$), diagonal parity ($m = 1,\dots,5, 7$), the $T_-$ gauge-invariant $2\times 2$ cross-difference, the exact $P_{\mathrm{sd}}$ lattice, $4\times 4$ witness minor, and $15$-class histogram, and the exact $13|24$ and $14|23$ Clebsch–Gordan minimal polynomials, traces, survivors, non-survivor, and contraction determinants.

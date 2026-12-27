@@ -1,12 +1,28 @@
 # Changelog — Revisions on `review/sym2-dichotomy`
 
 **Base commit on `main`:** `5d7d90ff3a97f1251444168ca5d36a66d0b86016` (`main` untouched at `89003be`; README macro fixes on `main` preserved)  
-**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: `b20a526`; Pass 4: `eadfc6a`; Pass 5: `af2ffff`; Pass 6: `d925a08`; Pass 7: updated here)  
+**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: `b20a526`; Pass 4: `eadfc6a`; Pass 5: `af2ffff`; Pass 6: `d925a08`; Pass 7: `1103de0`; Pass 8: updated here)  
 **Status label:** Retained as *Working research note*.
 
 ---
 
-## Pass 7 (following `d925a08`): Closing Arbitrary Rational Diagonal Changes + Mod-2 Orbits for $m = 2^j - 1$
+## Pass 8 (following `1103de0`): Closing $P_{\mathrm{sd}}$ and Frame-Independent $13|24$ / $14|23$ Eigenvalue Necessary Tests at $m = 3$
+
+All results in `1103de0` are preserved intact, and the main paper stays untouched at **27 pages** (already pointing to `paper/diagonal-gauge-m3.md` and `paper/verify_diagonal_gauge_m3.py` in Appendix C.2). Pass 8 extends the short companion note and exact replay script with two results (scope: *modular flats only*):
+
+1. **Independent verification closing the symplectic sum-and-difference frame $P_{\mathrm{sd}}$ (Proposition 7 in `paper/diagonal-gauge-m3.md`):**
+   - Confirmed exact $\Z_{(2)}$-lattice $\Lambda_3^{\mathrm{sd}} = \Z_{(2)}H_3 \oplus \Z_{(2)}J_3 \oplus \Z_{(2)}D_3 \oplus 2\Z_{(2)}x^2y$ (index $2$ inside $\Lambda_3$) via both full $256$-row $\Z$-HNF and the $4 \times 4$ unit-minor witness on `(0,0,0,0), (0,0,1,1), (0,0,2,2), (0,1,0,1)` ($\det M_{\mathrm{wit}} = 1$, $9 M_{\mathrm{wit}}$ rows `(0,-9,9,-9)`, `(9,0,9,9)`, `(0,0,9,-3)`, `(0,0,0,9)`).
+   - Confirmed exact $15$-class $12|34$ $\F_2$-rank histogram `1:1, 3:1, 4:1, 6:2, 7:2, 16:8`, with only $D_3$ passing the $\GL_4(\F_2)^4 \cdot X_4$ orbit test.
+   - Resulting projective certificate set $\mathcal{P}_3^{\mathrm{sd}} \subsetneq \mathcal{V}_2^{(3)}$ strictly shrinks $\mathcal{V}_2^{(3)}$ (missing e.g. $T_+ = (1,1,1,1)$).
+2. **Frame-independent Clebsch–Gordan eigenvalue necessary test for arbitrary rational paired changes $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ aiming directly at $X_4$ (Propositions 8–9 in `paper/diagonal-gauge-m3.md`):**
+   - Because $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ conjugates $F = \operatorname{Flat}_{13|24}(\Psi_3(T))$ by $P \otimes Q$ (and $F' = \operatorname{Flat}_{14|23}(\Psi_3(T))$ by $P \otimes Q^{-\mathsf T}$) while fixing $X_4 = I_{16}$, carrying $\gamma U$ to $X_4 \pmod{2\Z_{(2)}}$ forces all four rational Clebsch–Gordan eigenvalues of $F$ (and $F'$) to be odd $2$-adic units under one common scalar $\gamma$. (Arbitrary final mod-$2$ orbit changes are kept strictly distinct.)
+   - Computed the exact eigenvalues on $W_6, W_4, W_2, W_0$ (multiplicities $7, 5, 3, 1$): on $13|24$, $(-c_3,\; c_3+\tfrac{2}{3}c_2,\; -c_3-\tfrac{10}{9}(c_1+c_2),\; c_3+\tfrac{4}{3}c_2+2c_1+4c_0)$; on $14|23$, $(c_0,\; -c_0-\tfrac{2}{3}c_1,\; c_0+\tfrac{10}{9}(c_1+c_2),\; -c_0-\tfrac{4}{3}c_1-2c_2-4c_3)$.
+   - Proved exact necessary loci: $v_2(c_1), v_2(c_2) \ge v_2(c_3)$, $v_2(c_0) \ge v_2(c_3) - 1$ for $13|24$ alone (ruling out e.g. $2x^3+x^2y+xy^2+2y^3$ across all paired changes, while letting through $J_3$); and $v_2(c_0) = v_2(c_3) \le \min\{v_2(c_1), v_2(c_2)\}$ for both flattenings simultaneously.
+   - Both tests are strictly weaker than $\mathcal{V}_2^{(3)}$ (and not sufficient: $H_3 + J_3$ passes both despite Proposition 11). Isolated $T_- = x^3 + 2x^2y + xy^2 + y^3 \in E_3 \setminus \Pi_3$ (eigenvalues $(-1, 5/3, -13/3, 31/3)$ and $(1, -7/3, 13/3, -29/3)$, escaping Proposition 11's contraction-determinant obstruction) — along with the pairing-plane survivor $H_3 + J_3 + 2D_3$ — as the concrete future constructive test (deciding whether $\tfrac{1}{2}(F(T_-)-I_{16})$ preserves a decomposable $\Z_{(2)}$-lattice $L_1 \otimes L_3$).
+
+---
+
+## Pass 7 (`1103de0`): Closing Arbitrary Rational Diagonal Changes + Mod-2 Orbits for $m = 2^j - 1$
 
 Preserves both obstructions from `d925a08` intact and upgrades the companion note `paper/diagonal-gauge-m3.md` and replay script `paper/verify_diagonal_gauge_m3.py` to close the entire rational diagonal + $\GL_d(\F_2)^4$-orbit family on all four unrescaled normalizing frames ($\Psi_m$, $\widehat{\Psi}_m$, and their $(1,3)$, $(1,4)$ twins) for every $m = 2^j - 1$ ($j \ge 1$). The main paper stays at **27 pages**, with only the one-sentence pointer in Appendix C.2 sharpened.
 
