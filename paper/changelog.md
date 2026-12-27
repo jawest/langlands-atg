@@ -1,12 +1,26 @@
 # Changelog — Revisions on `review/sym2-dichotomy`
 
 **Base commit on `main`:** `5d7d90ff3a97f1251444168ca5d36a66d0b86016` (`main` untouched at `89003be`; README macro fixes on `main` preserved)  
-**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: `b20a526`; Pass 4: `eadfc6a`; Pass 5: updated here)  
+**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: `b20a526`; Pass 4: `eadfc6a`; Pass 5: `af2ffff`; Pass 6: updated here)  
 **Status label:** Retained as *Working research note*.
 
 ---
 
-## Pass 5 (following `eadfc6a`): Fixed-Lattice $\GL_d(\F_2)^4$-Orbit Limits and One-Parameter $m = 4$ Frame Family
+## Pass 6 (following `af2ffff`): Diagonal $X_4$-Fixing Gauges on $E_3$ (Separate Note)
+
+All results from `af2ffff` (including Proposition 24 and Appendix C) are preserved intact. To keep the main manuscript at 27 pages, Pass 6 puts the full calculation and replay in a short separate note `paper/diagonal-gauge-m3.md` and `paper/verify_diagonal_gauge_m3.py`, adding only a one-sentence pointer in Appendix C.2.
+
+### 1. Proved Obstruction (`paper/diagonal-gauge-m3.md`, `paper/verify_diagonal_gauge_m3.py`)
+**Scope:** *Modular flats ONLY* (testing congruence to $X_4$ itself under $X_4$-fixing diagonal power-of-two gauges in $\Psi_3$, not all mod-$2$ orbits, general changes of lattice, arbitrary flats, or actual maximizers).
+
+1. **Exact diagonal-gauge test:** Scaling legs $1,2,3,4$ by $2^{\lambda_i}, 2^{-\lambda_j}, 2^{\mu_k}, 2^{-\mu_l}$ ($\lambda,\mu \in \Z^4$) fixes $X_4$ identically and multiplies entry $(i,j,k,l)$ of $U = \Psi_3(\gamma T(\mathbf{c}))$ by $2^{\lambda_i-\lambda_j+\mu_k-\mu_l}$. Reaching $X_4 \pmod{2\Z_{(2)}}$ holds **iff** every fixed-support entry $U_{i,i,k,k}$ is already an odd $2$-adic unit ($v_2(U_{i,i,k,k}) = 0$) and every nonzero off-support entry satisfies $v_2(U_{i,j,k,l}) + \lambda_i - \lambda_j + \mu_k - \mu_l \ge 1$.
+2. **Complete fixed-support obstruction across all of $E_3$ (and all $m = 2^j - 1$):** Proved the exact identity $(\Psi_m(T(\mathbf{c})))_{0,0,m-r,m-r} = (-1)^r c_r / \binom{m}{r}$ for all $m \ge 1$ ($0 \le r \le m$; likewise $U_{0,0,r,r}$ in the swapped $(2,3)$ frame). For $m = 3$ (and every $m = 2^j - 1$, where all $\binom{m}{r}$ are odd), the fixed-support unit condition alone forces $v_2(c_0) = \dots = v_2(c_m) < +\infty$, i.e. $[T(\mathbf{c})] \in \mathcal{V}_2^{(m)}$, where $\lambda = \mu = 0$ already succeeds. Thus **zero** new projective points are certified outside $\mathcal{V}_2^{(3)}$, and no new edge-pairing cost bounds arise from this gauge family.
+3. **Independent off-support opposite-pair obstruction:** Proved $U_{j,i,l,k} = \frac{\binom{m}{j}\binom{m}{l}}{\binom{m}{i}\binom{m}{k}} U_{i,j,k,l}$ for all $m \ge 1$ and $T \in E_m$. At $m = 3$ (and all $m = 2^j - 1$), the ratio is a $2$-adic unit, so summing each of the $14$ opposite off-support pairs cancels $\lambda, \mu$ identically and forces $v_2(U_{i,j,k,l}) \ge 1$ already at $\lambda = \mu = 0$.
+4. **Old failing example $T_- = x^3 + 2x^2y + xy^2 + y^3$:** Its obstruction is already on the fixed support ($U_{0,0,3,3} = 1$ odd vs $U_{0,0,2,2} = -2/3$ even, so $v_2(\gamma U_{0,0,2,2}) - v_2(\gamma U_{0,0,3,3}) = 1 \ne 0$ for every $\gamma \in \Q^\times$), and independently $6$ of the $14$ opposite off-support pairs are odd at $\gamma = 1$.
+
+---
+
+## Pass 5 (`af2ffff`): Fixed-Lattice $\GL_d(\F_2)^4$-Orbit Limits and One-Parameter $m = 4$ Frame Family
 
 All results from `eadfc6a` (including the full-space lattices for $m = 2^j - 1$ and $m = 4$, the $5 \times 5$ determinant $-3$ witness, and the $m = 7$ non-pairing-plane lower gap) are preserved intact. To keep the main argument concise, Pass 5 adds only a two-sentence pointer in §6 (plus updated Provenance in §7), placing all proofs, rank histograms, and calculations in a short **Appendix C** alongside the exact standalone replay script `paper/verify_fixed_lattice_mod2.py`.
 
@@ -42,5 +56,5 @@ All results from `eadfc6a` (including the full-space lattices for $m = 2^j - 1$ 
 ---
 
 ## Build & Replay Check
-- Executed `py paper/verify_fixed_lattice_mod2.py`: **all assertions passed** (orbit self-test, $m = 3$ 15-class enumeration, $m = 4$ $u = 1$ 31-class enumeration, symbolic all-$u$ proof + limiting 31-class enumeration, concrete $\Z$-HNF cross-checks for $u \in \{-3, \dots, 5\}$, separating witnesses).
-- Rebuilt `paper/addition-equivariant-atg.pdf` via `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` (**27 pages**, **0 errors, 0 warnings, 0 undefined references/citations, 0 overfull/underfull `\hbox`/`\vbox`es**); all updated pages visually inspected.
+- Executed `py paper/verify_diagonal_gauge_m3.py` and `py paper/verify_fixed_lattice_mod2.py`: **all assertions passed**.
+- Rebuilt `paper/addition-equivariant-atg.pdf` via `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` (**27 pages**, **0 errors, 0 warnings, 0 undefined references/citations, 0 overfull/underfull `\hbox`/`\vbox`es**); updated page 25 visually inspected.
