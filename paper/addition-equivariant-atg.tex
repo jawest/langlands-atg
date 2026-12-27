@@ -92,15 +92,14 @@ For all $m\ge1$ and every flat~$F$, we prove the uniform positive lower bound
 $(4-\sqrt{6}-\sqrt{2})\log 2 \le C_m(F) \le \min\{(4-2\sqrt{2})\log d,\,2\sqrt{2}\log 2\}$
 together with sharper finite-dimensional bounds.
 Finally, on $\PP(\End_{\SL_2}(W_2^{\otimes2}))$, we classify flattening-rank
-loci, prove Lagrange, Veronese, and irreducible-curve interpolation bounds,
-establish a uniform lower bound above $2\sqrt{2}\log 3$ on the two punctured
-coordinate lines through the diagonal pairing, and prove a sharp dichotomy and
-quantitative finite-exception reduction via the cofinite off-edge infimum
-$\alpha_\infty$.
-Separately, for modular flats, we establish exact $2$-adic tests for rational
-lines and smooth rational conics to meet the modular maximum locus, keeping
-all-flat results distinct from modular-flat consequences and from the geometric
-Satake motivation.
+loci, prove Lagrange, Veronese, and curve interpolation bounds, establish a
+uniform lower bound above $2\sqrt{2}\log 3$ on the punctured coordinate lines
+through the diagonal pairing, and prove a dichotomy and quantitative
+finite-exception error bound via the cofinite off-edge infimum $\alpha_\infty$.
+Separately, for modular flats, we prove $2$-adic congruence certificates and
+line/conic tests on $\Sym^2 V$ and extend them to the pairing span of $W_m$
+($m\ge2$), keeping all-flat results distinct from modular-flat consequences and
+geometric Satake motivation.
 \end{abstract}
 \maketitle
 
@@ -389,9 +388,12 @@ Section~\ref{sec:witness} treats the single-pair alternating witness
 $U_d=I-s$ and an algebraic obstruction to direct modular reduction.
 Section~\ref{sec:plane} investigates the projective plane $\PP(E_2)$ on the
 upper-bound side, establishing interpolation constraints, uniform lower bounds
-on coordinate lines, a sharp dichotomy and quantitative finite-exception
-reduction via the cofinite infimum $\alpha_\infty$, and explicit modular-flat
-line and conic tests kept strictly separate from the all-flat theorems.
+on coordinate lines, a sharp dichotomy and quantitative finite-exception error
+bound via the cofinite infimum $\alpha_\infty$, and explicit modular-flat
+congruence certificates (on $\PP(E_2)$ and on the three-dimensional pairing
+span for all $m\ge2$, with detailed lattice calculations in
+Appendix~\ref{app:higher-modular}) kept strictly separate from the all-flat
+theorems.
 Section~\ref{sec:satake} places the results in the context of integral
 geometric Satake \cite{MV2007} and records provenance.
 
@@ -1686,11 +1688,15 @@ Because $\mathcal{F}$ is finite, the maximum $M(\mathcal{F})$ is attained by
 some distinct $P,Q\in\mathcal{F}$, giving \eqref{eq:opt-dir}.
 \end{proof}
 
-We emphasize the distinction between optimal directions and an optimal sum in
-Theorem~\ref{thm:finite-exception}(c): \eqref{eq:opt-dir} yields a rational line
-$\ell=\overline{PQ}$ and two projective inputs $P,Q\in\ell$ whose line loss
-equals $C_2(F)$, but it does \emph{not} assert the existence of an actual
-maximizing sum $A+B$ ($[A]=P$, $[B]=Q$) with
+We emphasize two points of scope for Theorem~\ref{thm:finite-exception}.
+First, \eqref{eq:eff-below}--\eqref{eq:eff-general} provide a non-constructive
+effective \emph{error bound}, not an algorithm, because neither the finite
+exceptional set $\mathcal{F}(\tau,\eta)$ nor the line suprema
+$s(\overline{PQ})$ are computed explicitly for an arbitrary flat.
+Second, in Theorem~\ref{thm:finite-exception}(c), \eqref{eq:opt-dir} yields a
+rational line $\ell=\overline{PQ}$ and two projective inputs $P,Q\in\ell$ whose
+line loss equals $C_2(F)$, but it does \emph{not} assert the existence of an
+actual maximizing sum $A+B$ ($[A]=P$, $[B]=Q$) with
 $F(A+B)-\max\{F(A),F(B)\}=C_2(F)$ unless the supremum $s(\ell)$ is attained on
 $\ell$.
 (When an optimal pair has the form $\{P_*(Q),Q\}$, $s(\overline{P_*(Q)\,Q})=M_2$
@@ -2010,6 +2016,115 @@ neither rules out all low-degree curves nor extends to arbitrary flats:
 \end{itemize}
 \end{remark}
 
+\subsection*{Higher symmetric powers: modular congruence loci on the pairing span}
+For general $m\ge2$ ($d=m+1$), write $H_m:=x^m$, $J_m:=y^m$, and
+$D_m:=z^m=(x-y)^m$ in $E_m$, and consider their \emph{pairing span}
+\[
+ \Pi_m \;:=\; \Span_\Q\{H_m,J_m,D_m\} \;\subset\; E_m,
+\]
+with projective plane $\PP(\Pi_m)=\{[a:b:c]:T_m(a,b,c)=aH_m+bJ_m+cD_m\ne0\}$
+and edge line $\ell_0:=\{c=0\}$ (so $\Pi_2=E_2$, while $\dim\Pi_m=3<\dim E_m=m+1$
+for $m\ge3$).
+Define the binomial $2$-adic height and weighted $2$-adic regions
+\[
+ h_m \;:=\; \max_{0\le i\le m} v_2\!\binom{m}{i},
+ \qquad
+ \mathcal{U}_{r,s}^{(m)} \;:=\;
+ \bigl\{[a:b:c]\in\PP(\Pi_m):
+  v_2(a)\ge v_2(c)+r\text{ and }v_2(b)\ge v_2(c)+s\bigr\}
+\]
+for integers $r,s\ge1$, abbreviating $\mathcal{U}_2^{(m)}:=\mathcal{U}_{1,1}^{(m)}$.
+Write $C(\Pi_m,F)$ for the binary addition loss \eqref{eq:CW} restricted to
+nonzero summands and sum in $\Pi_m$, and $\Delta_m:=M_m-L_m=(4-2\sqrt{2})\log(m+1)$.
+The following proposition extends the modular-flat congruence certificates to
+all $m\ge2$ without overwriting the orthogonal-frame construction of
+Proposition~\ref{prop:modular-locus} at $m=2$; the full lattice, sign, and
+frame calculations are given in Appendix~\ref{app:higher-modular}.
+
+\begin{proposition}[Modular congruence certificates on $\Pi_m$ for $m\ge2$]\label{prop:higher-modular}
+Let $m\ge2$ \textup{(}$d=m+1$\textup{)} and let $F$ be a \emph{modular} flat.
+The results below are \emph{sufficient} congruence certificates deduced from
+\cite[Theorem~7.11]{Eto2026}; they neither characterize all maximum-cost maps
+nor extend to arbitrary flats.
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{Exact unrescaled inverse-pair-matrix frames.}
+ In the monomial basis on all four legs, normalizing the two diagonal wires of
+ $D_m$ by applying the inverse pair matrix to legs $(2,4)$ \textup{(}resp.\
+ $(2,3)$\textup{)} cancels one inverse on the doubled edge and yields
+ $a\widetilde{H}_m+b\widetilde{J}_m+\widetilde{D}_m\equiv X_d\pmod{2\Z_{(2)}}$
+ \emph{if and only if} $v_2(a)\ge 1+h_m$ and $v_2(b)\ge 1$ \textup{(}resp.\
+ $v_2(a)\ge 1$ and $v_2(b)\ge 1+h_m$\textup{)}.
+ Hence $f(P)=M_m=4\log d$ for every
+ $P\in\mathcal{U}_{1+h_m,1}^{(m)}\cup\mathcal{U}_{1,1+h_m}^{(m)}$.
+ Whenever $m=2^j-1$ \textup{(}$j\ge2$\textup{)}, all binomial coefficients
+ $\binom{m}{i}$ are odd, so $h_m=0$ and the unrescaled frames already certify
+ the full unweighted polydisc $\mathcal{U}_2^{(m)}$.
+ \item[\textup{(b)}] \emph{Balanced and orthogonal upgrade to $\mathcal{U}_2^{(m)}$.}
+ Applying an additional explicit legwise rational basis change—pure diagonal
+ $2$-adic balancing when $m$ is odd or $m=2k$ has $v_2\binom{2k}{k}$ even, and
+ an orthogonal frame generalizing $m=2$ when $m=2k$ has $v_2\binom{2k}{k}$
+ odd—eliminates the $h_m$ penalty completely and certifies
+ $f(P)=M_m=4\log d$ for every $P\in\mathcal{U}_2^{(m)}$.
+ \item[\textup{(c)}] \emph{Weighted rational-line intersection test.}
+ For any integers $r,s\ge1$, a rational line
+ $\ell=\{ua+vb+wc=0\}\subset\PP(\Pi_m)$ meets $\mathcal{U}_{r,s}^{(m)}$ if and
+ only if
+ \begin{equation}\label{eq:weighted-line-test}
+  v_2(w) \;\ge\; \min\bigl\{v_2(u)+r,\;v_2(v)+s\bigr\}
+ \end{equation}
+ \textup{(}with $v_2(0)=+\infty$, $\ell_0=\{c=0\}$ failing and $[D_m]\in\ell$
+ passing explicitly\textup{)}.
+ Across the unrescaled union
+ $\mathcal{U}_{1+h_m,1}^{(m)}\cup\mathcal{U}_{1,1+h_m}^{(m)}$—and a fortiori
+ across $\mathcal{U}_2^{(m)}$—the disjunction of \eqref{eq:weighted-line-test}
+ collapses independently of $h_m$ to
+ $v_2(w)\ge 1+\min\{v_2(u),v_2(v)\}$, and every such line attains
+ $s(\ell)=M_m$.
+ \item[\textup{(d)}] \emph{Off-edge addition loss and a modular lower gap for $m\ge5$.}
+ For every off-edge point $P=[a:b:c]\in\PP(\Pi_m)\setminus\ell_0$ satisfying
+ $v_2(b)>v_2(c)$ or $v_2(a)>v_2(c)$, joining $P$ to $[H_m]$ or $[J_m]$ meets
+ $\mathcal{U}_{1+h_m,1}^{(m)}\cup\mathcal{U}_{1,1+h_m}^{(m)}$ at $[0:b:c]$ or
+ $[a:0:c]$, giving
+ \begin{equation}\label{eq:higher-mod-loss}
+  C_m(F) \;\ge\; C(\Pi_m,F) \;\ge\; M_m - f(P).
+ \end{equation}
+ Consequently: for $2\le m\le 4$ \textup{(}where $\Delta_m<w\log 2$\textup{)},
+ any off-edge exact minimizer $P\in\PP(\Pi_m)\setminus\ell_0$ in this region
+ saturates $C_m(F)=\Delta_m$ \textup{(}attained by an explicit sum in
+ $\Pi_m$\textup{)}; whereas for $m\ge5$ \textup{(}where $\Delta_m>w\log 2$\textup{)},
+ the sum-axiom upper bound $C_m(F)\le w\log 2$ forces a uniform strictly
+ positive modular gap above $L_m$ throughout this region:
+ \begin{equation}\label{eq:higher-mod-gap}
+  f(P)-L_m \;\ge\; (4-2\sqrt{2})\log(m+1) - 2\sqrt{2}\log 2 \;>\; 0.
+ \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\paragraph{What does and does not follow.}
+Proposition~\ref{prop:higher-modular} provides a Zariski-dense, $2$-adically
+open maximum locus $\mathcal{U}_2^{(m)}\subset\PP(\Pi_m)$ and an explicit
+addition-loss test for every $m\ge2$ on modular flats, and for $m\ge5$ rules out
+off-edge near-minimizers in $\{v_2(a)>v_2(c)\}\cup\{v_2(b)>v_2(c)\}$ purely by
+combining mod-$2$ congruence with the sum axiom.
+Four sharp limitations remain:
+\begin{enumerate}
+ \item[\textup{(i)}] \emph{Sufficient certificate only:} mod-$2$ congruence to
+ $X_d$ is sufficient, not necessary, for $f(P)=M_m$ even on modular flats (for
+ instance, diagonal-supported tensors $T_C$ with non-unit entries already attain
+ $4\log d$ for all preflats by \cite[Theorem~7.8]{Eto2026}, and $\ell_0$ is
+ barred from direct mod-$p$ congruence to $X_{d^n}$ by
+ Proposition~\ref{prop:obstruction} without capping $f$ below $M_m$).
+ \item[\textup{(ii)}] \emph{Pairing span versus full equivariant space:} for
+ $m\ge3$, $\Pi_m$ has codimension $m-2$ inside $E_m$; Proposition~\ref{prop:higher-modular}
+ does not constrain the remaining $m-2$ mixed basis directions $x^{m-k}y^k$
+ ($1\le k\le m-1$) or settle Conjectures~B or~C even for modular flats.
+ \item[\textup{(iii)}] \emph{Uncovered points on $\Pi_m$:} the edge line
+ $\ell_0$ and all off-edge points $[a:b:c]$ with $v_2(a),v_2(b)\le v_2(c)$
+ remain outside the certificate.
+ \item[\textup{(iv)}] \emph{Modularity hypothesis:} none of
+ Proposition~\ref{prop:higher-modular} extends to arbitrary flats or preflats.
+\end{enumerate}
+
 \subsection*{What remains open for Conjecture~A and higher symmetric powers}
 Proposition~\ref{prop:ranks}, Theorem~\ref{thm:upper-audit},
 Theorems~\ref{thm:dichotomy} and~\ref{thm:finite-exception}, and
@@ -2106,8 +2221,354 @@ background from \cite{Eto2026,MV2007,CVZ2019,OAIATG2026}.
 Proposition~\ref{prop:ranks}(c), Theorem~\ref{thm:upper-audit},
 Theorems~\ref{thm:dichotomy} and~\ref{thm:finite-exception},
 Proposition~\ref{prop:remaining}, and the modular-flat analysis in
-Proposition~\ref{prop:modular-locus} and Remark~\ref{rem:modular} were
-developed during the independent audit and its symmetric-square revisions.
+Propositions~\ref{prop:modular-locus} and~\ref{prop:higher-modular},
+Remark~\ref{rem:modular}, and Appendix~\ref{app:higher-modular} were developed
+during the independent audit and its symmetric-square and higher-power
+revisions.
+
+\appendix
+
+\section{Lattice calculations for modular congruence on \texorpdfstring{$\Pi_m$}{Pi\_m}}\label{app:higher-modular}
+
+This appendix supplies the complete proof of
+Proposition~\ref{prop:higher-modular}, tracking all integral lattices, signs
+for odd~$m$, exact $2$-adic denominators, worked examples for $m=2,3,4$ and
+$m=2^j-1$, the balanced and orthogonal frame upgrades, and the weighted
+rational-line test.
+
+\subsection*{A.1. The pairing span \texorpdfstring{$\Pi_m$}{Pi\_m} and bracket-power matrix \texorpdfstring{$B$}{B}}
+Fix $m\ge2$ and $d=m+1$.
+Evaluating $x=[13][24]$ and $y=[14][23]$ at $v_1=(1,0)$, $v_2=(0,1)$,
+$v_3=(1,1)$, $v_4=(s,t)$ gives $x=-s$ and $y=-t$, so
+$H_m=x^m$, $J_m=y^m$, and $D_m=(x-y)^m=\sum_{k=0}^m(-1)^k\binom{m}{k}x^{m-k}y^k$
+are linearly independent (since $-m x^{m-1}y\ne0$ for $m\ge2$).
+Hence $\dim\Pi_m=3$, with $\Pi_2=E_2$ and $\Pi_m\subsetneq E_m$ for $m\ge3$.
+
+Write $u=(u_1,u_2),v=(v_1,v_2)\in V$.
+Expanding
+\[
+ [u,v]^m \;=\; (u_1v_2-u_2v_1)^m
+ \;=\; \sum_{i=0}^m(-1)^i\binom{m}{i}\bigl(u_1^{m-i}u_2^i\bigr)\bigl(v_1^iv_2^{m-i}\bigr)
+\]
+in the polynomial monomial basis $\{u_1^{m-i}u_2^i:0\le i\le m\}$ on each leg
+gives the antidiagonal $d\times d$ pair matrix $B=(B_{i,j})_{0\le i,j\le m}$
+with entries
+\begin{equation}\label{eq:app-B}
+ B_{i,j} \;:=\; \begin{cases}
+  (-1)^i\binom{m}{i}, & i+j=m,\\
+  0, & i+j\ne m.
+ \end{cases}
+\end{equation}
+(Relative to the monomial basis $f_i=e_1^{m-i}e_2^i$ of $\Sym^m V$, where
+$\langle f_i,f_{m-i}\rangle_m=(-1)^i/\binom{m}{i}$, $B$ differs by the
+invertible diagonal legwise change of basis
+$\operatorname{diag}\bigl(\binom{m}{0},\dots,\binom{m}{m}\bigr)\in\GL_d(\Q)$,
+which preserves~$F$.)
+For $i+j=m$, $B_{j,i}=(-1)^{m-i}\binom{m}{m-i}=(-1)^m B_{i,j}$, so
+\begin{equation}\label{eq:app-B-sym}
+ B^{\mathsf T} = (-1)^m B,
+ \qquad
+ (B^{-1})_{j,m-j} = \frac{(-1)^{m-j}}{\binom{m}{j}},
+ \qquad
+ (B^{-1})^{\mathsf T} = (-1)^m B^{-1}.
+\end{equation}
+In the monomial basis on legs $(1,2,3,4)$, the three pairing tensors have
+coordinates
+\[
+ (H_m)_{i,j,k,l} = B_{i,k}B_{j,l},\qquad
+ (J_m)_{i,j,k,l} = B_{i,l}B_{j,k},\qquad
+ (D_m)_{i,j,k,l} = B_{i,j}B_{k,l}.
+\]
+Under any invertible rational basis change
+$(A_1\otimes A_2\otimes A_3\otimes A_4)\in\GL_d(\Q)^4$, each two-leg matrix $B$
+on legs $(p,q)$ transforms to $A_p B A_q^{\mathsf T}$, so
+\begin{align}
+ \bigl((A_1\otimes A_2\otimes A_3\otimes A_4)D_m\bigr)_{i,j,k,l}
+ &= (A_1 B A_2^{\mathsf T})_{i,j}\,(A_3 B A_4^{\mathsf T})_{k,l},\label{eq:app-tr-D}\\
+ \bigl((A_1\otimes A_2\otimes A_3\otimes A_4)H_m\bigr)_{i,j,k,l}
+ &= (A_1 B A_3^{\mathsf T})_{i,k}\,(A_2 B A_4^{\mathsf T})_{j,l},\label{eq:app-tr-H}\\
+ \bigl((A_1\otimes A_2\otimes A_3\otimes A_4)J_m\bigr)_{i,j,k,l}
+ &= (A_1 B A_4^{\mathsf T})_{i,l}\,(A_2 B A_3^{\mathsf T})_{j,k}.\label{eq:app-tr-J}
+\end{align}
+Whenever a transformed tensor $T'\in\Z_{(2)}^{d^4}$ satisfies
+$T'\equiv X_d\pmod{2\Z_{(2)}}$, let $N\ge1$ be the least common multiple of the
+denominators of its $d^4$ entries; then $N$ is odd, $U:=NT'\in\Z^{d^4}$ is an
+integral tensor with $U\equiv NX_d\equiv X_d\pmod 2$, and
+\cite[Theorem~7.11]{Eto2026} together with $\GL_d(\Q)^4$- and scalar-invariance
+gives $F(T)=F(U)=4\log d=M_m$ for every modular flat~$F$.
+
+\subsection*{A.2. Unrescaled inverse-pair-matrix frames \textup{(}proof of Proposition~\ref{prop:higher-modular}(a)\textup{)}}
+Normalize the two diagonal wires $(1,2)$ and $(3,4)$ of $D_m$ by applying an
+inverse pair matrix to one endpoint of each diagonal.
+There are two symmetry classes of endpoint choices:
+
+\paragraph{Choice $(2,4)$: $(A_1,A_2,A_3,A_4)=(I,\,(B^{-1})^{\mathsf T},\,I,\,(B^{-1})^{\mathsf T})$.}
+(Applying $(B^{-1},I,B^{-1},I)$ on legs $(1,3)$ yields the identical outcome.)
+Since $A_2^{\mathsf T}=A_4^{\mathsf T}=B^{-1}$ and
+$(B^{-1})^{\mathsf T}=(-1)^m B^{-1}$ by \eqref{eq:app-B-sym}, substituting into
+\eqref{eq:app-tr-D}--\eqref{eq:app-tr-J} gives:
+\begin{itemize}
+ \item \emph{Diagonal wire $\widetilde{D}_m$:}
+ $A_1 B A_2^{\mathsf T}=B B^{-1}=I$ and $A_3 B A_4^{\mathsf T}=B B^{-1}=I$, so
+ $(\widetilde{D}_m)_{i,j,k,l}=\delta_{i,j}\delta_{k,l}=(X_d)_{i,j,k,l}$
+ exactly, with no sign even for odd~$m$.
+ \item \emph{Edge pairing $\widetilde{J}_m$:}
+ $A_1 B A_4^{\mathsf T}=B B^{-1}=I$ and
+ $A_2 B A_3^{\mathsf T}=(B^{-1})^{\mathsf T}B=(-1)^m B^{-1}B=(-1)^m I$, so
+ \[
+  (\widetilde{J}_m)_{i,j,k,l} \;=\; (-1)^m\,\delta_{i,l}\delta_{j,k}.
+ \]
+ Thus $\widetilde{J}_m$ lies in the integral lattice $\Z^{d^4}$ with entries in
+ $\{0,\pm1\}$ and zero denominators (carrying an overall minus sign for
+ odd~$m$).
+ \item \emph{Edge pairing $\widetilde{H}_m$:}
+ $A_1 B A_3^{\mathsf T}=B$, while the doubled edge $(2,4)$ cancels one inverse
+ pair matrix:
+ \[
+  A_2 B A_4^{\mathsf T}
+  \;=\; (B^{-1})^{\mathsf T} B B^{-1}
+  \;=\; (B^{-1})^{\mathsf T}
+  \;=\; (-1)^m B^{-1}.
+ \]
+ By \eqref{eq:app-B}--\eqref{eq:app-B-sym},
+ $((-1)^m B^{-1})_{j,m-j}=(-1)^j/\binom{m}{j}$, so the exact entries of
+ $\widetilde{H}_m$ are
+ \begin{equation}\label{eq:app-Htilde}
+  (\widetilde{H}_m)_{i,j,k,l} \;=\;
+  \begin{cases}
+   (-1)^{i+j}\,\dfrac{\binom{m}{i}}{\binom{m}{j}}, & i+k=m\text{ and }j+l=m,\\[6pt]
+   0, & \text{otherwise}.
+  \end{cases}
+ \end{equation}
+\end{itemize}
+Because $\min_{0\le i\le m}v_2\binom{m}{i}=v_2\binom{m}{0}=0$ and
+$\max_{0\le j\le m}v_2\binom{m}{j}=h_m$, the exact minimum $2$-adic valuation
+over all nonzero entries of $\widetilde{H}_m$ is
+\[
+ \min_{i,j,k,l} v_2\bigl((\widetilde{H}_m)_{i,j,k,l}\bigr) \;=\; -h_m.
+\]
+Hence, for $c=1$, if $v_2(a)\ge 1+h_m$ and $v_2(b)\ge 1$, then every entry of
+$a\widetilde{H}_m+b\widetilde{J}_m$ lies in $2\Z_{(2)}$, giving
+$a\widetilde{H}_m+b\widetilde{J}_m+\widetilde{D}_m\equiv X_d\pmod{2\Z_{(2)}}$.
+
+Conversely, these inequalities are \emph{necessary} in this frame for every
+$m\ge2$:
+\begin{itemize}
+ \item At $(i,j,k,l)=(0,1,1,0)$, since $m\ge2$ we have $i+k=1\ne m$ and
+ $i\ne j$, so $\widetilde{H}_m$ and $\widetilde{D}_m$ both vanish while
+ $(\widetilde{J}_m)_{0,1,1,0}=(-1)^m$; thus the entry is $(-1)^m b$, requiring
+ $v_2(b)\ge1$.
+ \item Pick $j_*\in\{1,\dots,m-1\}$ with $v_2\binom{m}{j_*}=h_m$ (when
+ $h_m\ge1$, $j_*\notin\{0,m\}$ automatically; when $h_m=0$, take $j_*=1$ since
+ $m\ge2$).
+ At $(i,j,k,l)=(0,j_*,m,m-j_*)$, we have $i\ne j_*$ (so $\widetilde{D}_m$
+ vanishes) and $l=m-j_*\ne 0=i$ (so $\widetilde{J}_m$ vanishes), while
+ $(\widetilde{H}_m)_{0,j_*,m,m-j_*}=(-1)^{j_*}/\binom{m}{j_*}$ has $2$-adic
+ valuation $-h_m$; thus the entry is $(-1)^{j_*}a/\binom{m}{j_*}$, requiring
+ $v_2(a)\ge 1+h_m$.
+\end{itemize}
+
+\paragraph{Swapped choice $(2,3)$: $(A_1,A_2,A_3,A_4)=(I,\,(B^{-1})^{\mathsf T},\,B^{-1},\,I)$.}
+(Choice $(1,4)$ with $(B^{-1},I,I,(B^{-1})^{\mathsf T})$ gives the same result.)
+Here $A_1 B A_2^{\mathsf T}=I$ and $A_3 B A_4^{\mathsf T}=B^{-1}B=I$, so
+$\widehat{D}_m=X_d$.
+For $H_m$, $A_1 B A_3^{\mathsf T}=B(B^{-1})^{\mathsf T}=(-1)^m I$ and
+$A_2 B A_4^{\mathsf T}=(B^{-1})^{\mathsf T}B=(-1)^m I$, so the two signs
+cancel and $(\widehat{H}_m)_{i,j,k,l}=\delta_{i,k}\delta_{j,l}$ (integral, no
+sign).
+For $J_m$, $A_1 B A_4^{\mathsf T}=B$ and
+$A_2 B A_3^{\mathsf T}=(B^{-1})^{\mathsf T}B(B^{-1})^{\mathsf T}=(-1)^{2m}B^{-1}=B^{-1}$,
+so
+\[
+ (\widehat{J}_m)_{i,j,k,l} \;=\;
+ \begin{cases}
+  (-1)^{m+i-j}\,\dfrac{\binom{m}{i}}{\binom{m}{j}}, & i+l=m\text{ and }j+k=m,\\[6pt]
+  0, & \text{otherwise},
+ \end{cases}
+\]
+with exact minimum $2$-adic valuation $-h_m$.
+By the same support check (at $(0,1,0,1)$ for $a$ and $(0,j_*,m-j_*,m)$ for
+$b$), $a\widehat{H}_m+b\widehat{J}_m+\widehat{D}_m\equiv X_d\pmod{2\Z_{(2)}}$
+holds if and only if $v_2(a)\ge1$ and $v_2(b)\ge 1+h_m$.
+Combining both frames certifies $f(P)=M_m$ on
+$\mathcal{U}_{1+h_m,1}^{(m)}\cup\mathcal{U}_{1,1+h_m}^{(m)}$.
+
+\paragraph{Worked checks ($m=2,3,4$ and $m=2^j-1$).}
+\begin{itemize}
+ \item \emph{$m=2$ ($d=3$):} $\binom{2}{i}=(1,2,1)$, $h_2=1$.
+ Choice $(2,4)$ yields $\widetilde{H}_2$ with denominator~$2$ at
+ $(0,1,2,1)$ and $(2,1,0,1)$, certifying $\mathcal{U}_{2,1}^{(2)}$; choice
+ $(2,3)$ certifies $\mathcal{U}_{1,2}^{(2)}$.
+ Their union $\mathcal{U}_{2,1}^{(2)}\cup\mathcal{U}_{1,2}^{(2)}$ is strictly
+ smaller than the orthogonal-frame polydisc $\mathcal{U}_2^{(2)}=\mathcal{U}_{1,1}^{(2)}$
+ of Proposition~\ref{prop:modular-locus} (missing e.g.\ $[2:2:1]$).
+ \item \emph{$m=3$ ($d=4$) and all-odd binomial powers $m=2^j-1$ ($j\ge2$):}
+ By Kummer's theorem (the $2$-adic valuation of $\binom{m}{i}$ equals the
+ number of binary carries when adding $i$ and $m-i$), $h_m=0$ holds if and only
+ if $m=2^j-1$ ($j\ge1$).
+ For $m=3$, $\binom{3}{i}=(1,3,3,1)$ has $h_3=0$: choice $(2,4)$ gives
+ $\widetilde{D}_3=X_4$, $\widetilde{J}_3=-\delta_{i,l}\delta_{j,k}$, and
+ $\widetilde{H}_3$ with entries $(-1)^{i+j}\binom{3}{i}/\binom{3}{j}\in\Z_{(2)}^\times$
+ (clearing the odd denominator~$3$), certifying the full unweighted polydisc
+ $\mathcal{U}_2^{(3)}$ directly, and likewise $\mathcal{U}_2^{(2^j-1)}$ for all
+ $j\ge2$.
+ \item \emph{$m=4$ ($d=5$):} $\binom{4}{i}=(1,4,6,4,1)$ has $h_4=v_2(4)=2$.
+ In choice $(2,4)$, $(\widetilde{H}_4)_{0,1,4,3}=-1/4$ and
+ $(\widetilde{H}_4)_{0,3,4,1}=-1/4$ have exact $2$-adic denominator~$4$ (while
+ $(0,2,4,2)$ has denominator~$2$ and odd factor~$3$).
+ Thus the two unrescaled frames certify exactly
+ $\mathcal{U}_{3,1}^{(4)}\cup\mathcal{U}_{1,3}^{(4)}$, missing $[2:2:1]$.
+\end{itemize}
+
+\subsection*{A.3. Balanced and orthogonal upgrade to \texorpdfstring{$\mathcal{U}_2^{(m)}$}{U\_2\^{}(m)}}
+We now prove Proposition~\ref{prop:higher-modular}(b), eliminating the $h_m$
+denominator penalty for \emph{every} $m\ge2$ by one further explicit rational
+legwise frame change, splitting by the parity of $v_2\binom{m}{m/2}$ when $m$
+is even.
+
+\paragraph{Case 1: $m$ odd, or $m=2k$ even with $v_2\binom{2k}{k}$ even.}
+Let $S:=\operatorname{diag}(s_0,\dots,s_m)\in\GL_d(\Q)$ be the diagonal matrix
+with entries
+\[
+ s_i:=1,\quad s_{m-i}:=2^{-v_2\binom{m}{i}}\qquad (0\le i<m/2),
+\]
+and, when $m=2k$ with $v_2\binom{2k}{k}=2r$ even, $s_k:=2^{-r}$.
+Then $s_i s_{m-i}\binom{m}{i}\in\Z_{(2)}^\times$ is a $2$-adic unit for every
+$0\le i\le m$.
+(For odd~$m$, one may even take $s_{m-i}=1/\binom{m}{i}$, making every nonzero
+entry $\pm1$ with no odd denominators at all.)
+Set
+\[
+ (A_1,A_2,A_3,A_4) \;:=\; \bigl(S,\; S^{-1}(B^{-1})^{\mathsf T},\; S,\; S^{-1}(B^{-1})^{\mathsf T}\bigr).
+\]
+Substituting into \eqref{eq:app-tr-D}--\eqref{eq:app-tr-J}:
+\begin{itemize}
+ \item $A_1 B A_2^{\mathsf T}=S B B^{-1}S^{-1}=I$ and
+ $A_3 B A_4^{\mathsf T}=I$, so $\widetilde{D}_m=X_d$.
+ \item $A_1 B A_4^{\mathsf T}=I$ and
+ $A_2 B A_3^{\mathsf T}=S^{-1}(B^{-1})^{\mathsf T}B S=(-1)^m I$, so
+ $(\widetilde{J}_m)_{i,j,k,l}=(-1)^m\delta_{i,l}\delta_{j,k}$ is integral.
+ \item $A_1 B A_3^{\mathsf T}=S B S$ and
+ $A_2 B A_4^{\mathsf T}=(-1)^m S^{-1}B^{-1}S^{-1}$, so the nonzero entries of
+ $\widetilde{H}_m$ (at $i+k=m$, $j+l=m$) are
+ \[
+  (\widetilde{H}_m)_{i,j,m-i,m-j}
+  \;=\; (-1)^{i+j}\,\frac{s_i s_{m-i}\binom{m}{i}}{s_j s_{m-j}\binom{m}{j}}
+  \;\in\; \Z_{(2)}^\times.
+ \]
+\end{itemize}
+Every entry of $\widetilde{H}_m$ and $\widetilde{J}_m$ lies in $\Z_{(2)}$, so
+for any $[a:b:1]\in\mathcal{U}_2^{(m)}$ ($v_2(a),v_2(b)\ge1$),
+$a\widetilde{H}_m+b\widetilde{J}_m+\widetilde{D}_m\equiv X_d\pmod{2\Z_{(2)}}$.
+
+\paragraph{Case 2: $m=2k$ even with $v_2\binom{2k}{k}=2r+1$ odd \textup{(}e.g.\ $m=2,4,8$\textup{)}.}
+Since $m$ is even, $B$ is symmetric, decomposing on the standard basis
+$e_0,\dots,e_m$ of $\Q^d$ (corresponding to the polynomial monomials of~A.1) as
+$k$ hyperbolic blocks on $\{e_i,e_{2k-i}\}$ ($0\le i<k$) and a $1\times1$
+center block at~$e_k$.
+Define $P\in\GL_d(\Q)$ by replacing each hyperbolic pair $(e_i,e_{2k-i})$
+($0\le i<k$) with
+\[
+ u_i := 2^{-v_2\binom{2k}{i}} e_i + e_{2k-i},\qquad
+ v_i := 2^{-v_2\binom{2k}{i}} e_i - e_{2k-i},
+\]
+and scaling the middle vector by $w_k:=2^{-r}e_k$.
+On each $(u_i,v_i)$ pair, $P B P^{\mathsf T}$ is diagonal with entries
+$\pm 2\cdot(-1)^i\binom{2k}{i}/2^{v_2\binom{2k}{i}}$, both of $2$-adic
+valuation~$1$; at the middle index~$k$, the diagonal entry is
+$(-1)^k\binom{2k}{k}/2^{2r}$, which likewise has $2$-adic valuation~$1$ because
+$v_2\binom{2k}{k}=2r+1$.
+Thus $G:=P B P^{\mathsf T}=2\operatorname{diag}(\omega_0,\dots,\omega_m)$ with
+every $\omega_i\in\Z_{(2)}^\times$ a $2$-adic unit.
+Now set
+\[
+ (A_1,A_2,A_3,A_4) \;:=\; \bigl(P,\; P,\; 2G^{-1}P,\; 2G^{-1}P\bigr)
+\]
+and rescale the transformed tensor by the overall factor~$1/4$:
+\begin{itemize}
+ \item $A_1 B A_2^{\mathsf T}=G=2\operatorname{diag}(\omega_i)$ and
+ $A_3 B A_4^{\mathsf T}=4G^{-1}=2\operatorname{diag}(\omega_i^{-1})$, so
+ \[
+  \tfrac{1}{4}\bigl((A_1\otimes A_2\otimes A_3\otimes A_4)D_m\bigr)_{i,j,k,l}
+  \;=\; \omega_i \omega_k^{-1}\,\delta_{i,j}\delta_{k,l}
+  \;\equiv\; \delta_{i,j}\delta_{k,l} = (X_d)_{i,j,k,l}\pmod{2\Z_{(2)}},
+ \]
+ since every $\omega_i\in\Z_{(2)}^\times$ is congruent to $1\pmod{2\Z_{(2)}}$.
+ \item $A_1 B A_3^{\mathsf T}=A_2 B A_4^{\mathsf T}=2G G^{-1}=2I$, so
+ $\tfrac{1}{4}(A_1\otimes A_2\otimes A_3\otimes A_4)H_m$ has exact entries
+ $\delta_{i,k}\delta_{j,l}\in\{0,1\}$.
+ \item $A_1 B A_4^{\mathsf T}=A_2 B A_3^{\mathsf T}=2I$, so
+ $\tfrac{1}{4}(A_1\otimes A_2\otimes A_3\otimes A_4)J_m$ has exact entries
+ $\delta_{i,l}\delta_{j,k}\in\{0,1\}$.
+\end{itemize}
+Hence every $[a:b:1]\in\mathcal{U}_2^{(m)}$ yields a tensor in $\Z_{(2)}^{d^4}$
+congruent to $X_d\pmod{2\Z_{(2)}}$, certifying $f(P)=M_m$ for every modular
+flat.
+At $m=2$ ($k=1,r=0$), $(\omega_0,\omega_1,\omega_2)=(1,-1,-1)$ in the basis
+$(u_0,v_0,w_1)$, recovering exactly the orthogonal frame of
+Theorem~\ref{thm:upper-audit}(c) and Proposition~\ref{prop:modular-locus}; at
+$m=4$ ($k=2,r=0$, $\binom{4}{2}=6$), in the basis $(u_0,v_0,u_1,v_1,w_2)$ we
+have $G=2\operatorname{diag}(1,-1,-1,1,3)$, certifying $[2:2:1]$ and the entire
+polydisc $\mathcal{U}_2^{(4)}$.
+
+\subsection*{A.4. Weighted line test and off-edge addition loss}
+We conclude with the proofs of Proposition~\ref{prop:higher-modular}(c)--(d).
+
+(c) Fix integers $r,s\ge1$ and a rational line
+$\ell=\{ua+vb+wc=0\}\subset\PP(\Pi_m)$ with $(u,v,w)\in\Q^3\setminus\{(0,0,0)\}$.
+Every point of $\mathcal{U}_{r,s}^{(m)}$ has $c\ne0$, so $\ell_0=\{c=0\}$
+($u=v=0,w\ne0$) is disjoint from $\mathcal{U}_{r,s}^{(m)}$, matching the
+failure of $v_2(w)\ge\min\{+\infty,+\infty\}=+\infty$.
+If $w=0$ and $(u,v)\ne(0,0)$, then $[D_m]=[0:0:1]\in\ell\cap\mathcal{U}_{r,s}^{(m)}$,
+matching $v_2(0)=+\infty\ge\min\{v_2(u)+r,v_2(v)+s\}$.
+Now assume $w\ne0$ and $(u,v)\ne(0,0)$, and put
+$\mu:=\min\{v_2(u)+r,v_2(v)+s\}\in\Z$.
+If $[a:b:1]\in\ell\cap\mathcal{U}_{r,s}^{(m)}$, then $v_2(a)\ge r$ and
+$v_2(b)\ge s$, so $v_2(ua)\ge v_2(u)+r\ge\mu$ and $v_2(vb)\ge v_2(v)+s\ge\mu$,
+whence $v_2(w)=v_2(-ua-vb)\ge\mu$.
+Conversely, if $v_2(w)\ge\mu$: when $v_2(u)+r=\mu$ (so $u\ne0$), the point
+$[-w/u:0:1]$ lies on $\ell$ with $v_2(-w/u)=v_2(w)-v_2(u)\ge r$ and
+$v_2(0)=+\infty\ge s$, so $[-w/u:0:1]\in\ell\cap\mathcal{U}_{r,s}^{(m)}$;
+symmetrically, when $v_2(v)+s=\mu$ (so $v\ne0$),
+$[0:-w/v:1]\in\ell\cap\mathcal{U}_{r,s}^{(m)}$.
+This proves \eqref{eq:weighted-line-test}.
+
+For the unrescaled union
+$\mathcal{U}_{1+h_m,1}^{(m)}\cup\mathcal{U}_{1,1+h_m}^{(m)}$, a line $\ell$
+meets the union if and only if
+\[
+ v_2(w) \ge
+ \min\Bigl\{\min\{v_2(u)+1+h_m,v_2(v)+1\},\,
+            \min\{v_2(u)+1,v_2(v)+1+h_m\}\Bigr\}
+ = 1+\min\{v_2(u),v_2(v)\},
+\]
+the same inequality as for $\mathcal{U}_2^{(m)}$ ($r=s=1$), because the witness
+sets one of $a,b$ to~$0$ (valuation $+\infty$) and bypasses $h_m$.
+By parts~(a)--(b), every such line attains $s(\ell)=M_m$.
+
+(d) Let $P=[a:b:c]\in\PP(\Pi_m)\setminus\ell_0$ ($c\ne0$) satisfy
+$v_2(b)>v_2(c)$ (the case $v_2(a)>v_2(c)$ is symmetric with $H_m\leftrightarrow J_m$).
+If $a=0$, then $P=[0:b:c]\in\mathcal{U}_{1+h_m,1}^{(m)}$ already has
+$f(P)=M_m$, so \eqref{eq:higher-mod-loss} holds trivially ($C(\Pi_m,F)\ge0$).
+If $a\ne0$, then $T_m(a,b,c)$, $-aH_m$, and $T_m(0,b,c)=T_m(a,b,c)-aH_m$ are
+all nonzero in $\Pi_m$ (since $c\ne0$ and $H_m,J_m,D_m$ are linearly
+independent), and $[0:b:c]\in\mathcal{U}_{1+h_m,1}^{(m)}$ has cost $M_m$ by
+part~(a).
+Since $f(P)\ge L_m=F(-aH_m)$ by Theorem~\ref{thm:extrema}, the definition
+\eqref{eq:CW} gives
+\[
+ M_m = F\bigl(T_m(a,b,c)-aH_m\bigr)
+ \;\le\; \max\{f(P),L_m\} + C(\Pi_m,F)
+ \;=\; f(P) + C(\Pi_m,F),
+\]
+proving \eqref{eq:higher-mod-loss}.
+For $2\le m\le 4$, Theorem~\ref{thm:general} gives $C_m(F)\le\Delta_m$, so
+$f(P)=L_m$ forces $C_m(F)=C(\Pi_m,F)=\Delta_m$ (attained by
+$T_m(a,b,c)-aH_m$, since $f(P)=L_m<M_m$ forces $a\ne0$ when $v_2(b)>v_2(c)$).
+For $m\ge5$ ($d=m+1\ge6$), Theorem~\ref{thm:general} gives
+$C_m(F)\le w\log 2=2\sqrt{2}\log 2$, so \eqref{eq:higher-mod-loss} yields
+$f(P)\ge M_m-w\log 2=L_m+\Delta_m-w\log 2$, proving \eqref{eq:higher-mod-gap}
+(strict positivity holds because $(4-2\sqrt{2})\log 6-2\sqrt{2}\log 2=0.138660\ldots>0$).
 
 \bibliographystyle{amsplain}
 \bibliography{references}

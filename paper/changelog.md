@@ -1,50 +1,50 @@
 # Changelog — Revisions on `review/sym2-dichotomy`
 
-**Base commit on `main`:** `5d7d90ff3a97f1251444168ca5d36a66d0b86016` (`main` untouched; README macro fixes on `main` preserved)  
-**Review branch:** `review/sym2-dichotomy` (Pass 1 at `8101ed1`; Pass 2 updated here)  
+**Base commit on `main`:** `5d7d90ff3a97f1251444168ca5d36a66d0b86016` (`main` untouched at `89003be`; README macro fixes on `main` preserved)  
+**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: updated here)  
 **Status label:** Retained as *Working research note*.
 
 ---
 
-## Pass 2 (following `8101ed1`): Quantitative Finite-Exception Reduction & Explicit Modular-Locus Tests
+## Pass 3 (following `c544be7`): Higher-Power Modular Congruence Loci on the Pairing Span $\Pi_m$
 
-All corrections and proved results from Pass 1 (Proposition 12, Theorem 14 strict cutoffs, Theorem 15 dichotomy, and Proposition 17 curve interpolation) are preserved intact.
+All results from `c544be7` (Proposition 12, Theorem 14 strict cutoffs, Theorem 15 dichotomy, Theorem 16 quantitative error bound, Proposition 17 curve theorem, and Proposition 18 / Remark 19 symmetric-square modular-locus tests) are preserved intact.
 
-### 1. Proved Additions & Exact Scope
+### 1. Clarification on Theorem 16
+- Explicitly stated right after Theorem 16 that (26)–(27) is a non-constructive effective **error bound**, not an algorithm (since neither the exceptional set $\mathcal{F}(\tau,\eta)$ nor the line suprema $s(\overline{PQ})$ are computed explicitly for an arbitrary flat).
 
-1. **Quantitative finite-exception reduction (Theorem 16 — scope: *all flats*, no modularity or attainment assumed):**
-   - Put $B := \Delta - \alpha_\infty$ and $L(P,Q) := s(\overline{PQ}) - \max\{f(P), f(Q)\}$.
-   - **Exact sublevel finiteness:** For any $\tau < \alpha_\infty$, the off-edge sublevel set $K_{\mathrm{off}}(\tau) := \{Q \notin \ell_0 : f(Q) \le L_2 + \tau\}$ is finite. On the edge line $\ell_0$, $K_{\mathrm{on}}(\tau_{\mathrm{on}}) := \{P \in \ell_0 : f(P) \le L_2 + \tau_{\mathrm{on}}\}$ is finite whenever $\tau_{\mathrm{on}} < \beta$ (explicitly $|K_{\mathrm{on}}(\tau_{\mathrm{on}})| \le n$ whenever $\frac{w}{n}\log(n+1) < \beta - \tau_{\mathrm{on}}$); by contrast, for $\tau \ge \beta$ the closed edge-line sublevel set is all of $\ell_0$, and the strict set $\{P \in \ell_0 : f(P) < L_2 + \tau\}$ is infinite for $\tau > \beta$ and need not be finite at $\tau = \beta$ unless $s(\ell_0)$ is attained cofinitely often. Thus the full-plane sublevel set $K(\tau)$ is finite whenever $\tau < \min\{\alpha_\infty, \beta\}$.
-   - **Effective error bound below the edge-line supremum (Theorem 16(a)):** For every $\tau < \min\{\alpha_\infty, \beta\}$,
-     $$\max\{\beta,\, B,\, M(K(\tau))\} \;\le\; C_2(F) \;\le\; \max\{\Delta - \tau,\, M(K(\tau))\},$$
-     giving an effective error bound $0 \le C_2(F) - \max\{\beta, B, M(K(\tau))\} \le \alpha_\infty - \tau$.
-   - **Effective error bound for any threshold $\tau < \alpha_\infty$, including $\tau \ge \beta$ (Theorem 16(b)):** For any $\tau < \alpha_\infty$ and edge-line margin $\eta \in (0, \beta]$, projecting each $Q = [a:b:c] \in K_{\mathrm{off}}(\tau)$ from $[D]$ onto $P_*(Q) := \overline{Q[D]} \cap \ell_0 = [a:b:0] \in \ell_0$ yields the finite set $\mathcal{F}(\tau, \eta) := K_{\mathrm{off}}(\tau) \cup K_{\mathrm{on}}(\beta - \eta) \cup \{P_*(Q) : Q \in K_{\mathrm{off}}(\tau)\}$, with $M_*(\tau) := \max(\{0\} \cup \{L(P_*(Q), Q) : Q \in K_{\mathrm{off}}(\tau)\})$, satisfying
-     $$\max\{\beta,\, B,\, M(\mathcal{F}(\tau, \eta))\} \;\le\; C_2(F) \;\le\; \max\{\beta,\, \Delta - \tau,\, M(\mathcal{F}(\tau, \eta)),\, M_*(\tau) + \eta\},$$
-     hence effective error $\le \max\{\alpha_\infty - \tau, \eta\}$ (in particular $\le \varepsilon$ for $\tau = \alpha_\infty - \varepsilon$, $\eta = \min\{\varepsilon, \beta\}$).
-   - **Finite-set attainment of optimal directions (Theorem 16(c)):** Whenever $C_2(F) > \max\{\beta, B\}$, choosing $\tau \in (\Delta - C_2(F), \alpha_\infty)$ (and $\eta \in (0, \min\{\beta, C_2(F) - M_*(\tau)\})$ when $M_*(\tau) < C_2(F)$) yields a finite set $\mathcal{F} \subset \PP(E_2)$ containing distinct projective directions $P, Q \in \mathcal{F}$ with
-     $$s(\overline{PQ}) - \max\{f(P), f(Q)\} \;=\; C_2(F).$$
-     Explicitly distinguished from an actual maximizing sum $A + B$, which is not claimed unless $s(\overline{PQ})$ is attained on $\overline{PQ}$. Also directly recovers the forward implication of Theorem 15(b).
+### 2. Proved Additions (Proposition 20 in §6, full lattice calculations in Appendix A)
+**Scope:** *Modular flats ONLY* (deduced from Eto, Theorem 7.11, exact mod-$2$ congruence to $X_d$); explicitly distinguished as **sufficient congruence certificates**, not characterizations of all maximum-cost maps, and not claimed for arbitrary flats.
 
-2. **Explicit modular-flat line and conic tests on the $2$-adic maximum locus (Proposition 18 & Remark 19 — scope: *modular flats ONLY*, not claimed for arbitrary flats):**
-   - On $\mathcal{U}_2 := \{[a:b:c] \in \PP(E_2) : v_2(a), v_2(b) > v_2(c)\}$ (in the chart $c = 1$, $a, b \in 2\Z_{(2)} = \Q \cap 2\Z_2$), every modular flat satisfies $f \equiv M_2 = 4\log 3$ by Eto's Theorem 7.11.
-   - **Exact line test (Proposition 18(a)):** A rational line $\ell = \{ua + vb + wc = 0\}$ meets $\mathcal{U}_2$ if and only if $v_2(w) \ge 1 + \min\{v_2(u), v_2(v)\}$ (with $v_2(0) = +\infty$, handling $\ell_0$ and $[D] \in \ell$ explicitly). Whenever this holds, $s(\ell) = M_2$, attained on $\ell \cap \mathcal{U}_2$.
-   - **Off-edge points joined to $[H]$ or $[J]$ (Proposition 18(b)):** For $P = [a:b:c] \notin \ell_0$, $\overline{[H]P}$ meets $\mathcal{U}_2$ iff $v_2(b) > v_2(c)$ (at $[0:b:c]$), and $\overline{[J]P}$ meets $\mathcal{U}_2$ iff $v_2(a) > v_2(c)$ (at $[a:0:c]$). Thus any off-edge point with $v_2(b) > v_2(c)$ or $v_2(a) > v_2(c)$ forces $C_2(F) \ge M_2 - f(P)$; in particular, any off-edge exact minimizer in this region immediately gives saturation $C_2(F) = \Delta$ (attained by the explicit sum $T(a,b,c) - aH$ or $T(a,b,c) - bJ$).
-   - **Smooth rational conics meeting $\mathcal{U}_2(\Q_2)$ (Proposition 18(c)):** Let $C_0 \subset \PP(E_2)$ be an irreducible plane conic over $\Q$ with a smooth $\Q$-point (automatic whenever $|C_0(\Q)| \ge 2$, in particular whenever $C_0(\Q)$ is infinite; the singular conic $(a-c)^2 + 7(b-c)^2 = 0$ shows why smoothness is needed). If $C_0(\Q_2) \cap \mathcal{U}_2(\Q_2) \ne \emptyset$, stereographic rational parametrization $\PP^1 \xrightarrow{\sim} C_0$ over $\Q$ and $2$-adic density of $\Q$ in $\Q_2$ force $C_0(\Q) \cap \mathcal{U}_2$ to be infinite, hence $\sup_{C_0(\Q)} f = M_2$ and (by Proposition 17(a)) only finitely many points of $C_0(\Q)$ lie below $M_2 - \varepsilon$ for any $\varepsilon > 0$. In particular, no such conic can be an $\alpha_\infty = 0$ curve.
-   - **Check on limits (Remark 19):** Retained the smooth conic $C_{\mathrm{ex}} = \{b^2 + 2c^2 = 3a^2\}$ (through $[1:1:1]$, infinite $\Q$-points, avoiding $\{a=0\}$, $\{b=0\}$, $\{c=0\}$, and $\mathcal{U}_2(\Q_2)$). Thus Proposition 18(c) does *not* rule out all smooth rational conics (nor irreducible curves of degrees $3 \le d_0 \le 9$) even for modular flats, Proposition 18(b) leaves open off-edge exact minimizers with $v_2(a), v_2(b) \le v_2(c)$, and none of Proposition 18 extends to arbitrary flats.
+Let $m\ge 2$, $d=m+1$, $\Pi_m := \Span_\Q\{H_m, J_m, D_m\} \subset E_m$ ($H_m=x^m$, $J_m=y^m$, $D_m=(x-y)^m$; $\dim\Pi_m=3$), $h_m := \max_{0\le i\le m} v_2\binom{m}{i}$, and $\mathcal{U}_{r,s}^{(m)} := \{[a:b:c]\in\PP(\Pi_m) : v_2(a)\ge v_2(c)+r,\ v_2(b)\ge v_2(c)+s\}$, with $\mathcal{U}_2^{(m)} := \mathcal{U}_{1,1}^{(m)}$.
 
-### 2. Remaining Obstructions
-- **All flats:** Refuting $C_2(F) = \Delta$ remains equivalent to ruling out (1) an irreducible nonlinear curve $C_0$ of degree $2 \le d_0 \le 9$ with infinite $C_0(\Q)$ on which $f \equiv L_2$, (2) $s(\ell_0) = M_2$ ($\beta = \Delta$), and (3) two distinct exact minimizers (not both in $\{[H], [J]\}$) spanning a line $\ell \notin \{\ell_0, \ell_1, \ell_2\}$ with $s(\ell) = M_2$. Theorem 16 additionally controls any $C_2(F)$ strictly above $\max\{\beta, \Delta - \alpha_\infty\}$ via a finite exception set.
-- **Modular flats:** Still open: smooth conics avoiding $\mathcal{U}_2(\Q_2)$ (such as $b^2 + 2c^2 = 3a^2$), irreducible curves of degrees $3 \le d_0 \le 9$, the edge line $\ell_0$ (where Proposition 11 blocks direct mod-$p$ congruence to $X_N$), and off-edge exact minimizers $[a:b:c]$ with $v_2(a), v_2(b) \le v_2(c)$ (such as $[1:1:1]$ or $[Q]$).
+1. **Exact unrescaled inverse-pair-matrix frames (Proposition 20(a), Appendix A.2):**
+   - In the polynomial monomial basis where $[u,v]^m$ has antidiagonal matrix $B_{i,m-i}=(-1)^i\binom{m}{i}$ ($B^{\mathsf T}=(-1)^m B$), applying $(I,(B^{-1})^{\mathsf T},I,(B^{-1})^{\mathsf T})$ on legs $(2,4)$ yields $\widetilde{D}_m = X_d$ (no sign even for odd $m$), $\widetilde{J}_m = (-1)^m \delta_{i,l}\delta_{j,k}$ (integral with sign $(-1)^m$, zero denominators), and $\widetilde{H}_m = B \otimes (-1)^m B^{-1}$ (one inverse cancels on the doubled edge $(2,4)$, leaving exact entries $(-1)^{i+j}\binom{m}{i}/\binom{m}{j}$ of minimum $2$-adic valuation $-h_m$).
+   - Proved **exact sufficiency and necessity** in this frame: for $c=1$, $a\widetilde{H}_m+b\widetilde{J}_m+\widetilde{D}_m\equiv X_d\pmod{2\Z_{(2)}}$ **iff** $v_2(a)\ge 1+h_m$ and $v_2(b)\ge 1$ (and symmetrically $v_2(a)\ge 1$, $v_2(b)\ge 1+h_m$ for the swapped endpoint choice $(2,3)$, where $\widehat{H}_m = \delta_{i,k}\delta_{j,l}$ has no sign).
+   - Worked checks: $m=2$ ($h_2=1$, giving $\mathcal{U}_{2,1}^{(2)}\cup\mathcal{U}_{1,2}^{(2)}\subsetneq\mathcal{U}_2^{(2)}$, without overwriting Proposition 18); $m=3$ and all-odd binomials $m=2^j-1$ ($h_{2^j-1}=0$, already certifying $\mathcal{U}_2^{(m)}$ with sign $-\delta_{i,l}\delta_{j,k}$ on $\widetilde{J}_m$); $m=4$ ($h_4=2$, exact denominator $4$ at $(0,1,4,3)$ and $(0,3,4,1)$, giving $\mathcal{U}_{3,1}^{(4)}\cup\mathcal{U}_{1,3}^{(4)}$).
+2. **Balanced and orthogonal upgrade to $\mathcal{U}_2^{(m)}$ for all $m\ge2$ (Proposition 20(b), Appendix A.3):**
+   - Eliminated the $h_m$ denominator penalty for every $m\ge2$: pure diagonal $2$-adic balancing $S=\operatorname{diag}(s_i)$ when $m$ is odd or $m=2k$ has $v_2\binom{2k}{k}$ even, and the orthogonal frame $P$ generalizing $m=2$ ($PBP^{\mathsf T}=2\operatorname{diag}(\omega_i)$ with $\omega_i\in\Z_{(2)}^\times$) when $m=2k$ has $v_2\binom{2k}{k}$ odd (e.g., $m=2,4,8$, certifying $[2:2:1]\in\PP(\Pi_4)$).
+   - Recovers Proposition 18 identically at $m=2$.
+3. **Weighted rational-line intersection test (Proposition 20(c), Appendix A.4):**
+   - For any weights $r,s\ge1$, a rational line $\ell=\{ua+vb+wc=0\}\subset\PP(\Pi_m)$ meets $\mathcal{U}_{r,s}^{(m)}$ **iff** $v_2(w)\ge\min\{v_2(u)+r,\,v_2(v)+s\}$ (with $\ell_0$ failing and $[D_m]\in\ell$ passing explicitly).
+   - Across the unrescaled union $\mathcal{U}_{1+h_m,1}^{(m)}\cup\mathcal{U}_{1,1+h_m}^{(m)}$—and a fortiori across $\mathcal{U}_2^{(m)}$—the disjunction collapses independently of $h_m$ to $v_2(w)\ge 1+\min\{v_2(u),v_2(v)\}$, certifying $s(\ell)=M_m$ (attained on $\ell$).
+4. **Off-edge addition loss and modular lower gap for $m\ge5$ (Proposition 20(d), Appendix A.4):**
+   - Every off-edge point $P=[a:b:c]\in\PP(\Pi_m)\setminus\ell_0$ with $v_2(b)>v_2(c)$ or $v_2(a)>v_2(c)$ satisfies $C_m(F)\ge C(\Pi_m,F)\ge M_m-f(P)$ (via $[0:b:c]$ or $[a:0:c]$).
+   - For $2\le m\le 4$, any exact minimizer in this region saturates $C_m(F)=\Delta_m$ (attained in $\Pi_m$).
+   - For $m\ge5$ (where $\Delta_m>w\log 2$), the universal sum-axiom bound $C_m(F)\le w\log 2$ forces the strictly positive modular lower gap $f(P)-L_m \ge (4-2\sqrt{2})\log(m+1)-2\sqrt{2}\log 2 > 0$ throughout $\{v_2(a)>v_2(c)\}\cup\{v_2(b)>v_2(c)\}$.
+
+### 3. Explicit Scope Limits
+- **Sufficient certificate only:** mod-$2$ congruence to $X_d$ does not characterize all maximum-cost maps.
+- **Pairing span vs full space:** for $m\ge3$, $\Pi_m$ has codimension $m-2$ in $E_m$; Proposition 20 does not control the extra $m-2$ mixed basis directions or settle Conjectures B or C even for modular flats.
+- **Uncovered loci & non-modular flats:** $\ell_0$ and off-edge points with $v_2(a),v_2(b)\le v_2(c)$ remain outside the certificate, and none of Proposition 20 extends to arbitrary flats.
 
 ---
 
-## Pass 1 (at `8101ed1`, preserved)
-- Fixed Proposition 12 ($\beta < \Delta$ and $\alpha > 0 \Rightarrow C_2(F) < \Delta$, noting (21) alone does not decide $\alpha = 0$, $\beta < \Delta$).
-- Fixed Theorem 14(a)–(b) to use **strictly below** the cutoffs $M_2 - \frac{w}{4}\log 5$ and $M_2 - \frac{w}{9}\log 55$.
-- Proved Theorem 15 (cofinite-infimum dichotomy at $\alpha = 0$) and Proposition 17 (irreducible-curve interpolation and elimination of all linear components).
-- Preserved geometric Satake strictly as motivation in Section 7.
+## Earlier Passes on `review/sym2-dichotomy` (preserved)
+- **Pass 2 (`c544be7`):** Theorem 16 quantitative finite-exception error bound (all flats) and Proposition 18 / Remark 19 symmetric-square modular-locus line and conic tests (modular flats only, preserving $b^2+2c^2=3a^2$).
+- **Pass 1 (`8101ed1`):** Fixed Proposition 12 and Theorem 14 strict cutoffs; proved Theorem 15 cofinite-infimum dichotomy and Proposition 17 irreducible-curve interpolation (eliminating all linear components).
 
 ---
 
 ## Build Check
-Rebuilt `paper/addition-equivariant-atg.pdf` via `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` (**17 pages**, **0 errors, 0 warnings, 0 undefined references/citations, 0 overfull/underfull `\hbox`/`\vbox`es**); all pages visually inspected.
+Rebuilt `paper/addition-equivariant-atg.pdf` via `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` (**21 pages**, **0 errors, 0 warnings, 0 undefined references/citations, 0 overfull/underfull `\hbox`/`\vbox`es**); all new/changed pages visually inspected.
