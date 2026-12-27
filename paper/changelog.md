@@ -1,12 +1,27 @@
 # Changelog — Revisions on `review/sym2-dichotomy`
 
 **Base commit on `main`:** `5d7d90ff3a97f1251444168ca5d36a66d0b86016` (`main` untouched at `89003be`; README macro fixes on `main` preserved)  
-**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: `b20a526`; Pass 4: `eadfc6a`; Pass 5: `af2ffff`; Pass 6: `d925a08`; Pass 7: `1103de0`; Pass 8: updated here)  
+**Review branch:** `review/sym2-dichotomy` (Pass 1: `8101ed1`; Pass 2: `c544be7`; Pass 3: `b20a526`; Pass 4: `eadfc6a`; Pass 5: `af2ffff`; Pass 6: `d925a08`; Pass 7: `1103de0`; Pass 8: `d56c1aa`; Pass 9: updated here)  
 **Status label:** Retained as *Working research note*.
 
 ---
 
-## Pass 8 (following `1103de0`): Closing $P_{\mathrm{sd}}$ and Frame-Independent $13|24$ / $14|23$ Eigenvalue Necessary Tests at $m = 3$
+## Pass 9 (following `d56c1aa`): Partial-Trace Closure of All Paired Changes Reaching $X_4$ Directly, and $M \otimes N$ Orbit Constraints at $m = 3$
+
+All prior results are preserved intact; the 27-page main paper and `main` branch remain untouched. Pass 9 adds Sections 7–8 (Theorem 10 and Proposition 11) to `paper/diagonal-gauge-m3.md` and Part C to `paper/verify_diagonal_gauge_m3.py` (scope: *modular flats only*):
+
+1. **Partial-trace no-enlargement theorem for paired changes reaching $X_4$ directly (Theorem 10):**
+   - For $R = \Z_{(2)}$, $F = \operatorname{Flat}_{13|24}(\Psi_3(T))$, and $A = (\gamma F - I_{16})/2$, integrality of $(P \otimes Q) A (P \otimes Q)^{-1}$ on a product lattice forces $\operatorname{tr}_2(A) = (\operatorname{tr}(A)/4)I_4$ and $\operatorname{tr}_2(A^2) = (\operatorname{tr}(A^2)/4)I_4$ (scalar by $\SL_2$-equivariance and Schur's lemma on $W_3$) to lie in $M_4(R)$, independent of $P, Q \in \GL_4(\Q)$.
+   - Absorbing $\gamma$, $\operatorname{tr}(F)/4 = c_0 - c_3 + (c_2 - c_1)/3$ forces $c_1 \equiv c_2 \pmod{2R}$ (eliminating $T_-$). When $c_1, c_2 \in 2R$, the eigenvalues of $F$ mod $4R$ alternate $(-c_3, c_3, -c_3, c_3)$, giving odd multiplicity $10$ or $6$ for $A$ and $\operatorname{tr}(A^2) \equiv 2 \pmod{4R}$ (eliminating $H_3 + J_3 + 2D_3$ and leaving precisely $\mathcal{V}_2^{(3)}$).
+   - Added exact checks on both $T_- = (1,2,1,1)$ and $H_3 + J_3 + 2D_3 = (3,-6,6,-1)$ across both odd scalar classes $\gamma \equiv 1, 3 \pmod 4$ (concrete $\gamma = \pm 1$ and symbolic $\gamma = 4t + 1, 4t + 3$).
+2. **Partial-trace and $\F_2$-rank constraints for paired changes reaching a nonidentity mod-$2$ orbit representative $M \otimes N$ (Proposition 11):**
+   - Proved that Proposition 9(2) holds unchanged, both $M, N \in \GL_4(\F_2)$ must be unipotent ($\chi_M = \chi_N = (t+1)^4$), and $\operatorname{tr}_2(B) \equiv \operatorname{tr}(N) M = 0 \pmod 2$ still forces $c_1 \equiv c_2 \pmod{2R}$ (ruling out $T_-$ for all $M \otimes N$).
+   - When $c_1, c_2 \in 2R$, proved $\operatorname{tr}(F^2) \equiv 8 \pmod{16R}$ identically and $\operatorname{tr}(\widetilde{N}^2) = e_1^2 - 2e_2 \equiv 0 \pmod{4R}$ (lift-independent), forcing the $\F_2$-commutator equations $U\bar{X} + \bar{X}U = I_4$ and $V\bar{Y} + \bar{Y}V = I_4$ ($M = I_4 + U$, $N = I_4 + V$), which eliminate Jordan types $(1,1,1,1)$, $(2,1,1)$, and $(3,1)$.
+   - Combining $\operatorname{rk}_{\F_2}(M \otimes N + I_{16}) \le \operatorname{rk}_{\Q}(B - \lambda_6 I_{16})$ ($\le 9$ on $E_3$; $\le 6$ on $\Pi_3$) with the exact $\F_2$-ranks ($12$ whenever Jordan type $(4)$ appears, $8$ for $(2,2) \times (2,2)$) eliminates Jordan type $(4)$ on all of $E_3$ and eliminates the entire pairing plane $\Pi_3 \setminus \mathcal{U}_2^{(3)}$ (including $H_3 + J_3 + 2D_3$), leaving only off-pairing-plane even-$(c_1,c_2)$ tensors ($c_1 + c_2 \ne 0$, e.g. $x^3 + 2x^2y + 2xy^2 + y^3$) targeting $(2,2) \times (2,2)$ unipotent involutions.
+
+---
+
+## Pass 8 (`d56c1aa`): Closing $P_{\mathrm{sd}}$ and Frame-Independent $13|24$ / $14|23$ Eigenvalue Necessary Tests at $m = 3$
 
 All results in `1103de0` are preserved intact, and the main paper stays untouched at **27 pages** (already pointing to `paper/diagonal-gauge-m3.md` and `paper/verify_diagonal_gauge_m3.py` in Appendix C.2). Pass 8 extends the short companion note and exact replay script with two results (scope: *modular flats only*):
 

@@ -1,8 +1,8 @@
 # Diagonal Changes and Mod-2 Orbits on $E_3$ (and $E_{2^j-1}$)
 
-**Companion note to:** `paper/addition-equivariant-atg.tex` (Appendix C, following commits `af2ffff`, `d925a08`, and `1103de0` on `review/sym2-dichotomy`)  
+**Companion note to:** `paper/addition-equivariant-atg.tex` (Appendix C, following commits `af2ffff`, `d925a08`, `1103de0`, and `d56c1aa` on `review/sym2-dichotomy`)  
 **Exact replay script:** `paper/verify_diagonal_gauge_m3.py`  
-**Scope:** *Modular flats only* (sufficient congruence certificates via Eto, Theorem 7.11). Sections 1–4 close the **entire rational diagonal family** on the unrescaled normalizing frames $\Psi_m$ and $\widehat{\Psi}_m$ for $m = 3$ and all $m = 2^j - 1$ ($j \ge 1$), even allowing an arbitrary overall scalar and an arbitrary invertible mod-$2$ orbit change in $\mathrm{GL}_d(\mathbb{F}_2)^4$ after clearing odd denominators. Section 5 closes the non-diagonal symplectic sum-and-difference frame $P_{\mathrm{sd}}$ at $m = 3$. Section 6 develops a frame-independent Clebsch–Gordan eigenvalue necessary test on the $13|24$ and $14|23$ flattenings for arbitrary rational paired changes $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ aiming directly at $X_4$ (keeping arbitrary final mod-$2$ orbit changes distinct). Nothing here exhausts general changes of $2$-adic lattice in $\mathrm{GL}_d(\mathbb{Q})^4$, characterizes actual maximum-cost maps, or extends to non-modular flats.
+**Scope:** *Modular flats only* (sufficient congruence certificates via Eto, Theorem 7.11). Sections 1–4 close the **entire rational diagonal family** on $\Psi_m$ and $\widehat{\Psi}_m$ for $m = 3$ and all $m = 2^j - 1$ ($j \ge 1$), including arbitrary final $\mathrm{GL}_d(\mathbb{F}_2)^4$-orbit changes. Section 5 closes the non-diagonal frame $P_{\mathrm{sd}}$ at $m = 3$. Sections 6–7 combine the $13|24$ and $14|23$ Clebsch–Gordan eigenvalues with **partial traces of $A$ and $A^2$** to prove a complete no-enlargement theorem for **all arbitrary rational paired changes $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ reaching $X_4$ directly** at $m = 3$. Section 8 extends partial traces and $\mathbb{F}_2$-ranks to paired changes reaching a **nonidentity mod-$2$ orbit representative $M \otimes N$**, eliminating $T_-$, the entire pairing plane $\Pi_3 \setminus \mathcal{U}_2^{(3)}$ (including $H_3 + J_3 + 2D_3$), and all unipotent classes of $(M, N)$ except Jordan type $(2,2) \times (2,2)$. Nothing here exhausts non-paired changes of $2$-adic lattice in $\mathrm{GL}_4(\mathbb{Q})^4$, characterizes actual maximum-cost maps, or extends to non-modular flats.
 
 ---
 
@@ -225,6 +225,84 @@ Because $F(T_-)$ is diagonalizable over $\mathbb{Q}$ with eigenvalues in $1 + 2\
 
 ---
 
-## 7. Exact Replay
+## 7. Partial-Trace Closure of All Paired Changes Reaching $X_4$ Directly
 
-Running `py paper/verify_diagonal_gauge_m3.py` (Python 3 stdlib + SymPy) verifies from scratch all results of Sections 1–6: torus-weight support laws, fixed-support and opposite-pair identities ($m = 1,\dots,5$), diagonal parity ($m = 1,\dots,5, 7$), the $T_-$ gauge-invariant $2\times 2$ cross-difference, the exact $P_{\mathrm{sd}}$ lattice, $4\times 4$ witness minor, and $15$-class histogram, and the exact $13|24$ and $14|23$ Clebsch–Gordan minimal polynomials, traces, survivors, non-survivor, and contraction determinants.
+We now resolve the survivors of Section 6 completely for arbitrary rational paired changes $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ aiming directly at $X_4 \pmod{2\mathbb{Z}_{(2)}}$, without any lattice search.
+
+Put $R := \mathbb{Z}_{(2)}$, $F := \operatorname{Flat}_{13|24}(\Psi_3(T(\mathbf{c})))$, and $A := (\gamma F - I_{16})/2$. For any operator $Z \in \operatorname{End}(W_3 \otimes W_3)$, write $\operatorname{tr}_2(Z) \in \operatorname{End}(W_3)$ for its partial trace over the second factor ($\operatorname{tr}_2(Z)_{i,j} = \sum_{k=0}^3 Z_{(i,k),(j,k)}$), and $\operatorname{tr}_1(Z)$ for the partial trace over the first factor.
+
+**Theorem 10 (Partial-trace no-enlargement for paired changes reaching $X_4$ directly).** *Let $T(\mathbf{c}) \in E_3$ be nonzero. There exist a rational scalar $\gamma \in \mathbb{Q}^\times$ and arbitrary invertible rational matrices $P, Q \in \mathrm{GL}_4(\mathbb{Q})$ such that*
+$$W \;:=\; \gamma\bigl(P \otimes P^{-\mathsf T} \otimes Q \otimes Q^{-\mathsf T}\bigr)\Psi_3\bigl(T(\mathbf{c})\bigr) \;\in\; R^{256}$$
+*satisfies $W \equiv X_4 \pmod{2R}$ **if and only if** $[T(\mathbf{c})] \in \mathcal{V}_2^{(3)}$ (i.e. $v_2(c_0) = v_2(c_1) = v_2(c_2) = v_2(c_3) < +\infty$), already attained at $P = Q = I_4$.*
+
+*Proof.* Sufficiency is Proposition 21(a). For necessity, assume $W \equiv X_4 \pmod{2R}$. Then $(P \otimes Q) A (P \otimes Q)^{-1} \in M_{16}(R)$ is integral on the product lattice, so $(P \otimes Q) A^n (P \otimes Q)^{-1} \in M_{16}(R)$ for every $n \ge 1$; in particular, its partial trace on the first factor lies in $M_4(R)$.
+
+Because $F$ is $\mathrm{SL}_2$-equivariant on $W_3 \otimes W_3$, every polynomial $p(F)$ commutes with $\rho_3(g) \otimes \rho_3(g)$, so by cyclicity of the second-factor trace $\operatorname{tr}_2(p(F)) \in \operatorname{End}_{\mathrm{SL}_2}(W_3)$. Since $W_3 = \operatorname{Sym}^3 V$ is absolutely irreducible over $\mathbb{Q}$, Schur's lemma gives $\operatorname{tr}_2(p(F)) = \tfrac{1}{4}\operatorname{tr}(p(F))\, I_4$. Under conjugation by $P \otimes Q$, $Q$ cancels by cyclicity of $\operatorname{tr}_2$ and $P$ commutes with scalar matrices, giving
+$$\operatorname{tr}_2\!\bigl((P \otimes Q)\, p(F)\, (P \otimes Q)^{-1}\bigr) \;=\; \frac{\operatorname{tr}(p(F))}{4}\, I_4 \qquad \text{(independent of } P, Q\text{)}.$$
+Applying this to $p(F) = A$ and $p(F) = A^2$ yields two necessary divisibilities over $R = \mathbb{Z}_{(2)}$:
+$$\frac{\operatorname{tr}(A)}{4} \;\in\; R, \qquad \frac{\operatorname{tr}(A^2)}{4} \;\in\; R.$$
+
+Absorb $\gamma$ into $\mathbf{c}$ (so $\gamma = 1$). By Propositions 8 and 9(2), $c_0, c_3 \in R^\times$ are odd units and $c_1, c_2 \in R$. Summing the Clebsch–Gordan eigenvalues in Section 6.2 with multiplicities $(7, 5, 3, 1)$ gives
+$$\frac{\operatorname{tr}(F)}{4} \;=\; c_0 - c_3 + \frac{c_2 - c_1}{3},
+\qquad\text{so}\qquad
+\frac{\operatorname{tr}(A)}{4} \;=\; \frac{c_0 - c_3 + \tfrac{1}{3}(c_2 - c_1) - 4}{2}.$$
+Because $c_0, c_3$ are both odd, $c_0 - c_3 \equiv 0 \pmod{2R}$, so $\operatorname{tr}(A)/4 \in R$ forces $\tfrac{1}{3}(c_2 - c_1) \in 2R$, i.e. $c_1 \equiv c_2 \pmod{2R}$.
+
+If $c_1, c_2$ are both odd, then $[T(\mathbf{c})] \in \mathcal{V}_2^{(3)}$ and we are done. Suppose instead that $c_1, c_2 \in 2R$ are both even. Then from Section 6.2, $\tfrac{2}{3}c_2 \in 4R$, $\tfrac{10}{9}(c_1+c_2) \in 4R$, and $\tfrac{4}{3}c_2 + 2c_1 + 4c_0 \in 4R$, so the four eigenvalues of $F$ modulo $4R$ alternate strictly:
+$$(\lambda_6,\; \lambda_4,\; \lambda_2,\; \lambda_0) \;\equiv\; (-c_3,\; c_3,\; -c_3,\; c_3) \pmod{4R}.$$
+Hence the eigenvalues $a_{2j} = (\lambda_{2j} - 1)/2 \in R$ of $A$ are odd when $\lambda_{2j} \equiv 3 \pmod{4R}$ and even when $\lambda_{2j} \equiv 1 \pmod{4R}$. The odd eigenvalues of $A$ therefore have total multiplicity either $7 + 3 = 10$ (if $c_3 \equiv 1 \pmod{4R}$) or $5 + 1 = 6$ (if $c_3 \equiv 3 \pmod{4R}$). Since $a^2 \equiv 1 \pmod{4R}$ for odd $a$ and $a^2 \equiv 0 \pmod{4R}$ for even $a$,
+$$\operatorname{tr}(A^2) \;=\; 7 a_6^2 + 5 a_4^2 + 3 a_2^2 + a_0^2 \;\equiv\; 10 \text{ or } 6 \;\equiv\; 2 \pmod{4R},$$
+contradicting $\operatorname{tr}(A^2)/4 \in R$. Thus no even-$(c_1, c_2)$ tensor survives, leaving precisely $\mathcal{V}_2^{(3)}$. $\square$
+
+*(Scope: Theorem 10 applies strictly to arbitrary rational paired changes $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ reaching **$X_4$ itself** modulo $2R$.)*
+
+### Exact checks on both Section 6 survivors (both odd scalar classes $\gamma \equiv 1, 3 \pmod 4$)
+
+| Survivor $T(\mathbf{c})$ | Scalar class $\gamma$ | $\operatorname{tr}(A)/4$ | $v_2(\operatorname{tr}(A)/4)$ | $\operatorname{tr}(A^2)/4$ | $v_2(\operatorname{tr}(A^2)/4)$ | Obstruction |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| $T_- = (1, 2, 1, 1)$ | $\gamma = +1$ ($\equiv 1 \bmod 4$) | $-13/6$ | $-1$ | $38/3$ | $+1$ | Fails $\operatorname{tr}(A)/4 \in R$ |
+| $T_- = (1, 2, 1, 1)$ | $\gamma = -1$ ($\equiv 3 \bmod 4$) | $-11/6$ | $-1$ | $37/3$ | $0$ | Fails $\operatorname{tr}(A)/4 \in R$ |
+| $H_3+J_3+2D_3 = (3,-6,6,-1)$ | $\gamma = +1$ ($\equiv 1 \bmod 4$) | $2$ | $+1$ | $7/2$ | $-1$ | Fails $\operatorname{tr}(A^2)/4 \in R$ |
+| $H_3+J_3+2D_3 = (3,-6,6,-1)$ | $\gamma = -1$ ($\equiv 3 \bmod 4$) | $-6$ | $+1$ | $23/2$ | $-1$ | Fails $\operatorname{tr}(A^2)/4 \in R$ |
+
+*(Verified symbolically in `paper/verify_diagonal_gauge_m3.py` across all $\gamma = 4t + 1$ and $\gamma = 4t + 3$ with $t \in \mathbb{Z}_{(2)}$: for $T_-$, $v_2(\operatorname{tr}(A)/4) = -1$ identically; for $H_3 + J_3 + 2D_3$, $v_2(\operatorname{tr}(A^2)/4) = -1$ identically.)*
+
+---
+
+## 8. Paired Changes Reaching a Nonidentity Mod-2 Orbit Representative $M \otimes N$
+
+We now drop the assumption that the mod-$2$ reduction is $X_4$ itself and test whether a rational paired change $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ can carry $\gamma \Psi_3(T(\mathbf{c}))$ into $R^{256}$ with mod-$2$ reduction $M \otimes_{12|34} N$ for arbitrary $M, N \in \mathrm{GL}_4(\mathbb{F}_2)$. In the $13|24$ and $14|23$ flattenings,
+$$B \;:=\; (P \otimes Q)(\gamma F)(P \otimes Q)^{-1} \;\equiv\; M \otimes N \pmod{2R},
+\qquad
+B' \;:=\; (P \otimes Q^{-\mathsf T})(\gamma F')(P \otimes Q^{-\mathsf T})^{-1} \;\equiv\; M \otimes N^{\mathsf T} \pmod{2R}.$$
+
+**Proposition 11 (Partial-trace and rank constraints on $(M, N)$ and $\mathbf{c}$).** *Suppose $B, B' \in M_{16}(R)$ reduce modulo $2R$ to $M \otimes N$ and $M \otimes N^{\mathsf T}$ for some $M, N \in \mathrm{GL}_4(\mathbb{F}_2)$, and absorb $\gamma$ into $\mathbf{c}$. Then:*
+1. ***Eigenvalue locus and unipotency:*** *$c_0, c_3 \in R^\times$ are odd units and $c_1, c_2 \in R$ (Proposition 9(2) holds unchanged). Moreover, both $M$ and $N$ are **unipotent** in $\mathrm{GL}_4(\mathbb{F}_2)$: $\chi_M(t) = \chi_N(t) = (t + 1)^4$ in $\mathbb{F}_2[t]$, and $\operatorname{tr}(M^r) = \operatorname{tr}(N^r) = 0$ in $\mathbb{F}_2$ for all $r \ge 1$.*
+2. ***First partial trace rules out $c_1 \not\equiv c_2 \pmod{2R}$ (including $T_-$) for all $(M, N)$:*** *$\operatorname{tr}(F)/4 \equiv 0 \pmod{2R}$, forcing $c_1 \equiv c_2 \pmod{2R}$.*
+3. ***Second partial trace mod $4$ forces commutator solvability when $c_1, c_2 \in 2R$:*** *If $c_1, c_2$ are both even, then $\operatorname{tr}(F^2) \equiv 8 \pmod{16R}$ identically, and writing $M = I_4 + U$, $N = I_4 + V$ over $\mathbb{F}_2$, there must exist $\bar{X}, \bar{Y} \in M_4(\mathbb{F}_2)$ solving*
+   $$U \bar{X} + \bar{X} U \;=\; I_4, \qquad V \bar{Y} + \bar{Y} V \;=\; I_4 \qquad \text{in } M_4(\mathbb{F}_2).$$
+   *Consequently, neither $M$ nor $N$ can have a $1$-dimensional Jordan block, eliminating three of the five unipotent conjugacy classes in $\mathrm{GL}_4(\mathbb{F}_2)$—$(1,1,1,1)$, $(2,1,1)$, and $(3,1)$—and leaving only Jordan types $(2, 2)$ or $(4)$ for both $M$ and $N$.*
+4. ***Mod-$2$ rank bound eliminates Jordan type $(4)$ on all of $E_3$, and eliminates all of $\Pi_3 \setminus \mathcal{U}_2^{(3)}$ (including $H_3 + J_3 + 2D_3$):*** *For any $T(\mathbf{c}) \in E_3$ with $c_0, c_3$ odd and $c_1, c_2$ even:*
+   - *$\operatorname{rk}_{\mathbb{F}_2}(M \otimes N + I_{16}) \le \operatorname{rk}_{\mathbb{Q}}(B - \lambda_6 I_{16}) \le 16 - 7 = 9$, which rules out Jordan type $(4)$ on either factor (since $\operatorname{rk}_{\mathbb{F}_2}(M \otimes N + I_{16}) = 12$ whenever a $(4)$-block occurs, vs $8$ for $(2,2) \times (2,2)$).*
+   - *On the pairing plane $\Pi_3$ ($c_1 + c_2 = 0$), $\lambda_2 = \lambda_6 = -c_3$ has multiplicity $7 + 3 = 10$, giving $\operatorname{rk}_{\mathbb{F}_2}(M \otimes N + I_{16}) \le 16 - 10 = 6 < 8$, a contradiction. Thus **no** tensor in $\Pi_3 \setminus \mathcal{U}_2^{(3)}$ (including $H_3 + J_3$ and $H_3 + J_3 + 2D_3$) can be reached by a paired change even up to arbitrary $M \otimes N$.*
+
+*Proof.*
+(1) Since $B \in M_{16}(R)$ is similar to $F$ and $\det(B) \equiv \det(M \otimes N) = 1 \pmod 2$, every rational eigenvalue $\lambda_{2j}$ lies in $R^\times$ (and likewise $\mu_{2j} \in R^\times$ from $B'$), giving Proposition 9(2). Hence $\chi_{M \otimes N}(t) = \chi_B(t) \bmod 2 = (t + 1)^{16}$. Over $\overline{\mathbb{F}}_2$, if $\alpha_a$ and $\beta_b$ are the eigenvalues of $M$ and $N$, then $\alpha_a \beta_b = 1$ for all $a, b$, so $\alpha_a = \omega$ and $\beta_b = \omega^{-1}$ are constant with $\omega^4 = \det M = 1$; in characteristic $2$, $(\omega + 1)^4 = 0 \implies \omega = 1$. Thus $M$ and $N$ are unipotent, and every power $M^r, N^r$ has trace $4 \cdot 1 = 0$ in $\mathbb{F}_2$.
+
+(2) By equivariance and Schur's lemma, $\operatorname{tr}_2(B) = (\operatorname{tr}(F)/4) I_4 \in M_4(R)$. Reducing modulo $2R$ gives $(\operatorname{tr}(F)/4) I_4 \equiv \operatorname{tr}_2(M \otimes N) = \operatorname{tr}(N)\, M = 0 \pmod{2R}$, so $c_0 - c_3 + (c_2 - c_1)/3 \in 2R$, forcing $c_1 \equiv c_2 \pmod{2R}$.
+
+(3) Write $c_1 = 2a_1, c_2 = 2a_2$ ($a_1, a_2 \in R$) and $c_0, c_3 \in R^\times$. Direct expansion modulo $16R$ gives $\lambda_6^2 = c_3^2$, $\lambda_4^2 \equiv c_3^2 + 8a_2$, $\lambda_2^2 \equiv c_3^2 + 8(a_1 + a_2)$, and $\lambda_0^2 \equiv c_3^2 + 8(a_1 + 1)$ (since $c_0 c_3$ is odd). Weighting by $(7, 5, 3, 1)$ cancels $c_3^2$ ($16$), $8a_1$ ($32$), and $8a_2$ ($64$) modulo $16R$, leaving $\operatorname{tr}(F^2) \equiv 8 \pmod{16R}$ and hence $\operatorname{tr}_2(B^2) = \operatorname{tr}_1(B^2) = (\operatorname{tr}(F^2)/4) I_4 \equiv 2 I_4 \pmod{4R}$.
+
+On the other hand, lift $M, N$ to any $\widetilde{M}, \widetilde{N} \in M_4(R)$ and write $B = \widetilde{M} \otimes \widetilde{N} + 2E$ ($E \in M_{16}(R)$). Because $\chi_{\widetilde{N}}(t) = t^4 - e_1 t^3 + e_2 t^2 - e_3 t + e_4 \equiv t^4 + 1 \pmod{2R}$, both $e_1, e_2 \in 2R$, so Newton's identity gives $\operatorname{tr}(\widetilde{N}^2) = e_1^2 - 2e_2 \equiv 0 \pmod{4R}$ (independent of the lift $\widetilde{N}$!). Squaring $B$ modulo $4R$ and taking $\operatorname{tr}_2$ gives
+$$2 I_4 \;\equiv\; \operatorname{tr}_2(B^2) \;\equiv\; \operatorname{tr}(\widetilde{N}^2)\widetilde{M}^2 + 2\bigl(\widetilde{M} X + X \widetilde{M}\bigr) \;\equiv\; 2\bigl(\widetilde{M} X + X \widetilde{M}\bigr) \pmod{4R},$$
+where $X := \operatorname{tr}_2((I \otimes \widetilde{N})E) \in M_4(R)$. Dividing by $2$ and reducing modulo $2R$ gives $M \bar{X} + \bar{X} M = I_4$ in $M_4(\mathbb{F}_2)$, which for $M = I_4 + U$ becomes $U \bar{X} + \bar{X} U = I_4$ in characteristic $2$ (and symmetrically $V \bar{Y} + \bar{Y} V = I_4$ from $\operatorname{tr}_1(B^2)$). If $U$ has a $1$-dimensional Jordan block (conjugate to $0 \oplus U'$), the $(1,1)$-entry of $U\bar{X} + \bar{X}U$ is $0 \ne 1$, eliminating Jordan types $(1,1,1,1)$, $(2,1,1)$, and $(3,1)$; types $(2,2)$ and $(4)$ both admit explicit solutions $\bar{X}$.
+
+(4) Since $\lambda_6 \in R^\times$ is odd, reducing $B - \lambda_6 I_{16} \in M_{16}(R)$ modulo $2R$ yields $M \otimes N + I_{16}$, so $\operatorname{rk}_{\mathbb{F}_2}(M \otimes N + I_{16}) \le \operatorname{rk}_{\mathbb{Q}}(B - \lambda_6 I_{16})$. On $E_3$, the $W_6$-eigenspace gives $\operatorname{rk}_{\mathbb{Q}}(B - \lambda_6 I_{16}) \le 16 - 7 = 9$, and on $\Pi_3$ ($c_1 + c_2 = 0$), $W_6 \oplus W_2$ gives $\operatorname{rk}_{\mathbb{Q}}(B - \lambda_6 I_{16}) \le 16 - 10 = 6$. Direct $\mathbb{F}_2$-rank computation on the four Jordan-type pairs in $\{(2,2), (4)\}^2$ gives rank $8$ for $(2,2) \times (2,2)$ and rank $12$ for the other three pairs, completing the proof. $\square$
+
+**Exact remaining open boundary for paired changes at $m = 3$:** Outside $\mathcal{V}_2^{(3)}$, no rational paired change $(P, P^{-\mathsf T}, Q, Q^{-\mathsf T})$ can reach $X_4$ directly (Theorem 10), nor reach any mod-$2$ orbit representative $M \otimes N$ from either $c_1 \not\equiv c_2 \pmod 2$ (e.g. $T_-$) or the pairing plane $\Pi_3 \setminus \mathcal{U}_2^{(3)}$ (e.g. $H_3 + J_3 + 2D_3$). The **sole** remaining open case for paired changes reaching $M \otimes N$ is off-pairing-plane tensors with $v_2(c_0) = v_2(c_3) < \min\{v_2(c_1), v_2(c_2)\}$ and $c_1 + c_2 \ne 0$ (such as $T_{\mathrm{sym}} = x^3 + 2x^2y + 2xy^2 + y^3$), targeting the single conjugacy class where both $M$ and $N$ are unipotent involutions of Jordan type $(2, 2)$.
+
+---
+
+## 9. Exact Replay
+
+Running `py paper/verify_diagonal_gauge_m3.py` (Python 3 stdlib + SymPy) verifies from scratch all results of Sections 1–8: torus-weight support laws, fixed-support and opposite-pair identities ($m = 1,\dots,5$), diagonal parity ($m = 1,\dots,5, 7$), the $T_-$ gauge-invariant $2\times 2$ cross-difference, the exact $P_{\mathrm{sd}}$ lattice, $4\times 4$ witness minor, and $15$-class histogram, the $13|24$ and $14|23$ Clebsch–Gordan minimal polynomials, traces, survivors, and contraction determinants, the Pass 9 partial-trace identities and both-odd-scalar-class checks on $T_-$ and $H_3 + J_3 + 2D_3$, the mod-$16$ identity $\operatorname{tr}(F^2) \equiv 8 \pmod{16}$, commutator solvability across all $5$ nilpotent Jordan types, and the exact $\mathbb{F}_2$-ranks ($8$ vs $12$) for $\{(2,2), (4)\}^2$.

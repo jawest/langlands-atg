@@ -20,6 +20,22 @@ Standalone exact verification script for paper/diagonal-gauge-m3.md:
          - Verification on survivors (J_3 on 13|24 alone; H_3+J_3, T_-=(1,2,1,1),
            H_3+J_3+2D_3 on both flattenings), non-survivor 2x^3+x^2y+xy^2+2y^3,
            and leg-1 contraction determinants separating T_- from H_3+J_3.
+  Part C (Pass 9):
+    1. Partial-trace no-enlargement theorem for arbitrary rational paired
+       changes reaching X_4 directly at m = 3:
+         - Symbolic verification ptrace1(F^r) = ptrace2(F^r) = (tr(F^r)/4) I_4
+           (r = 1, 2) and tr(F)/4 = c_0 - c_3 + (c_2 - c_1)/3,
+         - Exact checks on T_- = (1,2,1,1) and H_3+J_3+2D_3 = (3,-6,6,-1) for
+           both odd scalar classes gamma = 4t + 1 and gamma = 4t + 3 (and
+           concrete gamma = +1, -1),
+         - Symbolic proof that tr(A^2) == 2 (mod 4) and tr(F^2) == 8 (mod 16)
+           for all odd c_0, c_3 and even c_1, c_2.
+    2. Partial-trace & mod-2 rank constraints for nonidentity orbit target M x N:
+         - Solvability of U*X + X*U = I_4 over F_2 across all 5 nilpotent
+           Jordan types (only (2,2) and (4) survive),
+         - Exact F_2-ranks of M x N + I_16 for {(2,2), (4)}^2 (8 for (2,2)x(2,2),
+           12 whenever a (4)-block appears), eliminating type (4) on all of E_3
+           and eliminating the entire pairing plane Pi_3 \ U_2^(3).
 
 Dependencies: Python 3 standard library + SymPy.
 """
@@ -417,9 +433,134 @@ def verify_m3_eigenvalue_test(Us):
     print("[Part B.2] Verified 13|24 and 14|23 Clebsch-Gordan eigenvalues (7,5,3,1), survivors (J_3, H_3+J_3, T_-, H_3+J_3+2D_3), non-survivor (2,1,1,2), and contraction determinants.")
 
 
+def verify_m3_partial_traces_and_orbit(Us):
+    """Exact verification of Pass 9: partial-trace closure (X_4) and M x N orbit constraints."""
+    c0, c1, c2, c3, t = sp.symbols("c0 c1 c2 c3 t")
+    cs = [c0, c1, c2, c3]
+    F13_basis = [sp.Matrix(16, 16, lambda row, col: Us[r][row // 4][col // 4][row % 4][col % 4]) for r in range(4)]
+    F13 = sum((cs[r] * F13_basis[r] for r in range(4)), sp.zeros(16, 16))
+
+    def ptrace2(M):
+        return sp.Matrix(4, 4, lambda i, j: sp.expand(sum(M[4 * i + k, 4 * j + k] for k in range(4))))
+
+    def ptrace1(M):
+        return sp.Matrix(4, 4, lambda k, l: sp.expand(sum(M[4 * i + k, 4 * i + l] for i in range(4))))
+
+    # 1. Verify ptrace1(F^r) == ptrace2(F^r) == (tr(F^r)/4) * I_4 for r = 1, 2
+    for M in (F13, sp.expand(F13 * F13)):
+        sc = sp.expand(M.trace() / 4)
+        assert sp.expand(ptrace2(M) - sc * sp.eye(4)) == sp.zeros(4, 4)
+        assert sp.expand(ptrace1(M) - sc * sp.eye(4)) == sp.zeros(4, 4)
+    assert sp.expand(F13.trace() / 4 - (c0 - c3 + (c2 - c1) / 3)) == 0
+
+    # 2. Exact checks on T_- = (1,2,1,1) and H_3+J_3+2D_3 = (3,-6,6,-1) for BOTH odd scalar classes mod 4
+    lams_13 = [
+        (7, -c3),
+        (5, c3 + sp.Rational(2, 3) * c2),
+        (3, -c3 - sp.Rational(10, 9) * (c1 + c2)),
+        (1, c3 + sp.Rational(4, 3) * c2 + 2 * c1 + 4 * c0),
+    ]
+    # Concrete gamma = +1, -1
+    for vec, exp_trA4, exp_trA2_4 in [
+        ([1, 2, 1, 1], {1: Fraction(-13, 6), -1: Fraction(-11, 6)}, {1: Fraction(38, 3), -1: Fraction(37, 3)}),
+        ([3, -6, 6, -1], {1: Fraction(2, 1), -1: Fraction(-6, 1)}, {1: Fraction(7, 2), -1: Fraction(23, 2)}),
+    ]:
+        subs = dict(zip(cs, vec))
+        es = [(m, Fraction(lam.subs(subs))) for m, lam in lams_13]
+        for gval in (1, -1):
+            trA4 = sum(m * (gval * ev - 1) / 2 for m, ev in es) / 4
+            trA2_4 = sum(m * ((gval * ev - 1) / 2) ** 2 for m, ev in es) / 4
+            assert trA4 == exp_trA4[gval] and trA2_4 == exp_trA2_4[gval]
+        # Symbolic check across ALL gamma = 4*t + 1 and gamma = 4*t + 3 (t in Z_(2))
+        for res in (1, 3):
+            g_sym = 4 * t + res
+            trA4_s = sp.expand(sum(m * (g_sym * lam.subs(subs) - 1) / 2 for m, lam in lams_13) / 4)
+            trA2_4_s = sp.expand(sum(m * ((g_sym * lam.subs(subs) - 1) / 2) ** 2 for m, lam in lams_13) / 4)
+            if vec == [1, 2, 1, 1]:
+                # 6 * trA4_s is always odd (v2(trA4) == -1 for every odd gamma)
+                p = sp.Poly(sp.expand(6 * trA4_s), t)
+                assert all((int(cf) % 2 == (1 if mon == (0,) else 0)) for mon, cf in p.terms())
+            else:
+                # 2 * trA2_4_s is always odd (v2(trA2_4) == -1 for every odd gamma)
+                p = sp.Poly(sp.expand(2 * trA2_4_s), t)
+                assert all((int(cf) % 2 == (1 if mon == (0,) else 0)) for mon, cf in p.terms())
+
+    # 3. Symbolic proof that for ALL odd c_0, c_3 and even c_1, c_2:
+    #    tr(A^2) == 2 (mod 4) and tr(F^2) == 8 (mod 16)
+    a0, a1, a2, a3 = sp.symbols("a0 a1 a2 a3")
+    even_subs = {c0: 2 * a0 + 1, c1: 2 * a1, c2: 2 * a2, c3: 2 * a3 + 1}
+    trA2_even = sp.expand(81 * sum(m * ((lam.subs(even_subs) - 1) / 2) ** 2 for m, lam in lams_13))
+    pA2 = sp.Poly(trA2_even, a0, a1, a2, a3)
+    assert [(mon, int(cf) % 4) for mon, cf in pA2.terms() if int(cf) % 4 != 0] == [((0, 0, 0, 0), 2)]
+    trF2_even = sp.expand(81 * sum(m * (lam.subs(even_subs) ** 2) for m, lam in lams_13))
+    pF2 = sp.Poly(trF2_even, a0, a1, a2, a3)
+    assert [(mon, int(cf) % 16) for mon, cf in pF2.terms() if int(cf) % 16 != 0] == [((0, 0, 0, 0), 8)]
+
+    # 4. Commutator solvability U*X + X*U = I_4 over F_2 for all 5 nilpotent Jordan types
+    def jordan_U(blocks):
+        M = [[0] * 4 for _ in range(4)]
+        pos = 0
+        for b in blocks:
+            for i in range(b - 1):
+                M[pos + i][pos + i + 1] = 1
+            pos += b
+        return M
+
+    def commutator_solvable(U):
+        A = []
+        for i in range(4):
+            for j in range(4):
+                row = [0] * 17
+                for k in range(4):
+                    if U[i][k]:
+                        row[4 * k + j] ^= 1
+                    if U[k][j]:
+                        row[4 * i + k] ^= 1
+                row[16] = 1 if i == j else 0
+                A.append(row)
+        r = 0
+        for col in range(16):
+            piv = next((i for i in range(r, 16) if A[i][col] == 1), None)
+            if piv is None:
+                continue
+            A[r], A[piv] = A[piv], A[r]
+            for i in range(16):
+                if i != r and A[i][col] == 1:
+                    A[i] = [x ^ y for x, y in zip(A[i], A[r])]
+            r += 1
+        return all(A[i][16] == 0 for i in range(r, 16))
+
+    expected_solv = {
+        (1, 1, 1, 1): False,
+        (2, 1, 1): False,
+        (3, 1): False,
+        (2, 2): True,
+        (4,): True,
+    }
+    for blocks, exp in expected_solv.items():
+        assert commutator_solvable(jordan_U(blocks)) == exp
+
+    # 5. Exact F_2-ranks of M x N + I_16 for surviving Jordan pairs {(2,2), (4)}^2
+    def kron_plus_I_f2(b1, b2):
+        U1, U2 = jordan_U(b1), jordan_U(b2)
+        M1 = [[U1[i][j] ^ (1 if i == j else 0) for j in range(4)] for i in range(4)]
+        M2 = [[U2[i][j] ^ (1 if i == j else 0) for j in range(4)] for i in range(4)]
+        return [
+            [(M1[r // 4][c // 4] & M2[r % 4][c % 4]) ^ (1 if r == c else 0) for c in range(16)]
+            for r in range(16)
+        ]
+
+    assert gf2_rank(kron_plus_I_f2((2, 2), (2, 2))) == 8
+    assert gf2_rank(kron_plus_I_f2((2, 2), (4,))) == 12
+    assert gf2_rank(kron_plus_I_f2((4,), (2, 2))) == 12
+    assert gf2_rank(kron_plus_I_f2((4,), (4,))) == 12
+    print("[Part C] Verified Pass 9 partial-trace proof (tr(A)/4, tr(A^2)/4 on T_- and H_3+J_3+2D_3 for gamma=4t+1,4t+3), tr(F^2)==8 mod 16, commutator classification, and F_2-ranks (8 vs 12).")
+
+
 if __name__ == "__main__":
     verify_general_identities()
     Us = verify_m3_diagonal()
     verify_m3_Psd()
     verify_m3_eigenvalue_test(Us)
+    verify_m3_partial_traces_and_orbit(Us)
     print("\nAll assertions passed.")
