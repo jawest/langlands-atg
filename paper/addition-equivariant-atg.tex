@@ -1,0 +1,1488 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={Addition of Equivariant Maps in Arithmetic Tensor Geometry}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\title[Addition of equivariant maps in ATG]{Addition of Equivariant Maps in Arithmetic Tensor Geometry}
+\author{Working research note}
+\date{27 December 2026}
+
+\begin{document}
+\begin{abstract}
+We study how much the cost of the sum of two $\SL_2$-equivariant endomorphisms
+of $W^{\otimes 2}$ can exceed the costs of both summands under a flat~$F$ in
+arithmetic tensor geometry, with the four legs placed at the vertices of a
+square of diagonal length~$2$.
+For reducible tensor powers $W=V^{\otimes n}$ ($n\ge2$, $V=\Q^2$), a
+disjoint-summand construction attains the universal sum-axiom maximum
+$2\sqrt{2}\log 2$.
+For the irreducible symmetric powers $W_m=\Sym^m V$ ($d=m+1$), the behaviour
+changes sharply.
+In the first open case, the irreducible symmetric square $W_2=\Sym^2 V$, we
+prove that every flat satisfies
+\[
+ 4\log 3 - 2\sqrt{2}\log 4 \;\le\; C_2(F) \;\le\; (4-2\sqrt{2})\log 3
+\]
+(numerically $0.473416\ldots$ to $1.287104\ldots$ nats); the exact value of
+$C_2(F)$ remains open.
+For every $m\ge0$ and every preflat~$F$, we establish the sharp individual
+extrema $\min F = 2\sqrt{2}\log d$ and $\max F = 4\log d$ on nonzero
+equivariant maps via a tight-support hashing argument with cancelling
+auxiliary edge wires, and explain why attaining both extrema does not settle
+the addition problem once $m\ge2$.
+For all $m\ge1$ and every flat~$F$, we prove the uniform positive lower bound
+$(4-\sqrt{6}-\sqrt{2})\log 2 \le C_m(F) \le \min\{(4-2\sqrt{2})\log d,\,2\sqrt{2}\log 2\}$
+together with sharper finite-dimensional bounds.
+Finally, we analyse the projective plane $\PP(\End_{\SL_2}(W_2^{\otimes2}))$:
+we classify its flattening-rank loci, prove Lagrange and Veronese interpolation
+constraints confining near-minimal maps for every flat to a curve of degree at
+most~$9$, establish a uniform lower bound above $2\sqrt{2}\log 3$ on the two
+punctured coordinate lines through the diagonal pairing, and separate all-flat
+theorems from modular-flat consequences and the proposed geometric Satake
+context.
+\end{abstract}
+\maketitle
+
+\section{The four-leg addition problem and main results}\label{sec:intro}
+
+Fix the ground field $\Q$, let $V=\Q^2$ be the standard representation of
+$\SL_2$, and set $W_m=\Sym^m V$ of dimension $d=m+1$ for $m\ge0$.
+All logarithms are natural.
+Place four tensor legs $1,2,3,4$ (denoted $a,a',b,b'$ when matching
+\cite{Eto2026}) at the vertices of a square of diagonal length~$2$:
+\begin{equation}\label{eq:placement}
+ y_{\mathrm{sq}}:\quad
+ a=(-1,0),\quad a'=(1,0),\quad b=(0,-1),\quad b'=(0,1).
+\end{equation}
+Here $a,a'$ (legs $1,2$) are inputs and $b,b'$ (legs $3,4$) are outputs.
+The diagonals $aa'$ and $bb'$ have length~$2$, the four edges
+$ab,ab',a'b,a'b'$ have length $\sqrt{2}$, each vertex lies at distance~$1$
+from the origin $O=(0,0)$, and the mean width (half-perimeter) of the square
+is $w:=\mw(y_{\mathrm{sq}})=2\sqrt{2}$.
+
+\subsection*{Flats, preflats, and conventions for zero maps}
+We use the axioms of Eto~\cite[Definitions~3.1 and~3.2]{Eto2026} for rational
+tensors with legs placed in $\R^2$.
+A tensor $T$ on a finite leg set $V_0$ with finite alphabets $(X_v)_{v\in V_0}$
+is an element of $\bigotimes_{v\in V_0}\Q^{X_v}$; we write $S\restr T$
+($S$ is a \emph{restriction} of $T$) if $S=(\bigotimes_{v}A_v)T$ for rational
+matrices $A_v$, and $S\otimes T$ for the leg-wise (Kronecker) product.
+For $q\ge1$, $\unit{q}_{V_0}=\sum_{i=1}^q\bigotimes_{v\in V_0}e_i$ is the
+unit tensor sharing a $q$-valued label across $V_0$, and $\EPR_q(u,v)$ is a
+two-leg wire of dimension~$q$ between $u$ and $v$.
+
+A \emph{preflat} is a function $F$ assigning a real number $F(T;y)$ to every
+rational tensor $T$ with placement $y\colon V_0\to\R^2$ satisfying:
+\begin{enumerate}
+ \item[\textup{(zero)}] $F(0;y)=0$;
+ \item[\textup{(mono)}] if $S\restr T$ and $S\ne0$, then $F(S;y)\le F(T;y)$;
+ \item[\textup{(mul)}] if $S,T\ne0$ have the same legs, then
+ $F(S\otimes T;y)=F(S;y)+F(T;y)$;
+ \item[\textup{(push)}] for $h\colon V_0\to V_0'$, $T\ne0$, and
+ $y'\colon V_0'\to\R^2$, the regrouped tensor $h_*T$ satisfies
+ $F(h_*T;y')=F(T;y'\circ h)$;
+ \item[\textup{(wire)}] $F(\EPR_2(u,v);\,u\mapsto p,\,v\mapsto q)=|p-q|\log 2$
+ for all $p,q\in\R^2$.
+\end{enumerate}
+These laws automatically imply \textup{(const)}: $F(T;y)=0$ whenever $y$ is
+constant, as well as $F\ge0$ on nonzero tensors and $F(\lambda T;y)=F(T;y)$
+for $\lambda\in\Q^\times$ \cite[\S3.1]{Eto2026}.
+A \emph{flat} is a preflat that additionally satisfies the entrywise sum law:
+\begin{enumerate}
+ \item[\textup{(add)}] if $S$, $T$, and $S+T$ are nonzero of the same format,
+ then $F(S+T;y)\le\max\{F(S;y),F(T;y)\}+F(\unit{2}_{V_0};y)$.
+\end{enumerate}
+No homogeneity, rotation invariance, or modularity is assumed unless
+explicitly stated.
+By \cite[Theorems~3.4, 3.5, 3.9, and~3.13]{Eto2026}, every preflat satisfies
+the \emph{mean-width law} $F(\unit{q}_{V_0};y)=\mw(y)\log q$, the
+\emph{two-point formula} $F(T;y)=|p-q|\log\rk_{A|B}(T)$ when $y(V_0)=\{p,q\}$,
+the \emph{moving-legs inequality}
+$F(T;y')\le F(T;y)+\sum_v|y_v-y'_v|\log|X_v|$, and monotonicity under
+degeneration and asymptotic restriction.
+At any placement $y$ with $w_y=\mw(y)>0$, define
+\[
+ R_y(T):=\exp\bigl(F(T;y)/w_y\bigr)\quad(T\ne0),\qquad R_y(0):=0.
+\]
+For every preflat, $R_y$ is monotone under restriction, multiplicative on
+$\otimes$, normalized by $R_y(\unit{q})=q$, and superadditive on direct sums
+$\oplus$; a preflat is a flat if and only if $R_y$ is additive on $\oplus$
+(a spectral point in Strassen's sense \cite{Strassen1988}) at every placement
+with $\mw(y)>0$, equivalently $R_y(S+T)\le R_y(S)+R_y(T)$ for all $S,T$ of
+the same format \cite[Theorem~3.5]{Eto2026}.
+Because $F(0;y)=0$ whereas $R_y(0)=0$ corresponds to $-\infty$ on the
+logarithmic scale, every addition inequality below restricts explicitly to
+nonzero summands with nonzero sum.
+
+\subsection*{The equivariant addition constant}
+Throughout, we write $F(T):=F(T;y_{\mathrm{sq}})$ for tensors placed at the
+four distinct vertices \eqref{eq:placement}.
+Even when we group legs as inputs and outputs to view $T$ as an operator
+$W^{\otimes2}\to W^{\otimes2}$, its cost is always evaluated at the four
+separate sites $a,a',b,b'$.
+For any finite-dimensional rational representation $W$ of $\SL_2$, set
+$E(W):=\End_{\SL_2}(W^{\otimes2})$ and define the optimal binary addition loss
+\begin{equation}\label{eq:CW}
+ C(W,F):=\sup_{\substack{A,B\in E(W)\\ A,B,A+B\ne0}}
+ \Bigl(F(A+B)-\max\{F(A),F(B)\}\Bigr).
+\end{equation}
+For the irreducible symmetric powers we abbreviate
+$E_m:=E(W_m)=\End_{\SL_2}(W_m^{\otimes2})$ and $C_m(F):=C(W_m,F)$.
+Taking $A=B$ gives $C(W,F)\ge0$, while \textup{(add)} and the mean-width law
+give the universal upper bound $C(W,F)\le w\log 2=2\sqrt{2}\log 2\approx 1.960516$.
+No compactness of $\PP(E(W))$ is assumed.
+
+The same supremum is obtained over the integral lattice $\Sym^m\Z^2$: multiplying
+$A,B\in E_m$ by a common denominator preserves $F$ by scalar invariance, and
+equivariance descends to $\Z$ because the coordinate ring of the split group
+$\SL_2$ is torsion-free.
+Likewise, independent rational changes of basis on the four legs preserve $F$.
+Using the $\SL_2$-invariant nondegenerate bilinear form on $W_m$ (symmetric
+for even $m$, alternating for odd $m$) to identify $W_m\cong W_m^*$, we
+identify $E_m$ with the space of $\SL_2$-invariant polynomials of multidegree
+$(m,m,m,m)$ in four vectors $v_1,v_2,v_3,v_4\in V$.
+Writing $[ij]=\det(v_i,v_j)$ and setting
+\begin{equation}\label{eq:xyz}
+ x:=[13][24],\qquad y:=[14][23],\qquad z:=[12][34]=x-y,
+\end{equation}
+the monomials $x^m,y^m,z^m$ represent the two edge pairings and the diagonal
+pairing, respectively (Figure~\ref{fig:square}).
+
+\begin{figure}[!ht]
+\setlength{\abovecaptionskip}{3pt}
+\centering
+\begin{tikzpicture}[scale=0.84, every node/.style={font=\small}]
+  % Panel 1: Placement
+  \begin{scope}[xshift=0cm]
+    \draw[black!22, thin] (-1.05,0) -- (0,-1.05) -- (1.05,0) -- (0,1.05) -- cycle;
+    \draw[black!18, densely dashed] (-1.05,0) -- (1.05,0);
+    \draw[black!18, densely dashed] (0,-1.05) -- (0,1.05);
+    \fill[black!55] (0,0) circle (1.3pt);
+    \node[below right, font=\scriptsize, text=black!60] at (0.04,-0.04) {$O$};
+    \fill[ResearchLink] (-1.05,0) circle (2.4pt);
+    \fill[ResearchLink] (1.05,0) circle (2.4pt);
+    \fill[WarmAccent] (0,-1.05) circle (2.4pt);
+    \fill[WarmAccent] (0,1.05) circle (2.4pt);
+    \node[left]  at (-1.10,0) {$a\,(1)$};
+    \node[right] at (1.10,0) {$a'\,(2)$};
+    \node[below] at (0,-1.10) {$b\,(3)$};
+    \node[above] at (0,1.10) {$b'\,(4)$};
+    \node[font=\scriptsize, text=black!65] at (-0.72,0.72) {$\sqrt{2}$};
+    \node[font=\scriptsize, text=black!65] at (0.55,0.20) {$2$};
+    \node[below, font=\footnotesize] at (0,-1.60) {Square placement $y_{\mathrm{sq}}$};
+  \end{scope}
+  % Panel 2: Edge pairing x = [13][24]
+  \begin{scope}[xshift=4.55cm]
+    \draw[black!18, thin] (-1.05,0) -- (0,-1.05) -- (1.05,0) -- (0,1.05) -- cycle;
+    \draw[ResearchLink, very thick] (-1.05,0) -- (0,-1.05);
+    \draw[ResearchLink, very thick] (1.05,0) -- (0,1.05);
+    \fill[ResearchLink] (-1.05,0) circle (2.4pt);
+    \fill[ResearchLink] (1.05,0) circle (2.4pt);
+    \fill[WarmAccent] (0,-1.05) circle (2.4pt);
+    \fill[WarmAccent] (0,1.05) circle (2.4pt);
+    \node[left]  at (-1.10,0) {$1$};
+    \node[right] at (1.10,0) {$2$};
+    \node[below] at (0,-1.10) {$3$};
+    \node[above] at (0,1.10) {$4$};
+    \node[below, font=\footnotesize] at (0,-1.60) {Edge $x=[13][24]$ ($I$)};
+  \end{scope}
+  % Panel 3: Edge pairing y = [14][23]
+  \begin{scope}[xshift=8.95cm]
+    \draw[black!18, thin] (-1.05,0) -- (0,-1.05) -- (1.05,0) -- (0,1.05) -- cycle;
+    \draw[WarmAccent, very thick] (-1.05,0) -- (0,1.05);
+    \draw[WarmAccent, very thick] (1.05,0) -- (0,-1.05);
+    \fill[ResearchLink] (-1.05,0) circle (2.4pt);
+    \fill[ResearchLink] (1.05,0) circle (2.4pt);
+    \fill[WarmAccent] (0,-1.05) circle (2.4pt);
+    \fill[WarmAccent] (0,1.05) circle (2.4pt);
+    \node[left]  at (-1.10,0) {$1$};
+    \node[right] at (1.10,0) {$2$};
+    \node[below] at (0,-1.10) {$3$};
+    \node[above] at (0,1.10) {$4$};
+    \node[below, font=\footnotesize] at (0,-1.60) {Edge $y=[14][23]$ ($s$)};
+  \end{scope}
+  % Panel 4: Diagonal pairing z = [12][34]
+  \begin{scope}[xshift=13.35cm]
+    \draw[black!18, thin] (-1.05,0) -- (0,-1.05) -- (1.05,0) -- (0,1.05) -- cycle;
+    \draw[black!78, very thick, densely dashed] (-1.05,0) -- (1.05,0);
+    \draw[black!78, very thick, densely dashed] (0,-1.05) -- (0,1.05);
+    \fill[ResearchLink] (-1.05,0) circle (2.4pt);
+    \fill[ResearchLink] (1.05,0) circle (2.4pt);
+    \fill[WarmAccent] (0,-1.05) circle (2.4pt);
+    \fill[WarmAccent] (0,1.05) circle (2.4pt);
+    \node[left]  at (-1.10,0) {$1$};
+    \node[right] at (1.10,0) {$2$};
+    \node[below] at (0,-1.10) {$3$};
+    \node[above] at (0,1.10) {$4$};
+    \node[below, font=\footnotesize] at (0,-1.60) {Diagonal $z=[12][34]$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The four leg positions (inputs $1=a$, $2=a'$ in blue; outputs $3=b$,
+$4=b'$ in rust), the two edge pairings $x^m,y^m$ of cost $2\sqrt{2}\log d$,
+and the diagonal pairing $z^m$ of cost $4\log d$.}
+\label{fig:square}
+\end{figure}
+
+\subsection*{Main results}
+The first genuinely open case of \eqref{eq:CW} is the irreducible symmetric
+square $W_2=\Sym^2 V$.
+\begin{theorem}[Symmetric-square interval]\label{thm:sym2}
+For every flat $F$, the optimal binary addition loss on
+$E_2=\End_{\SL_2}((\Sym^2 V)^{\otimes 2})$ satisfies
+\begin{equation}\label{eq:sym2-interval}
+ 4\log 3 - 2\sqrt{2}\log 4 \;\le\; C_2(F) \;\le\; (4-2\sqrt{2})\log 3.
+\end{equation}
+Numerically, $0.47341658\ldots \le C_2(F) \le 1.28710435\ldots$ nats.
+In particular, $C_2(F)$ is strictly below the universal sum-axiom bound
+$2\sqrt{2}\log 2 = 1.96051628\ldots$.
+\end{theorem}
+
+The exact value of $C_2(F)$ is open.
+Theorem~\ref{thm:sym2} contrasts sharply with the full tensor square
+$V^{\otimes2}$ (and every higher tensor power $V^{\otimes n}$, $n\ge2$):
+even though $V^{\otimes2}\cong \Sym^2 V \oplus \bigwedge^2 V$ and $\Sym^2 V$
+are both built from two copies of $V$, the reducibility of $V^{\otimes2}$
+allows the universal sum-axiom bound to be attained exactly.
+
+\begin{proposition}[Reducible representations attain the sum-axiom maximum]\label{prop:reducible}
+Let $W$ be any finite-dimensional rational $\SL_2$-representation that splits
+as a direct sum $W=U_1\oplus U_2$ of two nonzero $\SL_2$-subrepresentations.
+Then for every flat $F$, $C(W,F)=w\log 2=2\sqrt{2}\log 2$.
+In particular, $C(V^{\otimes n},F)=2\sqrt{2}\log 2$ for every $n\ge2$.
+\end{proposition}
+
+The upper bound in Theorem~\ref{thm:sym2} comes from the exact range of
+\emph{individual} costs on $E_m\setminus\{0\}$, which we establish for every
+symmetric power and in fact for every preflat.
+
+\begin{theorem}[Exact individual extrema]\label{thm:extrema}
+Let $m\ge0$, $d=m+1$, and let $F$ be any preflat \textup{(}in particular, any
+flat\textup{)}.
+For every nonzero $T\in E_m$,
+\begin{equation}\label{eq:extrema}
+ 2\sqrt{2}\log d \;\le\; F(T) \;\le\; 4\log d.
+\end{equation}
+Both endpoints are attained: $F(x^m)=F(y^m)=2\sqrt{2}\log d$ and
+$F(z^m)=4\log d$.
+\end{theorem}
+
+Write $L_m:=w\log d=2\sqrt{2}\log d$ and $M_m:=4\log d$ (or $L,M$ when $m$ is
+fixed).
+Theorem~\ref{thm:extrema} immediately yields $C_m(F)\le M_m-L_m=(4-w)\log d$.
+However, attaining both individual extrema does \emph{not} settle $C_m(F)$:
+to approach $M_m-L_m$, two inputs must simultaneously approach the minimum
+$L_m$ while their \emph{sum} approaches the maximum $M_m$.
+For $m=1$ this succeeds because $x-y=z$, so $C_1(F)=(4-w)\log 2$ is exact.
+Already for $m=2$, the span of the two minimal pairings $x^2,y^2$ does not
+contain $z^2$, and the addition loss splits away from the individual extrema.
+For general symmetric powers we nevertheless force a uniform positive loss
+that stays bounded away from zero as $m\to\infty$.
+
+\begin{theorem}[General symmetric-power bounds]\label{thm:general}
+For every $m\ge1$ \textup{(}$d=m+1$\textup{)} and every flat $F$,
+\begin{equation}\label{eq:general}
+ (4-\sqrt{6}-\sqrt{2})\log 2 \;\le\; C_m(F)
+ \;\le\; \min\bigl\{(4-2\sqrt{2})\log d,\; 2\sqrt{2}\log 2\bigr\}.
+\end{equation}
+The uniform lower constant is $c_0:=(4-\sqrt{6}-\sqrt{2})\log 2 = 0.09447366\ldots$.
+For $m=0$, $C_0(F)=0$; for $m=1$, $C_1(F)=(4-2\sqrt{2})\log 2=0.81207243\ldots$.
+\end{theorem}
+
+The upper bound $(4-w)\log d$ strictly improves on the sum axiom $w\log 2$
+through $m=4$ ($d=5$); the two bounds cross between $d=5$ and $d=6$
+($2^{\sqrt{2}+1}\approx 5.3303$).
+For finite $m$, optimizing the binary summation tree in the proof of
+Theorem~\ref{thm:general} yields the tighter numerical lower bounds in
+Table~\ref{tab:bounds}.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Proved bounds on $C_m(F)$ (in nats) for irreducible $W_m=\Sym^m V$,
+$d=m+1$, valid for every flat~$F$.
+Lower bounds are rounded down and upper bounds up; the finite-$m$ lower bounds
+follow Section~\ref{sec:general}.}
+\label{tab:bounds}
+\begin{tabular}{@{}rrrrl@{\qquad}rrrrl@{}}
+\toprule
+$m$ & $d$ & Lower & Upper & Status & $m$ & $d$ & Lower & Upper & Status \\
+\midrule
+0 & 1 & 0.000000 & 0.000000 & Exact   & 8    & 9    & 0.154927 & 1.960517 & Bounded \\
+1 & 2 & 0.812072 & 0.812073 & Exact   & 9    & 10   & 0.185230 & 1.960517 & Bounded \\
+2 & 3 & 0.473416 & 1.287105 & Bounded & 15   & 16   & 0.156568 & 1.960517 & Bounded \\
+3 & 4 & 0.238658 & 1.624145 & Bounded & 31   & 32   & 0.137275 & 1.960517 & Bounded \\
+4 & 5 & 0.201748 & 1.885574 & Bounded & 63   & 64   & 0.127690 & 1.960517 & Bounded \\
+5 & 6 & 0.181482 & 1.960517 & Bounded & 127  & 128  & 0.123350 & 1.960517 & Bounded \\
+6 & 7 & 0.165456 & 1.960517 & Bounded & 255  & 256  & 0.119969 & 1.960517 & Bounded \\
+7 & 8 & 0.183903 & 1.960517 & Bounded & 1023 & 1024 & 0.114378 & 1.960517 & Bounded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Section~\ref{sec:examples} works out the standard representation, the
+symmetric-square lower-bound witness, and the reducible tensor-power witness.
+Section~\ref{sec:entropy} proves Theorem~\ref{thm:extrema} via tight-support
+hashing.
+Section~\ref{sec:general} proves Theorem~\ref{thm:general} and explains
+Table~\ref{tab:bounds}.
+Section~\ref{sec:witness} treats the single-pair alternating witness
+$U_d=I-s$ and an algebraic obstruction to direct modular reduction.
+Section~\ref{sec:plane} investigates the projective plane $\PP(E_2)$ on the
+upper-bound side, establishing interpolation constraints, uniform lower bounds
+on coordinate lines, and the separation between all flats and modular flats.
+Section~\ref{sec:satake} places the results in the context of integral
+geometric Satake \cite{MV2007} and records provenance.
+
+\section{Standard representation, symmetric square, and tensor square}\label{sec:examples}
+
+Equip $V=\Q^2$ with the $\SL_2$-invariant symplectic form
+$[u,v]=\det(u,v)=u_1v_2-u_2v_1$.
+On $W_m=\Sym^m V$ this induces the nondegenerate $\SL_2$-invariant bilinear
+form satisfying $\langle u^m,v^m\rangle_m=[u,v]^m$ on pure powers.
+To each $T\in E_m=\End_{\SL_2}(W_m^{\otimes2})$ we associate the invariant
+polynomial of multidegree $(m,m,m,m)$ given by
+\[
+ Q_T(v_1,v_2,v_3,v_4)
+ =\bigl\langle T(v_1^m\otimes v_2^m),\,v_3^m\otimes v_4^m\bigr\rangle_{m,m}.
+\]
+In particular, $Q_I=[13]^m[24]^m=x^m$ and $Q_s=[23]^m[14]^m=y^m$, where
+$s(u\otimes v)=v\otimes u$ swaps the two factors, while the rank-one operator
+$D_m$ contracting inputs with $\langle\cdot,\cdot\rangle_m$ and inserting the
+dual invariant tensor on outputs has $Q_{D_m}=[12]^m[34]^m=z^m$ (up to sign
+for odd~$m$).
+For any $q\ge0$, the binomial expansion of $[ij]^q$ has $q+1$ linearly
+independent terms, so $[ij]^q$ is a two-leg tensor of matrix rank $q+1$.
+By the two-point formula and \textup{(mul)} \cite[Theorems~3.13 and~7.6]{Eto2026},
+every preflat gives
+\begin{equation}\label{eq:pairings}
+ F(x^m)=F(y^m)=2\sqrt{2}\log(m+1)=L_m,\qquad
+ F(z^m)=4\log(m+1)=M_m.
+\end{equation}
+On the other hand, starting with all four legs at the origin (cost~$0$) and
+moving each $d$-dimensional leg by distance~$1$ to its vertex of
+$y_{\mathrm{sq}}$ gives $F(T)\le 4\log d=M_m$ for every nonzero tensor of this
+format \cite[Theorem~7.7]{Eto2026}.
+
+\begin{example}[The standard representation $m=1$]\label{ex:std}
+Here $W_1=V=\Q^2$, $d=2$, and $V^{\otimes2}=\Sym^2 V\oplus\bigwedge^2 V$ is
+multiplicity-free, so $\dim E_1=2$ with basis $I,s$ (corresponding to $x,y$).
+The Pl\"ucker identity $z=x-y$ says that $I-s$ is the diagonal pairing $z$,
+so $F(I)=F(s)=w\log 2$ and $F(I-s)=4\log 2$.
+Hence $C_1(F)\ge (4-w)\log 2$.
+For the reverse inequality, we can verify $F(uI+vs)\ge w\log 2$ directly
+without appealing to Section~\ref{sec:entropy}: in the $13|24$ flattening
+(rows $(i,k)$, columns $(j,l)$), the $4\times4$ matrix of $uI+vs$ is
+$u\,dd^{\mathsf T}+vP$, where $d=e_1\otimes e_1+e_2\otimes e_2$ and $P$ swaps
+factors.
+Since $Pd=d$ and $d^{\mathsf T}d=2$, the determinants of the $13|24$ and
+$14|23$ flattenings are $-v^3(v+2u)$ and $-u^3(u+2v)$, which cannot both
+vanish for $(u,v)\in\Q^2\setminus\{(0,0)\}$.
+By the two-point bound \cite[Remark~7.14]{Eto2026} (moving one edge of an
+invertible flattening to a distant point along its outward normal), every
+nonzero $T\in E_1$ satisfies $F(T)\ge w\log 2$.
+Combining with $F\le 4\log 2$ gives $C_1(F)=(4-2\sqrt{2})\log 2$ for every
+flat~$F$.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sym2}]
+For $m=2$ ($d=3$), put $H:=x^2$, $J:=y^2$, $D:=z^2$, and $Q:=xy$.
+Evaluating at $v_1=(1,0)$, $v_2=(0,1)$, $v_3=(1,1)$, $v_4=(s,t)$ gives
+$x=-s$ and $y=-t$, so $x^2,xy,y^2$ are linearly independent.
+By the Clebsch--Gordan decomposition $W_2^{\otimes2}\cong W_4\oplus W_2\oplus W_0$,
+Schur's lemma gives $\dim E_2=3$; hence $H,J,D$ form a basis of $E_2$.
+The edge difference $H-J=x^2-y^2$ corresponds to $I-s$ (of operator rank~$3$)
+and is linearly independent of $D$, so the $m=1$ witness no longer reaches~$D$.
+
+Instead, squaring the Pl\"ucker relation $z=x-y$ gives the exact identity
+\begin{equation}\label{eq:sym2-id}
+ D = H + J - 2Q.
+\end{equation}
+Here $F(H)=F(J)=L_2=w\log 3$ and $F(D)=M_2=4\log 3$ by \eqref{eq:pairings}.
+To bound $F(Q)$, realize $x=[13][24]$ as two binary edge wires
+$\EPR_2(1,3)\otimes\EPR_2(2,4)$ (up to local basis changes) and $y=[14][23]$
+as $\EPR_2(1,4)\otimes\EPR_2(2,3)$.
+Their leg-wise product $x\otimes y$ has local spaces $V^*\otimes V^*$ at each
+of the four vertices and cost $F(x)+F(y)=2w\log 2=w\log 4$.
+Applying the rational multiplication map $\mu\colon V^*\otimes V^*\to\Sym^2 V^*$
+separately at each of the four vertices restricts $x\otimes y$ to $Q=xy$.
+By \textup{(mono)},
+\begin{equation}\label{eq:FQ-bound}
+ F(Q) \;\le\; F(x)+F(y) \;=\; 4\sqrt{2}\log 2 \;=\; w\log 4.
+\end{equation}
+Put $C:=C_2(F)$.
+All of $H$, $J$, $H+J$, $-2Q$, and $D=(H+J)+(-2Q)$ are nonzero in $E_2$.
+Applying \eqref{eq:CW} first to $(H,J)$ and then to $(H+J,-2Q)$ yields
+$F(H+J)\le L_2+C$ and hence
+\[
+ M_2 = F(D) \;\le\; \max\{F(H+J),\,F(-2Q)\}+C
+ \;\le\; \max\{L_2+C,\,w\log 4\}+C.
+\]
+If $L_2+C\ge w\log 4$, then $M_2\le L_2+2C$, so $C\ge(M_2-L_2)/2\approx 0.643552$;
+if $L_2+C\le w\log 4$, then $M_2\le w\log 4+C$, so
+$C\ge M_2-w\log 4=4\log 3-2\sqrt{2}\log 4\approx 0.473416$.
+Since $M_2-w\log 4<(M_2-L_2)/2$, we obtain the lower bound in
+\eqref{eq:sym2-interval}.
+The upper bound $C_2(F)\le M_2-L_2=(4-2\sqrt{2})\log 3$ follows immediately
+from Theorem~\ref{thm:extrema} (proved in Section~\ref{sec:entropy}).
+\end{proof}
+
+\begin{remark}[A concrete two-test certificate]\label{rem:twotest}
+The proof shows that for every flat~$F$, at least one of the two explicit pairs
+$(H,J)$ and $(H+J,-2Q)$ exhibits an addition loss of at least
+$4\log 3-2\sqrt{2}\log 4=0.47341658\ldots$.
+Measuring $F(H+J)$ and $F(Q)$ would identify which pair wins, though neither
+pair is known to attain $C_2(F)$.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{prop:reducible}]
+The upper bound $C(W,F)\le w\log 2$ holds for every $W$ by \textup{(add)} and
+the mean-width law.
+For the lower bound, let $P_1,P_2\in\End_{\SL_2}(W)$ be the equivariant
+projections onto $U_1,U_2$ along $W=U_1\oplus U_2$, with $d_i=\dim U_i\ge1$.
+Define $A,B\in E(W)=\End_{\SL_2}(W^{\otimes2})$ by
+\[
+ A := P_1\otimes P_2,\qquad B := P_2\otimes P_1,
+\]
+where the first factor acts from $a$ to $b$ and the second from $a'$ to $b'$.
+Thus $A$ consists of a rank-$d_1$ wire along $ab$ and a rank-$d_2$ wire along
+$a'b'$, while $B$ swaps the two ranks across the same two edges of length
+$\sqrt{2}$.
+By the two-point formula and \textup{(mul)},
+$F(A)=F(B)=\sqrt{2}\log(d_1d_2)$.
+Moreover, on \emph{every} one of the four legs $a,a',b,b'$, the tensor $A$ is
+supported on one of the two disjoint summands $U_1,U_2$ and $B$ is supported on
+the other.
+Hence, after choosing a rational basis of $W$ adapted to $U_1\oplus U_2$ on
+each leg, $A+B$ is literally the direct sum $A\oplus B$.
+By the direct-sum law \cite[Theorem~3.5(b)]{Eto2026},
+$R_{y_{\mathrm{sq}}}(A+B)=R_{y_{\mathrm{sq}}}(A)+R_{y_{\mathrm{sq}}}(B)=2R_{y_{\mathrm{sq}}}(A)$,
+so $F(A+B)=F(A)+w\log 2$, proving $C(W,F)=w\log 2$.
+For $W=V^{\otimes2}$, this is realized concretely by $P_1=(I+s)/2$ (rank~$3$)
+and $P_2=(I-s)/2$ (rank~$1$), with $F(A)=F(B)=\sqrt{2}\log 3$; for $n>2$,
+$V^{\otimes n}$ splits via $V^{\otimes2}\otimes V^{\otimes(n-2)}$.
+\end{proof}
+
+Proposition~\ref{prop:reducible} explains why irreducibility of the leg
+representation is essential: any splitting of $W$ itself forces the universal
+loss $w\log 2$, whereas the irreducibility of $W_m=\Sym^m V$ prevents
+disjoint-summand constructions because every one-leg flattening of a nonzero
+equivariant map has trivial kernel by Schur's lemma.
+
+\section{Sharp individual extrema via tight-support hashing}\label{sec:entropy}
+
+To prove Theorem~\ref{thm:extrema} when neither edge flattening is invertible,
+we adapt the tight-support collision-rank method of Christandl, Vrana, and
+Zuiddam~\cite[\S3]{CVZ2019}.
+Two ingredients drive the proof: counting collisions against competitors of
+\emph{arbitrary} joint type, and introducing both edge pairings as auxiliary
+wire tensors whose costs cancel exactly.
+We record that the entire argument uses only the \emph{preflat} axioms.
+
+\subsection*{A four-block tight-support lower bound}
+Let $T$ be a nonzero rational tensor on legs $1,2,3,4$ placed at
+$y_{\mathrm{sq}}$.
+On each leg $i\in\{1,2,3,4\}$, decompose its vector space into a direct sum
+$\bigoplus_{a\in\mathcal{A}_i}U_{i,a}$ indexed by a finite alphabet
+$\mathcal{A}_i$.
+For $s=(s_1,s_2,s_3,s_4)\in\prod_{i=1}^4\mathcal{A}_i$, write $T_s$ for the
+corresponding block of $T$, and let $S:=\{s:T_s\ne0\}$ be the block support.
+Call $S$ \emph{tight} if there exist injective maps
+$\alpha_i\colon\mathcal{A}_i\to\Z$ such that
+\begin{equation}\label{eq:tight}
+ \sum_{i=1}^4\alpha_i(s_i)=0\qquad(s\in S).
+\end{equation}
+In particular, any three coordinates of $s\in S$ determine the fourth uniquely.
+Write $H(p):=-\sum_a p(a)\log p(a)$ for Shannon entropy.
+
+\begin{lemma}[Tight-support entropy bound]\label{lem:entropy}
+Suppose $T\ne0$ has tight block support $S$, and fix four rational one-leg
+marginals $(\mu_1,\mu_2,\mu_3,\mu_4)$, each of the same entropy $h$, such that
+the polytope $\mathcal{P}$ of probability distributions on $S$ with marginals
+$(\mu_i)$ is nonempty.
+Let $P\in\mathcal{P}$ be the unique entropy maximizer on $\mathcal{P}$.
+Then for every preflat $F$,
+\begin{equation}\label{eq:entropy-lemma}
+ F(T)\;\ge\; w h + \sum_{s\in S} P(s)\,F(T_s).
+\end{equation}
+When every block $T_s$ \textup{(}$s\in S$\textup{)} is one-dimensional, each
+$F(T_s)=0$ and \eqref{eq:entropy-lemma} reduces to $F(T)\ge wh$.
+\end{lemma}
+
+\begin{proof}
+Set $H_*:=H(P)$.
+Since $\mathcal{P}\subset\Delta(S)$ is defined by linear equations and
+inequalities with rational coefficients, rational points are dense in
+$\mathcal{P}$.
+Fix $\eta>0$ and choose a rational distribution $P'\in\mathcal{P}\cap\Q^S$
+with $H_0:=H(P')\ge H_*-\eta$ and arbitrarily close to $P$ in $\ell^1$.
+
+\emph{Step 1: Balancing parameters.}
+Define the two edge-marginal entropies
+\[
+ p_x:=\min\{H(P'_{13}),\,H(P'_{24})\},\qquad
+ p_y:=\min\{H(P'_{14}),\,H(P'_{23})\}.
+\]
+Any minimizing pair for $p_x$ meets any minimizing pair for $p_y$ in a single
+leg; for instance, $\{1,3\}\cap\{1,4\}=\{1\}$ and $\{1,3\}\cup\{1,4\}=\{1,3,4\}$.
+By strong subadditivity of entropy and tightness (which makes $s_2$ a function
+of $(s_1,s_3,s_4)$, so $H(P'_{134})=H(P')=H_0$),
+\[
+ H(P'_{13})+H(P'_{14})\;\ge\; H(P'_1)+H(P'_{134}) \;=\; h+H_0.
+\]
+Checking the four pair combinations in the same way yields
+\begin{equation}\label{eq:submod}
+ p_x+p_y \;\ge\; H_0+h.
+\end{equation}
+Set $e_x:=H_*-p_x\ge0$, $e_y:=H_*-p_y\ge0$, and $t:=(H_*-h)/2\ge0$.
+From \eqref{eq:submod} we have $e_x+e_y\le 2t+(H_*-H_0)\le 2t+\eta$.
+Choose strictly positive real numbers $u,v>0$ satisfying
+\[
+ u-v = e_y-e_x,\qquad u+v \ge 2t,
+\]
+and define $\Theta:=t+(u+v)/2>0$.
+Then $e_x+u=e_y+v=\frac{1}{2}(e_x+e_y+u+v)\le \Theta+\eta/2$, and
+$H_*-h=2t\le \Theta$; in summary,
+\begin{equation}\label{eq:theta-bounds}
+ e_x+u\le\Theta+\eta/2,\qquad e_y+v\le\Theta+\eta/2,\qquad H_*-h\le\Theta.
+\end{equation}
+
+\emph{Step 2: Auxiliary wires and target edges.}
+Let $n\to\infty$ along positive multiples of a common denominator of $P'$, and
+set $n_x:=4\lceil nu/(4\log 2)\rceil$ and $n_y:=4\lceil nv/(4\log 2)\rceil$,
+so $4\mid n_x$, $4\mid n_y$, $n_x\log 2=nu+O(1)$, and $n_y\log 2=nv+O(1)$.
+Form the tensor
+\[
+ \widetilde{T} := T^{\otimes n}
+ \otimes \bigl(\EPR_2(1,3)\otimes\EPR_2(2,4)\bigr)^{\otimes n_x}
+ \otimes \bigl(\EPR_2(1,4)\otimes\EPR_2(2,3)\bigr)^{\otimes n_y},
+\]
+of total word length $N:=n+n_x+n_y$.
+By \textup{(mul)} and the two-point formula, each auxiliary pair costs
+$2\sqrt{2}\log 2=w\log 2$, so
+\begin{equation}\label{eq:aux-cost}
+ F(\widetilde{T}) = nF(T)+(n_x+n_y)w\log 2 = nF(T)+nw(u+v)+O(1).
+\end{equation}
+Label the binary alphabets $\{0,1\}$ on every auxiliary position by $+s_1,+s_2$
+on legs $1,2$ and $-s_3,-s_4$ on legs $3,4$.
+These labels are injective and sum to $0$ on every supported auxiliary tuple:
+on matching~$x$ ($s_1=s_3,s_2=s_4$) and on matching~$y$ ($s_1=s_4,s_2=s_3$),
+$s_1+s_2-s_3-s_4=0$.
+Restrict each leg $i$ to words having empirical type $\mu_i$ on the first $n$
+positions and balanced binary type $(1/2,1/2)$ on each auxiliary group.
+A supported $4$-tuple of such words is an \emph{edge}; call it a \emph{target}
+if its joint empirical type is $P'$ on the first $n$ positions and uniform on
+the four allowed tuples in each auxiliary group.
+By multinomial counting, the number of targets is
+\[
+ \binom{n}{nP'}\cdot\frac{n_x!}{((n_x/4)!)^4}\cdot\frac{n_y!}{((n_y/4)!)^4}
+ = \exp\bigl(n(H_0+2u+2v)+o(n)\bigr).
+\]
+
+\emph{Step 3: Arbitrary-joint-type competitor counts.}
+Fix a target edge $e=(w_1,w_2,w_3,w_4)$.
+A \emph{competitor} is any supported edge $e'=(w'_1,w'_2,w'_3,w'_4)\ne e$
+obeying the one-leg type restrictions and sharing at least one whole word with
+$e$ ($w'_{i_0}=w_{i_0}$ for some $i_0$).
+Its joint types are unrestricted.
+Let $M\in\Z^{4\times N}$ be the difference matrix of integer labels,
+$M_{i,r}:=\alpha_{i,r}(w'_{i,r})-\alpha_{i,r}(w_{i,r})$.
+By tightness every column of $M$ sums to~$0$, row $i_0$ is identically~$0$,
+and $M\ne0$ because $e'\ne e$ and each $\alpha_{i,r}$ is injective.
+Hence $\rk_{\Q}(M)\in\{1,2\}$, and every entry of $M$ is bounded in absolute
+value by a constant $K$ independent of~$n$.
+
+\emph{Rank~$2$ (and total) competitors.}
+Fix $i_0$ ($4$ choices).
+Let $Q$ be the empirical joint type of $e'$ on the first $n$ positions.
+Since $e'$ is supported on $S$ and obeys the one-leg type restrictions,
+$Q\in\mathcal{P}$ and hence $H(Q)\le H_*$.
+For a fixed $Q$, the number of completions of $w_{i_0}$ to an edge of type $Q$
+is at most $\exp(n(H(Q)-H(\mu_{i_0})))\le\exp(n(H_*-h))$, and there are at most
+$(n+1)^{|S|}=e^{o(n)}$ types $Q$.
+In the $x$-auxiliary group, fixing $w_{i_0}$ fixes its partner leg in matching
+$x$, leaving at most $2^{n_x}=\exp(nu+O(1))$ choices for the other wire;
+likewise the $y$-auxiliary group contributes at most $2^{n_y}=\exp(nv+O(1))$.
+Thus the total number of competitors of $e$ (and in particular of rank~$2$) is
+at most
+\[
+ \exp\bigl(n(H_*-h+u+v)+o(n)\bigr) = \exp\bigl(2n\Theta+o(n)\bigr).
+\]
+
+\emph{Rank~$1$ competitors.}
+Here every nonzero column of $M$ lies on a single line $\Q v\subset\Q^4$ with
+$v\ne0$, $\sum_i v_i=0$, and $v_{i_0}=0$.
+Because column entries lie in $[-K,K]^4\cap\Z^4$, only finitely many lines
+$\Q v$ can occur (independently of~$n$).
+Fix one such line.
+Its support $\supp(v)=\{i:v_i\ne0\}$ has size $2$ or $3$.
+\begin{itemize}
+ \item If $\supp(v)$ is an edge of matching~$x$ ($\{1,3\}$ or $\{2,4\}$), then
+ the complementary edge $\{k,l\}$ of matching~$x$ has $w'_k=w_k$ and $w'_l=w_l$
+ identically.
+ On the first $n$ positions, the empirical joint type $Q\in\mathcal{P}$ of $e'$
+ must share the $\{k,l\}$-marginal $P'_{kl}$ of the \emph{target}~$e$, so
+ completions of $(w_k,w_l)$ of type $Q$ number at most
+ $\exp(n(H(Q)-H(P'_{kl})))\le\exp(n(H_*-p_x))=\exp(ne_x)$.
+ In the $y$-auxiliary group, $k$ and $l$ sit on opposite wires of matching~$y$,
+ fixing all $n_y$ positions uniquely; in the $x$-auxiliary group at most
+ $2^{n_x}=\exp(nu+O(1))$ choices remain.
+ Summing over the $e^{o(n)}$ types $Q$ gives at most
+ $\exp(n(e_x+u)+o(n))$.
+ \item Symmetrically, if $\supp(v)$ is an edge of matching~$y$ ($\{1,4\}$ or
+ $\{2,3\}$), the count is at most $\exp(n(e_y+v)+o(n))$.
+ \item If $\supp(v)$ is a diagonal ($\{1,2\}$ or $\{3,4\}$), the complementary
+ diagonal $\{k,l\}$ is fixed, hitting both wires of matching~$x$ and both wires
+ of matching~$y$, so both auxiliary groups are uniquely fixed.
+ The original $n$ positions contribute at most $\exp(n(H_*-h)+o(n))$.
+ \item If $|\supp(v)|=3$ with $v_{i_0}=0$, then at every $x$-auxiliary position
+ both $i_0$ and its $x$-partner are fixed, so the column of $M$ has at least
+ two zero coordinates and therefore cannot be a nonzero multiple of $v$; it
+ must vanish.
+ The same holds at every $y$-auxiliary position.
+ Hence both auxiliary groups are uniquely fixed, leaving at most
+ $\exp(n(H_*-h)+o(n))$ choices on the first $n$ positions.
+\end{itemize}
+By \eqref{eq:theta-bounds}, the total number of rank-$1$ competitors of $e$ is
+at most $\exp(n(\Theta+\eta/2)+o(n))$.
+
+\emph{Step 4: Hashing and isolation.}
+Since $\Theta>0$, Bertrand's postulate supplies a prime $p$ with
+$\log p=n(\Theta+2\eta)+O(1)$.
+For large $n$, $p>\max(3,2K^2)$; since every $1\times1$ or $2\times2$ minor of
+$M$ is an integer of absolute value at most $2K^2$, we have
+$\rk_{\F_p}(M)=\rk_{\Q}(M)$.
+
+Construct a Behrend-type set $B\subset\F_p$ of size $p^{1-o(1)}$ such that
+$b_1+b_2+b_3\equiv 3b_4\pmod p$ with $b_i\in B$ forces $b_1=b_2=b_3=b_4$:
+take $k:=\lfloor\sqrt{\log p}\rfloor$ and $q:=\lfloor(p/4)^{1/k}/3\rfloor$,
+encode digit vectors $d\in\{0,\dots,q-1\}^k$ in base $3q$ as
+$\sum_{r=0}^{k-1}d_r(3q)^r<p/12$, and let $B$ be the largest slice of constant
+squared Euclidean norm $\sum_r d_r^2$.
+Since $0\le b_1+b_2+b_3,3b_4<p/4<p$, the congruence holds over $\Z$; since
+$3(q-1)<3q$, no carry occurs in base $3q$, so $d^{(4)}=(d^{(1)}+d^{(2)}+d^{(3)})/3$,
+and strict convexity of squared norm forces $d^{(1)}=d^{(2)}=d^{(3)}=d^{(4)}$.
+By pigeonhole, $|B|\ge q^k/(kq^2+1)=p\exp(-O(\sqrt{\log p}))=p^{1-o(1)}$, with
+$\log(|B|/p^3)=-2\log p-O(\sqrt{n})=-2n(\Theta+2\eta)+o(n)$.
+
+Draw $r\in\F_p^N$ and $\beta_1,\beta_2,\beta_3\in\F_p$ independently and
+uniformly, and set $\beta_4:=-(\beta_1+\beta_2+\beta_3)$.
+For a word $w$ of integer labels on leg $i$, let $g_i(w):=r\cdot w+\beta_i\in\F_p$.
+Retain on legs $1,2,3,4$ only words with $g_1,g_2,g_3,-g_4/3\in B$, respectively.
+These are independent coordinate restrictions on the four legs.
+On any supported edge $e=(w_1,w_2,w_3,w_4)$, tightness gives
+$g_1+g_2+g_3+g_4=0$, so $g_1+g_2+g_3=3(-g_4/3)$; hence survival forces all
+four tested values to agree in $B$.
+For any fixed $r$, as $(\beta_1,\beta_2,\beta_3)$ varies uniformly,
+$(g_1,g_2,g_3)$ is uniform on $\F_p^3$, so a target $e$ survives with
+probability $|B|/p^3$ independent of $r$.
+By Bayes' rule, conditional on $e$ surviving, $r$ remains uniform on $\F_p^N$.
+If a competitor $e'$ sharing leg $i_0$ with $e$ also survives, its common
+tested value equals that of $e$ (they agree at $i_0$), forcing $Mr\equiv0\pmod p$.
+Conditional on $e$ surviving, this occurs with probability $p^{-\rk_{\F_p}(M)}$.
+By Step~3 and a union bound, the conditional probability that $e$ has any
+surviving competitor is at most
+\[
+ p^{-1}\exp\bigl(n(\Theta+\eta/2)+o(n)\bigr)
+ +p^{-2}\exp\bigl(2n\Theta+o(n)\bigr)
+ = \exp\bigl(-\tfrac{3}{2}n\eta+o(n)\bigr)+\exp\bigl(-4n\eta+o(n)\bigr)
+ = o(1).
+\]
+Hence the expected number of isolated surviving targets (targets that survive
+with no surviving competitor) is
+\[
+ \bigl(1-o(1)\bigr)\frac{|B|}{p^3}\exp\bigl(n(H_0+2u+2v)+o(n)\bigr)
+ = \exp\bigl(n(H_0+2u+2v-2\Theta-4\eta)+o(n)\bigr).
+\]
+Since $2\Theta=H_*-h+u+v$ and $H_0\ge H_*-\eta$, we have
+$H_0+2u+2v-2\Theta-4\eta\ge h+u+v-5\eta$.
+Choose a realization of $(r,\beta_1,\beta_2,\beta_3)$ leaving a set
+$\mathcal{I}$ of $M_n\ge\exp(n(h+u+v-5\eta)+o(n))$ isolated targets.
+
+\emph{Step 5: Direct sum and exact cancellation of auxiliary costs.}
+On each leg $i$, project $\widetilde{T}$ onto the direct sum of the block
+subspaces indexed by the words $\{w_i(e):e\in\mathcal{I}\}$.
+This is a rational restriction (the finite field is used solely to choose
+indices).
+Distinct $e,e'\in\mathcal{I}$ share no word on any leg (else $e'$ would be a
+surviving competitor of $e$).
+Likewise, no extraneous supported edge $e''$ can lie in the projected product
+of word sets: any such $e''$ would survive all four leg tests, obey the one-leg
+type restrictions, and share its leg-$1$ word with some $e\in\mathcal{I}$,
+contradicting isolation.
+The projected tensor is therefore the exact direct sum
+$\bigoplus_{e\in\mathcal{I}}\widetilde{T}_e$.
+Every $\widetilde{T}_e$ has the same joint type $P'$ on the first $n$ positions
+and scalar blocks on the auxiliary positions, so permuting the $n$ tensor
+factors on each leg identifies $\widetilde{T}_e\cong\bigotimes_{s\in S}T_s^{\otimes nP'(s)}$
+and hence $\bigoplus_{e\in\mathcal{I}}\widetilde{T}_e\cong \unit{M_n}\otimes\bigotimes_{s\in S}T_s^{\otimes nP'(s)}$.
+By \textup{(mono)}, \textup{(mul)}, the mean-width law for preflats
+\cite[Theorem~3.4]{Eto2026}, and \eqref{eq:aux-cost},
+\begin{align*}
+ nF(T)+nw(u+v)+O(1)
+ &\;=\; F(\widetilde{T})
+ \;\ge\; w\log M_n + n\sum_{s\in S} P'(s)F(T_s)\\
+ &\;\ge\; nw(h+u+v-5\eta)+n\sum_{s\in S} P'(s)F(T_s)+o(n).
+\end{align*}
+The auxiliary cost $nw(u+v)$ cancels identically from both sides.
+Dividing by $n$ and letting $n\to\infty$ gives
+$F(T)\ge w(h-5\eta)+\sum_{s\in S}P'(s)F(T_s)$.
+Letting $\eta\downarrow0$ and $P'\to P$ proves \eqref{eq:entropy-lemma}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extrema}]
+The upper bound $F(T)\le 4\log d$ is \cite[Theorem~7.7]{Eto2026}, and
+attainment of both endpoints is \eqref{eq:pairings}.
+For the lower bound, work in the rational monomial basis
+$\{e_1^k e_2^{m-k}:0\le k\le m\}$ of $W_m=\Sym^m V$, where the diagonal torus
+$\{\operatorname{diag}(t,t^{-1})\}\subset\SL_2$ acts with distinct weights
+$2k-m\in\{m,m-2,\dots,-m\}$.
+Using the dual basis (negated weights) on inputs $1,2$ and the monomial basis
+on outputs $3,4$, every nonzero $T\in E_m$ is torus-invariant, so the sum of
+the four weights vanishes on its support $S$.
+Thus $S$ is tight with one-dimensional blocks.
+
+To show that uniform one-leg marginals $(1/d,\dots,1/d)$ are feasible on $S$,
+extend scalars to $\C$ solely for this probability construction.
+Equip $W_m\otimes\C$ with an $\SU(2)$-invariant Hermitian inner product.
+Weight spaces for distinct weights are pairwise orthogonal under the compact
+torus, so rescaling each monomial basis vector by a positive real number gives
+an orthonormal weight basis without changing the support $S$ of $T$.
+Let $\widehat{T}_s$ be the entries of $T$ in this basis, put
+$Z:=\sum_{s\in S}|\widehat{T}_s|^2>0$, and define $P_{\mathrm{unit}}(s):=|\widehat{T}_s|^2/Z$.
+For leg~$1$, the Hermitian matrix
+$(M_1)_{a,b}:=Z^{-1}\sum_{i_2,i_3,i_4}\widehat{T}_{a,i_2,i_3,i_4}\overline{\widehat{T}_{b,i_2,i_3,i_4}}$
+commutes with $\SU(2)$ by invariance of $T$ and of the Hermitian form, has
+$\tr(M_1)=1$, and therefore equals $I_d/d$ by Schur's lemma.
+Its diagonal entries are the leg-$1$ marginals of $P_{\mathrm{unit}}$, so all
+four one-leg marginals of $P_{\mathrm{unit}}$ are uniform, of entropy
+$h=\log d$.
+Applying Lemma~\ref{lem:entropy} with one-dimensional blocks gives
+$F(T)\ge w\log d$.
+\end{proof}
+
+The proof of Theorem~\ref{thm:extrema} applies more generally to any four
+equal-dimensional rational irreducible representations with one-dimensional
+weight spaces admitting a compatible compact form, using an integer linear
+functional separating the weights on each leg; higher weight-space
+multiplicities obstruct this reduction to scalar blocks.
+
+\section{General symmetric-power lower bounds}\label{sec:general}
+
+We now prove Theorem~\ref{thm:general} by building a basis of $E_m$ whose
+elements admit small cost certificates, either from four edge wires or from
+low rank across an edge cut.
+
+\begin{lemma}[Two-internal-point tree bound]\label{lem:tree}
+Let $T$ be a nonzero rational tensor on four $d$-dimensional legs
+\textup{(}$d>1$\textup{)} at $y_{\mathrm{sq}}$ whose flattening rank across
+either edge cut \textup{(}$13|24$ or $14|23$\textup{)} is at most~$r$.
+Then for every preflat $F$, $F(T)\le B_d(r)$, where
+\begin{equation}\label{eq:Bd}
+ B_d(r):=\begin{cases}
+  \sqrt{2}\bigl(\log r+\sqrt{4\log^2 d-\log^2 r}\bigr), & 1\le r\le d^{\sqrt{2}},\\
+  4\log d, & r>d^{\sqrt{2}}.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose $\rk_{13|24}(T)\le r$ (the $14|23$ case is identical with $b,b'$
+swapped).
+Rank factorization writes $T$ as two $3$-leg rational tensors joined by an
+$r$-dimensional internal wire.
+Place the two internal vertices at $p_1=(-t/\sqrt{2},-t/\sqrt{2})$ and
+$p_2=(t/\sqrt{2},t/\sqrt{2})$ with $0\le t\le h_0:=1/\sqrt{2}$, connecting
+$a,b$ to $p_1$ and $a',b'$ to $p_2$ by $d$-dimensional wires, and joining
+$p_1$ to $p_2$ by an $r$-dimensional wire.
+The Euclidean distances are $|p_1-p_2|=2t$ and
+$|a-p_1|=|b-p_1|=|a'-p_2|=|b'-p_2|=\sqrt{h_0^2+(h_0-t)^2}$.
+Contracting the three wire ends at $p_1$ and at $p_2$ via the two arbitrary
+rational $3$-leg factors is allowed by \textup{(push)} and \textup{(mono)},
+giving
+\[
+ F(T)\;\le\; 4\log d\,\sqrt{h_0^2+(h_0-t)^2}+2t\log r.
+\]
+Setting $u:=\log r/\log d$, for $u\le\sqrt{2}$ the minimum on $[0,h_0]$ occurs
+at $h_0-t=h_0u/\sqrt{4-u^2}\in[0,h_0]$, whose value simplifies directly to
+\eqref{eq:Bd}.
+For $r>d^{\sqrt{2}}$ take $t=0$.
+Only wire lengths are used, with no rotational symmetry of $F$.
+\end{proof}
+
+\begin{proposition}[A two-choice triangular basis of $E_m$]\label{prop:basis}
+Let $m\ge1$ and $d=m+1$.
+Then $\dim E_m=d$, with basis $\{x^{m-k}y^k:0\le k\le m\}$.
+For each $0\le j\le m/2$, the polynomial
+\begin{equation}\label{eq:Pj}
+ P_j := x^{m-j}\sum_{i=0}^j \binom{j}{i}^2 z^i (-y)^{j-i} \;\in\; E_m
+\end{equation}
+has flattening rank at most $2j+1$ across $13|24$, and expands in the monomial
+basis with nonzero leading term $(-1)^j\binom{2j}{j}x^{m-j}y^j$ and remaining
+terms of strictly smaller $y$-degree.
+For $k>m/2$, putting $j=m-k$ and swapping legs $3,4$ \textup{(}$x\leftrightarrow y$,
+$z\mapsto -z$\textup{)} yields $\widetilde{P}_k\in E_m$ of $14|23$ rank at most
+$2j+1$ with leading term $(-1)^j\binom{2j}{j}x^{m-k}y^k$ and remaining terms
+of strictly larger $y$-degree.
+Consequently, choosing independently at each position $k\in\{0,\dots,m\}$
+either $x^{m-k}y^k$ or $P_k$ \textup{(}$k\le m/2$\textup{)}, resp.\
+$\widetilde{P}_k$ \textup{(}$k>m/2$\textup{)}, yields a basis of $E_m$ whose
+$k$-th element satisfies
+\begin{equation}\label{eq:bk}
+ F(v_k)\;\le\; b_k:=\min\bigl\{w\log\bigl((d-j)(j+1)\bigr),\; B_d(2j+1)\bigr\},
+ \qquad j=\min(k,m-k),
+\end{equation}
+for every preflat~$F$.
+\end{proposition}
+
+\begin{proof}
+The Clebsch--Gordan rule $W_m^{\otimes2}\cong\bigoplus_{j=0}^m W_{2j}$ (checked
+by squaring the character $t^m+t^{m-2}+\cdots+t^{-m}$) is multiplicity-free, so
+$\dim E_m=m+1$.
+Substituting $v_1=(1,0)$, $v_2=(0,1)$, $v_3=(1,1)$, $v_4=(s,t)$ gives $x=-s$,
+$y=-t$, establishing independence of $\{x^{m-k}y^k\}_{k=0}^m$.
+
+For $0\le j\le m/2$, consider the $\SL_2$-invariant pairing
+$\langle v_1^j v_3^j,\,v_2^j v_4^j\rangle_{2j}$ on $\Sym^{2j}V$, which factors
+through $\Sym^{2j}V$ and therefore has rank at most $\dim\Sym^{2j}V=2j+1$
+across $13|24$.
+Expanding by the number $i\in\{0,\dots,j\}$ of copies of $v_1$ paired with
+$v_2$, there are $\binom{j}{i}^2 i!$ ways to pair those $i$ copies,
+$\binom{j}{j-i}(j-i)!$ ways to pair the remaining $j-i$ copies of $v_1$ with
+$v_4$, $\binom{j}{j-i}(j-i)!$ ways to pair $j-i$ copies of $v_3$ with the
+remaining $v_2$'s, and $i!$ ways to pair the last $i$ copies of $v_3$ with
+$v_4$.
+The count is $\binom{j}{i}^4(i!)^2((j-i)!)^2=(j!)^2\binom{j}{i}^2$, and each
+such term contributes $[12]^i[14]^{j-i}[32]^{j-i}[34]^i=z^i(-y)^{j-i}$.
+Thus $\sum_{i=0}^j\binom{j}{i}^2 z^i(-y)^{j-i}$ equals
+$\binom{2j}{j}\langle v_1^j v_3^j,v_2^j v_4^j\rangle_{2j}$ and has $13|24$ rank
+at most $2j+1$.
+Multiplying by $x^{m-j}=[13]^{m-j}[24]^{m-j}$ acts separately on the $(1,3)$
+and $(2,4)$ sides of the cut, so $P_j$ also has $13|24$ rank at most $2j+1$.
+Setting $x=0$ in $\sum_i\binom{j}{i}^2(x-y)^i(-y)^{j-i}$ yields
+$\sum_i\binom{j}{i}^2(-y)^j=\binom{2j}{j}(-y)^j\ne0$, giving the leading term
+of $P_j$.
+The case $k>m/2$ follows by exchanging legs $3,4$.
+
+Ordering positions from the extremes inwards ($0,m,1,m-1,\dots$), the change
+of basis from $\{x^{m-k}y^k\}$ to any independent choice $\{v_k\}$ is
+triangular with nonzero diagonal entries, hence invertible.
+For $x^{m-j}y^j$, four edge wires of dimensions $d-j,d-j,j+1,j+1$ followed by
+local polynomial multiplication at each vertex give cost at most
+$w\log((d-j)(j+1))$; for $P_j$ (resp.\ $\widetilde{P}_k$), Lemma~\ref{lem:tree}
+gives cost at most $B_d(2j+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+The cases $m=0,1$ were treated in Section~\ref{sec:examples}, and the upper
+bound follows from Theorem~\ref{thm:extrema} and \textup{(add)}.
+Let $m\ge1$ ($d=m+1\ge2$) and set
+\[
+ a_0:=4-\sqrt{6}-\sqrt{2}\approx 0.136297,\qquad
+ b_0:=\sqrt{2}\bigl(1-1/\sqrt{3}\bigr)\approx 0.597717,\qquad
+ c_0:=a_0\log 2.
+\]
+Note that $b_0>4a_0>0$.
+On $[0,2)$, the function $g(u):=\sqrt{2}(u+\sqrt{4-u^2})$ satisfies
+$g''(u)=-4\sqrt{2}(4-u^2)^{-3/2}<0$, so its tangent line at $u=1$ lies above
+it: $g(u)\le g(1)+g'(1)(u-1)=(\sqrt{6}+\sqrt{2})+b_0(u-1)$.
+For every $k\in\{0,\dots,m\}$, the rank $r_k:=2\min(k,m-k)+1$ satisfies
+$1\le r_k\le d$, so $u=\log r_k/\log d\le 1$ and
+\[
+ M_m - b_k \;\ge\; M_m - B_d(r_k) \;=\; \bigl(4-g(u)\bigr)\log d
+ \;\ge\; a_0\log d + b_0\log(d/r_k)
+ \;\ge\; a_0\bigl(\log d+4\log(d/r_k)\bigr).
+\]
+Assign each position $k$ the positive integer depth
+$\ell_k:=\lfloor\log_2 d+4\log_2(d/r_k)\rfloor\ge1$; then
+$b_k+c_0\ell_k\le M_m$.
+
+As $k$ runs over $\{0,\dots,m\}$, the ranks $r_k$ run over the odd integers
+below $d$ twice each, plus $d$ once if $d$ is odd.
+Since $2^{-\ell_k}<(2/d)(r_k/d)^4$, we estimate the Kraft sum by the midpoint
+inequality $2(2j+1)^4\le\int_{2j}^{2j+2}x^4\,dx$ for the convex function $x^4$:
+\begin{itemize}
+ \item for even $d$, $\sum_{k=0}^m 2^{-\ell_k}\le\frac{2}{d^5}\int_0^d x^4\,dx=\frac{2}{5}<1$;
+ \item for odd $d\ge3$, $\sum_{k=0}^m 2^{-\ell_k}\le\frac{2}{d^5}\bigl(\int_0^{d-1}x^4\,dx+d^4\bigr)=\frac{2}{5}(1-1/d)^5+\frac{2}{d}\le\frac{874}{1215}<1$ (at $d=3$, and at most $4/5$ for $d\ge5$).
+\end{itemize}
+Ordering the depths increasingly and assigning consecutive dyadic subintervals
+of $[0,1)$ of lengths $2^{-\ell_k}$ builds a rooted binary tree whose $d$
+leaves have depths at most $\ell_k$.
+Expand $z^m=\sum_{k=0}^m \lambda_k v_k$ in the chosen basis of
+Proposition~\ref{prop:basis}, discard leaves with $\lambda_k=0$, and contract
+unary nodes (which cannot increase leaf depths).
+Every partial sum in the contracted tree is nonzero by linear independence of
+the basis, and scalar factors $\lambda_k\ne0$ do not affect~$F$.
+Suppose for contradiction that $C_m(F)<c_0$.
+If only one leaf $k$ survives, then $M_m=F(z^m)=F(v_k)\le b_k\le M_m-c_0\ell_k<M_m$,
+impossible.
+Otherwise every surviving leaf $k$ has contracted depth
+$1\le\tilde{\ell}_k\le\ell_k$, and induction from leaves to root using
+\eqref{eq:CW} gives
+\[
+ M_m = F(z^m) \;\le\; \max_{k:\,\lambda_k\ne0}\bigl(b_k+C_m(F)\tilde{\ell}_k\bigr)
+ \;<\; \max_{k:\,\lambda_k\ne0}\bigl(b_k+c_0\ell_k\bigr) \;\le\; M_m,
+\]
+a contradiction.
+Thus $C_m(F)\ge c_0$.
+\end{proof}
+
+\paragraph{Finite-dimensional refinement (Table~\ref{tab:bounds}).}
+For a fixed $m\ge1$ and trial value $c>0$, a binary tree with leaf costs
+$(b_k)_{k=0}^m$ satisfying $\max_k(b_k+c\,\mathrm{depth}_k)\le M_m$ exists if
+and only if the Kraft sum
+$\sum_{k=0}^m 2^{-\lfloor(M_m-b_k)/c\rfloor}$ is at most~$1$ (with the convention
+that any negative floor makes the term $>1$).
+Equivalently, the minimal root estimate
+$\min_{\mathcal{T}}\max_k(b_k+c\,\mathrm{depth}_k)$
+is computed by repeatedly merging the two smallest entries $a\le b$ into $b+c$
+(an exchange argument moves the two smallest leaves to a deepest sibling pair
+without increasing the root maximum).
+Whenever this root estimate is strictly below $M_m$, the same contradiction
+shows $C_m(F)\ge c$.
+Bisecting in $[0,w\log 2]$ produces the lower bounds in Table~\ref{tab:bounds};
+the non-monotonicity of the displayed lower bounds (e.g.\ $m=6$ to $m=7$)
+reflects discrete jumps in optimal tree shapes for the basis
+Proposition~\ref{prop:basis} rather than evidence that the true constants
+oscillate.
+
+\section{The alternating witness and a non-congruence obstruction}\label{sec:witness}
+
+The two-test bound of Theorem~\ref{thm:sym2} guarantees a large loss for at
+least one of two pairs.
+The alternating map $U_d:=I-s$ on $(\Q^d)^{\otimes2}$ (with entries
+$(U_d)_{ijkl}=\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}$) certifies a
+\emph{single explicit pair} $(I,-s)$ with strictly positive loss in every
+dimension~$d\ge2$.
+
+\begin{proposition}[Alternating-map lower bound]\label{prop:Ud}
+Let $d\ge2$, $U_d=I-s\in E_{d-1}$, and $\gamma:=(4-2\sqrt{2})\log 2$.
+For every preflat~$F$,
+\begin{equation}\label{eq:U3}
+ F(U_3) - 2\sqrt{2}\log 3 \;\ge\;
+ 4\log 2 + 2\sqrt{2}\log\bigl(1+2^{1-2\sqrt{2}}\bigr) - 2\sqrt{2}\log 3
+ = 0.36693994\ldots,
+\end{equation}
+and for all $d\ge2$,
+\begin{equation}\label{eq:Ud}
+ F(U_d) - \max\{F(I),F(s)\} \;\ge\;
+ \begin{cases}
+  \gamma/(d-1), & d\text{ even},\\
+  \gamma/d, & d\text{ odd},\ d\ge3.
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $h(t):=-t\log t-(1-t)\log(1-t)$ for $t\in[0,1]$.
+For $d=3$, partition the three basis letters into a two-letter block~$0$ and a
+singleton~$1$.
+Because $(U_3)_{3333}=0$, the block support of $U_3$ is
+$\{0000,\,1010,\,1001,\,0110,\,0101\}$, which is tight via the sum of the
+first two bits equalling the sum of the last two.
+Block $0000$ is $U_2$, of cost $4\log 2$ (Example~\ref{ex:std}), while each of
+the four mixed blocks is a binary edge wire of cost $\sqrt{2}\log 2$.
+For rational $t\in(0,1/2)$, imposing one-leg marginals $(1-t,t)$ fixes the
+total mixed weight at $2t$ and the $0000$ weight at $1-2t$; the unique entropy
+maximizer gives each mixed block weight $t/2$.
+Lemma~\ref{lem:entropy} and continuity in $t$ give
+\[
+ F(U_3)\;\ge\; w h(t) + (1-2t)4\log 2 + 2t\sqrt{2}\log 2
+ \qquad(0\le t\le 1/2).
+\]
+Maximizing at $t=1/(1+2^{2\sqrt{2}-1})\in(0,1/2)$ yields
+$F(U_3)\ge 4\log 2+w\log(1+2^{1-2\sqrt{2}})=3.47428474\ldots$, proving
+\eqref{eq:U3}.
+
+Put $g_d:=F(U_d)-w\log d$.
+For even $d=2r$, split the $2r$ letters into $r$ two-letter blocks.
+The block support consists of $(i,j,i,j)$ and $(i,j,j,i)$ ($1\le i,j\le r$,
+with the $r$ constant tuples $(i,i,i,i)$ counted once), giving $r(2r-1)$
+tuples; it is tight using distinct integer labels with signs $+,+,-,-$.
+The uniform law on these $r(2r-1)$ tuples has uniform one-leg marginals
+(each block appears $2r-1$ times on each leg) and maximizes entropy.
+Each constant block is $U_2$ (cost $4\log 2$), and each non-constant block is
+a pair of binary edge wires (cost $w\log 2$).
+Lemma~\ref{lem:entropy} yields
+$F(U_{2r})\ge w\log r + \frac{1}{2r-1}\cdot 4\log 2 + \frac{2r-2}{2r-1}w\log 2
+= w\log(2r)+\gamma/(2r-1)$, i.e.\ $g_d\ge\gamma/(d-1)$.
+For odd $d\ge3$, split into a $(d-1)$-letter block~$0$ and a singleton~$1$,
+and take $t=1/d$ in the same tight five-block support.
+Block $0000$ is $U_{d-1}$, each mixed block is an edge wire of dimension $d-1$
+(cost $\sqrt{2}\log(d-1)$), and $h(1/d)+(1-1/d)\log(d-1)=\log d$.
+Lemma~\ref{lem:entropy} gives
+$g_d\ge(1-2/d)g_{d-1}\ge\frac{d-2}{d}\cdot\frac{\gamma}{d-2}=\gamma/d$.
+\end{proof}
+
+Improving Theorem~\ref{thm:sym2} via the single witness $U_3$ requires proving
+$F(U_3)>w\log 3+4\log 3-w\log 4=3.58076137\ldots$.
+One might hope to evaluate $F(uI+vs)$ on modular flats via Eto's exact
+congruence theorem \cite[Theorem~7.11]{Eto2026}, which yields $F(U)=4\log N$
+whenever an integral tensor $U$ on $N$-letter alphabets satisfies
+$U\equiv X_N:=\EPR_N(a,a')\otimes\EPR_N(b,b')\pmod 2$.
+For $d\ge3$, however, no rational basis change produces such a congruence, even
+after passing to tensor powers.
+
+\begin{proposition}[Non-congruence obstruction for $d\ge3$]\label{prop:obstruction}
+Let $T=uI+vs$ on $(\Q^d)^{\otimes2}$ with $d\ge3$, $u,v\in\Q$, and let $n\ge1$,
+$N=d^n$.
+Regroup $T^{\otimes n}$ into four sites of dimension~$N$.
+No integral tensor in the $\GL_N(\Q)^4$-orbit of $T^{\otimes n}$ reduces modulo
+any prime $p$ to $X_N$, even up to $\GL_N(\F_p)^4$-equivalence.
+\end{proposition}
+
+\begin{proof}
+Contract leg~$1$ of $T^{\otimes n}$ against the coordinate functional selecting
+the word $1^n$, and leg~$2$ against an arbitrary covector $c\in\Q^N$.
+In the resulting $N\times N$ output matrix indexed by words
+$k,l\in\{1,\dots,d\}^n$, a supported entry $(k,l)$ must have at least one of
+$k_r,l_r$ equal to~$1$ in every position~$r$, so the Hamming distances to $1^n$
+satisfy $\dist(k,1^n)+\dist(l,1^n)\le n$.
+Any nonzero term in the determinant pairs every row $k$ with a column
+$l=\pi(k)$, whose total distance sum would be
+$\sum_k\dist(k,1^n)+\sum_l\dist(l,1^n)=2n(d-1)d^{n-1}$.
+Because $d\ge3$, $2(d-1)/d>1$, so $2n(d-1)d^{n-1}>nN$, a contradiction.
+Hence the determinant vanishes identically as a polynomial in~$c$.
+
+Let $T'=(A_1\otimes A_2\otimes A_3\otimes A_4)T^{\otimes n}$ be any integral
+representative.
+Clear denominators from $(A_1^{-1})^{\mathsf T}e_{1^n}^*$ to obtain a
+primitive vector $\xi_1\in\Z^N$, which remains nonzero modulo every prime~$p$.
+Contracting $T'$ with $\xi_1$ on leg~$1$ and an indeterminate covector $c$ on
+leg~$2$ yields an $N\times N$ matrix with entries in $\Z[c_1,\dots,c_N]$ whose
+determinant vanishes identically over $\Q$, hence identically in
+$\F_p[c_1,\dots,c_N]$.
+In contrast, contracting $X_N$ over $\F_p$ with any nonzero $\xi_1\in\F_p^N$
+and a dual covector $\xi_2$ with $\xi_1\cdot\xi_2=1$ produces the invertible
+matrix $I_N$, a property preserved by $\GL_N(\F_p)^4$.
+\end{proof}
+
+Proposition~\ref{prop:obstruction} rules out direct full-size congruence to
+diagonal wires on the entire edge span for $d\ge3$, but it gives no strict
+upper bound on $F(uI+vs)$ and leaves open restrictions to smaller alphabets,
+auxiliary central sites, and catalytic constructions.
+
+\section{Projective-plane analysis of the symmetric square}\label{sec:plane}
+
+We now turn to the upper-bound side for $W_2=\Sym^2 V$, where the central
+question is whether $C_2(F)$ can attain or approach the full range
+$\Delta:=M_2-L_2=(4-2\sqrt{2})\log 3$.
+
+\subsection*{Reduction to projective lines and the \texorpdfstring{$(\alpha,\beta)$}{(alpha,beta)} test}
+Because $F(\lambda T)=F(T)$ for $\lambda\in\Q^\times$, $F$ descends to a
+function $f$ on the rational projective space $\PP(E_m)$.
+For any rational projective line $\ell\subset\PP(E_m)$, put
+\[
+ s(\ell):=\sup_{P\in\ell}f(P),\qquad
+ b(\ell):=\inf_{\substack{P,Q\in\ell\\ P\ne Q}}\max\{f(P),f(Q)\}.
+\]
+For $m=2$, let $\ell_0:=\PP(\Span\{H,J\})$ be the \emph{edge line}, and set
+\[
+ \alpha:=\inf_{T\notin\ell_0}\bigl(f(T)-L_2\bigr),\qquad
+ \beta:=\sup_{T\in\ell_0}\bigl(f(T)-L_2\bigr).
+\]
+
+\begin{proposition}[Projective-line reduction and $(\alpha,\beta)$ bounds]\label{prop:proj}
+For every $m\ge1$ and every flat~$F$,
+\begin{equation}\label{eq:proj-lines}
+ C_m(F)=\sup_{\ell\subset\PP(E_m)}\bigl(s(\ell)-b(\ell)\bigr).
+\end{equation}
+For $m=2$, the exact loss on the edge line is $s(\ell_0)-b(\ell_0)=\beta$, and
+\begin{equation}\label{eq:alpha-beta}
+ \max\bigl\{\beta,\,\Delta-\max(\alpha,\beta)\bigr\}
+ \;\le\; C_2(F) \;\le\; \max\{\beta,\,\Delta-\alpha\}.
+\end{equation}
+In particular, $C_2(F)<\Delta$ if and only if both $\beta<\Delta$ and
+$\alpha>0$ \textup{(}or $\alpha=0$ fails to occur with matching edge
+corrections of cost tending to~$L_2$\textup{)}.
+\end{proposition}
+
+\begin{proof}
+For \eqref{eq:proj-lines}, proportional summands $A,B$ give zero loss, while
+linearly independent summands span a rational line $\ell$ with
+$F(A+B)-\max\{F(A),F(B)\}\le s(\ell)-b(\ell)$.
+Conversely, if $s(\ell)-b(\ell)>0$, take $0<\varepsilon<\frac{1}{2}(s(\ell)-b(\ell))$,
+distinct $P,Q\in\ell$ with $\max\{f(P),f(Q)\}<b(\ell)+\varepsilon$, and
+$R\in\ell$ with $f(R)>s(\ell)-\varepsilon$.
+Then $R\notin\{P,Q\}$, so a representative of $R$ is a linear combination of
+representatives of $P,Q$ with both coefficients nonzero; absorbing scalars
+gives loss $>s(\ell)-b(\ell)-2\varepsilon$.
+
+For \eqref{eq:alpha-beta}, $b(\ell_0)=L_2$ since $H,J\in\ell_0$ are distinct
+of cost $L_2$.
+For the upper bound, any pair in $\ell_0$ has loss at most $\beta$, and any
+pair with a summand outside $\ell_0$ has $\max\{F(A),F(B)\}\ge L_2+\alpha$ and
+$F(A+B)\le M_2$, giving loss at most $\Delta-\alpha$.
+For the lower bound, $C_2(F)\ge s(\ell_0)-b(\ell_0)=\beta$.
+Also $L_2+\alpha\le F(Q)\le w\log 4<M_2$, so any $T\notin\ell_0$ with
+$f(T)<L_2+\alpha+\varepsilon$ (for small $\varepsilon>0$) differs from $[D]$
+and has a representative $D+P$ with $0\ne P\in\Span\{H,J\}$.
+Subtracting $P$ recovers $D$, giving
+$C_2(F)\ge M_2-\max\{L_2+\alpha+\varepsilon,\,L_2+\beta\}$; letting
+$\varepsilon\downarrow0$ completes \eqref{eq:alpha-beta}.
+\end{proof}
+
+\subsection*{Flattening-rank loci and network floors on \texorpdfstring{$\PP(E_2)$}{P(E2)}}
+To analyse $\alpha$ and $\beta$ across the entire plane $\PP(E_2)$, write a
+general element as $T(a,b,c):=aH+bJ+cD$ with $[a:b:c]\in\PP^2(\Q)$.
+
+\begin{proposition}[Flattening ranks and network floors on $\PP(E_2)$]\label{prop:ranks}
+\begin{enumerate}
+ \item[\textup{(a)}] Identifying $W_2\cong W_2^*$ via its invariant symmetric
+ form, the $13|24$ flattening of $T(a,b,c)$ has eigenvalues
+ \begin{equation}\label{eq:eigs}
+  3a+b+c\ \textup{(mult.~1)},\qquad c-b\ \textup{(mult.~3)},\qquad c+b\ \textup{(mult.~5)}.
+ \end{equation}
+ The $14|23$ flattening swaps $a$ and $b$; the $12|34$ diagonal flattening has
+ eigenvalues $a+b+3c$ \textup{(mult.~1)}, $a-b$ \textup{(mult.~3)}, and $a+b$
+ \textup{(mult.~5)}.
+ \item[\textup{(b)}] The locus where Lemma~\ref{lem:tree} gives a strict bound
+ $B_3(r)<M_2$ \textup{(}namely $\min(\rk_{13|24},\,\rk_{14|23})\le4$, since
+ $3^{\sqrt{2}}\approx4.7288$\textup{)} is precisely the union of the two lines
+ \[
+  \ell_1:=\{b+c=0\},\qquad \ell_2:=\{a+c=0\},
+ \]
+ meeting at $[Q]=[-1:-1:1]$.
+ On $\ell_1$, $\rk_{13|24}$ equals $1$ at $[H]$, $3$ at $[J-D]$, and $4$
+ elsewhere; symmetrically on $\ell_2$.
+ On the edge line $\ell_0=\{c=0\}$, every point outside $\{[H],[J]\}$ has both
+ edge flattening ranks at least~$8$.
+ \item[\textup{(c)}] No tensor in $E_2\setminus(\Q H\cup\Q J)$ can be
+ realized as a restriction of four edge wires with total cost below $w\log 4$,
+ nor as a local polynomial product of two elements of $E_1$ with upper bound
+ below $w\log 4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) In the $13|24$ flattening raised by the symmetric form $g$ on $W_2$, the
+terms $H,J,D$ act respectively as the rank-one contraction $u\otimes v\mapsto g(u,v)\,g^{-1}$
+(eigenvalue $3$ on $\Q g$, $0$ on its orthogonal complement), the swap
+($+1$ on $\Sym^2 W_2$, $-1$ on $\bigwedge^2 W_2$), and the identity.
+This yields \eqref{eq:eigs} without requiring an orthonormal basis over $\Q$.
+The $14|23$ split swaps $H,J$; the $12|34$ split swaps $H,D$.
+
+(b) Immediate from \eqref{eq:eigs}, since $B_3(4)\approx 4.371319<4.394449\approx M_2$
+whereas $B_3(r)=M_2$ for $r\ge5$.
+On $\ell_0$ ($c=0$) with $a,b\ne0$, the $13|24$ eigenvalues are $3a+b,-b,b$,
+giving rank $8$ if $3a+b=0$ and $9$ otherwise; symmetrically for $14|23$.
+
+(c) Every nonzero $T\in E_2$ has full one-leg rank~$3$ on each leg (by Schur's
+lemma).
+If $T$ is a restriction of four edge wires of dimensions $r_{13},r_{24},r_{14},r_{23}\ge1$,
+then $r_{13}r_{14}\ge3$, $r_{24}r_{23}\ge3$, $r_{13}r_{23}\ge3$, and
+$r_{24}r_{14}\ge3$.
+If all four exceed~$1$, their product is at least $16$ and the wire cost is at
+least $\sqrt{2}\log 16=w\log 4$.
+If some wire has dimension~$1$, say $r_{14}=1$, then $r_{13},r_{24}\ge3$:
+taking $r_{23}\ge2$ gives product $\ge18>16$, while $r_{23}=1$ forces
+$\rk_{13|24}(T)=1$, leaving only $[H]$ (or $[J]$ if $r_{13}=r_{24}=1$).
+Similarly, any product $\ell_1\ell_2$ of nonzero $\ell_1,\ell_2\in E_1$ has
+$F(\ell_1)+F(\ell_2)\ge 2L_1=w\log 4$ by Theorem~\ref{thm:extrema}.
+\end{proof}
+
+\subsection*{Interpolation constraints and uniform lower bounds on \texorpdfstring{$\PP(E_2)$}{P(E2)}}
+The spectral-point structure $R_{y_{\mathrm{sq}}}=\exp(F/w)$ imposes rigid
+algebraic constraints on where a flat can drop below $M_2$ (adapting
+\cite[Remark~C.12]{Eto2026}), while a $2+1$ block splitting in an orthogonal
+rational basis forces a uniform gap above $L_2$ on the two punctured coordinate
+lines $\{a=0\}$ and $\{b=0\}$.
+
+\begin{theorem}[Interpolation rigidity and coordinate-line gaps]\label{thm:upper-audit}
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{Line interpolation.}
+ Let $F$ be any flat, $m\ge1$, and $\ell\subset\PP(E_m)$ any rational line.
+ For every $\delta>0$ and integer $n\ge1$ with $\frac{w}{n}\log(n+1)<\delta$, at
+ most $n$ points $P\in\ell$ satisfy $f(P)\le s(\ell)-\delta$.
+ Consequently, whenever $s(\ell)>b(\ell)$, the infimum $b(\ell)$ is
+ \emph{attained} by a pair of distinct points on $\ell$.
+ In particular, for $m=2$, on any rational line through $[D]$, at most four
+ points satisfy $f(P)\le M_2-\frac{w}{4}\log 5=3.256405\ldots=L_2+0.149060\ldots$.
+ \item[\textup{(b)}] \emph{Plane confinement.}
+ For every flat~$F$ and every
+ $\varepsilon<M_2-L_2-\frac{w}{9}\log 55=0.027721\ldots$, the entire
+ near-minimal set $\{P\in\PP(E_2):f(P)\le L_2+\varepsilon\}$ is contained in a
+ single plane algebraic curve of degree at most~$9$.
+ \item[\textup{(c)}] \emph{Uniform coordinate-line lower bounds.}
+ For every preflat~$F$ and all $a,b,c\in\Q^\times$,
+ \begin{equation}\label{eq:coord-gap}
+  F(bJ+cD)-L_2 \;\ge\; \frac{6-2\sqrt{3}}{9}(2-\sqrt{2})\log 2 = 0.11440739\ldots,
+ \end{equation}
+ and the same bound holds for $F(aH+cD)-L_2$.
+ At the rank-$3$ points $J-D$ and $H-D$, both $F(J-D)-L_2$ and $F(H-D)-L_2$
+ are at least
+ \begin{equation}\label{eq:JD-gap}
+  w\log 2 + w\log\bigl(1+2^{(\sqrt{2}-3)/2}\bigr) - L_2 = 0.14192135\ldots.
+ \end{equation}
+ Consequently, for every flat~$F$ and every $\varepsilon<0.141921$, only
+ finitely many points on $\ell_1$ or $\ell_2$ satisfy $f(P)\le L_2+\varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Suppose $P_0,\dots,P_n\in\ell$ are $n+1$ distinct rational points with
+$f(P_j)\le s(\ell)-\delta$.
+Put $\eta:=\delta-\frac{w}{n}\log(n+1)>0$ and choose $P_*\in\ell$ with
+$f(P_*)>s(\ell)-\eta$.
+Choosing an affine parameter $t$ on $\ell$ putting a point outside
+$\{P_*,P_0,\dots,P_n\}$ at $\infty$, write $P_j=[A+t_j B]$ and
+$P_*=[A+t_* B]$.
+Every entry of $(A+tB)^{\otimes n}$ has degree at most $n$ in $t$, so
+Lagrange interpolation gives
+$(A+t_*B)^{\otimes n}=\sum_{j=0}^n\ell_j(t_*)(A+t_jB)^{\otimes n}$ with
+$\ell_j(t_*)\in\Q$.
+Because $R:=R_{y_{\mathrm{sq}}}$ is a spectral point \cite[Theorem~3.9]{Eto2026}
+and a sum restricts from a direct sum,
+\[
+ R(P_*)^n \;\le\; \sum_{j=0}^n R(P_j)^n
+ \;\le\; (n+1)\exp\bigl(n(s(\ell)-\delta)/w\bigr),
+\]
+giving $f(P_*)\le s(\ell)-\delta+\frac{w}{n}\log(n+1)=s(\ell)-\eta$, a
+contradiction.
+If $s(\ell)>b(\ell)$, choose $\delta=\frac{1}{2}(s(\ell)-b(\ell))>0$: the set
+$K:=\{P\in\ell:f(P)\le b(\ell)+\delta\}$ is finite, and $b(\ell)$ equals the
+minimum of $\max\{f(P),f(Q)\}$ over distinct $P,Q\in K$, so it is attained.
+For $m=2$ on a line through $[D]$, $s(\ell)=M_2$, and $n=4$ gives
+$M_2-\frac{w}{4}\log 5=3.256405\ldots>L_2+0.149060\ldots$.
+
+(b) Every entry of $(aH+bJ+cD)^{\otimes n}$ is a homogeneous polynomial of
+degree~$n$ in $(a,b,c)$, lying in $\Sym^n(\Q^3)$ of dimension
+$N_n=\binom{n+2}{2}$.
+If $S\subset\PP(E_2)$ is not contained in any plane curve of degree $\le n$,
+its $n$-th Veronese image spans $\Sym^n(\Q^3)$, so $N_n$ points
+$P_1,\dots,P_{N_n}\in S$ express $D^{\otimes n}$ as a rational linear
+combination of their $n$-th tensor powers.
+The spectral-point inequality then gives
+$M_2\le\max_j f(P_j)+\frac{w}{n}\log\binom{n+2}{2}$.
+At $n=9$, $\binom{11}{2}=55$ and
+$M_2-\frac{w}{9}\log 55=3.135066\ldots>L_2+0.027721\ldots$, proving~(b).
+
+(c) On $W_2=\Sym^2 V$ with monomial basis $f_0=e_1^2$, $f_1=e_1e_2$,
+$f_2=e_2^2$, the invariant bilinear form $\langle\cdot,\cdot\rangle_2$ has
+Gram matrix $\left(\begin{smallmatrix}0&0&1\\0&-1/2&0\\1&0&0\end{smallmatrix}\right)$.
+Pass to the rational orthogonal basis $u_0=f_0+f_2$, $u_1=f_0-f_2$,
+$u_2=2f_1$, in which the Gram matrix is $\operatorname{diag}(2,-2,-2)$, and
+apply $\operatorname{diag}(1,-1,-1)$ on legs $3,4$ (removing the overall
+factor~$4$).
+Putting $(s_0,s_1,s_2):=(1,-1,-1)$, a direct expansion gives the exact entries
+of $T(a,b,c)$ in this basis:
+\[
+ T'_{ijkl} = a\,\delta_{ik}\delta_{jl} + b\,\delta_{il}\delta_{jk}
+ + c\,s_i s_k\,\delta_{ij}\delta_{kl}
+ \qquad(i,j,k,l\in\{0,1,2\}).
+\]
+Now set $a=0$ with $b,c\in\Q^\times$, and split $\{0,1\}\mapsto 0$,
+$\{2\}\mapsto 1$ on all four legs.
+The block support is $\{0000,1001,0110,1100,0011\}$ if $b+c=0$, and adds
+$1111$ if $b+c\ne0$.
+In both cases it is tight under $\alpha_i(0)=0$ and
+$(\alpha_1(1),\alpha_2(1),\alpha_3(1),\alpha_4(1))=(1,-1,1,-1)$.
+The block costs are: $F(T'_{1111})=0$ (when present);
+$F(T'_{1001})=F(T'_{0110})=\sqrt{2}\log 2$ (binary edge wires along $23,14$);
+and $F(T'_{1100})=F(T'_{0011})=2\log 2$ (binary \emph{diagonal} wires along
+$34,12$, up to diagonal signs).
+For the $2\times2\times2\times2$ block $T'_{0000}$, direct calculation of its
+two $4\times4$ edge-flattening determinants yields
+\[
+ \det_{13|24}(T'_{0000}) = -(b-c)(b+c)^3,\qquad
+ \det_{14|23}(T'_{0000}) = c^3(2b+c).
+\]
+These cannot both vanish for $b,c\in\Q^\times$: if $2b+c=0$ then $b-c=3b\ne0$
+and $b+c=-b\ne0$.
+Hence at least one edge flattening of $T'_{0000}$ is invertible, so the
+two-point bound \cite[Remark~7.14]{Eto2026} gives $F(T'_{0000})\ge w\log 2$
+for every preflat~$F$.
+
+When $b+c=0$ ($J-D$), $1111$ is absent (and in fact $T'_{0000}$ is equivalent
+to two binary edge wires).
+Imposing one-leg marginals $(1-t,t)$ ($0<t<1/2$) gives unique entropy
+maximizer $p_{0000}=1-2t$ and $p_{1001}=p_{0110}=p_{1100}=p_{0011}=t/2$.
+Lemma~\ref{lem:entropy} yields
+$F(J-D)\ge w h(t)+(1-2t)w\log 2+t(\sqrt{2}+2)\log 2$; maximizing at
+$t=1/(1+2^{(3-\sqrt{2})/2})\in(0,1/2)$ proves \eqref{eq:JD-gap}.
+When $b+c\ne0$, impose rational marginals $(2/3,1/3)$ on the six-block
+support.
+By symmetry and strict concavity of entropy, the four mixed blocks share a
+common weight $q=(1/3-p_1)/2$ with $p_0=1/3+p_1$, where $p_1:=p_{1111}$
+maximizes entropy at $q^2=p_0p_1$, giving $p_1=(2\sqrt{3}-3)/9$,
+$p_0=2\sqrt{3}/9$, and $q=(3-\sqrt{3})/9$.
+Since $w h(1/3)+\frac{2}{3}w\log 2=L_2$, Lemma~\ref{lem:entropy} gives
+\[
+ F(bJ+cD)-L_2 \;\ge\;
+ \bigl((p_0-\tfrac{2}{3})w + 2q(\sqrt{2}+2)\bigr)\log 2
+ = \frac{6-2\sqrt{3}}{9}(2-\sqrt{2})\log 2,
+\]
+proving \eqref{eq:coord-gap}.
+(Optimizing over $t\in(0,1)$ slightly improves $0.114407\ldots$ to
+$0.116411\ldots$ at $t\approx 0.35074$.)
+Swapping legs $3,4$ exchanges $H,J$ while preserving all edge and diagonal
+lengths, giving the identical bounds for $aH+cD$ and $H-D$.
+Finally, since $[J-D]\in\ell_1$ and $[H-D]\in\ell_2$, part~(a) implies that
+only finitely many points of $\ell_1$ or $\ell_2$ lie below $L_2+\varepsilon$
+for any $\varepsilon<0.141921$.
+\end{proof}
+
+\begin{remark}[All flats versus modular flats]\label{rem:modular}
+Every theorem above holds for all flats (and Theorems~\ref{thm:extrema}
+and~\ref{thm:upper-audit}(c), Lemmas~\ref{lem:entropy} and~\ref{lem:tree}, and
+Propositions~\ref{prop:basis}, \ref{prop:Ud}, and~\ref{prop:obstruction} for
+all preflats) without assuming modularity \cite[Definition~4.4]{Eto2026}.
+Under the additional hypothesis that $F$ is a \emph{modular flat}, Eto's exact
+square theorem \cite[Theorem~7.11]{Eto2026} forces additional exact values:
+\begin{itemize}
+ \item For $m=1$, whenever $u,v\in\Z$ are both odd, $uI+vs\equiv I-s\pmod 2$,
+ so legwise basis changes identifying $I-s$ with $X_2$ give $F(uI+vs)=4\log 2$
+ for every modular flat (whereas for general flats, even $F(I+s)=F(W_2)$
+ remains open in $[2\sqrt{2}\log 2,\,4\log 2]$ \cite[Problem~7.13 and
+ Remark~7.14]{Eto2026}).
+ \item For $m=2$, in the orthogonal basis of Theorem~\ref{thm:upper-audit}(c),
+ $s_i s_k\equiv 1\pmod 2$, so $T'_{ijkl}\equiv\delta_{ij}\delta_{kl}=(X_3)_{ijkl}\pmod 2$
+ whenever $v_2(a)>v_2(c)$ and $v_2(b)>v_2(c)$ after clearing odd denominators.
+ Thus every modular flat satisfies $F(aH+bJ+cD)=4\log 3$ on the $2$-adically
+ open, Zariski-dense subset $\{[a:b:c]:v_2(a),v_2(b)>v_2(c)\}\subset\PP(E_2)$.
+ By contrast, Proposition~\ref{prop:obstruction} shows that no integral orbit
+ representative on the edge line $\ell_0$ reduces modulo~$2$ to $X_3$, and
+ \eqref{eq:FQ-bound} shows that $F(Q)\le w\log 4<4\log 3$ holds even for
+ modular flats.
+\end{itemize}
+\end{remark}
+
+\subsection*{What remains open for Conjecture~A and higher symmetric powers}
+Proposition~\ref{prop:ranks} and Theorem~\ref{thm:upper-audit} clarify why the
+upper endpoint of Theorem~\ref{thm:sym2} resists both a quick proof and a quick
+refutation.
+Refuting $C_2(F)=\Delta$ via \eqref{eq:alpha-beta} requires, for a single
+flat~$F$, both a uniform gap $\beta<\Delta$ on $\ell_0$ and a uniform gap
+$\alpha>0$ off $\ell_0$.
+On $\ell_0$, neither the tree bound $B_3(r)$ (edge ranks are $\ge8$) nor the
+sum axiom ($w\log 6\approx 5.0679>4\log 3$, in contrast to $d\ge6$ where
+$w\log(2d)<4\log d$) caps $F$ below $M_2$; moreover, by
+\cite[Remark~C.15]{Eto2026}, no known spectral point built from flattening
+ranks, quantum functionals \cite{CVZ2023}, or Strassen upper support
+functionals separates $W_3=H+J$ from $X_3=D$.
+Off $\ell_0$, Theorem~\ref{thm:upper-audit} rules out near-minimal sequences on
+every line through $[D]$, on the coordinate lines $\{a=0\},\{b=0\}$, on the
+rank-$4$ lines $\ell_1,\ell_2$, and on any Zariski-dense set, yet leaves open
+whether an isolated point (such as $[Q]$, for which only
+$3.10734\le F(Q)\le 3.92103$ is known) or a sequence along a curve of degree
+at most~$9$ can approach $L_2$.
+
+We record the three guiding open questions from the source notes without
+claiming them as established:
+\begin{conjecture}[Open targets]\label{conj:ABC}
+Let $F$ be a flat.
+\begin{enumerate}
+ \item[\textup{(A)}] \emph{Sharpness for the symmetric square:}
+ $C_2(F)=(4-2\sqrt{2})\log 3$.
+ \item[\textup{(B)}] \emph{Sufficiency of the edge line:} for every $m\ge1$,
+ $C_m(F)=\sup_{\lambda\in\Q^\times}\bigl(F(I+\lambda s)-2\sqrt{2}\log(m+1)\bigr)$.
+ \item[\textup{(C)}] \emph{Upper envelope:} for every $m\ge1$,
+ $C_m(F)=\min\{(4-2\sqrt{2})\log(m+1),\,2\sqrt{2}\log 2\}$.
+\end{enumerate}
+\end{conjecture}
+Notice that for $m\ge5$, approaching $w\log 2$ in \textup{(C)} requires
+$R_{y_{\mathrm{sq}}}(A)/R_{y_{\mathrm{sq}}}(B)\to 1$ and
+$R_{y_{\mathrm{sq}}}(A+B)/(R_{y_{\mathrm{sq}}}(A)+R_{y_{\mathrm{sq}}}(B))\to 1$,
+even though every nonzero map in $E_m$ has full one-leg rank so the
+disjoint-summand mechanism of Proposition~\ref{prop:reducible} is unavailable.
+
+\section{Geometric Satake context and provenance}\label{sec:satake}
+
+All theorems proved in Sections~\ref{sec:intro}--\ref{sec:plane} belong purely
+to the representation theory of $\SL_2$ and the axiomatic theory of flats
+\cite{Eto2026}; they make no use of analytic number theory or recent claims
+concerning the Riemann hypothesis.
+
+The Langlands motivation comes from the integral geometric Satake equivalence
+of Mirkovi\'c and Vilonen~\cite{MV2007}: for a connected complex reductive
+group $G$ and any commutative ring $k$ (in particular $k=\Z$ or $\Q$), the
+monoidal category $\mathrm{P}_{G_{\mathcal{O}}}(\mathcal{G}r,k)$ of spherical
+perverse sheaves on the affine Grassmannian of $G$ under convolution is
+equivalent to the category of finitely generated representations of the split
+dual Chevalley group scheme $\check{G}_k$.
+For $G=\PGL_2$, the dual group is $\check{G}=\SL_2$, and the equivariant
+endomorphism spaces $\End_{\SL_2}(W_m^{\otimes2})$ (and their integral models
+over $\Sym^m\Z^2$) correspond to morphism spaces between convolutions of
+irreducible spherical perverse sheaves.
+Already for $m=1$, Example~\ref{ex:std} shows that no increasing additive
+filtration of $\End_{\SL_2}(V^{\otimes2})$ can reproduce the flat values
+exactly, because $I$ and $s$ generate the space at cost $2\sqrt{2}\log 2$
+while $I-s$ costs $4\log 2$.
+
+We emphasize, however, that the square placement $y_{\mathrm{sq}}$ is external
+metric data not supplied by the Satake category itself.
+Passing from the representation-theoretic inequalities established here to an
+intrinsic cost functional compatible with Hecke convolution—in particular,
+testing whether bounds survive changing the intermediate factorization of a
+Hecke correspondence or contracting separated legs—remains an open problem
+outside the scope of this note.
+
+\paragraph{Provenance.}
+This manuscript is a standalone, independently audited draft derived from the
+research repository \href{https://github.com/jawest/langlands-atg}{\texttt{jawest/langlands-atg}}
+at commit \texttt{ca36e99} (\texttt{ca36e99ee2ffb6e494ff3ea26068cdbb59c7f0d4}),
+using \texttt{Symmetric-powers-ATG.md} as mathematical source of record, with
+background from \cite{Eto2026,MV2007,CVZ2019,OAIATG2026}.
+Proposition~\ref{prop:ranks}(c), Theorem~\ref{thm:upper-audit}, and the
+explicit modular-flat locus in Remark~\ref{rem:modular} were added during the
+independent audit.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
