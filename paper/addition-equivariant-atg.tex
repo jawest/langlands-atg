@@ -2207,6 +2207,14 @@ Let $F$ be a \emph{modular} flat.
 \end{enumerate}
 \end{proposition}
 
+In Appendix~\ref{app:orbit-family} we test how far these certificates can be
+enlarged: exhaustive mod-$2$ orbit enumeration over $\GL_d(\F_2)^4\cdot X_d$
+shows that no additional residue classes occur inside the fixed lattices for
+$m=3$ ($15$ classes) or $m=4$ ($31$ classes), and for the one-parameter $m=4$
+scaling family keeping $G$ fixed ($2^{-u}e_1\pm 2^{u-2}e_3$, $u\in\Z$), the
+symmetric split $u=1$ is strictly optimal in projective certificate set across
+all $u\in\Z$.
+
 \subsection*{What remains open for Conjecture~A and higher symmetric powers}
 Proposition~\ref{prop:ranks}, Theorem~\ref{thm:upper-audit},
 Theorems~\ref{thm:dichotomy} and~\ref{thm:finite-exception}, and
@@ -2305,9 +2313,9 @@ Theorems~\ref{thm:dichotomy} and~\ref{thm:finite-exception},
 Proposition~\ref{prop:remaining}, and the modular-flat analysis in
 Propositions~\ref{prop:modular-locus}, \ref{prop:higher-modular},
 and~\ref{prop:full-modular}, Remark~\ref{rem:modular}, and
-Appendices~\ref{app:higher-modular}--\ref{app:full-modular} were developed
-during the independent audit and its symmetric-square and higher-power
-revisions.
+Appendices~\ref{app:higher-modular}--\ref{app:orbit-family} (with replay script
+\texttt{verify\_fixed\_lattice\_mod2.py}) were developed during the independent
+audit and its symmetric-square and higher-power revisions.
 
 \appendix
 
@@ -2923,6 +2931,335 @@ $C_7(F)\le 2\sqrt{2}\log 2$ (Theorem~\ref{thm:general}) give
  \;=\; 0.47570102\ldots \;>\; 0
 \]
 for every modular flat~$F$ and every $u\in\Q$, proving \eqref{eq:m7-gap}.
+
+\section{Fixed-lattice orbit enumeration and a one-parameter frame family for \texorpdfstring{$m=4$}{m=4}}\label{app:orbit-family}
+
+This appendix records two exact limits of the fixed-frame mod-$2$ congruence
+method of Appendix~\ref{app:full-modular}, both independently verified by the
+accompanying replay script \texttt{verify\_fixed\_lattice\_mod2.py}:
+\textup{(i)} whether any additional nonzero residue classes inside the fixed
+$2$-adic lattices $\Lambda_3$ ($m=3$) and $\Lambda_4^{\mathrm{sym}}$ ($m=4$)
+lie in the $\GL_d(\F_2)^4$-orbit of $X_d$, and
+\textup{(ii)} how the projective certificate set varies across a one-parameter
+family of $m=4$ orthogonal frames with unchanged Gram matrix~$G$.
+Throughout, all conclusions concern \emph{sufficient} modular-flat congruence
+certificates in specific frames; they neither classify actual maximum-cost
+maps, nor exhaust general changes of $2$-adic lattice in $\GL_d(\Q)^4$, nor
+extend to non-modular flats.
+
+\subsection*{C.1. The \texorpdfstring{$\GL_d(\F_2)^4$}{GL\_d(F\_2)\^{}4}-orbit criterion and lifting to \texorpdfstring{$\GL_d(\Z_{(2)})^4$}{GL\_d(Z\_(2))\^{}4}}
+
+For any $d\ge2$ and $\bar{U}\in\F_2^{d\times d\times d\times d}$, write
+$\operatorname{Flat}_{12|34}(\bar{U})\in\F_2^{d^2\times d^2}$ for its $12|34$
+flattening matrix with entry $\bar{U}_{i,j,k,l}$ in row $(i,j)$ and column
+$(k,l)$.
+
+\begin{proposition}[Orbit criterion and $\GL_d(\Z_{(2)})$ lift]\label{prop:orbit-test}
+Let $d\ge2$ and let $\bar{U}\in\F_2^{d\times d\times d\times d}$ be nonzero.
+\begin{enumerate}
+ \item[\textup{(a)}] $\bar{U}$ lies in the $\GL_d(\F_2)^4$-orbit of
+ $X_d=(\delta_{i,j}\delta_{k,l})$ if and only if
+ $\rk_{\F_2}\operatorname{Flat}_{12|34}(\bar{U})=1$ and the two resulting
+ $d\times d$ pair factors $M_{12},M_{34}\in\F_2^{d\times d}$ \textup{(}unique
+ over $\F_2$\textup{)} are both invertible.
+ \item[\textup{(b)}] Whenever \textup{(a)} holds for the mod-$2$ reduction
+ $\bar{U}$ of a $2$-adically integral tensor $U\in\Z_{(2)}^{d^4}$, there exist
+ unimodular matrices $L_{12},L_{34}\in\GL_d(\Z)\subset\GL_d(\Z_{(2)})$ such
+ that $(L_{12}\otimes I_d\otimes L_{34}\otimes I_d)U'\equiv X_d\pmod{2\Z_{(2)}}$
+ for every $U'\in U+(2\Z_{(2)})^{d^4}$.
+ Consequently, for every modular flat~$F$, every tensor in the coset
+ $U+(2\Z_{(2)})^{d^4}$ has cost $4\log d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) In coordinates, $(X_d)_{i,j,k,l}=(I_d)_{i,j}(I_d)_{k,l}$, and the action of
+$(A_1,A_2,A_3,A_4)\in\GL_d(\F_2)^4$ on any $12|34$-product
+$(M_{12})_{i,j}(M_{34})_{k,l}$ yields
+$(A_1 M_{12} A_2^{\mathsf T})_{i,j}(A_3 M_{34} A_4^{\mathsf T})_{k,l}$.
+If $\bar{U}=(A_1\otimes A_2\otimes A_3\otimes A_4)X_d$, then
+$\bar{U}_{i,j,k,l}=(A_1 A_2^{\mathsf T})_{i,j}(A_3 A_4^{\mathsf T})_{k,l}$,
+so $\operatorname{Flat}_{12|34}(\bar{U})=\operatorname{vec}(M_{12})\operatorname{vec}(M_{34})^{\mathsf T}$
+has rank~$1$ with invertible pair factors
+$M_{12}=A_1 A_2^{\mathsf T}$ and $M_{34}=A_3 A_4^{\mathsf T}$ in $\GL_d(\F_2)$.
+Conversely, if $\rk_{\F_2}\operatorname{Flat}_{12|34}(\bar{U})=1$, then
+$\operatorname{Flat}_{12|34}(\bar{U})=u v^{\mathsf T}$ for nonzero vectors
+$u,v\in\F_2^{d^2}$, which are literally unique because $\F_2^\times=\{1\}$.
+Reshaping $u,v$ into $M_{12},M_{34}\in\F_2^{d\times d}$ gives
+$\bar{U}_{i,j,k,l}=(M_{12})_{i,j}(M_{34})_{k,l}$.
+If $M_{12},M_{34}\in\GL_d(\F_2)$, then
+$(M_{12}^{-1}\otimes I_d\otimes M_{34}^{-1}\otimes I_d)\bar{U}=X_d$, so
+$\bar{U}\in\GL_d(\F_2)^4\cdot X_d$.
+
+(b) Gaussian elimination over $\F_2$ expresses each of
+$M_{12}^{-1},M_{34}^{-1}\in\GL_d(\F_2)$ as a finite product of row-swap and
+row-addition elementary matrices; lifting each factor directly to the
+corresponding elementary matrix over $\Z$ produces
+$L_{12},L_{34}\in\GL_d(\Z)\subset\GL_d(\Z_{(2)})$ reducing modulo~$2$ to
+$M_{12}^{-1},M_{34}^{-1}$ (indeed, any odd-determinant integral lifts in
+$\GL_d(\Z_{(2)})$ suffice).
+Then $A:=L_{12}\otimes I_d\otimes L_{34}\otimes I_d\in\GL_d(\Z_{(2)})^4$
+preserves $\Z_{(2)}^{d^4}$ and $(2\Z_{(2)})^{d^4}$, and maps every
+$U'\in U+(2\Z_{(2)})^{d^4}$ into $X_d+(2\Z_{(2)})^{d^4}$.
+Clearing odd denominators and applying \cite[Theorem~7.11]{Eto2026} yields
+$F(U')=4\log d$ for every modular flat~$F$.
+\end{proof}
+
+\subsection*{C.2. Fixed-lattice residue enumeration for \texorpdfstring{$m=3$}{m=3} and \texorpdfstring{$m=4$}{m=4}}
+
+If a fixed linear frame $\Phi\colon E_m\to\Q^{d^4}$ defines the $2$-adic
+integrality lattice $\Lambda:=\{T\in E_m:\Phi(T)\in\Z_{(2)}^{d^4}\}$, then a
+further fixed-lattice leg change $A\in\GL_d(\Z_{(2)})^4$ preserves $\Lambda$
+and yields $A\Phi(T)\equiv X_d\pmod{2\Z_{(2)}}$ if and only if
+$\Phi(T)\bmod 2\in\GL_d(\F_2)^4\cdot X_d$.
+We apply Proposition~\ref{prop:orbit-test}(a) exhaustively to all nonzero
+classes of $\Lambda/2\Lambda$ in the two lattices of
+Appendix~\ref{app:full-modular}:
+\begin{itemize}
+ \item \emph{$m=3$ \textup{(}$d=4$, $15$ nonzero classes\textup{)}:}
+ $\Lambda_3=\bigoplus_{k=0}^3\Z_{(2)}x^{3-k}y^k$ under the unrescaled frame
+ $\Psi_3=I\otimes(B_3^{-1})^{\mathsf T}\otimes I\otimes(B_3^{-1})^{\mathsf T}$.
+ \item \emph{$m=4$ \textup{(}$d=5$, $31$ nonzero classes\textup{)}:}
+ $\Lambda_4^{\mathrm{sym}}=\Z_{(2)}H_4\oplus\Z_{(2)}J_4\oplus\Z_{(2)}D_4\oplus 8\Z_{(2)}x^3y\oplus 4\Z_{(2)}x^2y^2$
+ under the symmetric balanced orthogonal frame $\Phi_{\mathrm{sym}}$.
+\end{itemize}
+Table~\ref{tab:mod2-ranks} reports the complete $12|34$ flattening $\F_2$-rank
+histograms (together with the universal $u\ne 1$ histogram from~C.3 below).
+
+\begin{table}[!ht]
+\centering
+\caption{Exhaustive $12|34$ flattening $\F_2$-rank histograms of nonzero residue
+classes in $\Lambda/2\Lambda$. In every case, only the single already-certified
+class $D_m+2\Lambda$ has rank~$1$, so no extra $\GL_d(\F_2)^4\cdot X_d$ classes
+exist without changing the $2$-adic lattice.}
+\label{tab:mod2-ranks}
+\footnotesize
+\begin{tabular}{@{}lccp{6.8cm}c@{}}
+\toprule
+Lattice / frame & $d$ & Classes & $12|34$ flattening $\F_2$-rank histogram ($\mathrm{rk}{:}\text{count}$) & Orbit hits \\
+\midrule
+$\Lambda_3$, $\Psi_3$ ($m=3$) & $4$ & $15$ &
+ $1{:}1$, $4{:}4$, $6{:}2$, $16{:}8$ & $1$ ($D_3$) \\
+$\Lambda_4^{\mathrm{sym}}$, $\Phi_{\mathrm{sym}}$ ($m=4,u=1$) & $5$ & $31$ &
+ $1{:}1$, $3{:}1$, $4{:}1$, $7{:}1$, $8{:}3$, $9{:}2$, $10{:}1$, $11{:}1$,
+ $15{:}2$, $16{:}4$, $17{:}2$, $19{:}2$, $20{:}2$, $24{:}4$, $25{:}4$ & $1$ ($D_4$) \\
+$\Lambda_4^{(u)}$, $\Phi^{(u)}$ ($m=4,u\ne1$) & $5$ & $31$ &
+ $1{:}1$, $2{:}1$, $3{:}1$, $6{:}2$, $7{:}2$, $10{:}4$, $11{:}4$,
+ $24{:}8$, $25{:}8$ & $1$ ($D_4$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\emph{Exact fixed-lattice limit.}
+In both $m=3$ and $m=4$ ($u=1$), \emph{no extra classes occur}: the unique
+nonzero residue class of $12|34$ flattening rank~$1$ over $\F_2$ is the single
+class already certified in Appendix~\ref{app:full-modular}
+($D_3\equiv x^3+x^2y+xy^2+y^3\pmod{2\Lambda_3}$ with $M_{12}=M_{34}=I_4$;
+$D_4\pmod{2\Lambda_4^{\mathrm{sym}}}$ with $M_{12}=M_{34}=I_5$).
+Every other nonzero class has $12|34$ rank at least~$4$ (for $m=3$, where the
+eight odd-weight classes have full rank~$16$, four weight-$2$ classes have
+rank~$4$, and $\{x^3+y^3,\,x^2y+xy^2\}$ have rank~$6$) or at least~$3$ (for
+$m=4$).
+Consequently, allowing arbitrary $\GL_d(\Z_{(2)})^4$ leg changes without
+changing $\Lambda_3$ or $\Lambda_4^{\mathrm{sym}}$ adds \emph{zero} new modular
+certificates.
+(The replay script includes a positive self-test applying the detector and
+$\GL_d(\Z)^4$ lifter to scrambled copies of $X_4$ and $X_5$.)
+This negative result is an exact boundary of the fixed-lattice mod-$2$ method,
+not a bound on $f(P)$ for any uncertified tensor.
+
+\subsection*{C.3. One-parameter \texorpdfstring{$m=4$}{m=4} frame family and projective optimality of \texorpdfstring{$u=1$}{u=1}}
+
+To test genuinely different $2$-adic lattices for $m=4$ without altering the
+Gram matrix $G=2\operatorname{diag}(1,-1,-1,1,3)$, define for each $u\in\Z$ the
+frame $P^{(u)}\in\GL_5(\Q)$ with rows $(u_0,v_0,u_1^{(u)},v_1^{(u)},w_2)$:
+\[
+ u_0 := e_0+e_4,\quad
+ v_0 := e_0-e_4,\quad
+ u_1^{(u)} := 2^{-u}e_1+2^{u-2}e_3,\quad
+ v_1^{(u)} := 2^{-u}e_1-2^{u-2}e_3,\quad
+ w_2 := e_2.
+\]
+Here $u=0$ ($e_1\pm\tfrac{1}{4}e_3$), $u=1$ ($\tfrac{1}{2}e_1\pm\tfrac{1}{2}e_3$),
+and $u=2$ ($\tfrac{1}{4}e_1\pm e_3$) recover the reflected asymmetric,
+symmetric (Appendix~B.2), and asymmetric (Appendix~A.3) frames, respectively.
+Since $(2^{-u})(2^{u-2})(-4)=-1$, we have
+$P^{(u)}B_4(P^{(u)})^{\mathsf T}=G=2\operatorname{diag}(1,-1,-1,1,3)$ for every
+$u\in\Z$.
+Set
+\[
+ \Phi^{(u)}(T) \;:=\; \tfrac{1}{4}\bigl(P^{(u)}\otimes P^{(u)}
+  \otimes 2G^{-1}P^{(u)}\otimes 2G^{-1}P^{(u)}\bigr)T,
+ \qquad
+ \Lambda_4^{(u)} \;:=\; \{T\in E_4:\Phi^{(u)}(T)\in\Z_{(2)}^{625}\},
+\]
+and define the \emph{projective certificate set} $\mathcal{P}^{(u)}\subset\PP(E_4)$
+of $P^{(u)}$ (allowing all fixed-lattice $\GL_5(\Z_{(2)})^4$ leg changes) as
+the set of projective points $[T]\in\PP(E_4)$ for which some $\lambda\in\Q^\times$
+and $A\in\GL_5(\Z_{(2)})^4$ satisfy
+$A\Phi^{(u)}(\lambda T)\in X_5+(2\Z_{(2)})^{625}$
+(equivalently, $\lambda T\in\Lambda_4^{(u)}$ and
+$\Phi^{(u)}(\lambda T)\bmod 2\in\GL_5(\F_2)^4\cdot X_5$).
+
+\begin{proposition}[Exact lattices and strict projective optimality across $u\in\Z$]\label{prop:u-family}
+For every $u\in\Z$, let $k:=|u-1|\ge0$ and define
+\[
+ \bigl(\alpha(u),\,\beta(u)\bigr) \;:=\;
+ \begin{cases}
+  (3,\,2), & u=1,\\
+  (2k+4,\,2k+3), & u\in\Z\setminus\{1\}.
+ \end{cases}
+\]
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{Reflection symmetry.}
+ $\Lambda_4^{(2-u)}=\Lambda_4^{(u)}$ and
+ $\Phi^{(2-u)}(T)\equiv\Phi^{(u)}(T)\pmod{2\Z_{(2)}}$ for all $u\in\Z$ and
+ $T\in\Lambda_4^{(u)}$.
+ \item[\textup{(b)}] \emph{Exact lattice for all $u\in\Z$.}
+ In the basis $\{H_4,J_4,D_4,x^3y,x^2y^2\}$ of $E_4$,
+ \begin{equation}\label{eq:Lambda4-u}
+  \Lambda_4^{(u)} \;=\;
+  \Z_{(2)}H_4 \oplus \Z_{(2)}J_4 \oplus \Z_{(2)}D_4
+  \oplus 2^{\alpha(u)}\Z_{(2)}\,x^3y
+  \oplus 2^{\beta(u)}\Z_{(2)}\,x^2y^2.
+ \end{equation}
+ \item[\textup{(c)}] \emph{Unique orbit class and strict projective optimality of $u=1$.}
+ For every $u\in\Z$, $D_4+2\Lambda_4^{(u)}$ is the unique class in
+ $\Lambda_4^{(u)}/2\Lambda_4^{(u)}$ lying in $\GL_5(\F_2)^4\cdot X_5$.
+ Writing $T=aH_4+bJ_4+cD_4+d_1x^3y+d_2x^2y^2$, the projective certificate set
+ is exactly
+ \begin{equation}\label{eq:Pu-set}
+  \begin{aligned}
+   \mathcal{P}^{(u)} \;=\; \bigl\{[T]\in\PP(E_4) :\;&
+    c\ne0,\ v_2(a),v_2(b)\ge v_2(c)+1,\\
+    & v_2(d_1)\ge v_2(c)+\alpha(u)+1,\
+    v_2(d_2)\ge v_2(c)+\beta(u)+1\bigr\}.
+  \end{aligned}
+ \end{equation}
+ In particular, across the entire infinite family $u\in\Z$, the projective
+ certificate sets form a strictly nested chain
+ \begin{equation}\label{eq:Pu-chain}
+  \mathcal{P}^{(1)} \;\supsetneq\;
+  \mathcal{P}^{(0)}=\mathcal{P}^{(2)} \;\supsetneq\;
+  \mathcal{P}^{(-1)}=\mathcal{P}^{(3)} \;\supsetneq\; \cdots,
+ \end{equation}
+ so the symmetric split $u=1$ is strictly optimal within this family.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $J_{\mathrm{rev}}\in\GL_5(\Z)$ be the reversal matrix $e_i\mapsto e_{4-i}$
+and $S_{\mathrm{sign}}:=\operatorname{diag}(1,-1,1,-1,1)$.
+Direct inspection of the rows gives
+$P^{(2-u)}=S_{\mathrm{sign}}P^{(u)}J_{\mathrm{rev}}$, and $S_{\mathrm{sign}}$
+commutes with $2G^{-1}$.
+On $V=\Q^2$, swapping coordinates $(u_1,u_2)\mapsto(u_2,u_1)$ induces
+$J_{\mathrm{rev}}$ on the monomial basis $\{u_1^{4-i}u_2^i\}$ of $W_4$ and
+negates every determinant $[v_a,v_b]$, leaving $x=[13][24]$ and $y=[14][23]$
+invariant.
+Hence $J_{\mathrm{rev}}^{\otimes 4}T=T$ for all $T\in E_4$, so
+$\Phi^{(2-u)}(T)=S_{\mathrm{sign}}^{\otimes 4}\Phi^{(u)}(T)$.
+Since $S_{\mathrm{sign}}^{\otimes 4}$ only multiplies entries by $\pm1\equiv1\pmod 2$,
+both claims follow.
+
+(b) The case $u=1$ is \eqref{eq:Lambda4} (Appendix~B.2).
+By part~(a), assume $u\ge2$ and set $k:=u-1\ge1$, $q:=2^k$.
+Then $P^{(u)}=P_{\mathrm{sym}}\operatorname{diag}(1,q^{-1},1,q,1)$.
+Because $G$ is independent of~$q$, Appendix~A.3 gives that
+$\Phi^{(u)}(H_4)$, $\Phi^{(u)}(J_4)$, and $\Phi^{(u)}(D_4)$ are independent
+of~$q$ and $2$-adically integral.
+For any torus-invariant $T\in E_4$, a basis monomial with $n_i$ legs at $e_i$
+($\sum_{i=0}^4 n_i=4$) has zero total weight, so
+$4n_0+2n_1-2n_3-4n_4=0$, giving $q$-exponent $p=n_3-n_1=2(n_0-n_4)$.
+Since $n_0+n_4+|n_3-n_1|=n_0+n_4+2|n_0-n_4|\le4$, we have $|n_0-n_4|\le1$, so
+every entry of $\Phi^{(u)}(x^3y)$ and $\Phi^{(u)}(x^2y^2)$ is a Laurent
+polynomial $c_{-2}q^{-2}+c_0+c_2q^2$ ($c_p\in\Q$).
+(By part~(a), $c_2=\pm c_{-2}$ in every entry, explaining why $q=1$ gains an
+extra factor of~$2$ in $c_{-2}q^{-2}+c_2q^2\in\{2c_{-2},0\}$ and jumps by~$3$
+rather than~$2$ from $k=0$ to $k=1$.)
+
+Exact symbolic evaluation of all $625$ entries in~$q$ yields the minimum
+$2$-adic valuation floors
+\[
+ \min v_2(c_{-2},c_0,c_2) = (-4,-3,-4)\ \text{on }\Phi^{(u)}(x^3y),
+ \quad
+ \min v_2(c_{-2},c_0,c_2) = (-3,-2,-3)\ \text{on }\Phi^{(u)}(x^2y^2).
+\]
+Multiplying by $2^{2k+4}$ and $2^{2k+3}$ for any $k\ge1$ gives, entrywise,
+\begin{align}
+ 2^{2k+4}\bigl(c_{-2}2^{-2k}+c_0+c_2 2^{2k}\bigr)
+ &= 16c_{-2} + 2^{2k+4}c_0 + 2^{4k+4}c_2
+ \;\in\; \Z_{(2)}, \label{eq:u-lim-x3y}\\
+ 2^{2k+3}\bigl(c_{-2}2^{-2k}+c_0+c_2 2^{2k}\bigr)
+ &= 8c_{-2} + 2^{2k+3}c_0 + 2^{4k+3}c_2
+ \;\in\; \Z_{(2)}, \label{eq:u-lim-x2y2}
+\end{align}
+since $v_2(16c_{-2}),v_2(8c_{-2})\ge0$, $v_2(2^{2k+4}c_0),v_2(2^{2k+3}c_0)\ge 2k+1\ge3$,
+and $v_2(2^{4k+4}c_2),v_2(2^{4k+3}c_2)\ge 4k\ge4$.
+This proves the inclusion ``$\supseteq$'' in \eqref{eq:Lambda4-u} for all $k\ge1$.
+
+For necessity (``$\subseteq$''), restrict $\Phi^{(u)}$ to the five $4$-tuples
+\[
+ \mathcal{R}' \;:=\;
+ \bigl\{(0,1,0,1),\;(0,1,1,0),\;(0,0,1,1),\;(0,2,2,4),\;(0,4,2,2)\bigr\}.
+\]
+In the basis $\{H_4,J_4,D_4,x^3y,x^2y^2\}$, multiplying the evaluation submatrix
+$M_{\mathcal{R}'}^{\mathrm{HJD}}(q)$ on the right by
+$D_q:=\operatorname{diag}(1,1,1,16q^2,8q^2)=\operatorname{diag}(1,1,1,2^{2k+4},2^{2k+3})$
+gives the block upper-triangular matrix over $\Z_{(2)}$:
+\[
+ M_q \;:=\; M_{\mathcal{R}'}^{\mathrm{HJD}}(q)\,D_q
+ \;=\;
+ \begin{pmatrix}
+  1 & 0 & 0 & 8q^2 & 4q^2 \\
+  0 & 1 & 0 & 8q^2 & 4q^2 \\
+  0 & 0 & -1 & 8q^2 & 4q^2 \\
+  0 & 0 & 0 & q^4+1 & \tfrac{1}{3}(q^4+1) \\
+  0 & 0 & 0 & 3(q^4+1) & 2(q^4+1)
+ \end{pmatrix},
+\]
+whose determinant is $-(q^4+1)^2=-(2^{4k}+1)^2\in\Z_{(2)}^\times$ for every
+$k\ge1$.
+Hence $M_q\in\GL_5(\Z_{(2)})$, forcing
+$(a,b,c,d_1/2^{2k+4},d_2/2^{2k+3})^{\mathsf T}\in\Z_{(2)}^5$ whenever
+$\Phi^{(u)}(T)\in\Z_{(2)}^{625}$ and establishing \eqref{eq:Lambda4-u} for all
+$u\in\Z$ (independently cross-checked by exact $\Z$-HNF on all $625$ rows for
+$u\in\{-3,\dots,5\}$).
+
+(c) For $u=1$, uniqueness of $D_4+2\Lambda_4^{(1)}$ was proved in~C.2.
+For every $u\ge2$ ($k\ge1$), the valuation bounds right after
+\eqref{eq:u-lim-x3y}--\eqref{eq:u-lim-x2y2} show that the $c_0$ and $c_2$ terms
+vanish modulo~$2\Z_{(2)}$, so the mod-$2$ reductions
+$2^{2k+4}\Phi^{(u)}(x^3y)\equiv 16c_{-2}\pmod{2\Z_{(2)}}$ and
+$2^{2k+3}\Phi^{(u)}(x^2y^2)\equiv 8c_{-2}\pmod{2\Z_{(2)}}$ are \emph{completely
+independent of~$k\ge1$}.
+By part~(a), the entire $5$-dimensional mod-$2$ image
+$\Phi^{(u)}(\Lambda_4^{(u)})\bmod 2\subset\F_2^{625}$ is therefore identical
+for \emph{every} $u\in\Z\setminus\{1\}$.
+Enumerating all $31$ nonzero classes of this single $\F_2$-subspace gives the
+bottom row of Table~\ref{tab:mod2-ranks}: once again, $D_4+2\Lambda_4^{(u)}$ is
+the unique class of $12|34$ flattening rank~$1$, hence the unique class in
+$\GL_5(\F_2)^4\cdot X_5$.
+
+Consequently, for every $u\in\Z$, a point $[T]\in\PP(E_4)$ lies in
+$\mathcal{P}^{(u)}$ if and only if $\lambda T\in D_4+2\Lambda_4^{(u)}$ for some
+$\lambda\in\Q^\times$.
+In the basis $\{H_4,J_4,D_4,x^3y,x^2y^2\}$, this forces $v_2(\lambda c)=0$
+(hence $c\ne0$ and $v_2(\lambda)=-v_2(c)$) and yields \eqref{eq:Pu-set}.
+Since $\alpha(1)=3<\alpha(1\pm k)=2k+4<\alpha(1\pm(k+1))$ and
+$\beta(1)=2<\beta(1\pm k)=2k+3<\beta(1\pm(k+1))$ for all $k\ge1$, we obtain
+\eqref{eq:Pu-chain}; explicitly,
+$[D_4+8x^2y^2],[D_4+16x^3y]\in\mathcal{P}^{(1)}\setminus\bigcup_{u\ne1}\mathcal{P}^{(u)}$
+and $[D_4+2^{2k+4}x^2y^2]\in\mathcal{P}^{(1\pm k)}\setminus\mathcal{P}^{(1\pm(k+1))}$.
+\end{proof}
+
+\noindent\emph{Scope caveat.}
+Proposition~\ref{prop:u-family} settles the one-parameter scaling family
+$P^{(u)}$ for all $u\in\Z$ without finite-range extrapolation, but it does not
+rule out larger or incomparable projective certificate sets arising from
+genuinely different changes of $2$-adic lattice in $\GL_5(\Q)^4$ (for instance,
+frames that change the Gram matrix~$G$ or mix the three weight blocks), nor
+does it say anything beyond modular flats.
 
 \bibliographystyle{amsplain}
 \bibliography{references}
