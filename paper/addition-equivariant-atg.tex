@@ -91,14 +91,16 @@ the addition problem once $m\ge2$.
 For all $m\ge1$ and every flat~$F$, we prove the uniform positive lower bound
 $(4-\sqrt{6}-\sqrt{2})\log 2 \le C_m(F) \le \min\{(4-2\sqrt{2})\log d,\,2\sqrt{2}\log 2\}$
 together with sharper finite-dimensional bounds.
-Finally, we analyse the projective plane $\PP(\End_{\SL_2}(W_2^{\otimes2}))$:
-we classify its flattening-rank loci, prove Lagrange, Veronese, and
-irreducible-curve interpolation constraints, establish a uniform lower bound
-above $2\sqrt{2}\log 3$ on the two punctured coordinate lines through the
-diagonal pairing, and prove a sharp dichotomy in terms of the cofinite
-off-edge infimum $\alpha_\infty$ deciding when $C_2(F)=(4-2\sqrt{2})\log 3$.
-All-flat results are kept separate from modular-flat consequences and from the
-proposed geometric Satake motivation.
+Finally, on $\PP(\End_{\SL_2}(W_2^{\otimes2}))$, we classify flattening-rank
+loci, prove Lagrange, Veronese, and irreducible-curve interpolation bounds,
+establish a uniform lower bound above $2\sqrt{2}\log 3$ on the two punctured
+coordinate lines through the diagonal pairing, and prove a sharp dichotomy and
+quantitative finite-exception reduction via the cofinite off-edge infimum
+$\alpha_\infty$.
+Separately, for modular flats, we establish exact $2$-adic tests for rational
+lines and smooth rational conics to meet the modular maximum locus, keeping
+all-flat results distinct from modular-flat consequences and from the geometric
+Satake motivation.
 \end{abstract}
 \maketitle
 
@@ -387,8 +389,9 @@ Section~\ref{sec:witness} treats the single-pair alternating witness
 $U_d=I-s$ and an algebraic obstruction to direct modular reduction.
 Section~\ref{sec:plane} investigates the projective plane $\PP(E_2)$ on the
 upper-bound side, establishing interpolation constraints, uniform lower bounds
-on coordinate lines, a sharp dichotomy at $\alpha=0$ via the cofinite infimum
-$\alpha_\infty$, and the separation between all flats and modular flats.
+on coordinate lines, a sharp dichotomy and quantitative finite-exception
+reduction via the cofinite infimum $\alpha_\infty$, and explicit modular-flat
+line and conic tests kept strictly separate from the all-flat theorems.
 Section~\ref{sec:satake} places the results in the context of integral
 geometric Satake \cite{MV2007} and records provenance.
 
@@ -1386,9 +1389,10 @@ only finitely many points of $\ell_1$ or $\ell_2$ lie below $L_2+\varepsilon$
 for any $\varepsilon<0.141921$.
 \end{proof}
 
-\subsection*{A sharp dichotomy at \texorpdfstring{$\alpha=0$}{alpha=0} and curve interpolation}
+\subsection*{Cofinite-infimum dichotomy, finite-exception reduction, and curve interpolation}
 To resolve the undecided case $\alpha=0$, $\beta<\Delta$ left by
-Proposition~\ref{prop:proj}, define the \emph{cofinite off-edge infimum}
+Proposition~\ref{prop:proj} and turn the analysis into a quantitative
+reduction, define the \emph{cofinite off-edge infimum}
 \begin{equation}\label{eq:alpha-inf}
  \alpha_\infty \;:=\;
  \sup_{\substack{K\subset\PP(E_2)\setminus\ell_0\\ K\text{ finite}}}\;
@@ -1516,6 +1520,189 @@ forcing $f(P)=f(Q)=L_2$, while $[A_k+B_k]$ lies on $\ell:=\overline{PQ}$ with
 $f([A_k+B_k])>M_2-1/k$, forcing $s(\ell)=M_2$.
 \end{proof}
 
+We now sharpen Theorem~\ref{thm:dichotomy} from a saturation test into a
+quantitative finite-exception reduction valid for arbitrary sublevel thresholds.
+Put $B:=\Delta-\alpha_\infty$; by Proposition~\ref{prop:proj} and
+Theorem~\ref{thm:dichotomy}(a), every flat satisfies
+$C_2(F)\ge\max\{\beta,B\}$.
+For distinct projective directions $P,Q\in\PP(E_2)$, write
+\[
+ L(P,Q)\;:=\; s(\overline{PQ})-\max\{f(P),f(Q)\},
+\]
+and for any finite subset $\mathcal{F}\subset\PP(E_2)$, set
+$M(\mathcal{F}):=\max\bigl(\{0\}\cup\{L(P,Q):P,Q\in\mathcal{F},\,P\ne Q\}\bigr)$.
+
+\begin{theorem}[Quantitative finite-exception reduction]\label{thm:finite-exception}
+Let $F$ be any flat and set $B:=\Delta-\alpha_\infty$.
+For any real thresholds $\tau<\alpha_\infty$ and $\tau_{\mathrm{on}}<\beta$,
+the sublevel sets
+\[
+ K_{\mathrm{off}}(\tau):=\{Q\in\PP(E_2)\setminus\ell_0:f(Q)\le L_2+\tau\},
+ \qquad
+ K_{\mathrm{on}}(\tau_{\mathrm{on}}):=\{P\in\ell_0:f(P)\le L_2+\tau_{\mathrm{on}}\}
+\]
+are both finite \textup{(}with $|K_{\mathrm{on}}(\tau_{\mathrm{on}})|\le n$ for
+every integer $n\ge1$ satisfying $\frac{w}{n}\log(n+1)<\beta-\tau_{\mathrm{on}}$\textup{)}.
+In particular, the whole-plane sublevel set
+$K(\tau):=\{P\in\PP(E_2):f(P)\le L_2+\tau\}$ is finite whenever
+$\tau<\min\{\alpha_\infty,\beta\}$ \textup{(}whereas for $\tau\ge\beta$ the
+closed edge-line sublevel set is all of $\ell_0$, and the strict set
+$\{P\in\ell_0:f(P)<L_2+\tau\}$ is infinite if $\tau>\beta$ and need not be
+finite at $\tau=\beta$ unless $s(\ell_0)$ is attained cofinitely often\textup{)}.
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{Effective bound below the edge-line supremum.}
+ For every $\tau<\min\{\alpha_\infty,\beta\}$,
+ \begin{equation}\label{eq:eff-below}
+  \max\bigl\{\beta,\,B,\,M(K(\tau))\bigr\}
+  \;\le\; C_2(F) \;\le\;
+  \max\bigl\{\Delta-\tau,\,M(K(\tau))\bigr\},
+ \end{equation}
+ so $0\le C_2(F)-\max\{\beta,B,M(K(\tau))\}\le\alpha_\infty-\tau$.
+ \item[\textup{(b)}] \emph{Effective bound for any threshold $\tau<\alpha_\infty$.}
+ For every $\tau<\alpha_\infty$ and every edge-line margin $\eta\in(0,\beta]$,
+ associate to each $Q=[a:b:c]\in K_{\mathrm{off}}(\tau)$ its projection from
+ $[D]$ onto $\ell_0$,
+ \[
+  P_*(Q):=\overline{Q[D]}\cap\ell_0=[a:b:0]\in\ell_0,
+ \]
+ form the finite set
+ $\mathcal{F}(\tau,\eta):=K_{\mathrm{off}}(\tau)\cup K_{\mathrm{on}}(\beta-\eta)\cup\{P_*(Q):Q\in K_{\mathrm{off}}(\tau)\}$,
+ and set $M_*(\tau):=\max\bigl(\{0\}\cup\{L(P_*(Q),Q):Q\in K_{\mathrm{off}}(\tau)\}\bigr)$.
+ Then
+ \begin{equation}\label{eq:eff-general}
+  \max\bigl\{\beta,\,B,\,M(\mathcal{F}(\tau,\eta))\bigr\}
+  \;\le\; C_2(F) \;\le\;
+  \max\bigl\{\beta,\,\Delta-\tau,\,M(\mathcal{F}(\tau,\eta)),\,M_*(\tau)+\eta\bigr\},
+ \end{equation}
+ so $0\le C_2(F)-\max\{\beta,B,M(\mathcal{F}(\tau,\eta))\}\le\max\{\alpha_\infty-\tau,\eta\}$.
+ In particular, taking $\tau=\alpha_\infty-\varepsilon$ and
+ $\eta=\min\{\varepsilon,\beta\}$ gives an effective error bound at
+ most~$\varepsilon$ for every $\varepsilon>0$.
+ \item[\textup{(c)}] \emph{Finite-set attainment of optimal directions.}
+ If $C_2(F)>\max\{\beta,B\}$, then choosing any $\tau\in(\Delta-C_2(F),\alpha_\infty)$
+ and \textup{(}when $M_*(\tau)<C_2(F)$\textup{)} any
+ $\eta\in(0,\min\{\beta,\,C_2(F)-M_*(\tau)\})$ produces a finite set
+ $\mathcal{F}\subset\PP(E_2)$ containing distinct projective directions
+ $P,Q\in\mathcal{F}$ with
+ \begin{equation}\label{eq:opt-dir}
+  s(\overline{PQ})-\max\{f(P),f(Q)\} \;=\; C_2(F).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\tau<\alpha_\infty$, \eqref{eq:alpha-inf} yields a finite set
+$K\subset\PP(E_2)\setminus\ell_0$ such that
+$\inf_{Q\in(\PP(E_2)\setminus\ell_0)\setminus K}(f(Q)-L_2)>\tau$; hence
+$K_{\mathrm{off}}(\tau)\subset K$ is finite (and a fortiori the strict sublevel
+set $\{Q\notin\ell_0:f(Q)<L_2+\tau\}$ is finite).
+On $\ell_0$, $s(\ell_0)=L_2+\beta$, so for $\tau_{\mathrm{on}}<\beta$
+Theorem~\ref{thm:upper-audit}(a) with $\delta:=\beta-\tau_{\mathrm{on}}>0$
+shows that $|K_{\mathrm{on}}(\tau_{\mathrm{on}})|\le n$ whenever
+$\frac{w}{n}\log(n+1)<\beta-\tau_{\mathrm{on}}$.
+Conversely, if $\tau\ge\beta$, then $f(P)\le s(\ell_0)=L_2+\beta\le L_2+\tau$
+for every $P\in\ell_0$, so the closed edge-line sublevel set is all of $\ell_0$;
+for $\tau>\beta$ the strict set is likewise all of $\ell_0$, while at
+$\tau=\beta$ it equals $\{P\in\ell_0:f(P)<s(\ell_0)\}$, which is infinite
+whenever $s(\ell_0)$ fails to be attained cofinitely often.
+
+By Proposition~\ref{prop:proj},
+\[
+ C_2(F)=\sup_{\ell\subset\PP(E_2)}\bigl(s(\ell)-b(\ell)\bigr)
+ =\sup_{\ell\subset\PP(E_2)}\sup_{\substack{P,Q\in\ell\\ P\ne Q}}L(P,Q)
+ =\sup_{\substack{P,Q\in\PP(E_2)\\ P\ne Q}}L(P,Q).
+\]
+In particular, $\max\{\beta,B,M(\mathcal{F})\}\le C_2(F)$ holds for every
+finite $\mathcal{F}\subset\PP(E_2)$.
+
+(a) Assume $\tau<\min\{\alpha_\infty,\beta\}$, so
+$K(\tau)=K_{\mathrm{off}}(\tau)\cup K_{\mathrm{on}}(\tau)$ is finite.
+For any distinct $P,Q\in\PP(E_2)$: if $P,Q\in K(\tau)$, then
+$L(P,Q)\le M(K(\tau))$; otherwise $\max\{f(P),f(Q)\}>L_2+\tau$, so
+$L(P,Q)\le M_2-\max\{f(P),f(Q)\}<M_2-(L_2+\tau)=\Delta-\tau$.
+Taking the supremum over $P\ne Q$ yields \eqref{eq:eff-below}.
+Setting $X:=\max\{\beta,B,M(K(\tau))\}$, we have
+$\Delta-\tau-X\le(\Delta-\tau)-B=\alpha_\infty-\tau$ and
+$M(K(\tau))-X\le0$, giving $0\le C_2(F)-X\le\alpha_\infty-\tau$.
+
+(b) Let $\tau<\alpha_\infty$ and $\eta\in(0,\beta]$ (note $\beta\ge0.366939>0$
+by Proposition~\ref{prop:Ud}).
+For every $Q=[a:b:c]\in K_{\mathrm{off}}(\tau)$, we have $c\ne0$ (since
+$Q\notin\ell_0$) and $f(Q)\le L_2+\tau<L_2+\alpha_\infty\le M_2=f([D])$, so
+$Q\ne[D]$ and $(a,b)\ne(0,0)$.
+Thus $P_*(Q)=[a:b:0]\in\ell_0$ is well defined and distinct from $Q$, with
+$[D]\in\overline{Q P_*(Q)}$ and hence $s(\overline{Q P_*(Q)})=M_2$.
+Moreover, $M_*(\tau)\le M(\mathcal{F}(\tau,\eta))$ because every pair
+$\{P_*(Q),Q\}$ lies in the finite set $\mathcal{F}(\tau,\eta)$.
+
+Now let $P,Q\in\PP(E_2)$ be any distinct projective points, and consider four
+exhaustive cases:
+\begin{itemize}
+ \item Both $P,Q\in\ell_0$: then $\overline{PQ}=\ell_0$, so
+ $L(P,Q)\le s(\ell_0)-L_2=\beta$.
+ \item At least one of $P,Q$ lies in
+ $(\PP(E_2)\setminus\ell_0)\setminus K_{\mathrm{off}}(\tau)$: then
+ $\max\{f(P),f(Q)\}>L_2+\tau$, so $L(P,Q)<\Delta-\tau$.
+ \item Both $P,Q\in K_{\mathrm{off}}(\tau)$, or one lies in
+ $K_{\mathrm{off}}(\tau)$ and the other in $K_{\mathrm{on}}(\beta-\eta)$: then
+ $P,Q\in\mathcal{F}(\tau,\eta)$, so $L(P,Q)\le M(\mathcal{F}(\tau,\eta))$.
+ \item One point \textup{(}say $Q$\textup{)} lies in $K_{\mathrm{off}}(\tau)$
+ and the other \textup{(}$P$\textup{)} lies in
+ $\ell_0\setminus K_{\mathrm{on}}(\beta-\eta)$: then $f(P)>L_2+\beta-\eta$,
+ while $f(P_*(Q))\le s(\ell_0)=L_2+\beta$, so
+ \[
+  \max\{f(P),f(Q)\}
+  \;\ge\; \max\{L_2+\beta-\eta,\,f(Q)\}
+  \;\ge\; \max\{L_2+\beta,\,f(Q)\}-\eta
+  \;\ge\; \max\{f(P_*(Q)),\,f(Q)\}-\eta.
+ \]
+ Because $s(\overline{PQ})\le M_2=s(\overline{P_*(Q)\,Q})$, this gives
+ $L(P,Q)\le L(P_*(Q),Q)+\eta\le M_*(\tau)+\eta$.
+\end{itemize}
+Taking the supremum over $P\ne Q$ proves \eqref{eq:eff-general}.
+With $X:=\max\{\beta,B,M(\mathcal{F}(\tau,\eta))\}$, we have
+$\beta-X\le0$, $(\Delta-\tau)-X\le\alpha_\infty-\tau$,
+$M(\mathcal{F}(\tau,\eta))-X\le0$, and
+$(M_*(\tau)+\eta)-X\le(M_*(\tau)+\eta)-M(\mathcal{F}(\tau,\eta))\le\eta$,
+yielding $0\le C_2(F)-X\le\max\{\alpha_\infty-\tau,\eta\}$.
+
+(c) Assume $C_2(F)>\max\{\beta,B\}$.
+Then $\Delta-C_2(F)<\Delta-B=\alpha_\infty$, so we may pick
+$\tau\in(\Delta-C_2(F),\alpha_\infty)$, giving $\Delta-\tau<C_2(F)$.
+Note that $K_{\mathrm{off}}(\tau)\ne\emptyset$ (otherwise the first two cases in
+the proof of~(b) would give $C_2(F)\le\max\{\beta,\Delta-\tau\}<C_2(F)$).
+Always $M_*(\tau)\le C_2(F)$.
+If $M_*(\tau)=C_2(F)$, then since $K_{\mathrm{off}}(\tau)$ is finite and
+nonempty, some $Q\in K_{\mathrm{off}}(\tau)$ satisfies $L(P_*(Q),Q)=C_2(F)$,
+and $\mathcal{F}:=K_{\mathrm{off}}(\tau)\cup\{P_*(Q):Q\in K_{\mathrm{off}}(\tau)\}$
+suffices.
+Otherwise $M_*(\tau)<C_2(F)$; choose
+$\eta\in(0,\min\{\beta,\,C_2(F)-M_*(\tau)\})$ and put
+$\mathcal{F}:=\mathcal{F}(\tau,\eta)$.
+In \eqref{eq:eff-general}, each of $\beta$, $\Delta-\tau$, and
+$M_*(\tau)+\eta$ is strictly smaller than $C_2(F)$, forcing
+$M(\mathcal{F})=C_2(F)>0$.
+Because $\mathcal{F}$ is finite, the maximum $M(\mathcal{F})$ is attained by
+some distinct $P,Q\in\mathcal{F}$, giving \eqref{eq:opt-dir}.
+\end{proof}
+
+We emphasize the distinction between optimal directions and an optimal sum in
+Theorem~\ref{thm:finite-exception}(c): \eqref{eq:opt-dir} yields a rational line
+$\ell=\overline{PQ}$ and two projective inputs $P,Q\in\ell$ whose line loss
+equals $C_2(F)$, but it does \emph{not} assert the existence of an actual
+maximizing sum $A+B$ ($[A]=P$, $[B]=Q$) with
+$F(A+B)-\max\{F(A),F(B)\}=C_2(F)$ unless the supremum $s(\ell)$ is attained on
+$\ell$.
+(When an optimal pair has the form $\{P_*(Q),Q\}$, $s(\overline{P_*(Q)\,Q})=M_2$
+is attained at $[D]$; for a general optimal line not passing through $[D]$,
+attainment of $s(\ell)$ is not known.)
+Notice also that Theorem~\ref{thm:finite-exception}(c) immediately recovers the
+forward implication of Theorem~\ref{thm:dichotomy}(b): if $\alpha_\infty>0$ and
+$C_2(F)=\Delta$, then either $\beta=\Delta$ (so $\{[H],[J]\}$ on $\ell_0$
+already satisfies $s(\ell_0)=M_2$), or else $\beta<\Delta$ and $B<\Delta$, in
+which case \eqref{eq:opt-dir} forces $s(\overline{PQ})=M_2$ and
+$f(P)=f(Q)=L_2$.
+
 We now check how much of the two remaining branches of
 Theorem~\ref{thm:dichotomy} is ruled out by the degree-$9$ confinement and the
 coordinate-line gaps of Theorem~\ref{thm:upper-audit}.
@@ -1626,62 +1813,228 @@ $\{a=0\}$, neither of which contains any second exact minimizer; thus
 $[D]\notin\overline{PQ}$ whenever $\{P,Q\}\cap\{[H],[J]\}\ne\emptyset$.
 \end{proof}
 
-Notice that the known obstructions do \emph{not} algebraically eliminate either
-nonlinear curves in Branch~1 or isolated off-edge minimizers in Branch~2.
-For instance, the smooth rational conic $b^2+2c^2=3a^2$ passes through
-$[1:1:1]$ (so it has infinitely many $\Q$-points) yet has no rational points on
-$\{a=0\}$, $\{b=0\}$, or $\{c=0\}$, and even avoids the modular $2$-adic
-neighborhood $\{v_2(a),v_2(b)>v_2(c)\}$ of Remark~\ref{rem:modular} below
-(since $b^2+2c^2\equiv 2\pmod 4$ while $3a^2\equiv 0\pmod 4$ when $a,b$ are
-even and $c$ is odd).
-Likewise, in Branch~2, an isolated off-edge exact minimizer outside
-$\ell_1\cup\ell_2$ could pair with $[H]$ or $[J]$ on a line outside
-$\{\ell_0,\ell_1,\ell_2\}$.
-By contrast, since $[Q]=\ell_1\cap\ell_2$, the lines $\overline{[H][Q]}=\ell_1$
-and $\overline{[J][Q]}=\ell_2$ both satisfy $s\le B_3(4)<M_2$, so even if
-$F(Q)=L_2$, the point $[Q]$ alone cannot produce $C_2(F)=\Delta$ without a
-fourth exact minimizer.
+Notice that for arbitrary flats, the known obstructions do \emph{not}
+algebraically eliminate either nonlinear curves in Branch~1 or isolated
+off-edge minimizers in Branch~2.
+In Branch~2, since $[Q]=\ell_1\cap\ell_2$, the lines
+$\overline{[H][Q]}=\ell_1$ and $\overline{[J][Q]}=\ell_2$ both satisfy
+$s\le B_3(4)<M_2$, so even if $F(Q)=L_2$, the point $[Q]$ alone cannot produce
+$C_2(F)=\Delta$ without a fourth exact minimizer; however, an isolated off-edge
+exact minimizer outside $\ell_1\cup\ell_2$ could pair with $[H]$ or $[J]$ on a
+line outside $\{\ell_0,\ell_1,\ell_2\}$.
 
-\begin{remark}[All flats versus modular flats]\label{rem:modular}
-Every theorem above holds for all flats (and Theorems~\ref{thm:extrema}
-and~\ref{thm:upper-audit}(c), Lemmas~\ref{lem:entropy} and~\ref{lem:tree}, and
+\subsection*{Explicit modular-flat consequences of the \texorpdfstring{$2$}{2}-adic maximum locus}
+Every result proved so far holds for \emph{all} flats (and
+Theorems~\ref{thm:extrema} and~\ref{thm:upper-audit}(c),
+Lemmas~\ref{lem:entropy} and~\ref{lem:tree}, and
 Propositions~\ref{prop:basis}, \ref{prop:Ud}, and~\ref{prop:obstruction} for
 all preflats) without assuming modularity \cite[Definition~4.4]{Eto2026}.
-Under the additional hypothesis that $F$ is a \emph{modular flat}, Eto's exact
-square theorem \cite[Theorem~7.11]{Eto2026} forces additional exact values:
+We now test what the additional hypothesis of modularity implies in
+$\PP(E_2)$, keeping its scope strictly separated from the all-flat statements.
+
+In the coordinates $T(a,b,c)=aH+bJ+cD$ of Proposition~\ref{prop:ranks}, define
+the $2$-adic maximum locus
+\begin{equation}\label{eq:U2-locus}
+ \mathcal{U}_2 \;:=\;
+ \bigl\{[a:b:c]\in\PP(E_2):v_2(a)>v_2(c)\text{ and }v_2(b)>v_2(c)\bigr\},
+\end{equation}
+with the convention $v_2(0)=+\infty$, together with its ambient $2$-adic open
+set $\mathcal{U}_2(\Q_2):=\{[a:b:c]\in\PP^2(\Q_2):v_2(a)>v_2(c),\,v_2(b)>v_2(c)\}$.
+In the affine chart $c=1$, $\mathcal{U}_2(\Q_2)$ is the polydisc
+$\{[a:b:1]:a,b\in 2\Z_2\}$, and $\mathcal{U}_2=\mathcal{U}_2(\Q_2)\cap\PP^2(\Q)$
+consists of the rational points with $a,b\in 2\Z_{(2)}=\Q\cap 2\Z_2$.
+In the orthogonal rational basis of Theorem~\ref{thm:upper-audit}(c),
+$s_i s_k\equiv1\pmod 2$, so for any $[a:b:c]\in\mathcal{U}_2$, rescaling to
+$c=1$ and clearing odd denominators yields an integral representative
+satisfying $T'_{ijkl}\equiv\delta_{ij}\delta_{kl}=(X_3)_{ijkl}\pmod 2$.
+By Eto's exact square theorem \cite[Theorem~7.11]{Eto2026}, every \emph{modular
+flat}~$F$ satisfies
+\begin{equation}\label{eq:U2-max}
+ f(P) \;=\; M_2 \;=\; 4\log 3
+ \qquad\text{for all }P\in\mathcal{U}_2.
+\end{equation}
+
+\begin{proposition}[Modular-flat line and conic tests]\label{prop:modular-locus}
+Let $F$ be a \emph{modular} flat \textup{(}the conclusions below use
+\eqref{eq:U2-max} and are not claimed for arbitrary flats\textup{)}.
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{Exact line test.}
+ A rational line $\ell=\{ua+vb+wc=0\}\subset\PP(E_2)$
+ \textup{(}$(u,v,w)\in\Q^3\setminus\{(0,0,0)\}$\textup{)} meets $\mathcal{U}_2$
+ if and only if
+ \begin{equation}\label{eq:line-test}
+  v_2(w) \;\ge\; 1 + \min\{v_2(u),\,v_2(v)\},
+ \end{equation}
+ with the two boundary cases handled explicitly: the edge line $\ell_0=\{c=0\}$
+ \textup{(}$u=v=0$, $w\ne0$\textup{)} fails \eqref{eq:line-test} and is
+ disjoint from $\mathcal{U}_2$, while any line through $[D]=[0:0:1]$
+ \textup{(}$w=0$, $(u,v)\ne(0,0)$\textup{)} satisfies \eqref{eq:line-test} and
+ meets $\mathcal{U}_2$ at $[D]$.
+ Whenever \eqref{eq:line-test} holds, $s(\ell)=M_2$, attained on
+ $\ell\cap\mathcal{U}_2$.
+ \item[\textup{(b)}] \emph{Off-edge points joined to $[H]$ or $[J]$.}
+ For any off-edge point $P=[a:b:c]\in\PP(E_2)\setminus\ell_0$, the line
+ $\overline{[H]P}$ meets $\mathcal{U}_2$ if and only if $v_2(b)>v_2(c)$, and
+ $\overline{[J]P}$ meets $\mathcal{U}_2$ if and only if $v_2(a)>v_2(c)$.
+ Consequently, whenever $P=[a:b:c]\notin\ell_0$ satisfies $v_2(b)>v_2(c)$ or
+ $v_2(a)>v_2(c)$,
+ \begin{equation}\label{eq:mod-offedge}
+  C_2(F) \;\ge\; M_2 - f(P) \;=\; \Delta - \bigl(f(P)-L_2\bigr).
+ \end{equation}
+ In particular, if $F$ admits an off-edge exact minimizer $P=[a:b:c]$
+ \textup{(}$f(P)=L_2$\textup{)} with $v_2(b)>v_2(c)$ or $v_2(a)>v_2(c)$, then
+ $C_2(F)=\Delta$, attained by the explicit sum $T(a,b,c)-aH=T(0,b,c)$ or
+ $T(a,b,c)-bJ=T(a,0,c)$.
+ \item[\textup{(c)}] \emph{Smooth rational conics meeting $\mathcal{U}_2(\Q_2)$.}
+ Let $C_0\subset\PP(E_2)$ be an irreducible plane conic over $\Q$ having a
+ smooth $\Q$-point \textup{(}which holds automatically whenever $|C_0(\Q)|\ge2$,
+ and in particular whenever $C_0(\Q)$ is infinite\textup{)}.
+ If $C_0(\Q_2)\cap\mathcal{U}_2(\Q_2)\ne\emptyset$, then
+ $C_0(\Q)\cap\mathcal{U}_2$ is infinite, so $\sup_{P\in C_0(\Q)}f(P)=M_2$; by
+ Proposition~\ref{prop:remaining}(a), for every $\varepsilon>0$ only finitely
+ many points of $C_0(\Q)$ satisfy $f(P)\le M_2-\varepsilon$.
+ In particular, no such conic can occur as an $\alpha_\infty=0$ curve
+ \textup{(}$f\equiv L_2$ on $C_0(\Q)$\textup{)}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Every point of $\mathcal{U}_2$ has $c\ne0$, so $\ell_0=\{c=0\}$ ($u=v=0$,
+$w\ne0$) is disjoint from $\mathcal{U}_2$, matching the failure of
+$v_2(w)\ge 1+\min\{+\infty,+\infty\}=+\infty$.
+If $w=0$ and $(u,v)\ne(0,0)$, then $[D]=[0:0:1]\in\ell\cap\mathcal{U}_2$,
+matching $v_2(0)=+\infty\ge 1+\min\{v_2(u),v_2(v)\}\in\Z$.
+Assume now that $w\ne0$ and $(u,v)\ne(0,0)$, and put
+$m:=\min\{v_2(u),v_2(v)\}\in\Z$.
+If $[a:b:1]\in\ell\cap\mathcal{U}_2$, then $v_2(a)\ge1$ and $v_2(b)\ge1$, so
+$v_2(ua)\ge m+1$ and $v_2(vb)\ge m+1$, whence
+$v_2(w)=v_2(-ua-vb)\ge m+1$ by the ultrametric inequality.
+Conversely, if $v_2(w)\ge m+1$, assume without loss of generality that
+$v_2(u)=m$ (so $u\ne0$; the case $v_2(v)=m$ is symmetric with $a,b$ swapped).
+Setting $a:=-w/u\in\Q$ and $b:=0$ gives $ua+vb+w=0$ with
+$v_2(a)=v_2(w)-m\ge1$ and $v_2(b)=+\infty$, so
+$[-w/u:0:1]\in\ell\cap\mathcal{U}_2$.
+By \eqref{eq:U2-max}, any point in $\ell\cap\mathcal{U}_2$ attains
+$f=M_2=s(\ell)$.
+
+(b) Let $P=[a:b:c]\notin\ell_0$, so $c\ne0$.
+The line $\overline{[H]P}$ has defining equation $0\cdot A+cB-bC=0$, i.e.\
+$(u,v,w)=(0,c,-b)$, for which \eqref{eq:line-test} reads
+$v_2(b)\ge 1+v_2(c)$, i.e.\ $v_2(b)>v_2(c)$; its explicit point in
+$\mathcal{U}_2$ is $[0:b:c]=[T(a,b,c)-aH]$.
+Symmetrically, $\overline{[J]P}$ has $(u,v,w)=(c,0,-a)$, for which
+\eqref{eq:line-test} reads $v_2(a)>v_2(c)$, with explicit point
+$[a:0:c]=[T(a,b,c)-bJ]\in\mathcal{U}_2$.
+If $v_2(b)>v_2(c)$ (resp.\ $v_2(a)>v_2(c)$), part~(a) gives
+$s(\overline{[H]P})=M_2$ (resp.\ $s(\overline{[J]P})=M_2$), so
+Proposition~\ref{prop:proj} and $f([H])=f([J])=L_2\le f(P)$ yield
+$C_2(F)\ge M_2-\max\{L_2,f(P)\}=M_2-f(P)$, proving \eqref{eq:mod-offedge}.
+If moreover $f(P)=L_2$, then $a\ne0$ and $b\ne0$ by
+Theorem~\ref{thm:upper-audit}(c), so $T(a,b,c)$, $-aH$, and $T(0,b,c)$
+(resp.\ $-bJ$ and $T(a,0,c)$) are all nonzero, attaining loss $M_2-L_2=\Delta$.
+
+(c) First note why $|C_0(\Q)|\ge2$ implies smoothness: a singular irreducible
+conic over $\Q$ diagonalizes over $\Q$ as $\alpha L_1^2+\beta L_2^2=0$ with
+independent linear forms $L_1,L_2$ and $-\beta/\alpha\notin(\Q^\times)^2$, so
+its only rational point is the singular point $L_1=L_2=0$.
+(The singular conic $(a-c)^2+7(b-c)^2=0$, which splits over $\Q_2$ since
+$-7\equiv1\pmod 8$ and meets $\mathcal{U}_2(\Q_2)$ while having unique
+$\Q$-point $[1:1:1]\notin\mathcal{U}_2$, shows why smoothness at a $\Q$-point is
+needed for the rational-parametrization step.)
+
+Let $P_0\in C_0(\Q)$ be a smooth rational point.
+Applying a $\Q$-linear change of coordinates placing $P_0$ at $[0:0:1]$ with
+tangent line $\{X=0\}$ puts the defining quadratic form into
+$\widetilde{Q}_0(X,Y,Z)=\lambda XZ+q_2(X,Y)$ with $\lambda\in\Q^\times$ and
+$q_2(X,Y)=\alpha X^2+\beta XY+\gamma Y^2$, where $\gamma\ne0$ by
+irreducibility.
+Over every field $K\supset\Q$, the quadratic map
+\[
+ \phi\colon\PP^1(K)\longrightarrow C_0(K),\qquad
+ [s:t]\longmapsto\bigl[\lambda s^2:\lambda st:-q_2(s,t)\bigr],
+\]
+is a bijection, with inverse $[X:Y:Z]\mapsto[X:Y]$ off $P_0$ (since $X=0$ on
+$C_0(K)$ forces $\gamma Y^2=0\Rightarrow Y=0\Rightarrow P_0$) and
+$P_0\mapsto[0:1]$.
+Returning to the original coordinates $[a:b:c]$, we have
+$\phi([s:t])=[A(s,t):B(s,t):C(s,t)]$ for homogeneous quadratics
+$A,B,C\in\Q[s,t]_2$ with no common zero on $\PP^1(\Q_2)$.
+Pick $P_2=\phi([s_2:t_2])\in C_0(\Q_2)\cap\mathcal{U}_2(\Q_2)$; without loss
+of generality $t_2=1$ (the chart $s_2=1$ is identical).
+Then $C(s_2,1)\ne0$, $|A(s_2,1)|_2<|C(s_2,1)|_2$, and
+$|B(s_2,1)|_2<|C(s_2,1)|_2$.
+By continuity of $A,B,C$ in the $2$-adic topology, these strict inequalities
+hold on a nonempty $2$-adic open ball around $s_2\in\Q_2$.
+Since $\Q$ is dense in $\Q_2$, that ball contains infinitely many distinct
+$s\in\Q$, and injectivity of $\phi$ yields infinitely many points
+$\phi([s:1])\in C_0(\Q)\cap\mathcal{U}_2$.
+By \eqref{eq:U2-max}, every such point has $f=M_2$, so
+$\sup_{P\in C_0(\Q)}f(P)=M_2$, and Proposition~\ref{prop:remaining}(a) forces
+$\{P\in C_0(\Q):f(P)\le M_2-\varepsilon\}$ to be finite for every
+$\varepsilon>0$.
+\end{proof}
+
+\begin{remark}[Scope and limits of the modular-locus tests]\label{rem:modular}
+Proposition~\ref{prop:modular-locus} narrows the modular-flat case, but it
+neither rules out all low-degree curves nor extends to arbitrary flats:
 \begin{itemize}
- \item For $m=1$, whenever $u,v\in\Z$ are both odd, $uI+vs\equiv I-s\pmod 2$,
- so legwise basis changes identifying $I-s$ with $X_2$ give $F(uI+vs)=4\log 2$
- for every modular flat (whereas for general flats, even $F(I+s)=F(W_2)$
- remains open in $[2\sqrt{2}\log 2,\,4\log 2]$ \cite[Problem~7.13 and
- Remark~7.14]{Eto2026}).
- \item For $m=2$, in the orthogonal basis of Theorem~\ref{thm:upper-audit}(c),
- $s_i s_k\equiv 1\pmod 2$, so $T'_{ijkl}\equiv\delta_{ij}\delta_{kl}=(X_3)_{ijkl}\pmod 2$
- whenever $v_2(a)>v_2(c)$ and $v_2(b)>v_2(c)$ after clearing odd denominators.
- Thus every modular flat satisfies $F(aH+bJ+cD)=4\log 3$ on the $2$-adically
- open, Zariski-dense subset $\{[a:b:c]:v_2(a),v_2(b)>v_2(c)\}\subset\PP(E_2)$.
- By contrast, Proposition~\ref{prop:obstruction} shows that no integral orbit
+ \item \emph{A smooth rational conic avoiding all known obstructions.}
+ The smooth conic $C_{\mathrm{ex}}:=\{b^2+2c^2=3a^2\}\subset\PP(E_2)$
+ ($\det\operatorname{diag}(-3,1,2)=-6\ne0$) passes through $[1:1:1]$, hence has
+ infinitely many $\Q$-points, yet has no $\Q$-points on $\{a=0\}$, $\{b=0\}$,
+ or $\{c=0\}$, and has \emph{no} $\Q_2$-point in $\mathcal{U}_2(\Q_2)$: for
+ $a,b\in 2\Z_2$ and $c=1$, $b^2+2c^2\equiv 2\pmod 4$ while
+ $3a^2\equiv 0\pmod 4$.
+ Thus even for modular flats, Proposition~\ref{prop:modular-locus}(c) does not
+ exclude all smooth rational conics (nor irreducible curves of degrees
+ $3\le d_0\le 9$, where rational parametrization and weak approximation fail in
+ general).
+ \item \emph{Surviving off-edge points and lines.}
+ Proposition~\ref{prop:modular-locus}(b) leaves open modular-flat off-edge
+ exact minimizers $P=[a:b:c]$ with $v_2(a)\le v_2(c)$ and $v_2(b)\le v_2(c)$
+ (such as $[1:1:1]$ or $[Q]=[-1:-1:1]$; note that the lines $\ell_1=\{b+c=0\}$
+ and $\ell_2=\{a+c=0\}$ both fail \eqref{eq:line-test}, consistent with
+ $s(\ell_1),s(\ell_2)\le B_3(4)<M_2$).
+ Meanwhile, Proposition~\ref{prop:obstruction} shows that no integral orbit
  representative on the edge line $\ell_0$ reduces modulo~$2$ to $X_3$, and
  \eqref{eq:FQ-bound} shows that $F(Q)\le w\log 4<4\log 3$ holds even for
  modular flats.
+ \item \emph{Modularity versus arbitrary flats.}
+ For $m=1$, modularity already separates values that remain open for general
+ flats: whenever $u,v\in\Z$ are both odd, $uI+vs\equiv I-s\pmod 2$, so
+ \cite[Theorem~7.11]{Eto2026} gives $F(uI+vs)=4\log 2$ for every modular flat
+ (whereas for general flats, even $F(I+s)=F(W_2)$ remains open in
+ $[2\sqrt{2}\log 2,\,4\log 2]$ \cite[Problem~7.13 and Remark~7.14]{Eto2026}).
+ Similarly, \eqref{eq:U2-max} and Proposition~\ref{prop:modular-locus} rely on
+ modularity and do not extend to arbitrary flats.
 \end{itemize}
 \end{remark}
 
 \subsection*{What remains open for Conjecture~A and higher symmetric powers}
 Proposition~\ref{prop:ranks}, Theorem~\ref{thm:upper-audit},
-Theorem~\ref{thm:dichotomy}, and Proposition~\ref{prop:remaining} sharpen the
-exact gap around the upper endpoint of Theorem~\ref{thm:sym2}.
-By Theorem~\ref{thm:dichotomy} and Proposition~\ref{prop:remaining}, refuting
-$C_2(F)=\Delta$ for a flat~$F$ is equivalent to ruling out three concrete
-possibilities for that flat:
+Theorems~\ref{thm:dichotomy} and~\ref{thm:finite-exception}, and
+Proposition~\ref{prop:remaining} sharpen the exact gap around the upper
+endpoint of Theorem~\ref{thm:sym2} for all flats, while
+Proposition~\ref{prop:modular-locus} narrows the modular-flat case further.
+For any flat~$F$, Theorem~\ref{thm:finite-exception} reduces $C_2(F)$ above
+$\max\{\beta,\Delta-\alpha_\infty\}$ to a finite exception set of projective
+directions, and refuting $C_2(F)=\Delta$ is equivalent to ruling out three
+concrete possibilities:
 \begin{enumerate}
  \item[\textup{(1)}] an irreducible nonlinear curve $C_0\subset\PP(E_2)$ of
  degree $2\le d_0\le 9$ over $\Q$ with infinitely many rational points on which
- $f\equiv L_2$ identically \textup{(}the $\alpha_\infty=0$ branch\textup{)};
+ $f\equiv L_2$ identically \textup{(}the $\alpha_\infty=0$ branch; for modular
+ flats, Proposition~\ref{prop:modular-locus}(c) further requires
+ $C_0(\Q_2)\cap\mathcal{U}_2(\Q_2)=\emptyset$ when $d_0=2$, which still admits
+ $b^2+2c^2=3a^2$\textup{)};
  \item[\textup{(2)}] $s(\ell_0)=M_2$ on the edge line $\ell_0$ \textup{(}$\beta=\Delta$\textup{)};
  \item[\textup{(3)}] two distinct exact minimizers $P,Q\in\mathcal{M}_0$ (not
  both in $\{[H],[J]\}$) spanning a line $\ell\notin\{\ell_0,\ell_1,\ell_2\}$
- with $s(\ell)=M_2$.
+ with $s(\ell)=M_2$ \textup{(}for modular flats,
+ Proposition~\ref{prop:modular-locus}(b) further forces every off-edge exact
+ minimizer $[a:b:c]$ to satisfy $v_2(a),v_2(b)\le v_2(c)$, and
+ Proposition~\ref{prop:modular-locus}(a) gives a $2$-adic test for
+ $s(\ell)=M_2$\textup{)}.
 \end{enumerate}
 In particular, since $[Q]=\ell_1\cap\ell_2$, the point $[Q]$ paired with
 $[H]$ or $[J]$ stays on $\ell_1$ or $\ell_2$ (where $f\le B_3(4)<M_2$), so
@@ -1751,9 +2104,10 @@ at commit \texttt{ca36e99} (\texttt{ca36e99ee2ffb6e494ff3ea26068cdbb59c7f0d4}),
 using \texttt{Symmetric-powers-ATG.md} as mathematical source of record, with
 background from \cite{Eto2026,MV2007,CVZ2019,OAIATG2026}.
 Proposition~\ref{prop:ranks}(c), Theorem~\ref{thm:upper-audit},
-Theorem~\ref{thm:dichotomy}, Proposition~\ref{prop:remaining}, and the
-explicit modular-flat locus in Remark~\ref{rem:modular} were developed during
-the independent audit and its symmetric-square revision.
+Theorems~\ref{thm:dichotomy} and~\ref{thm:finite-exception},
+Proposition~\ref{prop:remaining}, and the modular-flat analysis in
+Proposition~\ref{prop:modular-locus} and Remark~\ref{rem:modular} were
+developed during the independent audit and its symmetric-square revisions.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

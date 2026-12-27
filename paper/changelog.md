@@ -1,50 +1,50 @@
-# Changelog — Revision of `paper/` from `5d7d90f`
+# Changelog — Revisions on `review/sym2-dichotomy`
 
-**Base commit:** `5d7d90ff3a97f1251444168ca5d36a66d0b86016` (`main`)  
-**Review branch:** `review/sym2-dichotomy`  
+**Base commit on `main`:** `5d7d90ff3a97f1251444168ca5d36a66d0b86016` (`main` untouched; README macro fixes on `main` preserved)  
+**Review branch:** `review/sym2-dichotomy` (Pass 1 at `8101ed1`; Pass 2 updated here)  
 **Status label:** Retained as *Working research note*.
 
 ---
 
-## 1. Corrected Statements
+## Pass 2 (following `8101ed1`): Quantitative Finite-Exception Reduction & Explicit Modular-Locus Tests
 
-1. **Proposition 12 ($\alpha$–$\beta$ bounds):** Replaced the over-stated equivalence ("$C_2(F)<\Delta$ if and only if ...") with the sufficient condition implied by equation (21):
-   $$\beta < \Delta \text{ and } \alpha > 0 \;\Longrightarrow\; C_2(F) < \Delta.$$
-   Added an explicit note that (21) alone leaves the boundary case $\alpha=0$, $\beta<\Delta$ undecided (yielding only $\Delta-\beta \le C_2(F) \le \Delta$). Updated the corresponding wording in Section 6 and `paper/audit.md`.
-2. **Theorem 14(a) and (b) (strict inequality at interpolation cutoffs):**
-   - In Theorem 14(a) (and `paper/audit.md`), replaced "$f(P) \le M_2-\frac{w}{4}\log 5$" with **strictly below** the cutoff $M_2-\frac{w}{4}\log 5 = 3.256405\ldots = L_2+0.149060\ldots$, because the $n=4$ Lagrange interpolation argument does not exclude equality. Made the finite-maximum step $\delta := M_2 - \max_{0\le j\le 4} f(P_j) > \frac{w}{4}\log 5$ explicit in the proof.
-   - Tightened Theorem 14(b) cleanly to the strict sublevel set $\{P\in\PP(E_2): f(P) < M_2-\frac{w}{9}\log 55\}$ (where $M_2-\frac{w}{9}\log 55 = L_2+0.027721\ldots$) with the corresponding finite-maximum strict-inequality proof.
-3. **Geometric Satake scope (Section 7):** Preserved geometric Satake strictly as motivation, keeping explicit that the equivalence neither supplies the square placement metric nor proves compatibility with Hecke convolution.
+All corrections and proved results from Pass 1 (Proposition 12, Theorem 14 strict cutoffs, Theorem 15 dichotomy, and Proposition 17 curve interpolation) are preserved intact.
+
+### 1. Proved Additions & Exact Scope
+
+1. **Quantitative finite-exception reduction (Theorem 16 — scope: *all flats*, no modularity or attainment assumed):**
+   - Put $B := \Delta - \alpha_\infty$ and $L(P,Q) := s(\overline{PQ}) - \max\{f(P), f(Q)\}$.
+   - **Exact sublevel finiteness:** For any $\tau < \alpha_\infty$, the off-edge sublevel set $K_{\mathrm{off}}(\tau) := \{Q \notin \ell_0 : f(Q) \le L_2 + \tau\}$ is finite. On the edge line $\ell_0$, $K_{\mathrm{on}}(\tau_{\mathrm{on}}) := \{P \in \ell_0 : f(P) \le L_2 + \tau_{\mathrm{on}}\}$ is finite whenever $\tau_{\mathrm{on}} < \beta$ (explicitly $|K_{\mathrm{on}}(\tau_{\mathrm{on}})| \le n$ whenever $\frac{w}{n}\log(n+1) < \beta - \tau_{\mathrm{on}}$); by contrast, for $\tau \ge \beta$ the closed edge-line sublevel set is all of $\ell_0$, and the strict set $\{P \in \ell_0 : f(P) < L_2 + \tau\}$ is infinite for $\tau > \beta$ and need not be finite at $\tau = \beta$ unless $s(\ell_0)$ is attained cofinitely often. Thus the full-plane sublevel set $K(\tau)$ is finite whenever $\tau < \min\{\alpha_\infty, \beta\}$.
+   - **Effective error bound below the edge-line supremum (Theorem 16(a)):** For every $\tau < \min\{\alpha_\infty, \beta\}$,
+     $$\max\{\beta,\, B,\, M(K(\tau))\} \;\le\; C_2(F) \;\le\; \max\{\Delta - \tau,\, M(K(\tau))\},$$
+     giving an effective error bound $0 \le C_2(F) - \max\{\beta, B, M(K(\tau))\} \le \alpha_\infty - \tau$.
+   - **Effective error bound for any threshold $\tau < \alpha_\infty$, including $\tau \ge \beta$ (Theorem 16(b)):** For any $\tau < \alpha_\infty$ and edge-line margin $\eta \in (0, \beta]$, projecting each $Q = [a:b:c] \in K_{\mathrm{off}}(\tau)$ from $[D]$ onto $P_*(Q) := \overline{Q[D]} \cap \ell_0 = [a:b:0] \in \ell_0$ yields the finite set $\mathcal{F}(\tau, \eta) := K_{\mathrm{off}}(\tau) \cup K_{\mathrm{on}}(\beta - \eta) \cup \{P_*(Q) : Q \in K_{\mathrm{off}}(\tau)\}$, with $M_*(\tau) := \max(\{0\} \cup \{L(P_*(Q), Q) : Q \in K_{\mathrm{off}}(\tau)\})$, satisfying
+     $$\max\{\beta,\, B,\, M(\mathcal{F}(\tau, \eta))\} \;\le\; C_2(F) \;\le\; \max\{\beta,\, \Delta - \tau,\, M(\mathcal{F}(\tau, \eta)),\, M_*(\tau) + \eta\},$$
+     hence effective error $\le \max\{\alpha_\infty - \tau, \eta\}$ (in particular $\le \varepsilon$ for $\tau = \alpha_\infty - \varepsilon$, $\eta = \min\{\varepsilon, \beta\}$).
+   - **Finite-set attainment of optimal directions (Theorem 16(c)):** Whenever $C_2(F) > \max\{\beta, B\}$, choosing $\tau \in (\Delta - C_2(F), \alpha_\infty)$ (and $\eta \in (0, \min\{\beta, C_2(F) - M_*(\tau)\})$ when $M_*(\tau) < C_2(F)$) yields a finite set $\mathcal{F} \subset \PP(E_2)$ containing distinct projective directions $P, Q \in \mathcal{F}$ with
+     $$s(\overline{PQ}) - \max\{f(P), f(Q)\} \;=\; C_2(F).$$
+     Explicitly distinguished from an actual maximizing sum $A + B$, which is not claimed unless $s(\overline{PQ})$ is attained on $\overline{PQ}$. Also directly recovers the forward implication of Theorem 15(b).
+
+2. **Explicit modular-flat line and conic tests on the $2$-adic maximum locus (Proposition 18 & Remark 19 — scope: *modular flats ONLY*, not claimed for arbitrary flats):**
+   - On $\mathcal{U}_2 := \{[a:b:c] \in \PP(E_2) : v_2(a), v_2(b) > v_2(c)\}$ (in the chart $c = 1$, $a, b \in 2\Z_{(2)} = \Q \cap 2\Z_2$), every modular flat satisfies $f \equiv M_2 = 4\log 3$ by Eto's Theorem 7.11.
+   - **Exact line test (Proposition 18(a)):** A rational line $\ell = \{ua + vb + wc = 0\}$ meets $\mathcal{U}_2$ if and only if $v_2(w) \ge 1 + \min\{v_2(u), v_2(v)\}$ (with $v_2(0) = +\infty$, handling $\ell_0$ and $[D] \in \ell$ explicitly). Whenever this holds, $s(\ell) = M_2$, attained on $\ell \cap \mathcal{U}_2$.
+   - **Off-edge points joined to $[H]$ or $[J]$ (Proposition 18(b)):** For $P = [a:b:c] \notin \ell_0$, $\overline{[H]P}$ meets $\mathcal{U}_2$ iff $v_2(b) > v_2(c)$ (at $[0:b:c]$), and $\overline{[J]P}$ meets $\mathcal{U}_2$ iff $v_2(a) > v_2(c)$ (at $[a:0:c]$). Thus any off-edge point with $v_2(b) > v_2(c)$ or $v_2(a) > v_2(c)$ forces $C_2(F) \ge M_2 - f(P)$; in particular, any off-edge exact minimizer in this region immediately gives saturation $C_2(F) = \Delta$ (attained by the explicit sum $T(a,b,c) - aH$ or $T(a,b,c) - bJ$).
+   - **Smooth rational conics meeting $\mathcal{U}_2(\Q_2)$ (Proposition 18(c)):** Let $C_0 \subset \PP(E_2)$ be an irreducible plane conic over $\Q$ with a smooth $\Q$-point (automatic whenever $|C_0(\Q)| \ge 2$, in particular whenever $C_0(\Q)$ is infinite; the singular conic $(a-c)^2 + 7(b-c)^2 = 0$ shows why smoothness is needed). If $C_0(\Q_2) \cap \mathcal{U}_2(\Q_2) \ne \emptyset$, stereographic rational parametrization $\PP^1 \xrightarrow{\sim} C_0$ over $\Q$ and $2$-adic density of $\Q$ in $\Q_2$ force $C_0(\Q) \cap \mathcal{U}_2$ to be infinite, hence $\sup_{C_0(\Q)} f = M_2$ and (by Proposition 17(a)) only finitely many points of $C_0(\Q)$ lie below $M_2 - \varepsilon$ for any $\varepsilon > 0$. In particular, no such conic can be an $\alpha_\infty = 0$ curve.
+   - **Check on limits (Remark 19):** Retained the smooth conic $C_{\mathrm{ex}} = \{b^2 + 2c^2 = 3a^2\}$ (through $[1:1:1]$, infinite $\Q$-points, avoiding $\{a=0\}$, $\{b=0\}$, $\{c=0\}$, and $\mathcal{U}_2(\Q_2)$). Thus Proposition 18(c) does *not* rule out all smooth rational conics (nor irreducible curves of degrees $3 \le d_0 \le 9$) even for modular flats, Proposition 18(b) leaves open off-edge exact minimizers with $v_2(a), v_2(b) \le v_2(c)$, and none of Proposition 18 extends to arbitrary flats.
+
+### 2. Remaining Obstructions
+- **All flats:** Refuting $C_2(F) = \Delta$ remains equivalent to ruling out (1) an irreducible nonlinear curve $C_0$ of degree $2 \le d_0 \le 9$ with infinite $C_0(\Q)$ on which $f \equiv L_2$, (2) $s(\ell_0) = M_2$ ($\beta = \Delta$), and (3) two distinct exact minimizers (not both in $\{[H], [J]\}$) spanning a line $\ell \notin \{\ell_0, \ell_1, \ell_2\}$ with $s(\ell) = M_2$. Theorem 16 additionally controls any $C_2(F)$ strictly above $\max\{\beta, \Delta - \alpha_\infty\}$ via a finite exception set.
+- **Modular flats:** Still open: smooth conics avoiding $\mathcal{U}_2(\Q_2)$ (such as $b^2 + 2c^2 = 3a^2$), irreducible curves of degrees $3 \le d_0 \le 9$, the edge line $\ell_0$ (where Proposition 11 blocks direct mod-$p$ congruence to $X_N$), and off-edge exact minimizers $[a:b:c]$ with $v_2(a), v_2(b) \le v_2(c)$ (such as $[1:1:1]$ or $[Q]$).
 
 ---
 
-## 2. Proved Additions
-
-1. **Cofinite-infimum dichotomy at $\alpha=0$ (Theorem 15):**
-   - Defined $\alpha_\infty := \sup_{K\subset\PP(E_2)\setminus\ell_0\text{ finite}}\inf_{P\in(\PP(E_2)\setminus\ell_0)\setminus K}(f(P)-L_2) \in [0,\Delta]$.
-   - Proved $C_2(F)\ge \Delta - \alpha_\infty$ for every flat~$F$ (in particular, **$\alpha_\infty = 0 \implies C_2(F) = \Delta$**): infinitely many $(\alpha_\infty+\varepsilon)$-cheap off-edge points force an infinite pencil of lines through $[H]$ or $[J]$; every point on each line is capped by $L_2+\alpha_\infty+\varepsilon+C_2(F)$; sampling $n+1$ points on $n+1$ distinct lines spans $\Sym^n(\Q^3)$ by unique factorization in $\Q[a,b,c]$, and sending $n\to\infty$ before $\varepsilon\downarrow 0$ yields $C_2(F)\ge\Delta-\alpha_\infty$.
-   - Proved that when **$\alpha_\infty > 0$**, the entire plane sublevel set $\{P\in\PP(E_2):f(P)<L_2+\delta_0\}$ (including $\ell_0$, via Proposition 10 and Theorem 14(a)) is finite for some $\delta_0>0$, and **$C_2(F)=\Delta$ if and only if two distinct exact minimizers $P\ne Q\in\PP(E_2)$ ($f(P)=f(Q)=L_2$) span a rational line $\ell=\overline{PQ}$ with $s(\ell)=M_2$**. Both directions are proved directly without assuming attainment of any supremum or continuity of $f$, including why proportional summands contribute loss $0<\Delta$.
-2. **Irreducible-curve interpolation and elimination of linear components (Proposition 16):**
-   - Proved that for any irreducible plane curve $C_0\subset\PP(E_2)$ of degree $d_0\ge 1$ over $\Q$ and any infinite $S\subset C_0(\Q)$, every flat satisfies $\sup_{P\in C_0(\Q)} f(P)\le \sup_{P\in S} f(P)$ (via Gauss's lemma, the resultant in $\Q[a,b][c]$, and $\dim W_n(C_0)\le d_0 n+1$).
-   - Proved that **every** rational line $\ell\subset\PP(E_2)$ satisfies $s(\ell)\ge L_2+\frac{6-2\sqrt{3}}{9}(2-\sqrt{2})\log 2 = L_2+0.114407\ldots$, eliminating all linear components ($d_0=1$) from the $\alpha_\infty=0$ branch.
-   - Deduced that $\alpha_\infty=0$ forces an irreducible *nonlinear* curve $C_0$ of degree $2\le d_0\le 9$ over $\Q$ with infinite $C_0(\Q)$ on which $f\equiv L_2$ identically (avoiding $[D]$, $\{a=0\}\setminus\{[J]\}$, $\{b=0\}\setminus\{[H]\}$, and $[U_3]$).
-   - In the $\alpha_\infty>0$ branch, showed that no pair on $\ell_1$ or $\ell_2$ can achieve $s=M_2$ (so $[Q]=\ell_1\cap\ell_2$ paired with $[H]$ or $[J]$ cannot suffice without a fourth exact minimizer), and no line through $[H]$ or $[J]$ and a third exact minimizer can contain $[D]$.
-   - Exhibited the smooth rational conic $b^2+2c^2=3a^2$ (containing $[1:1:1]$) avoiding $\{a=0\}$, $\{b=0\}$, $\{c=0\}$, and even the modular $2$-adic locus $\{v_2(a),v_2(b)>v_2(c)\}$, proving that the currently known coordinate-line and modular obstructions do not algebraically rule out nonlinear curves in the $\alpha_\infty=0$ branch.
-
----
-
-## 3. Remaining Open Questions
-
-1. **Exact value of $C_2(F)$ (Conjecture A):** Still open in $[4\log 3 - 2\sqrt{2}\log 4,\; (4-2\sqrt{2})\log 3]$. By Theorem 15 and Proposition 16, refuting $C_2(F)=\Delta$ for a flat~$F$ is now equivalent to ruling out three specific possibilities:
-   - an irreducible nonlinear curve $C_0\subset\PP(E_2)$ of degree $2\le d_0\le 9$ with infinite $C_0(\Q)$ on which $f\equiv L_2$ identically ($\alpha_\infty=0$);
-   - $s(\ell_0)=M_2$ on the edge line ($\beta=\Delta$);
-   - two distinct exact minimizers (not both in $\{[H],[J]\}$) spanning a line $\ell\notin\{\ell_0,\ell_1,\ell_2\}$ with $s(\ell)=M_2$.
-2. **Edge-line upper bound:** Whether any flat satisfies $\sup_{\lambda\in\Q^\times} F(I+\lambda s)<4\log 3$ on $\Sym^2 V$ (e.g., via an auxiliary-site or multi-copy upper bound on $W_3=H+J$ or $U_3=H-J$).
-3. **Off-edge lower bounds outside the coordinate lines:** Whether $F(P)>L_2$ holds for isolated off-edge points such as $[Q]$ (currently $3.10734\le F(Q)\le 3.92103$) or on nonlinear curves such as $b^2+2c^2=3a^2$.
-4. **Higher symmetric powers and Satake compatibility:** Conjectures B and C, and whether an intrinsic cost functional compatible with Hecke convolution exists beyond fixed planar placements.
+## Pass 1 (at `8101ed1`, preserved)
+- Fixed Proposition 12 ($\beta < \Delta$ and $\alpha > 0 \Rightarrow C_2(F) < \Delta$, noting (21) alone does not decide $\alpha = 0$, $\beta < \Delta$).
+- Fixed Theorem 14(a)–(b) to use **strictly below** the cutoffs $M_2 - \frac{w}{4}\log 5$ and $M_2 - \frac{w}{9}\log 55$.
+- Proved Theorem 15 (cofinite-infimum dichotomy at $\alpha = 0$) and Proposition 17 (irreducible-curve interpolation and elimination of all linear components).
+- Preserved geometric Satake strictly as motivation in Section 7.
 
 ---
 
 ## Build Check
-
-Rebuilt `paper/addition-equivariant-atg.pdf` via `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` (14 pages, **0 errors, 0 warnings, 0 overfull/underfull `\hbox`es**); all 14 pages visually inspected.
+Rebuilt `paper/addition-equivariant-atg.pdf` via `pdflatex` $\to$ `bibtex` $\to$ `pdflatex` $\to$ `pdflatex` (**17 pages**, **0 errors, 0 warnings, 0 undefined references/citations, 0 overfull/underfull `\hbox`/`\vbox`es**); all pages visually inspected.
