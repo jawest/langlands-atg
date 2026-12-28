@@ -19,9 +19,12 @@ These notes compare fixed vectors for a single regular unipotent operator with i
 
 | Note | Main result |
 |---|---|
+| [All ranks: coinvariant model](paper/monodromy-coinvariant-model.md) | Full algebraic-centralizer invariance is tested by the family $1+tN$. In degree $m$ the rank stabilizes at $m$. |
+| [All ranks: Frobenius substitution](paper/monodromy-frobenius-substitution.md) | Normalized Frobenius is dual to inverse substitution on the coinvariant model, including its modular Jordan blocks. |
 | [GL₃: modular invariants](paper/modular-gl3-monodromy.md) | All-degree digit formula and an explicit basis with at most two orbit sums per vector. |
 | [GL₄: sharp support bound](paper/gl4-sharp-support-eight.md) | At most eight orbit sums per basis vector in every degree and prime characteristic, and eight is necessary infinitely often. See also the [first-strip calculation](paper/modular-gl4-monodromy.md) and [forced-support examples](paper/gl4-forced-support.md). |
 | [GL₅: low-digit splitting](paper/gl5-digit-splitting.md) | A degree-independent support bound of 192 for primes at least five; characteristic three has a mixed cubic term and a [separate uniform bound](paper/gl5-ternary-lifts.md). Characteristic two has a [corrected splitting](paper/gl5-binary-projection.md) and [sharp support bound of 48](paper/gl5-binary-odd-image.md). |
+| [GL₆ in characteristic two](paper/gl6-binary-lifting.md) | Exact smaller-rank recurrences in all four degree/weight parity sectors; see also [odd–odd](paper/gl6-binary-odd-odd.md) and [even–even](paper/gl6-binary-even-even.md). |
 | [GL₃: Frobenius normalizer](paper/gl3-frobenius-normalizer.md) | An all-degree formula for size-two blocks in characteristic two. |
 | [GL₄: Frobenius modulo nine](paper/gl4-frobenius-mod-nine.md) | Characteristic-three probe distinguishes two Frobenius residues with the same eigenvalues; the [order-three action has no size-three blocks](paper/gl4-square-zero-normalizer.md) in any divided degree. |
 | [GL₅: Frobenius modulo eight](paper/gl5-frobenius-mod-eight.md) | Coefficient characteristic two detects residues 1 and 5 by Jordan type, first in divided degree six. |
