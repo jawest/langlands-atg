@@ -21,9 +21,10 @@ These notes compare fixed vectors for a single regular unipotent operator with i
 |---|---|
 | [GL₃: modular invariants](paper/modular-gl3-monodromy.md) | All-degree digit formula and an explicit basis with at most two orbit sums per vector. |
 | [GL₄: sharp support bound](paper/gl4-sharp-support-eight.md) | At most eight orbit sums per basis vector in every degree and prime characteristic, and eight is necessary infinitely often. See also the [first-strip calculation](paper/modular-gl4-monodromy.md) and [forced-support examples](paper/gl4-forced-support.md). |
-| [GL₅: low-digit splitting](paper/gl5-digit-splitting.md) | A degree-independent support bound of 192 for primes at least five; characteristic three has a mixed cubic term and a [separate uniform bound](paper/gl5-ternary-lifts.md). |
+| [GL₅: low-digit splitting](paper/gl5-digit-splitting.md) | A degree-independent support bound of 192 for primes at least five; characteristic three has a mixed cubic term and a [separate uniform bound](paper/gl5-ternary-lifts.md). Characteristic two has a [corrected splitting](paper/gl5-binary-projection.md) and [sharp support bound of 48](paper/gl5-binary-odd-image.md). |
 | [GL₃: Frobenius normalizer](paper/gl3-frobenius-normalizer.md) | An all-degree formula for size-two blocks in characteristic two. |
 | [GL₄: Frobenius modulo nine](paper/gl4-frobenius-mod-nine.md) | Characteristic-three probe distinguishes two Frobenius residues with the same eigenvalues; the [order-three action has no size-three blocks](paper/gl4-square-zero-normalizer.md) in any divided degree. |
+| [GL₅: Frobenius modulo eight](paper/gl5-frobenius-mod-eight.md) | Coefficient characteristic two detects residues 1 and 5 by Jordan type, first in divided degree six. |
 
 The modular centralizer comparison interprets the fixed spaces as Hom spaces in the projected Iwahori category with the matching scalar character. The normalizer notes compute the representation-side action imposed by the Frobenius relation. They do not identify the arithmetic Weil normalization of that geometric Hom.
 
