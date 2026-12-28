@@ -1,0 +1,323 @@
+# A two-step elementary modification for the split GLₙ standard
+
+This extends the [GL₃ double modification](gl3-double-modification.md). Let $n\ge2$, $p$ any coefficient prime, $q$ a prime power prime to $p$, $\mathcal O=\mathbf Z_p$, $k=\overline{\mathbf F}_p$. Work with split data over $\mathbf F_q$, a primitive pro-$p$ tame generator and a common lift of arithmetic Frobenius fixing the chosen tame roots of the parameter. Use perverse nearby cycles without a half twist and denote arithmetic transport by $w:F^*Y\to Y$. A bar denotes reduction modulo $p$, extended to $k$ when applying the modular regular projection $\Pi$.
+
+## Statement
+
+Let $J$ be the integral central sheaf of the standard minuscule $\mathcal O_{\mathbf P^{n-1}}[n-1]$. Write
+$$
+ T=m_J-1,\quad R=T^{n-1},\quad X=J^{\star p},\quad
+ i:C\hookrightarrow X,\quad o:X\twoheadrightarrow B
+$$
+for nearby monodromy minus identity, its highest potentially nonzero power, the flag convolution power, the inclusion of symmetric tensors and the ordinary symmetric quotient. Use the corrected adjacent transpositions. An elementary modification in a flat object is the inverse image of a specified subobject of its reduction.
+
+Set $R_i$ equal to $R$ on leg $i$ and put
+$$
+ U=\prod_i(1+R_i),\quad M=U-1,\quad G=\sum_{|S|=p-1}\prod_{i\in S}R_i,\quad
+ H=\begin{cases}G&p>2,\\ M=G+R_1R_2&p=2.\end{cases}
+$$
+Use subscripts $C,B$ for restriction and descent. The auxiliary $U$ is built leg by leg. The actual nearby monodromy of the power uses $1+T_i$ instead. Define
+$$
+ f=oi,\quad g=oR_1\cdots R_{p-1}i,\quad a=f-g,\qquad
+ S=\operatorname{im}\bar a,\quad K=\ker\bar M_B.
+$$
+
+**Theorem.** We have $S\subset K$. For any Weil-stable $S\subseteq E\subseteq K$, take $\Lambda_E$ at $E$ in $B$. A second elementary modification in $\Lambda_E$ at the kernel of the divided map of §3 is exactly $\mathcal D=aC$ and $a:C\to\mathcal D$ is an isomorphism of geometric objects. With $L=\ker\Pi\bar T$ and $A=\Pi\bar J\otimes L^\vee$, projection of the reduction of $\mathcal D$, normalized by $(L^\vee)^{\otimes p}$, identifies with $\Gamma^p A$ with arrow
+$$
+    (1+\bar\lambda H_*)w_{\Gamma^p A},
+    \qquad H_*=\Pi\bar H_C\text{ with the same normalization},\qquad
+    \lambda=\frac{1-q^{(n-1)(p-1)}}{p}.                            \tag{1}
+$$
+Here $H_*^2=0$ and $\operatorname{rank}H_*=n-1$. The change yields a nontrivial size-two block on the indicated mixed Hom plane precisely when
+$$
+       p\nmid(n-1)\quad\text{and}\quad q^{p-1}\not\equiv1\pmod{p^2}.
+$$
+The correction vanishes for every $q$ when $n\equiv1\bmod p$.
+
+Put $d=\binom{n+p-1}p$, $c=\binom{n+p-2}p$. The first comparison $C\to\Lambda_E$ has the following ranks after reduction and projection:
+$$
+ \operatorname{rank}_S=d-(n-2),\qquad
+ \operatorname{rank}_K=d-(c-n+1).
+$$
+Thus $n=2$ already has full projected comparison after one step. For $n>2$ no single elementary inverse image in $B$ through which this particular $a$ factors can achieve it. This is a minimality statement for the given comparison.
+
+## 1. Integral input
+
+Use [Achar–Riche, Central sheaves on affine flag varieties](https://lmbp.uca.fr/~riche/central.pdf) (Book, consulted SHA-256 f3a0fea7fc1e015475024c2e1783ecdc056d763d80cff0483f6735c600fd21cc) and [Bezrukavnikov–Riche–Rider, v2](https://arxiv.org/pdf/2005.05583v2) (BRR). The details that permit the calculation before projection are as follows.
+
+* Book §5.3.1 carries Chapters 2–4 over to the étale coefficients of §9.5.1, including $\mathcal O$. The central functor is perverse exact by Lemma 2.4.5. Use §9.5.2 for simultaneous transport and Remark 5.3.1, Corollary 9.5.3 for the inverse rotation convention. In particular $w_J F^*(m_J)=m_J^q w_J$. Here flat means that $p$ is monic in the ordinary perverse heart. The multiplication triangle gives perverse reduction on flat objects and exact reduction on sequences of flat objects. For finite residue coefficients one may use restriction of scalars in this heart, exact by stalks and costalks, fully faithful by derived adjunction since derived reduction of a restricted residue object $E$ is $E\oplus E[1]$.
+* Derived reduction is compatible with the nearby-cycle diagram by the cone of $p$, geometric generic pullback, direct image and special restriction of §9.5.1. For finite coefficients restriction of scalars commutes with the direct image by adjunction. For convolution use the derived external product on the smooth torsor, descent and proper pushforward. The centrality and tensor comparisons in Book Proposition 3.2.1, Theorems 3.2.3 and 3.4.1 use (3.2.3), (3.4.2), Lemma 2.4.2 and Corollary 2.4.3. Smooth and proper base change and the relative external product comparison restricted along the diagonal commute with coefficient change and simultaneous transport of the split diagram.
+* Spherical powers through degree $p$ are perverse by the flat-stalk factor in Book Lemma 1.3.2 and the discussion following it. Their spherical total cohomology is the ordinary tensor power of a free rank-$n$ module, with permutations the ordinary flips by §§1.3.3–4. The standard component has parity $n-1$ so the corrected exchange is $(-1)^{n-1}$ times the raw fusion exchange, once per adjacent pair. This matters over $\mathbf Z_2$ even though both signs later coincide. The simultaneous difference map out of the tensor power has saturated image on each content orbit: restrict word differences to a spanning tree for the adjacent swaps and recover all other differences by integral sums along paths. The incoming relations have free orbit quotient. By exact faithful spherical total cohomology (Proposition 1.3.4), all kernels, images and cokernels in these two diagrams are flat. The same holds for their central images by exactness. By Theorems 3.4.1 and 3.5.1 on these perverse powers these are exactly the flag diagrams defining $i,o$, so they reduce to the required maps. Naturality in the flag argument of Theorem 3.2.3 and involutivity give interchange of individual $T_i$ by adjacent transpositions. This only uses associativity in derived convolution.
+* Apply BRR §§4.3, 5.1, Proposition 5.2, Theorem 5.4, Propositions 3.1, 5.8, Corollary 9.3 and Proposition 9.4 **after reduction**. The type A bound is $p>1$ and both lattice quotients are free. No very-good-prime condition is needed on this branch. The projection is exact and keeps point simples of length zero. Under the monoidal comparison with restriction to the regular centralizer, $\Pi\bar J$ is the standard $W$, with regular $m_J$ and ordinary projected flips.
+
+### Why $R$ is a primitive integral point map
+
+Book §2.2.4, (2.2.11)–(2.2.12) gives the minuscule family with a chart $x_1\cdots x_n=t$ meeting every special-fiber Iwahori orbit and the unique length-zero point $z$ in this component. Thus the support has dimension at most $n-1$. On any Iwahori perverse subquotient the rotation difference lowers the dimension of support by at least one. Indeed restrict within the support to its open top-dimensional orbits. This restriction is exact, and there the object is a shifted constant local system since orbit stabilizers are connected. Rotation preserves each orbit and has trivial monodromy there. Apply naturality of the rotation morphism to the successive images (Book Lemma 2.4.1 and its proof, §9.5.3, BRR (4.3)). Equivalently on an open orbit the action map pulls the constant object back to a constant object, also for torsion coefficients. This argument bounds images in the perverse heart without inferring vanishing of a morphism just from its ordinary stalk cohomology.
+
+It follows integrally that $T^n=0$, $\operatorname{im}R$ is supported at $z$, $R^2=0$ and
+$$
+ w_JF^*(R)w_J^{-1}=((1+T)^q-1)^{n-1}=q^{n-1}R.
+$$
+Let $I=j_*{}^pH^0j^!J$ for the point inclusion. This is the maximal point subobject by adjunction. Applying $j^!$ shows $J/I$ has no point subobject, hence is flat since its $p$-kernel would be supported at $z$. The point module is free since $J$ is flat. Rotation gives $TI=0$. Therefore $\Pi\bar I$ injects into $\ker\Pi\bar T$ and contains $\operatorname{im}\Pi\bar R$, which is that same nonzero line by the regular block. It follows that $I$ has rank one, and the induced $J\to I$ is epic by reduction and Nakayama at the point. With the twist this gives a Weil epimorphism $J\to I(1-n)$. This proves primitivity integrally.
+
+## 2. A single identity for both parities
+
+Write $e_j$ for the sum of square-free products of $j$ distinct $R_i$ and $g_j=o R_1\cdots R_j i$. All sandwiches of the same size coincide. The $R_i$ commute and square to zero. For odd $p$,
+$$
+ H=\frac{M^{p-1}-\frac{p-1}2 M^p}{(p-1)!}.
+$$
+Indeed the ordered decompositions of a $(p-1)$-set into $p-1$ nonempty subsets number $(p-1)!$. For the full set the corresponding number is $(p-1)!\binom p2$, and $M^p=p!e_p$. For $p=2$ just use $H=M$. In particular $H$ kills $\ker M$ also after reduction.
+
+The identities needed for the comparison are
+$$
+ M_Ba=\sum_{j=1}^{p-1}\binom pj g_j,\qquad a H_C=p g,\qquad
+ w_B F^*a=a(1+\lambda H_C)w_C.                                   \tag{2}
+$$
+For the first equation the full product occurs once on each side of the subtraction. In the second, at odd $p$, $fG_C=pg$ and $gG_C=0$ since any two $(p-1)$-sets intersect. At two the first identity gives $M_Ba=2g$, and $a$ intertwines every symmetric polynomial in the $R_i$ because the $R_i$ commute. This last observation gives $aM_C=2g$ too. Using $G$ alone at two would leave a spurious $-oR_1R_2i$. For the last equation in (2), $g$ has arithmetic weight $q^{(n-1)(p-1)}$ by §1. Since $H$ is nilpotent, $\mathcal D$ is Weil stable. So are $S,K$ since $U$ is carried to $U^{q^{n-1}}$ and the exponent is prime to $p$. The first identity in (2) gives $S\subset K$.
+
+Define the normalized permutation sum $s:B\to C$ by
+$$
+ i\circ s\circ o=\frac1{(p-1)!}\sum_{\sigma\in\mathfrak S_p}\sigma .
+$$
+This uses a unit denominator. The displayed sum factors by the two universal properties. Then
+$$
+ sf=fs=p,\qquad sg=G_C,\qquad gs=G_B.
+$$
+Indeed moving each permutation past the product of $p-1$ legs gives each omitted position $(p-1)!$ times. Hence $sa=p-G_C$, $as=p-G_B$. The key algebra identity on $X$ is
+$$
+                    (p-G)(p+H)=p^2.
+$$
+For odd $p$, $G^2=0$. For $p=2$, put $D_2=R_1R_2$. Then $G^2=2D_2$, $GD_2=0$ and $(2-G)(2+G+D_2)=4$. Thus
+$$
+          \Psi=s(p+H_B),\qquad a\Psi=p^2\,\mathrm{id}_B,\qquad
+          \Psi a=p^2\,\mathrm{id}_C .                             \tag{3}
+$$
+The last equality uses $H_Ba=aH_C$. This proves monicity of $a$ by flatness of $C$, and $p^2B\subset\mathcal D$.
+
+## 3. Two inverse images before projection
+
+Take $\Lambda_E=B\times_{\bar B}E$ with $S\subseteq E\subseteq K$, and factor $a$ as $a_E:C\to\Lambda_E$. We have $pB\subseteq\Lambda_E\subseteq B$. This is flat, with exact sequence
+$$
+   0\longrightarrow\bar B/E\xrightarrow{\ p\ }\bar\Lambda_E
+          \longrightarrow E\longrightarrow0
+$$
+since $pB/p\Lambda_E\simeq B/\Lambda_E$. In particular both projected fibers of $a_E$ have dimension $d$.
+
+As $\bar H_B$ kills $K$, the map $\Psi|_{\Lambda_E}$ factors through $pC$. Divide by $p$ in the flat target to get $V_E:\Lambda_E\to C$. Then
+$$
+             V_Ea_E=p,\qquad a_EV_E=p
+$$
+by (3) and cancellation of $p$. Thus $p\Lambda_E\subset\mathcal D$ and $V_E^{-1}(pC)=\mathcal D$. The second center is precisely $\ker\bar V_E=\operatorname{im}\bar a_E$. It is Weil stable by (2). This describes $\mathcal D$ by two inverse images using integral maps, without dividing a modular morphism. Its reduction can be computed from the image in $B/p^3B$ and ordinary quotient by $p$ since $p^3B\subset p\mathcal D$. This sufficiency bound on the diagram differs from the two digits of $q$ in (1).
+
+Equation (2) transports the induced arrow through $C\simeq\mathcal D$. The operator $H$ reduces to a square-zero operator. For odd $p$ it has arithmetic weight $q^{(n-1)(p-1)}\equiv1\bmod p$. At two the terms $G,D_2$ can have different integral weights, both odd. Thus $H_*$ commutes with arithmetic transport in the required sense. This proves (1) by exact projection and common tensor normalization.
+
+## 4. Rank formulas and the obstruction to a single step
+
+The kernel of $\bar a_E$ identifies under $C\simeq\mathcal D$ with $p\Lambda_E/p\mathcal D\simeq\Lambda_E/\mathcal D$. For $\Lambda_S=\mathcal D+pB$, this kernel corresponds to $\operatorname{im}\bar\Psi$ by (3). For larger $E$ the extra quotient $\Lambda_E/\Lambda_S=E/S$ adds exactly its projected dimension to the defect. Even without $E\subseteq K$, enlarging an admissible center factors the comparison through the smallest one at $S$, so the first rank cannot increase.
+
+In the BRR fiber choose a Jordan basis $x,y_1,\ldots,y_{n-2},z$, in order from bottom to top. Thus $Rz=x$ and the other letters are killed. Use $E_w$ for the orbit sum of a word and $b_w$ for its monomial. We suppress scalar weights. In characteristic $p$,
+$$
+ \Pi S=\left\langle x^p,\ y_j^p,\ z^p-x^{p-1}z,\ x^{p-1}y_j\right\rangle,\qquad
+ \Pi K=k[x,y_1,\ldots,y_{n-2}]_p\oplus k(z^p-x^{p-1}z).
+$$
+Indeed $f$ retains only pure powers, and $g$ acts only on words with at least $p-1$ letters $z$. For the second equality use $z\mapsto z+x$, removing the top term by the displayed invariant. A highest remaining positive $z$-degree $i<p$ contributes the nonzero leading difference with factor $ix$. Hence the dimensions are $2n-2$ and $c+1$.
+
+The normalized permutation sum on $b_w$ has coefficient $\prod n_j!/(p-1)!$ on $E_w$ for letter multiplicities $n_j$. It vanishes modulo $p$ on pure powers. The only potentially nonzero columns of $G_B$ are
+$$
+ z^{p-1}w\mapsto x^{p-1}w\quad(w\ne z\text{ a letter}),\qquad
+ z^p\mapsto p x^{p-1}z .
+$$
+The added term $D_2$ at two only contributes $z^2\mapsto x^2$, killed by the norm after reduction. Thus $\Pi\bar\Psi$ has precisely the $n-2$ independent surviving columns $z^{p-1}y_j\mapsto E_{x^{p-1}y_j}$. This gives the first defect $n-2$, and the second is $n-2+(c+1)-(2n-2)=c-n+1$. The basic two-column obstruction is $a(E_{x^{p-1}y})=p b_{x^{p-1}y}$ and $a(E_{z^{p-1}y})=p b_{z^{p-1}y}-b_{x^{p-1}y}$ in the integral word model. The projected defect proof above uses (3) in the perverse heart.
+
+## 5. Which arithmetic digit survives?
+
+On orbit sums $H_*$ has the $n-2$ nonzero columns $E_{z^{p-1}y_j}\mapsto E_{x^{p-1}y_j}$ and one more column
+$$
+ E_{z^p}\longmapsto E_{x^{p-1}z}+[p=2]E_{x^2}.
+$$
+The $E_{z^{p-1}x}$ column of $G_C$ is $p E_{x^p}$ before reduction. Hence $\operatorname{rank}H_*=n-1$, also when the digit vanishes.
+
+Let $d_0$ be the geometric comparison from the usual normalized divided power to the modified one. On geometric Hom with its induced arithmetic operator,
+$$
+ F(d_0)=d_0+\bar\lambda d_0H_*,\qquad F(d_0H_*)=d_0H_* .
+$$
+The vectors are independent because $H_*$ is nonzero and square zero. This is a specified two-plane, not a claim about all Jordan blocks on the full Hom. For $p=2$ the correction is the action of the *auxiliary* centralizer element $1+R$ to the digit power. A common such translation cancels in simultaneously corrected equivariant Hom, but it does not cancel on this mixed plane.
+
+By the binomial expansion modulo $p^2$,
+$$
+ \bar\lambda=-(n-1)\,\frac{q^{p-1}-1}{p}\pmod p .
+$$
+Thus the rank-dependent obstruction is exact. When $p\nmid n-1$ some prime $q$ detects it: the displayed Fermat quotient is additive on multiplication modulo $p$ and takes the nonzero value $p-1$ at $1+p$, so some prime factor works. Replacement of $q$ by $q^r$ multiplies the digit by $r$. At $n=1$ the proposed $R=T^0$ is the identity, so the square-zero construction is outside its scope.
+
+## 6. Replays
+
+Run the Python 3.9+ appendix with assertions enabled. It computes by tensor words and normalized permutations, checks the integral identities, the rank and both inverse-image steps, and uses arithmetic substitution $X\mapsto(1+X)^q-1$ on the truncated polynomial module in reverse degree order. The binary negative controls omit the mixed term from the inverse or arithmetic calculation. Representative outputs are below.
+
+| $n,p$ | first ranks $S,K$ | restored dimension | $q$ | digit at $q,q^p$ |
+|---|---|---:|---:|---|
+| 2,2 | 3,3 | 3 | 3 | 1,0 |
+| 3,2 | 5,5 | 6 | 3 | 0,0 |
+| 4,2 | 8,7 | 10 | 3 | 1,0 |
+| 3,3 | 9,8 | 10 | 2 | 1,0 |
+| 4,3 | 18,13 | 20 | 2 | 0,0 |
+| 3,5 | 20,17 | 21 | 2 | 4,0 |
+
+The code checks coefficient identities. The geometric argument uses only the cited comparisons and these specific integral affine-flag objects with modular projection. No integral equivalence for the regular quotient, unconditional arithmetic Satake theorem, or Tate-curve identification is asserted.
+
+
+## Appendix: executable coefficient replay
+
+```python
+"""GL_n, degree p. Exact fiber checks. Python 3.9+ with assertions."""
+from fractions import Fraction as Q
+from itertools import permutations, product, combinations
+from math import comb, factorial as fac
+
+def tr(A): return [list(x) for x in zip(*A)]
+def mul(A,B):
+    Bt=tr(B)
+    return [[sum(x*y for x,y in zip(row,col) if x and y) for col in Bt] for row in A]
+def add(A,B,c=1):return [[x+c*y for x,y in zip(r,s)] for r,s in zip(A,B)]
+def scale(A,c):return [[c*x for x in row] for row in A]
+def I(n):return [[int(i==j) for j in range(n)] for i in range(n)]
+def red(A):
+    return [[(Q(x).numerator*pow(Q(x).denominator,-1,p))%p for x in row] for row in A]
+def rank(A):
+    A=red(A); r=0
+    for j in range(len(A[0])):
+        i=next((i for i in range(r,len(A)) if A[i][j]),None)
+        if i is None:continue
+        A[i],A[r]=A[r],A[i]
+        for i in range(r+1,len(A)):
+            k=A[i][j]*pow(A[r][j],-1,p)
+            A[i]=[(a-k*b)%p for a,b in zip(A[i],A[r])]
+        r+=1
+    return r
+def zero(): return [[0]*d for _ in range(d)]
+def diag(v): return [[x*int(i==j) for j in range(len(v))] for i,x in enumerate(v)]
+def sortedword(w): return tuple(sorted(w))
+
+def worddata():
+    # Accumulate orbit inclusions, symmetric projections and all selected R_i
+    f=zero(); g=zero(); MC=zero(); MB=zero(); GC=zero(); GB=zero()
+    for w in product(range(n),repeat=p):
+        src=sortedword(w); j=index[src]; f[j][j]+=1
+        Z=[i for i,x in enumerate(w) if x==z]
+        for l in range(1,len(Z)+1):
+            for mask in combinations(Z,l):
+                v=tuple(0 if i in mask else x for i,x in enumerate(w))
+                dst=sortedword(v); k=index[dst]
+                if v==dst:
+                    MC[k][j]+=1
+                    if l==p-1:GC[k][j]+=1
+                if w==src:
+                    MB[k][j]+=1
+                    if l==p-1:GB[k][j]+=1
+                if mask==tuple(range(p-1)):g[k][j]+=1
+    # Count permutations giving a sorted word in its orbit.
+    s=diag([Q(sum(tuple(perm)==w for perm in permutations(w)),fac(p-1)) for w in D])
+    return f,g,MC,MB,GC,GB,s
+
+def arithmetic(q,f):
+    # Basis x,...,z identifies with X^(n-1),...,1 in Z[X]/X^n
+    # Arithmetic operator substitutes Y=(1+X)^q-1.
+    Y=[0]+[comb(q,i) for i in range(1,n)]
+    P=[[1]+[0]*(n-1)]
+    for _ in range(1,n):
+        P.append([sum(P[-1][k]*Y[i-k] for k in range(i+1)) for i in range(n)])
+    F=tr([row[::-1] for row in P[::-1]])
+    R=[[int(i==0 and j==z) for j in range(n)] for i in range(n)]
+    assert mul(F,R)==scale(mul(R,F),q**z)
+    FB=zero()
+    for j,w in enumerate(D):
+        vec={():1}
+        for letter in w:
+            new={}
+            for word,c in vec.items():
+                for a in range(letter+1):
+                    if F[a][letter]:
+                        dst=sortedword(word+(a,))
+                        new[dst]=new.get(dst,0)+c*F[a][letter]
+            vec=new
+        for key,c in vec.items(): FB[index[key]][j]=c
+    FC=[[Q(x*f[j][j],f[i][i]) for j,x in enumerate(row)] for i,row in enumerate(FB)]
+    assert all(x.denominator==1 for row in FC for x in row)
+    return FC,FB
+
+def check():
+    J=I(d); P=scale(J,p)
+    f,g,MC,MB,GC,GB,s=worddata()
+    HC,HB=(MC,MB) if p==2 else (GC,GB)
+    a=add(f,g,-1)
+    assert mul(s,f)==mul(f,s)==P
+    assert mul(s,g)==GC and mul(g,s)==GB
+    assert mul(a,HC)==scale(g,p)
+    assert mul(a,HC)==mul(HB,a)
+    assert not rank(mul(MB,a)) and rank(a)==2*n-2
+    assert rank(HC)==n-1 and rank(mul(HC,HC))==0
+    target=zero()
+    for j in range(1,z):
+        target[index[(0,)*(p-1)+(j,)]][index[(j,)+(z,)*(p-1)]]=1
+    target[index[(0,)*(p-1)+(z,)]][index[(z,)*p]]=1
+    if p==2:target[index[(0,0)]][index[(z,z)]]=1
+    assert red(HC)==target
+    psi=mul(s,add(P,HB))
+    assert mul(psi,a)==mul(a,psi)==scale(P,p)
+    assert rank(psi)==n-2
+    if p==2:
+        bad=mul(a,mul(s,add(P,GB)))
+        assert bad!=scale(P,p)
+        assert mul(a,GC)!=scale(g,p)
+    top=(z,)*p; off=(0,)*(p-1)+(z,)
+    c=comb(n+p-2,p)
+    assert rank(MB)==d-c-1
+    ranks=[]
+    for fixed in (False,True):
+        # The two predicted centers lifted as explicit lattices.
+        def retain(w):
+            if w==top:return True
+            if fixed:return z not in w
+            return len(set(w))==1 or (w.count(0)==p-1 and z not in w)
+        sizes=[1 if retain(w) else p for w in D]
+        L=diag(sizes)
+        L[index[off]][index[top]]=-1
+        assert rank(L)==(c+1 if fixed else 2*n-2)
+        assert rank(mul(MB,L))==0
+        U=[row[:] for row in a]
+        U[index[off]]=[v+w for v,w in zip(U[index[off]],U[index[top]])]
+        U=[[Q(v,b) for v in row] for row,b in zip(U,sizes)]
+        assert mul(L,U)==a
+        V=scale(mul(psi,L),Q(1,p))
+        assert mul(U,V)==mul(V,U)==P
+        defect=(c-n+1) if fixed else n-2
+        assert rank(V)==defect and rank(U)==d-defect
+        ranks.append(rank(U))
+    # Test the common arithmetic lift and the mixed two-vector obstruction.
+    q=3 if p==2 else 2
+    digits=[]
+    for b in [q,q**p]:
+        FC,FB=arithmetic(b,f)
+        lam=(1-b**(z*(p-1)))//p
+        assert lam%p==(-z*((b**(p-1)-1)//p))%p
+        assert mul(FB,a)==mul(a,mul(add(J,HC,lam),FC))
+        assert rank(add(mul(FC,HC),mul(HC,FC),-1))==0
+        assert rank(mul(scale(HC,lam),FC))==(n-1 if lam%p else 0)
+        # In the mixed Hom, W on the target, FC on the source.
+        W=mul(add(J,HC,lam),FC)
+        assert red(mul(W,HC))==red(mul(HC,FC))
+        assert rank([sum(J,[]),sum(HC,[])])==2
+        digits.append(lam%p)
+    assert digits[-1]==0
+    if p in (2,3,5,7):assert bool(digits[0])==bool((n-1)%p)
+    print('n,p',n,p,'first S/K',*ranks,'second',d,'rank H',rank(HC),'q,digits',q,*digits)
+
+if not __debug__: raise RuntimeError('Enable assertions')
+for n,p in [(2,2),(3,2),(4,2),(5,2),(2,3),(3,3),(4,3),(5,3),(2,5),(3,5),(4,5),(3,7)]:
+    z=n-1
+    D=sorted(set(sortedword(w) for w in product(range(n),repeat=p)))
+    d=len(D);index={w:j for j,w in enumerate(D)}
+    assert d==comb(n+p-1,p)
+    check()
+print('All checks passed.')
+
+```
