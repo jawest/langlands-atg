@@ -150,3 +150,22 @@ for p, g, r, expected in [(3, 2, 3, (39, 43)), (2, 2, 4, (166, 171))]:
     assert 0 not in earlier
     assert (columns-r-1, columns) == expected
 ```
+
+
+## 8. An unmarked obstruction and the first binary exception
+
+Fix a finite collection of finite-dimensional modular Weil point Hom probes over one common $\mathbf F_B$, with coefficients algebraic over $\mathbf F_p$. Assume the arrows over $\mathbf F_{B^a}$ are induced from those over $\mathbf F_B$, so on the $i$th probe they are $F_i^a$. This assumption refers to both source and target arrows on the Hom. We compare the conjugacy classes of the Frobenius operators individually, without retaining other marked morphisms.
+
+Write $F_i=S_iU_i$ for the multiplicative Jordan decomposition over the algebraic closure and let $L$ be the least common multiple of the semisimple orders. It is prime to $p$. Then
+\[
+ a\equiv a'\pmod L,\qquad v_p(a)=v_p(a')
+ \quad\Longrightarrow\quad
+ F_i^a\sim F_i^{a'}\quad\text{for all }i .
+\]
+Indeed, the semisimple powers are equal. On each original semisimple eigenspace write $U_i=1+J$ and $a=p^v u$ with $u$ prime to $p$. Then $U_i^a-1=J^{p^v}G(J^{p^v})$ for a polynomial $G$ with $G(0)=u\bmod p$. The second factor commutes with the first and is invertible, so the ranks of all powers of the nilpotent part depend only on $v$. Apply the same argument to $a'$ and conjugate separately on the original eigenspaces. The resulting conjugators need not respect any additional morphisms or shared markings.
+
+* At odd coefficient prime $p$, fix $B=b^{p-1}$ with the prime $b$ of §5. For each $k\ge1$, take $a=L$, $a'=L(1+p^{k-1})$. Both are $p$-units and $v_p(B^{a'}-B^a)=k$. Thus no such fixed finite family of unmarked probes over this base distinguishes every pair at order $k$.
+* At coefficient two, fix $B=5$. For $k\ge3$, take $a=L$, $a'=L(1+2^{k-2})$. Both are odd and $v_2(5^{a'}-5^a)=k$, giving the same obstruction.
+* The first binary order $k=2$ is different. Over $\mathbf F_5$, $v_2(5^{a'}-5^a)=2$ precisely when the extension degrees have opposite parities. An odd power preserves the maximum unipotent block size of $F_i$; an even power strictly decreases it if it is greater than one. So a family containing a nonsemisimple probe always distinguishes these pairs even without markings. Conversely, if every $F_i$ is semisimple, the opposite-parity pair $1,1+L$ has identical powers on the whole family. The three-leg construction from §7 gives an actual nonsemisimple probe over $\mathbf F_5$: in this case $r=1$, and $5^2$ has odd procyclic exponent in base $9$, so on the marked two-space $F_5=1+D$ with $D\ne0$. The full point Hom is therefore nonsemisimple. The Weil structures used for its extensions are induced from those over $\mathbf F_5$.
+
+This is a limitation on individual conjugacy classes in a fixed, finite, common-base family. It does not exclude recovery from a simultaneous tuple with inertia or additional morphisms, or comparisons with separately chosen extension arrows.
