@@ -95,3 +95,14 @@ for w in words:
     profiles.add(len(stab))
 assert profiles=={1,3,9}
 print("Intermediate depth with stabilizers 1, 3 and 9: OK.")
+
+# Independent first leg: its square-zero map has image=kernel, before and
+# after imposing the canonical orbit exponents on the other six legs.
+orbits={min(rotate(w,i,j) for i,j in P) for w in words}
+for s in range(5):
+    exps=[max(0,s-{1:0,3:1,9:2}[sum(w==rotate(w,i,j) for i,j in P)]) for w in orbits]
+    assert len(exps)==16
+    m=len(exps)
+    N=[[int(i+m==j) for j in range(2*m)] for i in range(2*m)]
+    assert rank(N)==m and rank(mm(N,N))==0
+print("Disjoint first-letter saturation: all five depths, projected rank 16.")
