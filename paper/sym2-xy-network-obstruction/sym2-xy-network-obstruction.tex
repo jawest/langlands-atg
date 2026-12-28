@@ -71,7 +71,7 @@ the $6\times 6$ and $9\times a$ cases) while recording minor technical and
 wording caveats.
 We then analyze the off-edge asymptotic preparation route for
 $W_2=\Sym^2 V$ on the unit-radius square placement $y_{\mathrm{sq}}$.
-A single valid Crofton rank flat lower-bounds asymptotic preparation cost
+The Crofton rank preflat lower-bounds asymptotic preparation cost
 (not the value of every flat) and filters out every off-edge direction in
 $\PP(E_2)\setminus\ell_0$ except the two rank-drop lines $\ell_1,\ell_2$
 (meeting at $Q=xy$) and the isolated point $[H+J+D]$.
@@ -102,7 +102,8 @@ Euler-characteristic invariance on the Grassmannian graph closure over
 $\C[[\varepsilon]]$ ($72m^2$ vs.\ $144N\,m^2$), we unconditionally rule out
 both exact realizations and arbitrary border degenerations at $(n,q,r)=(3,4,3)$
 and every other symmetric cut-feasible $n=3$ star-plus-perimeter candidate for
-$Q^{\otimes 3}$ below $2\sqrt{2}\log 4$ over~$\C$. We also establish an exact
+$Q^{\otimes 3}$ below $2\sqrt{2}\log 4$ over~$\C$. An integer interval-box recurrence and nine-space rigidity additionally
+exclude four-copy borders at $(q,r)=(4,5)$ and $(3,6)$. We also establish an exact
 one-sided step bound for $W_{13}^{\otimes n}$ and sharpen the ambient off-image
 excess and cross-slice correlation bounds at the single surviving exact four-copy
 test point $(n,q,r)=(4,2,9)$.
@@ -251,13 +252,13 @@ degree~$3$, so $a\le 3$ ($ab\le 27$). Combining all regimes gives $ab\le 32$.
 
 \section{Off-Edge Crofton Filter and Unit-Tensor-plus-Perimeter Floor}
 
-\begin{proposition}[Crofton rank flat on $\PP(E_2)\setminus\ell_0$]\label{prop:crofton}
+\begin{proposition}[Crofton rank preflat on $\PP(E_2)\setminus\ell_0$]\label{prop:crofton}
 On placed four-leg tensors over $y_{\mathrm{sq}}$, the functional
 \begin{equation}\label{eq:crofton}
 F_{\mathrm{Crofton}}(T) \;=\; (\sqrt{2}-1)\sum_{i=1}^4\log\rk_i(T)
 \;+\; (2-\sqrt{2})\bigl(\log\rk_{13|24}(T)+\log\rk_{14|23}(T)\bigr)
 \end{equation}
-is a valid flat. Consequently, $F_{\mathrm{Crofton}}(T)$ is an unconditional
+is a preflat. Consequently, $F_{\mathrm{Crofton}}(T)$ is an unconditional
 lower bound on the asymptotic preparation cost of~$T$ across all preparations
 (exact or border, in any multi-node planar network). On $\PP(E_2)\setminus\ell_0$,
 $F_{\mathrm{Crofton}}(T)<2\sqrt{2}\log 4=3.92103257\ldots$ holds if and only
@@ -267,13 +268,16 @@ and the single isolated point $[H+J+D]=[1:1:1]$ (Table~\ref{tab:crofton}).
 \end{proposition}
 
 \begin{proof}
-The weights in \eqref{eq:crofton} are nonnegative, sum to
-$4(\sqrt{2}-1)+2(2-\sqrt{2})=2\sqrt{2}=w$ (making $\exp(F_{\mathrm{Crofton}}/w)$
-subadditive by H\"older's inequality and rank subadditivity), and evaluate to
-$\sqrt{2}$ on edges, $2$ on diagonals, and~$4$ on central stars from~$O$.
-Thus $F_{\mathrm{Crofton}}$ is a valid flat (realized by a Crofton line measure
-on $\R^2$). Since any asymptotic preparation of $T$ upper-bounds $F(T)$ for
-every flat $F$, it is lower-bounded by $F_{\mathrm{Crofton}}(T)$.
+Integrate logarithms of flattening ranks over cuts by lines, with
+Crofton measure normalized so that the measure of lines separating
+two points equals their Euclidean distance. On the square this
+gives the coefficients in \eqref{eq:crofton}. For any tensor network
+and any such cut, the rank of the prepared tensor is at most the
+product of the dimensions of wires crossing the cut; this persists
+in the closure by determinantal equations. Integration gives the
+cost bound, and multiplicativity of cut rank on tensor powers gives
+the per-copy bound. No addition axiom is used: separate rank
+subadditivity does not give that axiom for a product of cut ranks.
 
 For $T=aH+bJ+cD\in E_2$, the $\SL_2$-decomposition
 $\Sym^2 V\otimes\Sym^2 V=\mathbf{1}\oplus\Sym^2 V\oplus\Sym^4 V$
@@ -293,7 +297,7 @@ $3.981104\ldots>2\sqrt{2}\log 4$. Exhausting all intersections of the vanishing
 lines produces Table~\ref{tab:crofton}.
 \end{proof}
 
-\begin{remark}[Scope of one Crofton flat]
+\begin{remark}[Scope of the Crofton preflat]
 Proposition~\ref{prop:crofton} bounds \emph{asymptotic preparation cost} from
 below, not the value $F(T)$ of an arbitrary flat~$F$ (different flats need not
 satisfy $F\ge F_{\mathrm{Crofton}}$). In particular, the overall $\Sym^2$
@@ -1290,94 +1294,37 @@ giving
 \;=\; \binom{12m+2}{2} \;=\; 72m^2 + 18m + 1.
 \]
 
-\emph{Step~3 (Grassmannian graph closure and special-fiber incidence).}
+\emph{Step~3 (Proper closed incidence).}
 Let $\Gamma\subset\PP^2_R\times_R\Gr(12,27)_R$ be the scheme-theoretic closure
-of the graph $\Gamma_K\cong\PP^2_K$ of $\psi_K$, with projections
-$\pi_1:\Gamma\to\PP^2_R$ and $\pi_2:\Gamma\to\Gr(12,27)_R$. Because $\Gamma_K$
-is integral and $R$ is a DVR, $\Gamma$ is integral, projective, and flat over
-$\Spec(R)$ of relative dimension~$2$. Let $\Gamma_0=\Gamma\times_R\Spec(\C)$ be
-the scheme-theoretic special fiber; we claim that
-$\pi_2(\Gamma_0(\C))\subseteq\mathcal{X}_1\sqcup\mathcal{X}_2\sqcup\mathcal{X}_3$.
-Indeed, fix any closed point $(p,L)\in\Gamma_0(\C)$ and let
-$A=\mathcal{O}_{\Gamma,(p,L)}$, a $3$-dimensional Noetherian local domain with
-residue field~$\C$ and $\varepsilon\in\mathfrak{m}_A\setminus\{0\}$. By prime
-avoidance, choose $f_1\in\mathfrak{m}_A$ outside the finitely many minimal
-primes of $(\varepsilon)$ and $f_2\in\mathfrak{m}_A$ outside the finitely many
-minimal primes of $(f_1,\varepsilon)$ (which have height~$2<3=\mathrm{ht}(\mathfrak{m}_A)$).
-Any minimal prime $\mathfrak{p}$ of $(f_1,f_2)$ has height~$2$ (Krull's height
-theorem) and cannot contain~$\varepsilon$ (else $\mathfrak{p}$ would equal a
-minimal prime of $(f_1,\varepsilon)$, contradicting $f_2\notin\mathfrak{p}$).
-Thus $B=A/\mathfrak{p}$ is a $1$-dimensional local domain with
-$\varepsilon\in\mathfrak{m}_B\setminus\{0\}$ and $B/\mathfrak{m}_B=\C$. Since
-$\dim_\C(B/\varepsilon B)<\infty$, its completion $\widehat{B}$ is a finite
-$R$-module; passing to the normalization of $\widehat{B}$ modulo a minimal
-prime produces a finite complete DVR extension of $R=\C[[\varepsilon]]$ with
-residue field~$\C$, which by Hensel's lemma over~$\C$ is isomorphic to
-$R_m=\C[[\pi]]$ ($\pi^m=\varepsilon$) for some $m\ge 1$. The induced $R$-morphism
-$\sigma:\Spec(R_m)\to\Gamma$ sends the closed point to $(p,L)$ and the generic
-point to $(\alpha,L_1(\alpha))\in\Gamma_K(K_m)$ for some $\alpha\in\PP^2(K_m)$.
-By separatedness of $\Gr(12,27)_R$, the unique $R_m$-point extending
-$L_1(\alpha)$ is the saturated lattice $\mathcal{L}_1(\alpha)=L_1(\alpha)\cap R_m^{27}$,
-whose reduction modulo~$\pi$ is $L_{1,0}(\alpha)$. Hence
-$L=L_{1,0}(\alpha)\in\mathcal{X}_1\sqcup\mathcal{X}_2\sqcup\mathcal{X}_3$ by Step~1.
+of the graph of $\psi_K$, and let $\pi_2$ denote its second projection.
+The closure is integral and projective, and flat over the DVR since it
+has no $R$-torsion. Inside $\Gamma\times_R\Gr(3,27)_R$, impose the
+closed incidence that contracting $T$ on leg~$4$ against the universal
+three-plane $Z$ has its entire leg-$1$ image in the universal plane $L$
+at $\pi_2$. This is vanishing of a bundle map to the quotient by $L$.
+The projection of the incidence to $\Gamma$ is proper, so its image
+is closed. It contains the generic graph by the pure-slice construction
+and Step~1, hence all of $\Gamma$. Specializing any incident triple and
+applying Theorem~\ref{thm:rigidity}(2) shows that the special projected
+image lies in $\mathcal X_1\sqcup\mathcal X_2\sqcup\mathcal X_3$.
 
-\emph{Step~4 (Euler-characteristic degree contradiction: $72$ vs.\ $144N$).}
-Set $\mathcal{L}=\pi_2^*\mathcal{O}_{\Gr(12,27)}(1)|_\Gamma$ and
-$\mathcal{L}_0=\mathcal{L}|_{\Gamma_0}$. Because $\Gamma$ is integral and
-$\varepsilon\ne 0$, the exact sequence
-$0\to\mathcal{L}^{\otimes m}\xrightarrow{\cdot\varepsilon}\mathcal{L}^{\otimes m}\to\mathcal{L}_0^{\otimes m}\to 0$
-yields finitely generated $R$-modules $H^q=H^q(\Gamma,\mathcal{L}^{\otimes m})$
-with $H^0[\varepsilon]=0$ (as $\Gamma$ is integral) and
-$\dim_\C H^q(\Gamma_0,\mathcal{L}_0^{\otimes m})=\dim_\C(H^q/\varepsilon H^q)+\dim_\C(H^{q+1}[\varepsilon])$.
-Taking the alternating sum over $q\ge 0$ and using
-$\dim_\C(H^q/\varepsilon H^q)-\dim_\C(H^q[\varepsilon])=\rk_R H^q=\dim_K H^q(\Gamma_K,\mathcal{L}_K^{\otimes m})$
-gives
-\begin{equation}\label{eq:chi-invariance}
-\chi(\Gamma_0,\mathcal{L}_0^{\otimes m})
-\;=\; \chi(\Gamma_K,\mathcal{L}_K^{\otimes m})
-\;=\; 72m^2 + 18m + 1 \qquad\text{for all } m\ge 0.
-\end{equation}
-On the other hand, since $\Gamma\to\Spec(R)$ is flat of relative dimension~$2$,
-every irreducible component of $(\Gamma_0)_{\mathrm{red}}$ has dimension~$2$.
-Let $E_1,\dots,E_s$ be these $2$-dimensional components, with generic points
-$\eta_a$ and multiplicities
-$m_a=\length_{\mathcal{O}_{\Gamma_0,\eta_a}}(\mathcal{O}_{\Gamma_0,\eta_a})\ge 1$.
-By Noetherian devissage of $\mathcal{O}_{\Gamma_0}$, $\mathcal{O}_{\Gamma_0}$
-admits a finite filtration whose subquotients are $\mathcal{O}_{Z_i}$ for
-integral closed subschemes $Z_i\subseteq\Gamma_0$, in which each $E_a$ appears
-exactly $m_a$ times and all other $Z_i$ have $\dim Z_i\le 1$.
-For each integral $Z\subseteq\Gamma_0$, let $f=\pi_2|_Z:Z\to Y=\pi_2(Z)\subseteq\mathcal{X}_1\sqcup\mathcal{X}_2\sqcup\mathcal{X}_3$:
-\begin{itemize}
-\item If $\dim Y\le 1$ (automatic whenever $\dim Z\le 1$), the Leray spectral
-sequence gives
-$\chi(Z,\mathcal{L}_0|_Z^{\otimes m})=\sum_{q=0}^2(-1)^q\chi(Y,(R^q f_*\mathcal{O}_Z)\otimes\mathcal{O}_Y(m))=O(m)$,
-since each coherent sheaf $R^q f_*\mathcal{O}_Z$ lives on a projective scheme
-$Y$ of dimension $\le 1$.
-\item If $\dim Y=2$, then $Z=E_a$ is a $2$-dimensional component and $Y=\mathcal{X}_{j_a}\cong\PP^1\times\PP^1$
-for a single $j_a\in\{1,2,3\}$, so $f_a:E_a\to\mathcal{X}_{j_a}$ is surjective
-and generically finite of some degree $d_a=[K(E_a):K(\mathcal{X}_{j_a})]\ge 1$.
-For $q\ge 1$, $R^q f_{a,*}\mathcal{O}_{E_a}$ is supported on the locus of
-positive-dimensional fibers, which is finite in $\mathcal{X}_{j_a}$, hence
-contributes $O(1)$ to $\chi$. For $q=0$, $\mathcal{F}=f_{a,*}\mathcal{O}_{E_a}$
-is a torsion-free coherent sheaf on $\PP^1\times\PP^1$ of generic rank~$d_a$;
-clearing denominators of a $K(\PP^1\times\PP^1)$-basis of $K(E_a)$ yields an
-exact sequence
-$0\to\mathcal{O}(-k,-k)^{\oplus d_a}\to\mathcal{F}\to\mathcal{Q}\to 0$
-(for some $k\ge 0$) with $\dim\Supp(\mathcal{Q})\le 1$. Tensoring with
-$\iota_{j_a}^*\mathcal{O}_{\Gr}(m)\cong\mathcal{O}(12m,12m)$ (Lemma~\ref{lem:xj-degree})
-gives
-\[
-\chi(E_a,\mathcal{L}_0|_{E_a}^{\otimes m})
-\;=\; d_a(12m-k+1)^2 + O(m)
-\;=\; 144 d_a\,m^2 + O(m).
-\]
-\end{itemize}
-Summing over the filtration and comparing the $m^2$-coefficients with
-\eqref{eq:chi-invariance} yields
-\[
-72 \;=\; 144 \sum_{a\,:\,\dim\pi_2(E_a)=2} m_a d_a,
-\]
-which has no solution with $m_a,d_a\in\Z_{\ge 1}$, a contradiction.
+\emph{Step~4 (Euler-characteristic degree contradiction).}
+Set $\mathcal L=\pi_2^*\mathcal O_{\Gr}(1)$. The Euler characteristic
+of $\mathcal L^{\otimes m}$ is constant between the two fibers:
+the long cohomology sequence for multiplication by the uniformizer
+cancels adjacent torsion contributions, leaving the alternating sum
+of generic ranks of the finitely generated cohomology modules.
+The generic polynomial from Step~2 has $m^2$-coefficient $72$.
+For the special fiber use the leading-term formula for its fundamental
+cycle and $\mathcal L$. A component of image dimension below two gives
+no quadratic contribution, by projection formula and Leray. Each
+two-dimensional component dominating $\mathcal X_j$ contributes
+its generic multiplicity times its mapping degree times
+$\deg_{\rm Pl}(\mathcal X_j)/2=144$, by Lemma~\ref{lem:xj-degree}.
+Equivalently, under proper projection the top cycle is a nonnegative
+integer combination of the three surfaces and the lower-dimensional
+terms affect only degree at most one. The coefficient on the special
+fiber is thus a multiple of $144$, a contradiction.
 
 Finally, because $(C,A_1,A_2,A_3,A_4)\mapsto(\bigotimes_{i=1}^4 A_i)(C\otimes\mathrm{Perim}_r)$
 is a polynomial morphism of affine varieties over~$\C$, its image is
@@ -1476,6 +1423,146 @@ the proof of Proposition~\ref{prop:corr-1324} by the exact bound~$16$ from~(2)
 gives $256\le 9\cdot 16+\dim\Psi(E_2\otimes K_4^\perp)$.
 \end{proof}
 
+\subsection{Two four-copy border exclusions}
+\label{sec:four-copy-border}
+
+The one-edge argument is stronger if a virtual subspace replaces a virtual
+line. Let $N=3^n$ and $h=qr$ in the symmetric perimeter network.
+For a $k$-plane $E\subset (K^r)^*$ at the virtual edge $14$, take
+\[
+ Z_E=(A_4^{\mathsf T})^{-1}\bigl((K^h)^*\otimes E\bigr),\qquad
+ L_E=A_1(K^h\otimes E^\vee).
+\]
+Here $E^\vee$ is the image of $E$ under the map $(K^r)^*\to K^r$
+given by contraction with the virtual EPR tensor.
+Surjectivity of $A_4$, as in Proposition~\ref{prop:border-slack}, gives
+$\dim Z_E\ge N-h(r-k)$, and $\dim L_E\le hk$.
+Contracting along leg~$4$ puts the leg-$1$ image of $Z_E$ in $L_E$.
+Intersecting these $K$-spaces with the free $R$-lattices specializes them
+without loss of dimension, and the regular tensor $T$ preserves the
+containment after specialization. These statements hold over every finite
+extension of $K$, using its valuation ring. The same dimension bounds
+hold for exact preparations.
+
+\begin{lemma}[Integer interval-box profile and nine-space rigidity]
+\label{lem:integer-profile}
+Let $g_0(0)=0$, $g_0(1)=1$, and define, for $0\le d\le 3^j$,
+\[
+ g_j(d)=\min_{\substack{3^{j-1}\ge a\ge b\ge c\ge 0\\a+b+c=d}}
+ \bigl(2g_{j-1}(a)+g_{j-1}(b)\bigr).
+\]
+Then $\dim L_{\min}^{(j)}(Z)\ge g_j(\dim Z)$.
+For $j=3,4$, if $\dim Z=9$ and $\dim L_{\min}^{(j)}(Z)=g_j(9)$,
+then $Z$ is a tensor product of two full copy spaces $\C^3$ and
+conic lines at the remaining sites. The image is the corresponding
+tensor product of two full copy spaces and conic compression planes.
+\end{lemma}
+
+\begin{proof}
+Each $g_j$ is nondecreasing: from an optimizing triple for $d>0$,
+subtract one from its last positive entry to get an admissible triple
+for $d-1$, and use the previous level's monotonicity.
+The torus used in Theorem~\ref{thm:z4-compress} has distinct monomial
+weights, so simultaneous limits preserve the dimensions of $Z$ and its
+image space while keeping the contraction containment. Hence it suffices
+to bound the size of the union of the boxes $I(\mathbf s)$ for a coordinate
+set of size $d$. Split that set into the three slices $S_0,S_1,S_2$ on its
+first coordinate. The three output slices contain the box unions of
+$S_0\cup S_1$, $S_0\cup S_1\cup S_2$, and $S_1\cup S_2$, respectively.
+If $a\ge b\ge c$ are the sorted slice sizes, the three largest input sizes
+in those unions, sorted again, coordinatewise dominate $(a,a,b)$.
+The recurrence follows by induction.
+
+For the rigidity claim, the exact recurrence gives, at $d=1,\dots,9$,
+\[
+\begin{array}{c|rrrrrrrrr}
+ j=2&4&6&6&8&8&9&9&9&9\\
+ j=3&8&12&12&16&16&18&18&18&18 .
+\end{array}
+\]
+In particular $g_3(9)=18$ and $g_4(9)=36$. With the filtration $(d_0,d_1,d_2)$
+of \eqref{eq:three-slices}, the sharper ordered test is
+\[
+ g_{j-1}(\max(d_0,d_1))+
+ g_{j-1}(\max(d_0,d_1,d_2))+
+ g_{j-1}(\max(d_1,d_2)).
+\]
+Substitution of the two rows, with $g_{j-1}(0)=0$ and $d_0+d_1+d_2=9$,
+leaves only $(0,0,9)$, $(3,3,3)$, and $(9,0,0)$ at or below $g_j(9)$;
+the associated finite verifier checks all $55$ ordered triples
+at each level.
+
+In case $(0,0,9)$, strip off the conic line $\C e_2$ and apply induction,
+starting at $j=2$ where a nine-space is the whole space.
+In case $(3,3,3)$, equality in \eqref{eq:three-slices} and strict growth
+$g_{j-1}(4)>g_{j-1}(3)$ force $U_0=U_1=U_2=:U$ and all three
+graded image spaces to be $L_{\min}^{(j-1)}(U)$.
+For a top echelon representative $e_0u+e_1a+e_2b$,
+column~2 of \eqref{eq:four-cols} forces $a\in U$ by the same strict
+growth. Subtract a middle echelon representative to kill $a$;
+column~4 then forces the adjusted $b$ into $U$, so it can also be
+removed. For a middle representative $e_1u+e_2c$, compare its column~2
+with column~1 of $e_0u$: their difference forces $c\in U$.
+Thus $Z=\C^3\otimes U$ and Theorem~\ref{thm:rigidity}(2) classifies~$U$.
+
+In case $(9,0,0)$, there is equality with $A_2=0$ and
+$A_0=A_1=L_{\min}^{(j-1)}(U_0)$. The lower two slices form the graph
+of the endomorphism $T$ of $A_1$ sending $M(u_0)$ to $M(u_1)$ and
+$M(u_1)$ to $M(u_2)$ for each contraction $M$.
+If a nonzero transpose eigenvector has eigenvalue $\lambda$, the
+Weyl--shear of Theorem~\ref{thm:rigidity} changes the first projection
+to $\lambda^2 u_0-2\lambda u_1+u_2$. Its compressed image lies in
+the eigenvector's kernel in $A_1$ and so has dimension
+strictly below $g_{j-1}(9)$. Thus the new first projection has dimension
+less than nine, reducing to a previous case. The transformations
+preserve the conic lines. The claimed image then follows by taking
+the product of the one-site compression spaces.
+\end{proof}
+
+\begin{theorem}[Four-copy symmetric border exclusions]
+\label{thm:four-copy-exclusions}
+The tensor $Q^{\otimes 4}$ is outside the symmetric star-plus-perimeter
+preparation-locus closure at each of $(q,r)=(4,5),(3,6)$, over $\C$.
+\end{theorem}
+
+\begin{proof}
+For $(4,5)$ take $k=2$ so the dimension bounds are $d=81-20(5-2)=21$
+and $e=20\cdot 2=40$. The integer recurrence gives $g_4(21)=54$.
+Specializing any $21$-plane inside $Z_E$ into the saturated limit of
+$L_E$ contradicts $54>40$.
+
+For $(3,6)$ take $k=2$, so $d=81-18(6-2)=9$ and $e=36$. The lower
+profile $g_4(9)=36$ forces $\dim L_E=36$ over every finite extension
+of $K$, and therefore at every geometric point of
+$\Gr(2,6)_K$. The resulting image morphism
+$\psi_K:\Gr(2,6)_K\to\Gr(36,81)_K$ has tautological pullback
+$\mathcal S^{\oplus18}$, where $\mathcal S$ is the tautological
+rank-two bundle on $\Gr(2,6)_K$: the fiber map induced by $A_1$ is
+injective everywhere. Thus the pullback Pl\"ucker line bundle is
+$\mathcal O_{\Gr(2,6)}(18)$, ample on the eight-dimensional generic
+graph.
+
+Take its scheme-theoretic graph closure over $R$. It is projective
+and flat by the same torsion-free argument as
+Theorem~\ref{thm:border-343}. The proper closed incidence over the
+graph closure, this time with a nine-space $Z$ and containment
+$T(Z)\subseteq L$ in the contraction sense, contains all geometric
+generic graph points in its image, and hence every graph point.
+On the special fiber the nine-space rigidity just proved confines
+the projected image to a union of six closed images of
+$\PP^1\times\PP^1$, one for each choice of two full sites.
+By the projection formula and Leray, the Euler characteristic
+of powers of the pulled-back Pl\"ucker bundle on that special fiber
+is eventually a polynomial of degree at most two: the higher direct
+images of its structure sheaf under projection to $\Gr(36,81)$
+are coherent and supported on that union. On the generic fiber the
+same Euler characteristic is the Hilbert polynomial of an ample
+line bundle on $\Gr(2,6)$, of degree eight. Constancy under the
+flat graph closure gives a contradiction. Constructibility and curve
+selection give the closure statement from the formal exclusion, as
+in Theorem~\ref{thm:border-343}.
+\end{proof}
+
 \begin{remark}[Scope and remaining symmetric cut-feasible candidates]
 \leavevmode
 \begin{enumerate}
@@ -1487,9 +1574,10 @@ nontrivial only when $k_4<q_4 r_{24}$, higher-power slack regimes still do not
 transfer via shared-flag interpolation.
 \item At $n=4$, the remaining exact \emph{symmetric cut-feasible candidates}
 strictly below $2\sqrt{2}\log 4$ (neither constructions nor a classification of
-unequal capacities) are $(q,r)=(7,4)$, $(4,5)$, $(5,5)$, $(3,6)$, $(4,6)$,
+unequal capacities) are $(q,r)=(7,4)$, $(5,5)$, $(4,6)$,
 $(3,7)$, and $(2,9)$ for $Q=xy$ (with $(2,8)$ cut-tight and excluded in the
-exact setting by Theorem~\ref{thm:clean-xy}, and $(2,9)$ constrained by
+exact setting by Theorem~\ref{thm:clean-xy}; $(4,5)$ and $(3,6)$ are excluded even on the border by Theorem~\ref{thm:four-copy-exclusions};
+$(2,9)$ is constrained by
 Proposition~\ref{prop:429}); for $H+J+D$, the smallest symmetric cut-feasible
 candidate is $(n,q,r)=(13,8164,14)$ (cost $3.919902\ldots$).
 \item Deciding whether arbitrary off-image cancellation ($k_i\ge q_i r$) can

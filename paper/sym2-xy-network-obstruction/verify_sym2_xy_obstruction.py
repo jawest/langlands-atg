@@ -165,7 +165,7 @@ def section1_audit_checks():
 # ---------------------------------------------------------------------------
 
 def section2_crofton_checks(H, J, D, Q):
-    print("\n=== 2. Crofton rank flat on P(E_2) \\ l_0 and unit-tensor+perimeter floor ===")
+    print("\n=== 2. Crofton rank preflat on P(E_2) \\ l_0 and unit-tensor+perimeter floor ===")
     a_leg = math.sqrt(2.0) - 1.0
     b_cut = 2.0 - math.sqrt(2.0)
     thresh = 2.0 * math.sqrt(2.0) * math.log(4.0)
@@ -524,7 +524,7 @@ def section5_slack_and_343_checks():
                 else:
                     n4_surv.append((q, r, cost))
     assert [(p[0], p[1]) for p in n4_killed] == [(9, 3), (10, 3), (6, 4)]
-    print(f"  [EXACT] n=4 symmetric cut-feasible candidates: killed={[(p[0],p[1]) for p in n4_killed]}, surviving={[(p[0],p[1]) for p in n4_surv]}.")
+    print(f"  [EXACT] n=4 symmetric cut-feasible candidates: rejected by one-line slack={[(p[0],p[1]) for p in n4_killed]}, not rejected by one-line slack={[(p[0],p[1]) for p in n4_surv]}.")
 
     # Smallest symmetric cut-feasible candidate for H+J+D
     first_hjd = None
@@ -651,6 +651,45 @@ def section5_slack_and_343_checks():
     print(f"  [EXACT] Lemma 20 & Proposition 21 at (4,2,9): f_4(18)={f_dp[4][18]} (sharpens 19), rk(C)=4, 14<=d<=68, k_13<=54, corr>=112.")
 
 
+def section6_four_copy_checks():
+    """Exact finite inputs to the two new border proofs; not the geometric proofs."""
+    print("\n=== 6. Four-copy integer profile and border inputs ===")
+    g = [[0, 1]]
+    for exponent in range(1, 5):
+        prev = g[-1]
+        cap = len(prev) - 1
+        upper = 3 ** exponent
+        current = [upper + 1] * (upper + 1)
+        for a in range(cap + 1):
+            for b in range(a + 1):
+                for c in range(b + 1):
+                    d = a + b + c
+                    current[d] = min(current[d], 2 * prev[a] + prev[b])
+        assert max(current) == upper and current == sorted(current)
+        g.append(current)
+    assert g[2][1:] == [4, 6, 6, 8, 8, 9, 9, 9, 9]
+    assert g[3][1:10] == [8, 12, 12, 16, 16, 18, 18, 18, 18]
+    assert (g[3][9], g[4][9], g[4][21]) == (18, 36, 54)
+    for n in (3, 4):
+        prev = g[n - 1]
+        candidates = set()
+        count = 0
+        for a in range(10):
+            for b in range(10 - a):
+                c = 9 - a - b
+                count += 1
+                bound = prev[max(a, b)] + prev[max(a, b, c)] + prev[max(b, c)]
+                if bound <= g[n][9]:
+                    candidates.add((a, b, c))
+        assert count == 55 and candidates == {(0, 0, 9), (3, 3, 3), (9, 0, 0)}
+        assert prev[4] > prev[3]
+    assert (81 - 4 * 5 * (5 - 2), 4 * 5 * 2) == (21, 40)
+    assert (81 - 3 * 6 * (6 - 2), 3 * 6 * 2) == (9, 36)
+    assert g[4][21] > 40 and g[4][9] == 36
+    assert 2 * (6 - 2) == 8 and math.comb(4, 2) == 6
+    print("  [EXACT] g_4(21)=54 > 40, g_4(9)=36, only three ordered nine-space triples at each level, generic dimension 8 vs six special surfaces.")
+
+
 def main():
     section1_audit_checks()
     H, J, D, Q = build_sym2_basis_q()
@@ -658,6 +697,7 @@ def main():
     section3_compression_checks(H, J, D, Q)
     section4_clean_cut_and_border_checks(H, J, D, Q)
     section5_slack_and_343_checks()
+    section6_four_copy_checks()
     print("\nALL CHECKS PASSED.")
 
 
