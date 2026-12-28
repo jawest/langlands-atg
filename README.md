@@ -45,6 +45,7 @@ The [split GLₙ Weil comparison](paper/split-gln-weil-thresholds.md) identifies
 | [All divided degrees](paper/binary-tate-hilbert.md) and [rank-three quotients at every depth](paper/tate-rank-three-all-depths.md) | Exact Hilbert functions. For coefficient prime $p$ and depth $e$, the quotient dimensions have limiting ratio $p^{-e}$, separately in each normalized Frobenius eigenspace. |
 | [Full ternary modules](paper/odd-tate-hilbert.md), [phase theorem](paper/ternary-tate-oscillation.md) and [exact ratio certificate](paper/ternary-tate-phase-ratio.md) | Both invariant counts have oscillating quadratic leading terms. The limiting nonsplit/split ratio ranges from about 0.5991842443 to 0.6707396204. |
 | [Full Tate modules in larger primes](paper/quintic-tate-transfer.md) and [strict gap](paper/odd-tate-cycle-gap.md) | A common block function gives the two leading profiles. An explicit cycle pairing proves a positive relative gap for every prime at least five. |
+| [Integral Weil modification](paper/tate-weil-modification.md) | One additional Frobenius digit recovers the missing Tate shear in an explicit rank-two model. The modular construction alone cannot produce it. |
 
 These are statements about specified observations. The arithmetic Frobenius lift and its affine offset are not assumed to be canonical.
 
