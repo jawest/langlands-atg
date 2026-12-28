@@ -90,3 +90,63 @@ Choose an auxiliary prime $b\mid(p+1)$ with $v_p(b^{p-1}-1)=1$ at odd $p$, and $
 Every $q^g$ lies in the topologically generated subgroup $\langle Q\rangle^{\rm cl}$, so the coefficient construction and unscaled kernels are stable at every base cardinality. On the marked quotient point maps the operator is $(1+D)^{\theta(q)}$ with $Q^{\theta(q)}=q^g$ and $D$ the downshift of length $r+1$. The valuation of $\theta(q')-\theta(q)$ is $k-1$ at odd $p$ and $k-2$ at coefficient two: in the binary case use $v_2(q'^2-q^2)=k+1$ and $v_2(9-1)=3$. In both cases the exponent difference is a unit multiple of $r$ and gives a nonzero multiple of $D^r$. This yields the asserted uniform marked separation.
 
 The first class does not lift integrally. From the usual ballot basis on $n=h+c$ legs, after the quotient-reference shift the weights of integral point maps lie in $\lceil t/2\rceil,\ldots,h$. To see the shift, map the usual reference to $Z^{\star c}\star I^{\star t}$ by changing $\lfloor t/2\rfloor$ determinant cups, and use the free-leg quotient map of total weight $t$. At odd $p$ these exponents give at most $r$ distinct weights per residue character, so the integral maps cannot distinguish $Q$ from $Q^{1+r}$ after reduction, by the annihilator argument of the fixed point-lattice bound. At coefficient two use its separating obstruction for the pair $5,5^{1+r}$ when $n<4r$; the quotient-reference scalar is the same after reduction. Our marked class distinguishes the indicated pair in either case. The replay additionally tests the combinatorial cup/free construction and the residue separation over representative odd and binary parameters.
+
+
+## 6. Ballot prefixes reduce the overhead
+
+In §5 one may instead take $c$ to be the least integer with
+\[
+                 \binom{2c}{c}\ge r+1 .
+\]
+With the same arithmetic parameters and quotient-point marking, $h+c$ standard legs suffice. In particular binary separation modulo $32$ ($k=4$) takes ten legs rather than eleven, and the bounds at $(p,k)=(5,2)$ and $(3,3)$ drop to 22 and 21 respectively. The ternary order-two bound is still eight. This is an improved upper bound, not a minimum.
+
+On the same $2c$ prefix legs use the integral ballot maps of [the point-multiplicity calculation](gl2-eleven.md#4-detection-and-nonliftability). For weight $a$, use $c-a$ signed determinant cups and $2a$ point letters, obtained by applying $N$ to the first leg of each of $a$ other cups. Corrected exchanges place these letters and paired ends in their prescribed positions, and the tensorator gives relative transport weight $q^a$. This uses the integral determinant map also at coefficient two. In projected coordinates let $e<v$. Take each word with $c-a$ letters $v$ whose suffixes have at least as many $e$ as $v$, matching each $v$ to a free $e$ to its right. Put $ve-ev$ at each matched pair and $e$ elsewhere. The original word is the greatest word of its tensor and has coefficient $1$. Therefore the tags are independent over every residue field, even when their supports overlap. Reflection gives $\binom{2c}{c-a}-\binom{2c}{c-a-1}$ tags at weight $a$, with the second binomial zero at $a=c$. The total is $\binom{2c}{c}$.
+
+Choose $r+1$ tags including one of every weight (possible since $c\le r$), and list their weights $a_i$ in increasing order. The lower and upper counts give $a_i\le i$ and $c-a_i\le r-i$. Thus the same free-leg budget $t=h-c$ allows $m_i=gi-a_i$ lowerings, with $m_0=0$ and $m_r=t$. The maps $d_i$ still factor through the same geometric free-leg quotient and use the full kernels $K_i$ of §2. In projection their entire concatenated family of columns is independent: apply a dual coordinate functional on the prefix to isolate one tag, then read the ordinary distinct suffix words of that map. This gives independence of all unscaled kernel columns together with all the omitted top columns, exactly where §§3 and 5 had used disjoint support. The integral modification, dimension count, divided Newton columns, transport matrix and first-class nonliftability argument are unchanged. For the latter, $n<4r$ in the binary case since $c\le r$; in the odd case $\lceil t/2\rceil>0$, so the interval of integral exponents still has at most $r$ representatives in each residue character.
+
+For example, with $p=2,k=4$, the four-leg prefix has tag multiplicities $(2,3,1)$ by weight. Choose five tags of weights $(0,0,1,1,2)$ and use six free legs; their lowering counts are $(0,2,3,5,6)$. The marked point Hom test is strictly smaller than the sharp sixteen-leg integral point-lattice bound. Both bounds concern marked operators, not their conjugacy classes.
+
+
+## 7. A shared anchor leaves one extra leg
+
+In fact **$h+1$ standard legs suffice**, with $h=gr$ as in §5. This gives seven legs for ternary comparison modulo $27$ ($k=2$) and nine for binary comparison modulo $32$ ($k=4$). The result is an upper bound in the enlarged marked model, not a minimum or an assertion about unmarked conjugacy.
+
+Take one determinant source factor and $t=h-1$ free legs. Label the output positions $0,\ldots,h$. For $i<r$, use $m_i=gi$ free-leg quotients as in §2, place the unchanged signed cup at $(0,i+1)$, and place the $m_i$ included $e$ letters outside the cup, including at positions $1,\ldots,i$. This is possible since $i\le m_i\le t$. On the last map lower all $t$ free legs and one end of the cup: the top word is all $e$ and the weight exponent is $t+1=h$. For $i<r$ the weight exponents are $m_i=gi$. Apply corrected permutations at the output of the ordinary geometric maps $d_i$ after cup insertion and point inclusion. No change to $b_i$, $\pi_i$, or their full geometric kernels is needed. At coefficient two use the integral corrected-exchange image, not division by two.
+
+For each projected column in group $i<r$, read its word with $e$ at the anchor $0$ and $v$ at $i+1$. Its coefficient is a unit, it has $e$ at every earlier cup partner, and the remaining letters distinguish the columns within group $i$. Every word from an earlier group either has $v$ at the anchor or has $v$ at its own, earlier partner. Thus none contains this pivot. The last all-$e$ word is absent from all earlier groups. Starting with the last group in a putative dependence proves independence of the entire family. This checks both the unscaled kernel directions and the omitted top directions at once. The unit triangular Newton change of basis and the exact projection of the presentation in §5 now give the same independent geometric point maps, with the same arithmetic transport.
+
+For a direct nonliftability check let $\rho:V\to P$ be the quotient and $\iota:\Lambda\hookrightarrow X$ the inclusion. If $H$ integrally lifts $c_0$, then $H\rho-a_0=pz$ in $\Lambda$; also $\iota H=pH'$ in $X$, because $a_0$ has zero reduction in $X$ and the reduced quotient is epic. Cancelling $p$ gives $H'\rho=f+\iota z$. Evaluate the projected reduction on the all-$v$ free input. The first top word tensor contains $h$ letters $v$. Every other top and every unscaled kernel image has strictly fewer, and the remaining generators of $\Lambda$ vanish on reduction in $X$. Integral point maps into $X_{h+1}$ have at most $\lfloor(h+1)/2\rfloor<h$ letters $v$ by the ballot basis. This contradicts the nonzero degree-$h$ component.
+
+The exact checks for the two examples are:
+
+| Coefficient prime, valuation | Legs | Combined unscaled kernel rank | Rank with all Newton tops | Projected modified dimension |
+|---|---:|---:|---:|---:|
+| $p=3,k=2$ | 7 | 39 | 43 | 128 |
+| $p=2,k=4$ | 9 | 166 | 171 | 512 |
+
+For a short reproducible word check, encode $v$ by a set bit, choose the first $gi$ admissible positions for the fixed $e$ letters, and run:
+
+```python
+for p, g, r, expected in [(3, 2, 3, (39, 43)), (2, 2, 4, (166, 171))]:
+    h, n = g*r, g*r+1
+    earlier = set()
+    columns = 1
+    for i in range(r):
+        partner = 1 << (i+1)
+        admissible = [j for j in range(1,n) if j != i+1]
+        fixed = sum(1 << j for j in admissible[:g*i])
+        free = ((1 << n)-1) & ~(1 | partner | fixed)
+        group = set()
+        sub = free
+        while True:
+            pivot, other = partner | sub, 1 | sub
+            assert pivot not in earlier and pivot not in group
+            group.update((pivot, other))
+            columns += 1
+            if not sub:
+                break
+            sub = (sub-1) & free
+        earlier.update(group)
+    assert 0 not in earlier
+    assert (columns-r-1, columns) == expected
+```
