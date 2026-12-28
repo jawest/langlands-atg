@@ -1599,10 +1599,21 @@ smaller model of fixed integral point-multiplicity lattices with
 ordinary induced arrows. In particular the comparison is eleven
 versus twelve at \(p=3,\ k=2\), and fifteen versus sixteen for odd
 cardinalities agreeing modulo \(16\) and differing modulo \(32\).
-For coefficient \(3\) and \(k=2\), a separate
-\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-cup-free.md}{two-cup, four-free-leg construction}
-lowers the upper bound to eight; its marked point class still does
-not lift integrally. These comparisons do not establish optimality in the enlarged
+A \href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-cup-free.md}{cup/free-leg refinement}
+reduces the uniform upper bound further to
+\[
+ h+\lceil\log_2(r+1)\rceil,\qquad
+ (h,r)=
+ \begin{cases}
+ ((p-1)r,p^{k-1}) & (p\text{ odd}),\\
+ (2r,2^{k-2}) & (p=2).
+ \end{cases}
+\]
+This compares with the sharp integral-lattice minimum \(2h\).
+In particular the refined bounds are eight legs at coefficient \(3\)
+for modulus \(27\) (\(k=2\)), and eleven legs at coefficient \(2\)
+for modulus \(32\) (\(k=4\)). The refined marked point classes
+still do not lift integrally. These comparisons do not establish optimality in the enlarged
 model. Nor do they recover a literal digit by one linear reading or
 distinguish unmarked Jordan forms.
 
@@ -1648,6 +1659,16 @@ nonlifting test appear in the
 the lower bounds in the smaller model are proved separately for
 \href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-odd-legs.md}{odd primes}
 and \href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-leg-bound.md}{coefficient two}.
+
+\paragraph{Cup/free-leg refinement.}
+Set \(g=h/r\) and \(c=\lceil\log_2(r+1)\rceil\); take \(c\) cups and
+\(h-c\) free legs, choosing \(r+1\) distinct subsets \(A_i\) of the
+cups that include a full nested chain, ordered by size, so
+\(|A_i|\le i\) and \(c-|A_i|\le r-i\).
+In the \(i\)-th column change the cups in \(A_i\) and apply \(N\)
+to \(gi-|A_i|\) free legs; these counts are admissible, and the
+distinct cup supports separate the columns for the same Newton
+and kernel argument.
 
 \paragraph{Depth and a norm obstruction.}
 In the distinct, pair-specific model where a flat ambient object
