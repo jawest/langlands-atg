@@ -73,3 +73,22 @@ for q in range(1,27):
         assert len({M(q+9*a)[3][0] for a in range(3)})==3
 assert (M(256)[3][0]-M(4)[3][0])%3==2
 print("U",U,"F4",M(4),"F256",M(256),"OK")
+
+# General cup/free layout, with a chosen complete chain.
+for g in (2,4,6,10):
+    for r in range(1,65):
+        c=r.bit_length()
+        t=g*r-c
+        chain={(1<<j)-1 for j in range(c+1)}
+        chosen=set(chain)
+        for mask in range(1<<c):
+            if len(chosen)==r+1:break
+            chosen.add(mask)
+        ordered=sorted(chosen,key=lambda w:(w.bit_count(),w))
+        assert len(ordered)==r+1 and ordered[-1]==(1<<c)-1
+        for i,A in enumerate(ordered):
+            a=A.bit_count()
+            assert a<=i and c-a<=r-i
+            assert 0<=g*i-a<=t
+        assert g*r-ordered[-1].bit_count()==t
+print("Logarithmic cup counts and valid free-leg selections: OK.")
