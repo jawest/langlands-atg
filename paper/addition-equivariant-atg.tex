@@ -1442,9 +1442,134 @@ $R_{y_{\mathrm{sq}}}(A+B)/(R_{y_{\mathrm{sq}}}(A)+R_{y_{\mathrm{sq}}}(B))\to 1$,
 even though every nonzero map in $E_m$ has full one-leg rank so the
 disjoint-summand mechanism of Proposition~\ref{prop:reducible} is unavailable.
 
+\section{Estimate ledger and next tests}\label{sec:estimates}
+
+For the square placement fix \(w=2\sqrt2\) and write \(L_d=w\log d\)
+and \(M_d=4\log d\). An individual tensor's cost, the loss of a
+particular pair, and the supremum defining \(C_m(F)\) are different
+quantities. A preparation bound is an upper bound for the cost of its
+output; a lower bound on the \emph{price of preparations in a specified
+class} is not a lower bound on that output's value under every flat.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.31\linewidth}p{.61\linewidth}@{}}
+\toprule
+Object & Certified estimate and scope\\
+\midrule
+Individual maps on \(W_m^{\otimes2}\) &
+Exactly \([L_d,M_d]\) as extrema, attained by edge and diagonal
+pairings (not a claim that every intermediate value occurs).\\
+Standard representation &
+\(C_1(F)=(4-w)\log 2\) for every flat.\\
+Full tensor powers \(V^{\otimes n}\), \(n\ge2\) &
+Addition loss exactly \(w\log2\) for every flat; the disjoint-summand
+construction relies on reducibility.\\
+Irreducible \(W_2\) &
+\(4\log3-w\log4\le C_2(F)\le(4-w)\log3\), i.e.\
+\(0.47341658\ldots\) to \(1.28710435\ldots\) nats for every flat.\\
+The edge witness \(U_3=I-s\) on \(W_2^{\otimes2}\) &
+\(F(U_3)\ge 4\log2+w\log(1+2^{1-2\sqrt2})=3.47428474\ldots\).
+This is a bound on a particular tensor; as a pair certificate one
+subtracts \(L_3\), giving \(0.366939\ldots\), not a new lower endpoint.\\
+Edge-line supremum for \(W_2\) &
+\(\sup_{\lambda\in\Q^\times}(F(I+\lambda s)-L_3)>0.39452249281\)
+by the weighted-block review estimate. This does not improve
+\(C_2(F)\)'s lower endpoint.\\
+Irreducible \(W_3\) &
+The main proof gives \(C_3(F)\ge0.238658\).
+The weighted-error review estimate strengthens this to
+\(C_3(F)\ge\tfrac{w}{3}\log((2+K^4)/(2+K))
+=0.4109604824\ldots\), where \(K=2^{\sqrt2-1}\).
+The upper bound is \((4-w)\log4=1.624145\ldots\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why the two-test certificate remains the benchmark.}
+For \(H=x^2,\ J=y^2,\ D=(x-y)^2,\ Q=xy\), one has
+\(D=H+J-2Q\). The edge inputs cost \(L_3\), the diagonal costs \(M_3\),
+and the four-wire preparation gives \(F(Q)\le w\log4\). Writing
+\(C=C_2(F)\), two applications of the definition yield
+\[
+ M_3\le \max\{L_3+C,F(Q)\}+C .
+\]
+Thus a better universal upper bound \(F(Q)\le B\) would give
+\(C\ge\min\{(M_3-L_3)/2,M_3-B\}\). Alternatively, an edge witness must
+have cost \(>L_3+(M_3-w\log4)=3.58076137\ldots\) to improve the lower
+endpoint directly. A certificate for some other pair must price both
+summands, as well as the sum.
+
+\paragraph{Reduction at the upper endpoint.}
+Let \(E=E_2\), \(f([T])=F(T)\), and \(S_t=\{[T]\in\PP(E)(\Q):f([T])\le
+t\}\). The flat axioms make \(S_t\) Zariski closed on rational points.
+Indeed, for \(P\) in the closure, \(P^{\otimes n}\) is in the rational
+linear span of at most \(\dim\operatorname{Sym}^n E\) powers of
+elements of \(S_t\), by separation with degree-\(n\) polynomials.
+Subadditivity and multiplicativity of \(R=\exp(F/w)\) on nonzero tensors
+give \(F(P)\le t+(w/n)\log\dim\operatorname{Sym}^n E\); the last term
+tends to zero. Noetherianity then implies \(S_{L_3+\epsilon}=S_{L_3}\)
+for some \(\epsilon>0\) depending on \(F\). Consequently
+\(C_2(F)=M_3-L_3\) holds if and only if the rational secants of
+\(S_{L_3}\) have cost supremum \(M_3\), allowing a Zariski closure in
+forming the secants. In particular, for one and the same flat, proving
+that every exact minimizer lies on the edge line and that the edge-line
+supremum is strictly less than \(M_3\) would disprove
+Conjecture~\ref{conj:ABC}(A). Neither condition is assumed here.
+
+\paragraph{Scoped exclusions and conditional estimates.}
+The \href{https://github.com/jawest/langlands-atg/blob/ddcc371ec5b1c67275ea1a234cbbb642293f0a8c/paper/sym2-xy-network-obstruction/sym2-xy-network-obstruction.pdf}{network review}
+excludes the cut-feasible symmetric three-copy star-plus-perimeter
+preparations of \(Q^{\otimes 3}\) with per-copy price below \(w\log4\),
+including border preparations in that class. It also excludes specific
+four-copy capacities. The proof uses intrinsic compression to bound
+the limiting incidence locus; it does not assert a general cost
+lower bound. In particular cut-rank pricing is not a flat: it cannot
+be substituted into the addition axiom.
+
+The edge and symmetric-cube rows instead use
+weighted-error extraction: with \(R=\exp(F/w)\), one retains an
+intended direct sum \(S\) plus an error \(E\) and bounds
+\(R(S+E)\ge R(S)-\sum_i R(E_i)\) by subadditivity.
+The proved ceiling for the common-marginal unmerged-block score is
+only a ceiling for that method, not for the true edge supremum.
+See the separate
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/sym2-weighted-estimate.md}{edge proof}
+and \href{https://github.com/jawest/langlands-atg/blob/main/paper/weighted-alternating.md}{alternating-witness proof}
+for the estimates and exact numerical replays.
+
+\paragraph{Three successive research screens.}
+The \href{https://github.com/jawest/langlands-atg/blob/main/Langlands-ATG-synthesis.md}{research agenda}
+supplies the order of work. Each screen has a finite first test.
+\begin{enumerate}
+\item \emph{Project 01: improve the irreducible symmetric-square bound.}
+First try a signed off-edge pair in the rational \(H,J,D\) plane whose
+joint restrictions preserve interference between terms. Demand an
+exact map or Laurent leading-term certificate and explicit prices
+for both summands. If it falls short, switch to the exact-minimum
+secant criterion rather than another search over the excluded
+network capacities.
+\item \emph{Projects 02--04: test compatibility with equivariant contraction.}
+For the smallest nontrivial Clebsch--Gordan split
+\(V\otimes V=\operatorname{Sym}^2 V\oplus\mathbf 1\), compare two routes
+to the same contraction with the moving legs recorded. Separate
+admissible ordinary local restrictions from genuinely equivariant
+maps. A diagram that respects one nontrivial relation, or a concrete
+counterexample to invariance, suffices to decide whether to pursue
+the proposed Satake interpretation.
+\item \emph{Project 11: retain a lattice invariant lost by ordinary cost.}
+Compare at one prime the rational placed cost, residue rank and
+Smith lengths of \(\operatorname{diag}(1,p^a)\), and then test the
+candidate refinement under one composition and one change of
+integral factorization. This asks for a compatible inequality, not an
+identification of arithmetic information with rational tensor rank.
+\end{enumerate}
+Only after the symmetric-square mechanism is understood should it be
+extrapolated to a sharp formula for general \(\operatorname{Sym}^m V\).
+
 \section{Geometric Satake context and provenance}\label{sec:satake}
 
-All theorems proved in Sections~\ref{sec:intro}--\ref{sec:plane} belong purely
+All theorems proved in Sections~\ref{sec:intro}--\ref{sec:estimates} belong purely
 to the representation theory of $\SL_2$ and the axiomatic theory of flats
 \cite{Eto2026}; they make no use of analytic number theory or recent claims
 concerning the Riemann hypothesis.
