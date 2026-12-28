@@ -97,3 +97,14 @@ for p,k,Q in [(3,1,4),(3,2,4),(3,3,4),(5,2,16),(7,2,64)]:
             assert (t1-t)%r==0 and (t1-t)%(p*r)!=0
     assert 2*(p-1)*r-1 < 2*(p-1)*r
 print("Uniform marked separation on the shortened leg count: OK.")
+
+for k in range(2,9):
+    r=2**(k-2)
+    mod=2**(k+2)
+    logs={pow(9,j,mod):j for j in range(2*r)}
+    assert len(logs)==2*r
+    for q in range(1,2**(k+1),2):
+        t=logs[pow(q,2,mod)]
+        t1=logs[pow(q+2**k,2,mod)]
+        assert (t1-t)%r==0 and (t1-t)%(2*r)!=0
+print("Uniform binary marked separation with one fewer leg: OK.")
