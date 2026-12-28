@@ -52,6 +52,11 @@ For the asymptotics, a base-$p$ position is nonzero for fraction $(p-1)/p$, up t
 
 For the Weil assertion, factor the quotient Frobenius into the diagonal map with weights $q,q,1$ and a translation whose parameter lies in $\mathbb F_p$, so $\phi$ vanishes at that parameter. The translation acts trivially on the invariant space. After normalizing by the line scalar, the dual weights are $1,1,q$ on $A,B,C$. The three monomials in $Y$ all have weight one since both $Q-Q/p$ and $Q-1$ are multiples of $p-1$. The coinvariant weights are therefore $q^k$; dualizing proves the assertion. Finally a nonconstant polynomial in $z$ over $k(x,y)$ cannot be fixed by translation by the nonconstant polynomial $ty+\eta\phi(t)x$: its leading parameter coefficient is nonzero. Hence ordinary invariants are $k[x,y]$ in both markings.
 
+
+### The gap persists in each normalized Frobenius eigenspace
+
+Let $\nu$ be the multiplicative order of $q$ in $\mathbb F_p^\times$. For each of the $\nu$ possible eigenvalues, the multiplicity is $h_\eta(m)/\nu+O(m)$. In the split basis, fixing the exponent on the moved dual letter leaves the admissible exponent $k$ in one interval; its counts in residue classes modulo $\nu$ differ by at most one. In the nonsplit basis only the $d=Q-1$ slot contributes at the order $m\log m$. Fixing $i$ there leaves $k$ in one progression of step $Q$ inside $0\le k<\rho(i)$. Since $Q\equiv1\bmod\nu$, this progression again has residue discrepancy at most one. There are $O(m)$ fixed exponents to sum over, and the remaining slots altogether contribute $O(m)$. Thus the limiting ratio $1/Q$ holds eigenvalue by eigenvalue, not just on the total dimension.
+
 ## Reproducible exact check
 
 This rank check does not use the invariant $Y$ at all. It expands all polynomial coefficients of the tensor action by orbit counts and compares the kernel dimension with the formula. A separate exact implementation checked degrees 0 through 12 for $(p,e)=(2,1),(2,2),(2,3),(3,1),(3,2),(5,1),(7,1)$.
