@@ -13,6 +13,20 @@ The connection to Langlands comes through [integral geometric Satake](https://ar
 | [Langlands with ATG](Langlands-with-ATG.md) | The original square experiment, the reducible tensor-power calculation and six proposed research directions. |
 | [One hundred problems and constructions](Langlands-100.md) | Broader research agenda. Ideas [5](Langlands-100.md#idea5) and [34](Langlands-100.md#idea34) led to this problem. Ideas [33](Langlands-100.md#idea33) and [99](Langlands-100.md#idea99) concern contraction and Hecke compatibility. |
 
+## Monodromy and modular centralizers
+
+These notes compare fixed vectors for a single regular unipotent operator with invariants under its full algebraic centralizer.
+
+| Note | Main result |
+|---|---|
+| [GL₃: modular invariants](paper/modular-gl3-monodromy.md) | All-degree digit formula and an explicit basis with at most two orbit sums per vector. |
+| [GL₄: sharp support bound](paper/gl4-sharp-support-eight.md) | At most eight orbit sums per basis vector in every degree and prime characteristic, and eight is necessary infinitely often. See also the [first-strip calculation](paper/modular-gl4-monodromy.md) and [forced-support examples](paper/gl4-forced-support.md). |
+| [GL₅: low-digit splitting](paper/gl5-digit-splitting.md) | A degree-independent support bound of 192 for primes at least five; characteristic three has a mixed cubic term and a [separate uniform bound](paper/gl5-ternary-lifts.md). |
+| [GL₃: Frobenius normalizer](paper/gl3-frobenius-normalizer.md) | An all-degree formula for size-two blocks in characteristic two. |
+| [GL₄: Frobenius modulo nine](paper/gl4-frobenius-mod-nine.md) | Characteristic-three probe distinguishes two Frobenius residues with the same eigenvalues; the [order-three action has no size-three blocks](paper/gl4-square-zero-normalizer.md) in any divided degree. |
+
+The modular centralizer comparison interprets the fixed spaces as Hom spaces in the projected Iwahori category with the matching scalar character. The normalizer notes compute the representation-side action imposed by the Frobenius relation. They do not identify the arithmetic Weil normalization of that geometric Hom.
+
 ## Results in the notes
 
 Fix a flat $F$ in the sense of [Eto, Definition 3.1](https://arxiv.org/pdf/2612.39031). It assigns a cost to a tensor with specified positions for its legs. Use a square with diagonals of length 2, opposite inputs and opposite outputs. All logs are natural. For a representation $W$, define
