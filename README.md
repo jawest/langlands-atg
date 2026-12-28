@@ -42,6 +42,7 @@ The [split GLₙ Weil comparison](paper/split-gln-weil-thresholds.md) identifies
 | [Several target bits, diagonal](paper/binary-standard-many-bits.md) and [affine](paper/binary-tate-nonremovable-offsets.md) | Exact thresholds when one translation digit is missing. The answer depends on the affine offset; degree two has a separate exception. |
 | [Unknown Frobenius offset](paper/binary-tate-unmarked-offset.md) | Even exact Frobenius can hide the offset class. This does not worsen coefficient recovery in degrees at least four; degree two has an extra-bit exception. |
 | [Divided-square invariant probe](paper/tate-divided-square-probe.md) | In every coefficient prime, indistinguishable sampled Tate lattices give different algebraic divided-square invariants. The odd-prime Frobenius block need not match the tensor-induced Satake action. |
+| [All divided degrees](paper/binary-tate-hilbert.md) and [rank-three quotients at every depth](paper/tate-rank-three-all-depths.md) | Exact Hilbert functions. For coefficient prime $p$ and depth $e$, the quotient dimensions have limiting ratio $p^{-e}$, separately in each normalized Frobenius eigenspace. |
 
 These are statements about specified observations. The arithmetic Frobenius lift and its affine offset are not assumed to be canonical.
 
