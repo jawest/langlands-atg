@@ -1,0 +1,75 @@
+# Ten legs by retaining a cup, and the same test on eight legs
+
+This improves the special prime-three test from [the eleven-leg construction at 6998697](https://github.com/jawest/langlands-atg/blob/69986977b8585ea81bc9e3b43b4132c37caffa84/paper/gl2-eleven.md), especially §§1 and 5. Coefficients are $\mathbf Z_3$, bars denote reduction, and $\Pi$ is modular regular projection. Use the same split GL₂, arithmetic and tame conventions. We construct actual point maps before projection. Both choices below separate every pair of prime-power cardinalities prime to three with $v_3(q'-q)=2$. The reading uses fixed markings and the quotient point arrow.
+
+## 1. The repair
+
+Let $c$ count determinant cups, $t=6-c$ count free legs and $n=2c+t$. Start with $V=Z^{\star c}\star J^{\star t}$ and $X=X_n$. For the $i$-th map $f_i$, insert the $c$ signed cups $z:Z\to J\star J$, change the cups in $A_i$ by applying $N$ on their first letters, and apply $N$ on the first $m_i=2i-|A_i|$ free legs. Thus $F_q(f_i)=q^{2i}f_i$. Cup numbers here start at one.
+
+| $n$ | $c,t$ | $A_0,A_1,A_2,A_3$ | $m_0,m_1,m_2,m_3$ |
+|---|---|---|---|
+|10|4,2|$\varnothing,\{1,2\},\{1,2,3\},\{1,2,3,4\}$|0,0,1,2|
+|8|2,4|$\varnothing,\{1\},\{2\},\{1,2\}$|0,1,3,4|
+
+In the original ten-leg proposal, changing all four cups for $f_2$ and no free leg makes $f_2(ee)=f_3(vv)$ after projection. The first belongs to the unscaled kernel input. Instead change three cups and one free letter. A signed cup now remains, keeping this kernel away from the last all-$e$ word. What matters is that the four subsets are **distinct**, not nested. The eight-leg row uses all subsets of two cups in the identical proof.
+
+## 2. Factor the kernel maps geometrically
+
+Use the factorization $J\xrightarrow{\pi}I\hookrightarrow J$ of $N$, with $I$ the free point line of §1 of the linked note. The inclusion is Weil and $\pi$ has weight one. The preceding geometric facts used here are that the corrected alternating projector supplies the determinant point map with signed reading $ve-ev$, and $\Pi\bar\pi$ sends $v$ to the point generator and $e$ to zero. They follow from shifted central specialization, the node, and the modular regular comparison as in that section. Point convolution is translation. A convolution of the point maps below and identity maps on the remaining standard legs is a map between perverse objects. We do not use exactness of convolution with arbitrary kernels.
+
+Put
+\[
+ R=Z^{\star c}\star I^{\star t},\qquad
+ V_i=Z^{\star c}\star I^{\star m_i}\star J^{\star(t-m_i)}.
+\]
+Define $b_i:V\to V_i$ using $\pi$ on the indicated free legs and $\pi_i:V_i\to R$ using $\pi$ on all remaining free legs. Write $K_i=\ker\pi_i$. Their composites $\pi_i b_i=\pi_0$ are equal by functoriality. In particular $V_0=V$, $V_3=R$ and $K_3=0$. Each $\pi_i$ is epic: the target is a free point line and the composite of reduction and projection is nonzero on the all-$v$ input, so the cokernel vanishes by Nakayama on the point. Thus $K_i$ are flat and their kernel sequences reduce exactly. Write $P=V/K_0$ with induced quotient arrow. Geometrically $P\to R$ is an isomorphism of weight $t$, not necessarily an identification of Weil arrows.
+
+Let $d_i:V_i\to X$ insert the specified cups and include the first $m_i$ point letters by $I\hookrightarrow J$. Then $f_i=d_i b_i$ and $b_i(K_0)\subseteq K_i$. The required **unscaled** generators will be $d_i|_{K_i}$, rather than taking three copies of the original kernel as if all three restrictions were injective. In particular the ten-leg $i=2$ generator now has projected domain dimension one. No assertion that $b_i$ is epic on kernels is required.
+
+In projected coordinates a basis of $\Pi\bar V_i$ consists of all remaining free words $w$ of length $t-m_i$ with the common point factors suppressed. The image under $d_i$ is
+\[
+       \left(\bigotimes_{a=1}^{c}
+             \begin{cases}ee&a\in A_i\\ ve-ev&a\notin A_i\end{cases}
+       \right)e^{\otimes m_i}w .
+\]
+At a cup where two subsets differ the word supports are disjoint. For one subset the free suffix distinguishes the words. Hence the columns over all $i$ are independent. The kernel columns use all suffixes except $v^{\otimes(t-m_i)}$. The four top columns $f_i(v^{\otimes t})$ are precisely the omitted ones, including the empty suffix at $i=3$.
+
+## 3. Integral modification and survival
+
+On the four ambient map labels take $B f_i=4^i f_i$, an arithmetic transport at 2 and a fixed coefficient operation for other fields. Write $f=\sum f_i$, $P_j(T)=\prod_{a<j}(T-4^a)$, and
+\[
+ a_j=3P_j(B)f=3^{1+s_j}u_j,\quad
+ (s_0,s_1,s_2,s_3)=(0,1,2,4).
+\]
+The columns of the $u_j$ in the $f_i$ coordinates are
+\[
+ U=\begin{pmatrix}1&0&0&0\\1&1&0&0\\1&5&20&0\\1&21&420&2240\end{pmatrix}.
+\]
+This follows by substitution and has unit determinant over $\mathbf Z_3$. Define in the integral perverse heart
+\[
+ \Lambda=243X+\sum_{i<3}\operatorname{im}(d_i|_{K_i})
+                 +\sum_{j<3}\operatorname{im}(a_j).
+\]
+It is flat as a subobject. It is obtained by successive inverse images via $\Lambda+3^lX$ for $0\le l\le5$. The last column $a_3=243u_3$ already lands in $\Lambda$. Each $a_j$ sends $K_0$ into $3\Lambda$ by the geometric factorization above. Its reduction in the modified target therefore gives an actual point map $c_j:\bar P\to\bar\Lambda$.
+
+Write $b=\sum_{i<3}(2^{t-m_i}-1)$. Present $\Pi\bar\Lambda$ by the projected reductions of the displayed generators from
+\[
+ \bigoplus_{i<3}\Pi\bar K_i\ \oplus\
+ (\Pi\bar V)^3\ \oplus\ \Pi\bar X .
+\]
+The target has dimension $2^n$: each elementary inverse image $3S\subseteq S'\subseteq S$ has reduction extending $S'/3S$ by $\bar S/(S'/3S)$, so exact projection preserves the dimension at each step. Right exact reduction and exact projection give an epimorphism with kernel dimension $b+3\cdot 2^t$. We account for its entire kernel:
+* $3(2^t-1)$ dimensions in the three middle copies, from $K_0$.
+* $b$ independent kernel word columns in the last summand, killed there by the unscaled generators.
+* Three further independent columns $u_j(v^{\otimes t})$, $j<3$, also in the last summand, since $243u_j$ factors through $3\Lambda$.
+
+Independence in the last summand follows from the disjoint supports and $U$. These dimensions sum to the required kernel dimension. Thus the middle top quotient columns $c_0,c_1,c_2$ survive independently. The last point map $c_3$ is represented in the last summand by the missing fourth column $u_3(v^{\otimes t})$ and survives independently as well. The numerical kernel checks are $9+7+3=19$ at ten legs and $45+23+3=71$ at eight. Since independence holds after projection it holds already before projection.
+
+## 4. Transport and scope
+
+The unscaled kernel images are individually stable. On the coefficient lattice generated by the four $a_j$, $B a_j=4^j a_j+a_{j+1}$ with $a_4=0$. This triangular matrix has unit determinant, and the coefficient lattice is closed. For every $3\nmid q$, write $q^2=4^{\theta(q)}$ with $\theta(q)\in\mathbf Z_3$ (4 generates $1+3\mathbf Z_3$). Actual transport on the $f_i$ is the continuous limit of these integral powers on coefficients. Thus the same $\Lambda$ recipe is stable at every allowed cardinality. This reasoning concerns finite combinations of actual maps, without an auxiliary Weil system.
+
+The quotient arrow on $P$ gives on the marked $c_j$ the matrix $(1+D)^{\theta(q)}$ with $Dc_j=c_{j+1}$ and $Dc_3=0$. For $v_3(q'-q)=2$, the sum $q'+q$ is a unit, whence $v_3(\theta(q')-\theta(q))=1$. The coefficient difference at $c_3$ on $c_0$ is $(\theta(q')-\theta(q))/3\bmod3$, nonzero. In particular $F_{256}-F_4=2D^3$. The marked maps live on the actual quotient line; the Jordan types in this pair agree.
+
+For nonliftability, the reference $Z^{\star(n/2)}$ maps isomorphically to $R$ by changing the last $t/2$ cups into pairs of point letters, of total weight $t/2$. Each such map is a unit between free point lines by its nonzero projected reduction. Hence $P$ maps geometrically to the reference with weight $t/2$. The ballot basis of the linked §4 gives relative integral exponents $t/2,\ldots,t/2+n/2$ in $X$. These are $1,\ldots,6$ or $2,\ldots,6$. The annihilator at 2 on integral point maps into $X$, and therefore into $\Lambda$, reduces to a divisor of $T^6-1$. Yet $(F_2^6-1)c_0=2c_3\ne0$. The first point map is genuinely modular. There is no assertion of minimality or integral BRR equivalence.
+
+Run **python3 gl2-cup-free.py**. It checks the original collision, all signed word and translation coefficients, the kernel and top ranks, the Newton matrix and every unit residue modulo 27.
