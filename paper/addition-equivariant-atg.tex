@@ -389,6 +389,17 @@ $U_d=I-s$ and an algebraic obstruction to direct modular reduction.
 Section~\ref{sec:plane} investigates the projective plane $\PP(E_2)$ on the
 upper-bound side, establishing interpolation constraints, uniform lower bounds
 on coordinate lines, and the separation between all flats and modular flats.
+Section~\ref{sec:marked-frobenius} turns to a separate geometric question for
+split $\GL_2$ in the modular affine-flag perverse category: how much of the
+$p$-adic congruence between two split residue-field cardinalities (in geometric
+characteristic prime to the coefficient prime~$p$) can a mod-$p$ point Hom
+retain, and how many standard central-sheaf legs that costs.
+Relative to our sharp ordinary integral point-lattice benchmarks ($12$ legs
+modulo~$27$ at $p=3$ and $16$ legs modulo~$32$ at $p=2$), genuinely
+nonliftable modular point classes of flat integral modifications achieve the
+independently reviewed marked bounds of $7$ and $9$ standard legs, alongside
+an obstruction to unmarked recovery for fixed common-base families (with a
+three-leg modulo-$8$ exception over extensions of~$\F_5$).
 Section~\ref{sec:satake} places the results in the context of integral
 geometric Satake \cite{MV2007} and records provenance.
 
@@ -1571,19 +1582,83 @@ extrapolated to a sharp formula for general \(\operatorname{Sym}^m V\).
 
 \section{Marked Frobenius transport on split \texorpdfstring{$\mathrm{GL}_2$}{GL2} point Hom}\label{sec:marked-frobenius}
 
-This section concerns a geometric marking in the integral affine-flag
-perverse category, not the placed-tensor cost \(F\) or the
-\(\Sym^2\) inequalities of Section~\ref{sec:estimates}.
-Fix a coefficient prime \(p\), the standard minuscule central sheaf
-\(J\), and a primitive tame generator with compatible arithmetic
-transport over the split base fields of cardinality \(q\) prime to
-\(p\). A standard leg means one factor in \(X_n=J^{\star n}\). A
-marking consists of fixed classes in reduced geometric Hom from a
-specified point source, together with a fixed coefficient reading;
-the same choices are used at the two cardinalities.
-The constructions use the ordinary geometric arrows and their
-induced source and target transports. The regular projection is
-used after reduction only.
+This section addresses a separate geometric question in the integral
+affine-flag perverse category for split \(\GL_2\), independent of the
+placed-tensor cost \(F\) and the \(\Sym^2\) inequalities of
+Section~\ref{sec:estimates}.
+Fix a \emph{coefficient prime} \(p\) (taking integral coefficients \(\Z_p\)
+and residue coefficients in \(\overline{\F}_p\)) and compare two split finite
+base fields \(\F_q,\F_{q'}\) whose \emph{geometric characteristic} is prime
+to~\(p\), with \(p\)-adic congruence \(v_p(q'-q)=k\).
+Working with the standard minuscule central sheaf~\(J\), a
+\emph{standard leg} means one convolution factor in \(X_n=J^{\star n}\).
+The question is how much of this \(p\)-adic congruence a mod-\(p\) point Hom
+can retain, and how many standard legs that detection costs.
+In a \emph{marked comparison}, we fix one flat integral modification
+\(\Lambda\subseteq X_n\), one point source~\(P\), fixed reduced geometric
+point classes in \(\operatorname{Hom}(\bar P,\bar\Lambda)\), and a fixed
+coefficient reading---together with a single primitive tame generator giving
+compatible arithmetic transports over all base fields of cardinality prime
+to~\(p\)---and evaluate the exact same choices at \(q\) and~\(q'\).
+Only the ordinary geometric arrows and their induced source and target
+transports are used; the regular projection is applied after reduction
+modulo~\(p\) only.
+
+In the literature, Gaitsgory's central sheaves~\cite{Gaitsgory2001} and the
+modular nearby-cycle and convolution framework of Achar--Riche~\cite{AR2024}
+supply the affine-flag category and central convolution setting, while
+Bezrukavnikov--Riche--Rider~\cite[Theorem~5.4]{BRR2020} identifies the modular
+regular quotient used after reduction modulo~\(p\) (no integral equivalence is
+assumed).
+On the arithmetic side, Dat--Helm--Kurinczuk--Moss~\cite{DHKM2025} provides
+context for the Frobenius--inertia relation in moduli of Langlands parameters,
+rather than a competing tensor-length theorem.
+The contribution here is an explicit leg-count upper bound realized by a
+genuinely geometric, nonliftable modular point class of a flat integral
+modification.
+By contrast, the sharp ordinary integral point-lattice benchmarks quoted
+below---\(2h=2(p-1)p^{k-1}\) for odd~\(p\) and \(2h=4\cdot 2^{k-2}\) for
+\(p=2\), giving \(12\)~legs modulo~\(27\) at \(p=3,\ k=2\) and \(16\)~legs
+modulo~\(32\) at \(p=2,\ k=4\)---are our own lower-bound baselines, not prior
+literature.
+
+Within this enlarged marked model, Theorem~\ref{thm:marked-separation} first
+saves one leg over the ordinary-lattice benchmark (\(2h-1\), i.e.\ \(11\)~legs
+modulo~\(27\) and \(15\) modulo~\(32\)), and the cup/free-leg refinement below
+lowers the bound to \(h+\lceil\log_2(r+1)\rceil\) (\(8\) and \(11\)~legs).
+The independently reviewed
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-cup-free.md}{shared-anchor construction}
+(\S7 of the linked note) sharpens the uniform upper bound further to
+\(h+1\) standard legs---specifically, \(7\)~standard legs modulo~\(27\) at
+\(p=3,\ k=2\) and \(9\)~standard legs modulo~\(32\) at \(p=2,\ k=4\)---still
+via a nonliftable modular point class.
+None of these bounds asserts optimality in the enlarged model, nor do they
+imply a new Langlands correspondence or recover a literal \(p\)-adic digit by
+a single linear reading.
+
+Markings are essential for general separation: as proved in \S8 of the
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-cup-free.md}{linked note},
+no fixed finite family of finite-dimensional modular Weil point-Hom probes
+over a common base field~\(\F_B\), with extension arrows over \(\F_{B^a}\)
+induced as powers \(F_i^a\), can separate every pair at valuation~\(k\) by
+individual conjugacy classes alone once \(k\ge 1\) for odd~\(p\) (over
+\(B=b^{p-1}\)) or \(k\ge 3\) for \(p=2\) (over \(B=5\)).
+Indeed, letting \(L\) be the least common multiple of the semisimple orders of
+the~\(F_i\) (prime to~\(p\)), any extension degrees with \(a\equiv a'\pmod L\)
+and \(v_p(a)=v_p(a')\) satisfy \(F_i^a\sim F_i^{a'}\) individually on every
+probe, which pairs \(a=L\) with \(a'=L(1+p^{k-1})\) (odd~\(p\)) or
+\(a'=L(1+2^{k-2})\) (\(p=2,\ k\ge 3\)) at \(v_p(B^{a'}-B^a)=k\).
+The first binary order \(p=2,\ k=2\) (modulo~\(8\)) over extensions
+of~\(\F_5\) is an exception: here \(v_2(5^{a'}-5^a)=2\) holds precisely when
+\(a\) and~\(a'\) have opposite parities, which any nonsemisimple probe
+distinguishes because an odd power preserves the largest unipotent Jordan
+block size while an even power strictly lowers any block of size~\(>1\); the
+three-leg shared-anchor construction (\(r=1,\ h=2,\ h+1=3\)) provides such a
+nonsemisimple probe over~\(\F_5\), whereas purely semisimple families still
+fail on \(1\) versus~\(1+L\).
+This rules out a general unmarked, conjugacy-invariant recovery theorem for
+fixed common-base families without additional simultaneous morphisms or
+inertia data.
 
 \begin{theorem}[Uniform marked separation]\label{thm:marked-separation}
 For odd \(p\) and \(k\ge1\), one prescription using
