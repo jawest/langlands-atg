@@ -40,6 +40,7 @@ The [split GLₙ Weil comparison](paper/split-gln-weil-thresholds.md) identifies
 | [One Tate-curve symmetric power](paper/pure-tate-precision.md) | The full loss already occurs in two stable lattices of the same geometric rational representation. Their polynomial actions can differ even after forgetting the marking. |
 | [Fixed standard binary Tate lattice](paper/binary-tate-fixed-lattice-precision.md) | With one target bit, known Frobenius can save a digit in a fixed integral lattice. |
 | [Several target bits, diagonal](paper/binary-standard-many-bits.md) and [affine](paper/binary-tate-nonremovable-offsets.md) | Exact thresholds when one translation digit is missing. The answer depends on the affine offset; degree two has a separate exception. |
+| [Unknown Frobenius offset](paper/binary-tate-unmarked-offset.md) | Even exact Frobenius can hide the offset class. This does not worsen coefficient recovery in degrees at least four; degree two has an extra-bit exception. |
 
 These are statements about specified observations. The arithmetic Frobenius lift and its affine offset are not assumed to be canonical.
 
