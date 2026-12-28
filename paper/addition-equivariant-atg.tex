@@ -97,7 +97,9 @@ constraints confining near-minimal maps for every flat to a curve of degree at
 most~$9$, establish a uniform lower bound above $2\sqrt{2}\log 3$ on the two
 punctured coordinate lines through the diagonal pairing, and separate all-flat
 theorems from modular-flat consequences and the proposed geometric Satake
-context.
+context. Separately, for split GL$_2$ we give a geometric marked transport
+construction saving one standard leg relative to the sharp fixed integral
+point-lattice counts, with no optimality claim for the enlarged model.
 \end{abstract}
 \maketitle
 
@@ -1566,6 +1568,109 @@ identification of arithmetic information with rational tensor rank.
 \end{enumerate}
 Only after the symmetric-square mechanism is understood should it be
 extrapolated to a sharp formula for general \(\operatorname{Sym}^m V\).
+
+\section{Marked Frobenius transport on split \texorpdfstring{$\mathrm{GL}_2$}{GL2} point Hom}\label{sec:marked-frobenius}
+
+This section concerns a geometric marking in the integral affine-flag
+perverse category, not the placed-tensor cost \(F\) or the
+\(\Sym^2\) inequalities of Section~\ref{sec:estimates}.
+Fix a coefficient prime \(p\), the standard minuscule central sheaf
+\(J\), and a primitive tame generator with compatible arithmetic
+transport over the split base fields of cardinality \(q\) prime to
+\(p\). A standard leg means one factor in \(X_n=J^{\star n}\). A
+marking consists of fixed classes in reduced geometric Hom from a
+specified point source, together with a fixed coefficient reading;
+the same choices are used at the two cardinalities.
+The constructions use the ordinary geometric arrows and their
+induced source and target transports. The regular projection is
+used after reduction only.
+
+\begin{theorem}[Uniform marked separation]\label{thm:marked-separation}
+For odd \(p\) and \(k\ge1\), one prescription using
+\(2(p-1)p^{k-1}-1\) standard legs separates every pair of prime-power
+cardinalities \(q,q'\) with \(v_p(q'-q)=k\).
+For \(p=2\), the corresponding upper bound for \(k\ge2\) is
+\(4\cdot2^{k-2}-1\). The marking uses genuinely nonlifting modular
+point maps of a flat integral modification.
+\end{theorem}
+
+The bounds are one less than the \emph{sharp} uniform minima in the
+smaller model of fixed integral point-multiplicity lattices with
+ordinary induced arrows. In particular the comparison is eleven
+versus twelve at \(p=3,\ k=2\), and fifteen versus sixteen for odd
+cardinalities agreeing modulo \(16\) and differing modulo \(32\).
+For coefficient \(3\) and \(k=2\), a separate
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-cup-free.md}{two-cup, four-free-leg construction}
+lowers the upper bound to eight; its marked point class still does
+not lift integrally. These comparisons do not establish optimality in the enlarged
+model. Nor do they recover a literal digit by one linear reading or
+distinguish unmarked Jordan forms.
+
+\paragraph{Construction and readout.}
+For odd \(p\) put \(r=p^{k-1}\), \(h=(p-1)r\); for \(p=2\) put
+\(r=2^{k-2}\), \(h=2r\). Use \(h-1\) integral determinant cups
+and a free standard leg. On that last leg let \(N=m_J-1\), of
+arithmetic weight \(q\); take the point quotient by its
+\emph{full} geometric kernel as source. This quotient uses its
+induced arrow, not the arrow of the point subobject. Applying
+\(N\) to selected cup legs and, for the final column, also to the
+free leg produces \(r+1\) columns of weights
+\(q^{(p-1)i}\) for odd \(p\) and \(q^{2i}\) for \(p=2\),
+\(0\le i\le r\). The binary cup is integral; it does not use
+division by two in an alternating projector.
+
+Fix \(Q\) topologically generating \(1+p\mathbf Z_p\) for odd
+\(p\) as in the construction referenced below, and use \(Q=9\) for
+\(p=2\). On the span of the columns the reference transport has
+weights \(Q^i\). Newton polynomials
+\[
+ P_j(T)=\prod_{0\le a<j}(T-Q^a),\qquad
+ t_j=\sum_{d=1}^j v_p(Q^d-1)
+\]
+give divided columns with unit triangular pivots. The subobject
+is built from the scaled Newton columns, the unscaled
+restrictions to the geometric kernel, and
+\(p^{t_r+1}X_{2h-1}\). After reduction, independence of the signed
+word columns and the triangular pivots give a marked chain
+\(c_0,\ldots,c_r\) with shift \(Dc_i=c_{i+1}\) (\(Dc_r=0\)).
+In these coordinates transport at \(q\) is \((1+D)^{t(q)}\),
+where \(Q^{t(q)}=q^{p-1}\) (odd \(p\)) or \(Q^{t(q)}=q^2\)
+(binary). If \(v_p(q'-q)=k\), the exponent difference has valuation
+\(v_p(r)\). Thus on the marked chain the difference is read from
+\[
+ (1+D)^{t(q')-t(q)}=1+uD^r,\qquad
+ u=(t(q')-t(q))/r\bmod p\ne0 .
+\]
+In particular the \(c_r\) coefficient on the first marked vector
+changes. The geometric construction, independence proof and
+nonlifting test appear in the
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-eleven.md}{marked-separation proof};
+the lower bounds in the smaller model are proved separately for
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-odd-legs.md}{odd primes}
+and \href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-leg-bound.md}{coefficient two}.
+
+\paragraph{Depth and a norm obstruction.}
+In the distinct, pair-specific model where a flat ambient object
+\(Y\) has generators with \emph{integral} Frobenius eigenmaps and
+\(p^sY\subseteq\Lambda\), the sharp depth for separating \(q\)
+from \(q^{1+r}\), \(q\equiv1\bmod p\), \(r=p^e\), \(e\ge1\), is
+\(\sum_{d=1}^r v_p(q^d-1)\). Below that depth the Newton product
+sends every generator into \(p\Lambda\); the matching construction
+uses normalized columns with integral unit pivots. This is a
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-depth-factorial.md}{depth theorem in the integral eigenmap class},
+not a universal minimum on the number of legs.
+
+A different modification does not supply a new detector merely
+because its modular center resembles a Frobenius twist. On the
+ordinary symmetric \(p\)-leg construction let \(B,C\) be the
+coinvariants and invariants, \(f:C\to B\) the comparison and
+\(\nu:B\to C\) the permutation norm. The integral identities
+\(\nu f=p!\,\mathrm{id}_C\) and \(f\nu=p!\,\mathrm{id}_B\) give
+\(\nu^{-1}(p^sC)=p^{s-1}f(C)\) for \(s\ge1\). Its reduction is thus
+the ordinary divided power, with ordinary transport, rather than
+a new point-Hom system. This
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-cube-norm.md}{obstruction}
+applies only to these canonical norm lattices.
 
 \section{Geometric Satake context and provenance}\label{sec:satake}
 
