@@ -214,3 +214,27 @@ Use the [reversed-depth construction](https://github.com/jawest/langlands-atg/bl
 For a short nonliftability check write $\rho:X_h\to P$ for the actual quotient with its induced arrow. The determinant cup and all fully lowered maps have zero composite to $P$, so $\rho(\Lambda)=p^{s_r+2}P$ from the identity term. Dividing the restriction by this scalar gives an integral map $\Lambda\to P$ that sends the reduced first marked class to the identity. Every integral map $P\to X_h$ has zero composite to $P$: the ballot weights relative to the quotient arrow are $\lceil h/2\rceil,\ldots,h$, whereas the endomorphism of the reference point has weight zero and integral point Hom is torsion-free. For odd $h$, compare with the ordinary reference $Z^{\star\lfloor h/2\rfloor}\star I$ with the subobject arrow on its last factor. This proves nonliftability without requiring an auxiliary prime with primitive residue.
 
 At odd $p$ with $m>1$, forcing $g=1$ does not recover the smaller bound by this chain. Its diagonal entries modulo $p$ are the successive $B^i$; each eigenvalue occurs at most $\lceil(r+1)/m\rceil\le r$ times, so the entire reduced operator has order dividing $mr$. For example $p=3,B=2,r=3$ gives $F_B^6=1$ on that chain. By contrast, at $p=2,B=3,r=4$ the divided Newton valuations are $0,1,4,5,9$ and $F_B^4c_0=c_0+c_4$ on four standard legs.
+
+
+## 10. Sharp depth for the shared-anchor reversed Newton generators
+
+This is a lower bound in the specific generator family of the [reversed-depth proof](https://github.com/jawest/langlands-atg/blob/fd8591dc59f0042c490a89357f9d23bdf9e5bf61/research/gl2-h-leg-bound.md), not for arbitrary modifications on $h$ legs. Let $K_0=\ker(X_h\to P)$ for the actual quotient point, $f_0=\mathrm{id}$, and let $f_i$, $1\le i\le r$, be the positive-index shared-anchor maps of that construction. Write
+\[
+ a_0=u+p^A\mathrm{id},\qquad u\in\sum_{i=1}^r\mathbf Z_p f_i .
+\]
+The terminal reversed Newton map is a unit times $p^{A+s_r}\mathrm{id}$, where $s_r=\sum_{d=1}^r v_p(Q^d-1)$. If $a_0:X_h\to\Lambda$ descends geometrically modulo $p$ through $P$, survival of the terminal class requires $A\ge s_r+1$. Thus the least possible ambient depth in this family is $2s_r+1$, attained by the depth-saving variant. The lower bound is independent of the choice of joint kernel correction.
+
+Indeed, the positive maps all land in $K_0$, and $f_jf_i=0$ integrally for all $i,j>0$. Here is a proof of the latter that does not interchange arbitrary point maps with corrected exchanges. For $i<r$, put $l_i=gi+1$ and choose the corrected permutation defining $f_i$ within the initial $l_i$ slots. Its integral factorization is
+\[
+ f_i=(D_i\pi^{\star l_i})\star\mathrm{id}^{\star(h-l_i)},
+ \qquad D_i:I^{\star l_i}\longrightarrow J^{\star l_i}
+\]
+with $D_i$ of relative weight $-1$. Every positive $f_j$ starts by taking the point quotient on the first two slots; denote the common quotient on those slots by $b$. The prefix composite in $bf_i$ has weight $+1$, since it applies two maps $\pi$ after $D_i$. Translating away the first two point factors gives a map $I^{\star(l_i-2)}\to X_{l_i-2}$ of weight $+1$. The integral ballot weights relative to that reference are $-\lfloor(l_i-2)/2\rfloor,\ldots,0$; this uses the determinant-and-one-point reference in odd length as before. Torsion-free integral Hom therefore forces the composite to vanish. For $i=r$, $f_r=N^{\star h}$ and $bf_r=0$ follows from $\pi\iota=0$ on the point image of $N$. Hence $u^2=0$.
+
+For $A\ge1$ descent means $a_0(K_0)\subseteq p\Lambda$. Consequently $a_0u=p^Au$ lands in $p\Lambda$, and
+\[
+                 p^{2A}\mathrm{id}=p^Aa_0-a_0u
+\]
+also lands there. If $A\le s_r$, the terminal column is then zero on reduction. When $A=0$, $1+u$ restricts to an automorphism of $K_0$, so descent would give $K_0\subseteq p\Lambda\subseteq pX_h$, contradicting its nonzero projected reduction. Finally, an ambient depth smaller than $A+s_r$ itself kills the terminal column. This proves the numerical bound without assuming that the full unscaled kernel is among the generators of $\Lambda$.
+
+For the matching upper bound in the depth-saving variant, put $s=s_r$. The first paired kernel relation comes from $p^s a_0$; its first component is the $f_r$ top column. For $1\le j<r$, use $p^{s-s_j-1}a_j$ instead. This multiplier is divisible by $p$, and the terminal coefficient is $\widetilde P_j(1)/p^{s_j+1}$, integral by LTE and $v_p\binom rj\ge1$. The remaining first components have the independent reversed pivots $f_{r-1},\ldots,f_1$. Thus the relation count still gives survival at $M=2s_r+1$. The scoped depths at the six- and eight-leg benchmarks are respectively $9$ and $31$.
