@@ -47,6 +47,7 @@ The [split GLₙ Weil comparison](paper/split-gln-weil-thresholds.md) identifies
 | [Full Tate modules in larger primes](paper/quintic-tate-transfer.md) and [strict gap](paper/odd-tate-cycle-gap.md) | A common block function gives the two leading profiles. An explicit cycle pairing proves a positive relative gap for every prime at least five. |
 | [Integral Weil modification](paper/tate-weil-modification.md) | One additional Frobenius digit recovers the missing Tate shear in an explicit rank-two model. The modular construction alone cannot produce it. |
 | [Affine-flag realization, odd primes](paper/gl2-odd-geometry.md) and [coefficient two](paper/gl2-binary-geometry.md) | The elementary modification is performed on integral split GL₂ perverse objects before modular projection. In characteristic two, mixed Weil Hom detects the correction even though the usual invariant Hom does not. |
+| [Higher-rank geometric construction](paper/gln-double-modification.md) and [removing rank cancellation](paper/gln-rank-cancellation.md) | Two inverse images recover the comparison in split GLₙ. A polynomial change of monodromy removes the rank-dependent cancellation, including the binary GL₃ exception. |
 
 These are statements about specified observations. The arithmetic Frobenius lift and its affine offset are not assumed to be canonical.
 
