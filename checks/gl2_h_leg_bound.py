@@ -8,15 +8,17 @@ Verifies:
 1. Forward-depth D_h-obstruction on h legs at (p=3, k=2, h=6) and (p=2, k=4, h=8):
    - D_h(v^h) = e^h and D_h(w) = 0 for every word w != v^h.
    - In the forward Newton template, c_r = 0 in Lambda / p*Lambda even with zero kernel generators.
-2. Uniform reversed-depth h-leg construction (Theorem 2) with exact 2^h-dimensional p-adic lattice:
+2. Uniform reversed-depth h-leg construction (Theorem 2) with exact 2^h-dimensional p-adic lattice
+   at BOTH ambient depths M = 2*s_r + 2 and M = 2*s_r + 1 for:
    - (p=3, k=1, h=2), (p=3, k=2, h=6), (p=2, k=2, h=2), (p=2, k=3, h=4),
-     (p=2, k=4, h=8), (p=5, k=1, h=4).
+     (p=2, k=4, h=8), (p=5, k=1, h=4), (p=7, k=1, h=6).
    - Verifies exact integral cupN = (1 - tau) o (N * id) matrices, exact K_0 annihilation of f_r,
-     exact kernel dimensions d_K, mod-p independence of kernel + top columns, exact presentation
-     kernel dimension count, F_q-stability on generators of Z_p^*, exact descent a_j(K_0) <= p*Lambda,
-     exact rank r+1 of c_0..c_r, exact transport (F_b - 1) c_j = c_{j+1}, and separation of EVERY
-     unit residue pair (q, q') modulo p^{k+1} with v_p(q' - q) = k.
-   - Also verifies the saved-one-depth variant M = 2*s_r + 1 (3^9 at h=6, 2^31 at h=8).
+     exact kernel dimensions d_K, mod-p independence of kernel + top columns, direct mod-p rank of
+     the presentation matrix E, F_q-stability on generators of Z_p^*, exact descent a_j(K_0) <= p*Lambda,
+     exact rank r+1 of c_0..c_r, exact transport (F_b - 1) c_j = c_{j+1}, Weil-arrow nonliftability
+     via a prime q_0 primitive mod p^2 (odd p) or F_5^r - 1 (p=2) — including the non-primitive b=2
+     vs primitive q_0=3 contrast at (p=7, k=1) — and separation of EVERY unordered unit-residue pair
+     {q, q'} mod p^{k+1} with v_p(q' - q) = k.
 3. Combinatorial pivot independence and unit-triangular reversed Newton matrix for larger cases:
    - (p=3, k=3, h=18, r=9) and (p=5, k=2, h=20, r=5).
 """
@@ -33,6 +35,35 @@ def v_p(n: int, p: int) -> int:
         n //= p
         v += 1
     return v
+
+
+def poly_mul_mod_p(a, b, p: int):
+    res = [0] * (len(a) + len(b) - 1)
+    for i, ai in enumerate(a):
+        if ai % p == 0:
+            continue
+        for j, bj in enumerate(b):
+            res[i + j] = (res[i + j] + ai * bj) % p
+    return res
+
+
+def poly_divides_mod_p(num, den, p: int) -> bool:
+    """Return True iff den divides num in F_p[T]."""
+    num = [c % p for c in num]
+    den = [c % p for c in den]
+    while len(num) > 1 and num[-1] == 0:
+        num.pop()
+    while len(den) > 1 and den[-1] == 0:
+        den.pop()
+    inv_lead = pow(den[-1], p - 2, p)
+    while len(num) >= len(den) and not (len(num) == 1 and num[0] == 0):
+        scale = (num[-1] * inv_lead) % p
+        shift = len(num) - len(den)
+        for i, dc in enumerate(den):
+            num[shift + i] = (num[shift + i] - scale * dc) % p
+        while len(num) > 1 and num[-1] == 0:
+            num.pop()
+    return len(num) == 1 and num[0] == 0
 
 
 def build_map_matrix(h: int, leg_ops):
@@ -209,7 +240,68 @@ def verify_Dh_and_forward_obstruction():
         print(f"[OBSTRUCTION PASS] Forward template on h={h} (p={p}, k={k}): c_{r} == 0 even with zero kernel correction")
 
 
-def verify_reversed_h_leg_case(p: int, k: int, b: int, stab_gens, save_one_depth: bool = False):
+def verify_nonliftability_weil_arrows(p: int, k: int, b: int, q0, a_tops, top_coords, pivots, dim: int, h: int, r: int, M: int):
+    """Verify the Weil-arrow nonliftability argument on Hom(P, Lambda) <= Hom(P, X_h)."""
+    nz_pos = next(pos for pos in range(dim) if top_coords[r][pos] != 0)
+    inv_cr = pow(top_coords[r][nz_pos], p - 2, p)
+    if p > 2:
+        # Confirm q0 is a primitive root modulo p^2
+        assert pow(q0, p - 1, p) == 1
+        for d in range(1, p - 1):
+            if (p - 1) % d == 0:
+                assert pow(q0, d, p) != 1, f"{q0} is not primitive mod {p}"
+        assert v_p(pow(q0, p - 1, p * p) - 1, p) == 1, f"{q0} is not primitive mod {p}^2"
+
+        # Check Phi_{q0}(T) = prod_{w=h/2}^h (T - q0^w) divides (T^{p-1} - 1)^r mod p
+        phi = [1]
+        for w in range(h // 2, h + 1):
+            phi = poly_mul_mod_p(phi, [(-pow(q0, w, p)) % p, 1], p)
+        base_poly = [(-1) % p] + [0] * (p - 2) + [1]  # T^{p-1} - 1
+        target_poly = [1]
+        for _ in range(r):
+            target_poly = poly_mul_mod_p(target_poly, base_poly, p)
+        assert poly_divides_mod_p(target_poly, phi, p)
+
+        # Contrast check at p=7, b=2: non-primitive b=2 fails divisibility!
+        if p == 7 and b == 2 and r == 1:
+            phi_b = [1]
+            for w in range(h // 2, h + 1):
+                phi_b = poly_mul_mod_p(phi_b, [(-pow(b, w, p)) % p, 1], p)
+            assert not poly_divides_mod_p(target_poly, phi_b, p)
+
+        # Evaluate (F_{q0}^{p-1} - 1)^r on c_0 directly in Lambda / p*Lambda
+        mod = p ** (M + 1)
+        vec = a_tops[0][:]
+        q0_pow = pow(q0, p - 1, mod)
+        for _ in range(r):
+            vec = [(vec[pos] * (pow(q0_pow, h - pos.bit_count(), mod) - 1)) % mod for pos in range(dim)]
+        co = coords_in_lattice(vec, pivots, dim, p, M)
+        assert co is not None
+        scale = (co[nz_pos] * inv_cr) % p
+        assert scale != 0
+        assert all(co[pos] == (scale * top_coords[r][pos]) % p for pos in range(dim))
+    else:
+        # Check parity annihilator polynomials for F_5 - 1 on weights {r, ..., 2r}
+        for parity in (0, 1):
+            ws = [w for w in range(r, 2 * r + 1) if w % 2 == parity]
+            assert len(ws) <= r
+            poly = [1]
+            for w in ws:
+                root = 5**w - 1
+                poly = [
+                    (poly[i - 1] if i > 0 else 0) - root * (poly[i] if i < len(poly) else 0)
+                    for i in range(len(poly) + 1)
+                ]
+            assert poly[-1] == 1 and all(c % 4 == 0 for c in poly[:-1])
+        # Evaluate (F_5^r - 1) c_0 directly in Lambda / 2*Lambda
+        mod = 2 ** (M + 1)
+        f5r = pow(5, r, mod)
+        vec = [(a_tops[0][pos] * (pow(f5r, h - pos.bit_count(), mod) - 1)) % mod for pos in range(dim)]
+        co = coords_in_lattice(vec, pivots, dim, p, M)
+        assert co == top_coords[r]
+
+
+def verify_reversed_h_leg_case(p: int, k: int, b: int, q0, stab_gens, save_one_depth: bool = False):
     g = 2 if p == 2 else (p - 1)
     r = (2 ** (k - 2)) if p == 2 else (p ** (k - 1))
     h = g * r
@@ -238,12 +330,10 @@ def verify_reversed_h_leg_case(p: int, k: int, b: int, stab_gens, save_one_depth
 
     # Reversed Newton polynomials P_j(T) = prod_{a=0}^{j-1} (T - Q^{r-a})
     if save_one_depth:
-        # Since K_r = 0, omit the extra factor p on f_r and drop k0_scale, M by 1
         base_c = [p ** (s_r + 1)] + [p] * (r - 1) + [1]
         M = 2 * s_r + 1
         k0_exp = s_r
     else:
-        # Completely uniform choice for all (p, k)
         base_c = [p ** (s_r + 2)] + [p] * r
         M = 2 * s_r + 2
         k0_exp = s_r + 1
@@ -258,8 +348,7 @@ def verify_reversed_h_leg_case(p: int, k: int, b: int, stab_gens, save_one_depth
     assert v_p(a_coeffs[r][0], p) == M
     assert all(a_coeffs[r][i] == 0 for i in range(1, r + 1))
 
-    # Verify exact presentation kernel count:
-    # E : Pi(K_0) + sum_{i=1}^{r-1} Pi(K_i) + (Pi(V))^r + Pi(X_h) ->> Pi(Lambda)
+    # Presentation kernel count formula
     domain_dim = (dim - 1) + d_K + r * dim + dim
     expected_ker = domain_dim - dim
     assert expected_ker == r * (dim - 1) + (dim - 1) + d_K + r
@@ -295,6 +384,23 @@ def verify_reversed_h_leg_case(p: int, k: int, b: int, stab_gens, save_one_depth
 
     pivots = p_adic_basis(gens, dim, p, M + 1)
 
+    # 0. Directly verify the mod-p rank and kernel dimension of the presentation map E
+    cols_E = []
+    for w in range(dim - 1):
+        cols_E.append(coords_in_lattice([k0_scale if i == w else 0 for i in range(dim)], pivots, dim, p, M))
+    for vec in all_K_vecs:
+        cols_E.append(coords_in_lattice(vec, pivots, dim, p, M))
+    for j in range(r):
+        for w in range(dim):
+            vec = [sum(a_coeffs[j][i] * fs[i][w][pos] for i in range(r + 1)) for pos in range(dim)]
+            cols_E.append(coords_in_lattice(vec, pivots, dim, p, M))
+    for pos in range(dim):
+        cols_E.append(coords_in_lattice([p**M if i == pos else 0 for i in range(dim)], pivots, dim, p, M))
+    assert len(cols_E) == domain_dim
+    assert all(co is not None for co in cols_E)
+    assert rank_mod_p(cols_E, p) == dim
+    assert len(cols_E) - dim == expected_ker
+
     # 1. Stability under all generators of Z_p^*
     for q_gen in stab_gens:
         for c in range(dim):
@@ -316,9 +422,13 @@ def verify_reversed_h_leg_case(p: int, k: int, b: int, stab_gens, save_one_depth
         expected = [(top_coords[j][pos] + (top_coords[j + 1][pos] if j < r else 0)) % p for pos in range(dim)]
         assert co_b == expected
 
-    # 4. Uniform separation of EVERY unit pair (q1, q2) mod p^{k+1} with v_p(q2 - q1) == k
+    # 4. Weil-arrow nonliftability check (primitive q_0 mod p^2 for odd p; parity + F_5^r - 1 for p=2)
+    verify_nonliftability_weil_arrows(p, k, b, q0, a_tops, top_coords, pivots, dim, h, r, M)
+
+    # 5. Uniform separation of EVERY unordered unit pair {q1, q2} mod p^{k+1} with v_p(q2 - q1) == k
     mod_test = p ** (k + 1)
     units = [q for q in range(1, mod_test) if q % p != 0]
+    expected_pairs = (2 ** (k - 1)) if p == 2 else (p**k * (p - 1) ** 2 // 2)
     pairs_checked = 0
     nz_pos = next(pos for pos in range(dim) if top_coords[r][pos] != 0)
     inv_cr = pow(top_coords[r][nz_pos], p - 2, p)
@@ -334,11 +444,13 @@ def verify_reversed_h_leg_case(p: int, k: int, b: int, stab_gens, save_one_depth
                 assert scale != 0
                 assert all(diff[pos] == (scale * top_coords[r][pos]) % p for pos in range(dim))
                 pairs_checked += 1
+    assert pairs_checked == expected_pairs
 
     tag = "M=2s_r+1" if save_one_depth else "M=2s_r+2"
+    q0_note = f", q0={q0}" if p > 2 else ""
     print(
-        f"[THEOREM PASS] (p={p}, k={k}, {tag}): h={h} legs, r={r}, s_r={s_r}, M={M}, "
-        f"d_K={d_K}, ker(E)={expected_ker}, rank={r+1}, all {pairs_checked} pairs mod {mod_test} separated"
+        f"[THEOREM PASS] (p={p}, k={k}, {tag}): h={h} legs, r={r}, b={b}{q0_note}, s_r={s_r}, M={M}, "
+        f"d_K={d_K}, ker(E)={expected_ker}, rank={r+1}, all {pairs_checked}/{expected_pairs} pairs mod {mod_test} separated"
     )
 
 
@@ -368,7 +480,6 @@ def verify_large_combinatorial_cases():
                     assert v_p(val, p) >= s_vals[j]
 
         # Check shared-anchor pivot independence on h legs (bitmask check)
-        ops_list = shared_anchor_h_leg_ops(g, r)
         earlier = set()
         total_cols = 1  # f_r -> word 0
         for i in range(1, r):
@@ -398,18 +509,20 @@ def verify_large_combinatorial_cases():
 def main():
     verify_Dh_and_forward_obstruction()
     print()
-    for p, k, b, stab in [
-        (3, 1, 2, [2]),
-        (3, 2, 2, [2]),
-        (2, 2, 3, [3, 5]),
-        (2, 3, 3, [3, 5]),
-        (2, 4, 3, [3, 5]),
-        (5, 1, 2, [2]),
-    ]:
-        verify_reversed_h_leg_case(p, k, b, stab, save_one_depth=False)
+    cases = [
+        (3, 1, 2, 2, [2]),
+        (3, 2, 2, 2, [2]),
+        (2, 2, 3, None, [3, 5]),
+        (2, 3, 3, None, [3, 5]),
+        (2, 4, 3, None, [3, 5]),
+        (5, 1, 2, 2, [2]),
+        (7, 1, 2, 3, [3]),
+    ]
+    for p, k, b, q0, stab in cases:
+        verify_reversed_h_leg_case(p, k, b, q0, stab, save_one_depth=False)
     print()
-    verify_reversed_h_leg_case(3, 2, 2, [2], save_one_depth=True)
-    verify_reversed_h_leg_case(2, 4, 3, [3, 5], save_one_depth=True)
+    for p, k, b, q0, stab in cases:
+        verify_reversed_h_leg_case(p, k, b, q0, stab, save_one_depth=True)
     print()
     verify_large_combinatorial_cases()
     print("\nALL CHECKS PASSED")
