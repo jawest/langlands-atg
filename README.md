@@ -29,7 +29,19 @@ These notes compare fixed vectors for a single regular unipotent operator with i
 | [GL₄: Frobenius modulo nine](paper/gl4-frobenius-mod-nine.md) | Characteristic-three probe distinguishes two Frobenius residues with the same eigenvalues; the [order-three action has no size-three blocks](paper/gl4-square-zero-normalizer.md) in any divided degree. |
 | [GL₅: Frobenius modulo eight](paper/gl5-frobenius-mod-eight.md) | Coefficient characteristic two detects residues 1 and 5 by Jordan type, first in divided degree six. |
 
-The modular centralizer comparison interprets the fixed spaces as Hom spaces in the projected Iwahori category with the matching scalar character. The normalizer notes compute the representation-side action imposed by the Frobenius relation. They do not identify the arithmetic Weil normalization of that geometric Hom.
+The [split GLₙ Weil comparison](paper/split-gln-weil-thresholds.md) identifies these geometric Hom spaces with their **induced** Weil action and gives the exact extension-field period. It uses the signed Satake commutor and the actual monodromy kernel line. It does not identify arbitrary Weil lifts or an arithmetic quotient, and it does not change the tensor-cost bounds above.
+
+### Recovering monodromy from finite-precision samples
+
+| Note | Main result |
+|---|---|
+| [Integral generator recovery](paper/precision-lattice-unipotent.md) | Recovering degree-$D$ polynomial coefficients costs exactly $\lfloor\log_p D\rfloor$ extra digits. One regular element does not determine the full algebraic centralizer action. |
+| [Frobenius and the choice of lattice](paper/frobenius-precision-tradeoff.md) | Exact split weights remove that loss, but exactly known Frobenius does not improve the worst case across integral lattices. |
+| [One Tate-curve symmetric power](paper/pure-tate-precision.md) | The full loss already occurs in two stable lattices of the same geometric rational representation. Their polynomial actions can differ even after forgetting the marking. |
+| [Fixed standard binary Tate lattice](paper/binary-tate-fixed-lattice-precision.md) | With one target bit, known Frobenius can save a digit in a fixed integral lattice. |
+| [Several target bits, diagonal](paper/binary-standard-many-bits.md) and [affine](paper/binary-tate-nonremovable-offsets.md) | Exact thresholds when one translation digit is missing. The answer depends on the affine offset; degree two has a separate exception. |
+
+These are statements about specified observations. The arithmetic Frobenius lift and its affine offset are not assumed to be canonical.
 
 ## Results in the notes
 
