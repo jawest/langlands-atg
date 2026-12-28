@@ -52,3 +52,207 @@ On the rank-three modular standard, $\bar R=-T^2$ is the same operator as $T^2$ 
 ## Checks
 
 An independent integer word-basis calculation on the nine tensor words and six symmetric orbits verified $a\Psi=\Psi a=4$, $aM_C=2g-4h$, and evenness of every entry of $\Psi h$. It also checked the transported comparison at $q=1,3,5,7,9,27$. The construction and its base-change scope rest on the integral argument above rather than on these checks.
+
+
+## A second integral inverse and an exact obstruction
+
+In the exceptional binary case the operator $R=2T-T^2$ is not square zero. In fact no nonzero integral polynomial in $T$ of arithmetic weight $q$ can be square zero: its constant coefficient must vanish, and the coefficient $b$ of $T$ then has $b^2T^2=0$. Flatness and the nonzero modular projection of $T^2$ force $b=0$. A multiple of $T^2$ has weight $q^2$, not $q$ (for the actual $q>1$).
+
+There is a second exact way to make the two-step inverse. Put $H=G+G^2/2+G^3/4+G^4/8$. These terms are integral: with $D_i=T_i^2$, the three quotients are $2(D_1+D_2)+R_1R_2$, $3(D_1R_2+R_1D_2)$, and $12D_1D_2$. Since $G^5=0$, one has $(2-G)(2+H)=4$; the two cubic terms cancel modulo two, so $\bar H=\bar M$. Also $2a=f(2-G_C)$ by permutation counting, so multiplying by $2+H_C$ gives $aH_C=2g$. This yields the equivalent integral comparison $1+\lambda H_C$ directly. The $K_0$-inverse above gives an independent check of the same reduction.
+
+The included replay uses this second inverse. It checks the first comparison rank five and the restored rank six for the binary GL₃ square, and detects the block at $q=3$ but not at $q=9$. It also checks larger ranks at both odd and binary coefficient primes.
+
+## Appendix: executable coefficient replay
+
+```python
+"""GL_n, degree p. Exact fiber checks. Python 3.9+ with assertions."""
+from fractions import Fraction as Q
+from itertools import permutations, product, combinations
+from math import comb, factorial as fac
+
+def tr(A): return [list(x) for x in zip(*A)]
+def mul(A,B):
+    nz=[[(i,v) for i,v in enumerate(row) if v] for row in B]
+    C=[[0]*len(B[0]) for _ in A]
+    for row,c in zip(A,C):
+        for j,w in enumerate(row):
+            if w:
+                for i,v in nz[j]: c[i]+=w*v
+    return C
+def add(A,B,c=1):return [[x+c*y for x,y in zip(r,s)] for r,s in zip(A,B)]
+def scale(A,c):return [[c*x for x in row] for row in A]
+def I(n):return [[int(i==j) for j in range(n)] for i in range(n)]
+def red(A):
+    return [[(Q(x).numerator*pow(Q(x).denominator,-1,p))%p for x in row] for row in A]
+def rank(A):
+    A=red(A); r=0
+    for j in range(len(A[0])):
+        i=next((i for i in range(r,len(A)) if A[i][j]),None)
+        if i is None:continue
+        A[i],A[r]=A[r],A[i]
+        for i in range(r+1,len(A)):
+            if not A[i][j]:continue
+            k=A[i][j]*pow(A[r][j],-1,p)
+            A[i]=[(a-k*b)%p for a,b in zip(A[i],A[r])]
+        r+=1
+    return r
+def zero(): return [[0]*d for _ in range(d)]
+def diag(v): return [[x*int(i==j) for j in range(len(v))] for i,x in enumerate(v)]
+def sortedword(w): return tuple(sorted(w))
+
+def worddata(R):
+    # Form all four maps directly from words with letterwise R.
+    f=zero(); g=zero(); MC=zero(); MB=zero(); GC=zero(); GB=zero()
+    choices=[[(i,v) for i,v in enumerate(row) if v] for row in tr(R)]
+    for w in product(range(n),repeat=p):
+        src=sortedword(w); j=index[src]; f[j][j]+=1
+        Z=[i for i,x in enumerate(w) if choices[x]]
+        for l in range(1,len(Z)+1):
+            for mask in combinations(Z,l):
+                for mov in product(*(choices[w[i]] for i in mask)):
+                    v=list(w); c=1
+                    for i,(b,u) in zip(mask,mov): v[i]=b; c*=u
+                    v=tuple(v)
+                    dst=sortedword(v); k=index[dst]
+                    if v==dst:
+                        MC[k][j]+=c
+                        if l==p-1:GC[k][j]+=c
+                    if w==src:
+                        MB[k][j]+=c
+                        if l==p-1:GB[k][j]+=c
+                    if mask==tuple(range(p-1)):g[k][j]+=c
+    s=diag([Q(sum(tuple(perm)==w for perm in permutations(w)),fac(p-1)) for w in D])
+    return f,g,MC,MB,GC,GB,s
+
+def echelon(rows):
+    basis={}
+    for v in red(rows):
+        for i,b in sorted(basis.items()):
+            if v[i]: v=[(x-v[i]*y)%p for x,y in zip(v,b)]
+        if any(v):
+            i=next(i for i,x in enumerate(v) if x)
+            b=[x*pow(v[i],-1,p)%p for x in v]
+            for j,w in list(basis.items()):
+                if w[i]:basis[j]=[(x-w[i]*y)%p for x,y in zip(w,b)]
+            basis[i]=b
+    return basis
+def lifts(A,kernel):
+    if kernel:
+        b=echelon(A)
+        a={}
+        for i in range(d):
+            if i in b:continue
+            a[i]=[int(i==j) for j in range(d)]
+            for j,row in b.items(): a[i][j]=-row[i]
+    else:a=echelon(tr(A))
+    J=I(d)
+    L=tr([a[i] if i in a else [p*x for x in J[i]] for i in range(d)])
+    inv=I(d)
+    for j in range(d):
+        if j not in a:
+            inv[j][j]=Q(1,p)
+            for i in a: inv[j][i]=-Q(a[i][j],p)
+    assert mul(inv,L)==J
+    return L,inv
+
+def arithmetic(q,f,R):
+    # Basis x,...,z identifies with X^(n-1),...,1 in Z[X]/X^n
+    # Arithmetic operator substitutes Y=(1+X)^q-1.
+    Y=[0]+[comb(q,i) for i in range(1,n)]
+    P=[[1]+[0]*(n-1)]
+    for _ in range(1,n):
+        P.append([sum(P[-1][k]*Y[i-k] for k in range(i+1)) for i in range(n)])
+    F=tr([row[::-1] for row in P[::-1]])
+    assert mul(F,R)==scale(mul(R,F),q**r)
+    FB=zero()
+    for j,w in enumerate(D):
+        vec={():1}
+        for letter in w:
+            new={}
+            for word,c in vec.items():
+                for a in range(letter+1):
+                    if F[a][letter]:
+                        dst=sortedword(word+(a,))
+                        new[dst]=new.get(dst,0)+c*F[a][letter]
+            vec=new
+        for key,c in vec.items(): FB[index[key]][j]=c
+    FC=[[Q(x*f[j][j],f[i][i]) for j,x in enumerate(row)] for i,row in enumerate(FB)]
+    assert all(x.denominator==1 for row in FC for x in row)
+    return FC,FB
+
+def corrected(G):
+    v=G; ans=G
+    for k in range(2,5):
+        v=mul(v,G)
+        ans=add(ans,v,Q(1,2**(k-1)))
+    assert not any(map(any,mul(v,G)))
+    assert all(Q(x).denominator==1 for row in ans for x in row)
+    return ans
+
+def check():
+    J=I(d); P=scale(J,p)
+    A=[[int(i+r==j) for j in range(n)] for i in range(n)]
+    B=[[int(i+r+1==j) for j in range(n)] for i in range(n)]
+    R=add(scale(A,2),B,-r) if p==2 else add(A,B,Q(-r,2))
+    special=(n,p)==(3,2)
+    assert mul(R,R)==scale(B,4 if special else 0)
+    assert rank(R)==(1 if p==2 else 2)
+    f,g,MC,MB,GC,GB,s=worddata(R)
+    HC,HB=(corrected(GC),corrected(GB)) if p==2 else (GC,GB)
+    if p==2:
+        assert red(HC)==red(MC) and red(HB)==red(MB)
+    a=add(f,g,-1)
+    assert mul(s,f)==mul(f,s)==P
+    assert mul(s,g)==GC and mul(g,s)==GB
+    assert mul(a,HC)==scale(g,p)
+    assert mul(a,HC)==mul(HB,a)
+    assert not rank(mul(MB,a)) and rank(mul(HC,HC))==0
+    psi=mul(s,add(P,HB))
+    assert mul(psi,a)==mul(a,psi)==scale(P,p)
+    defect=n-2 if p==2 else p*(n-2)-2
+    assert rank(psi)==defect
+    assert rank(HC)==defect+rank(R)
+    if p==2:
+        old=mul(a,mul(s,add(P,MB)))
+        assert (old!=scale(P,p))==special
+        assert (mul(a,MC)!=scale(g,p))==special
+        if special:
+            err=add(mul(a,MC),g,-2)
+            assert err[index[(0,2)]][index[(2,2)]]==-4
+            assert err[index[(0,0)]][index[(2,2)]]==4
+    ranks=[]
+    for A,kernel in [(a,False),(MB,True)]:
+        L,inv=lifts(A,kernel)
+        assert rank(mul(MB,L))==0
+        U=mul(inv,a)
+        V=scale(mul(psi,L),Q(1,p))
+        assert mul(L,U)==a and mul(U,V)==mul(V,U)==P
+        assert rank(U)+rank(V)==d
+        if not kernel: assert rank(U)==d-defect
+        ranks.append(rank(U))
+    q=3 if p==2 else 2
+    digits=[]
+    for b in [q,q**p]:
+        FC,FB=arithmetic(b,f,R)
+        lam=(1-b**(r*(p-1)))//p
+        assert lam%p==((b**(p-1)-1)//p)%p
+        assert ((1-b**(z*(p-1)))//p)%p==0
+        assert mul(FB,a)==mul(a,mul(add(J,HC,lam),FC))
+        assert rank(add(mul(FC,HC),mul(HC,FC),-1))==0
+        W=mul(add(J,HC,lam),FC)
+        assert red(mul(W,HC))==red(mul(HC,FC))
+        assert rank([sum(J,[]),sum(HC,[])])==2
+        digits.append(lam%p)
+    assert digits[-1]==0 and digits[0]!=0
+    print('n,p',n,p,'first S/K',*ranks,'second',d,'rank H',rank(HC),'q,digits',q,*digits)
+
+if not __debug__: raise RuntimeError('Enable assertions')
+for n,p in [(3,2),(5,2),(7,2),(4,3),(7,3),(6,5)]:
+    z=n-1;r=n-2
+    D=sorted(set(sortedword(w) for w in product(range(n),repeat=p)))
+    d=len(D);index={w:j for j,w in enumerate(D)}
+    assert d==comb(n+p-1,p)
+    check()
+print('All checks passed.')
+
+```
