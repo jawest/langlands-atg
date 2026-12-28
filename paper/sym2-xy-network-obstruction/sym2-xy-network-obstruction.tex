@@ -44,6 +44,9 @@
 \DeclareMathOperator{\Flat}{Flat}
 \DeclareMathOperator{\vecop}{vec}
 \DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\length}{length}
 
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -56,7 +59,7 @@
 
 \title[$\Sym^2$ Audit and Network Obstructions for $xy$ and $H+J+D$]{$\Sym^2$ Audit, Off-Edge Crofton Filter, and Star-plus-$K_4$ Obstructions for $xy$ and $H+J+D$}
 \author{Standalone review note}
-\date{27 December 2026}
+\date{28 December 2026}
 
 \begin{document}
 \begin{abstract}
@@ -91,11 +94,18 @@ transfer.
 Finally, keeping the opposite local kernels explicitly in play without any
 clean-cut or symmetry assumptions, we prove an unconditional one-edge
 pure-slice compression theorem (exponent $\kappa=\log 3/\log(3/2)$), a
-quantitative slack inequality $3^n-q_4 r_{24}(r_{14}-1)\le(q_1 r_{13}/2^n)^\kappa$,
+quantitative slack inequality $3^n-q_4 r_{24}(r_{14}-1)\le(q_1 r_{13}/2^n)^\kappa$
+valid for both exact restrictions and formal Laurent-series border degenerations,
 a $13|24$ cross-slice correlation bound, and an exact algebraic rigidity
-theorem. Together these rule out $(n,q,r)=(3,4,3)$ and every other symmetric
-cut-feasible $n=3$ star-plus-perimeter realization of $Q^{\otimes 3}$ below
-$2\sqrt{2}\log 4$ over~$\C$.
+theorem. Combining saturated discrete-valuation lattices with Pl\"ucker
+Euler-characteristic invariance on the Grassmannian graph closure over
+$\C[[\varepsilon]]$ ($72m^2$ vs.\ $144N\,m^2$), we unconditionally rule out
+both exact realizations and arbitrary border degenerations at $(n,q,r)=(3,4,3)$
+and every other symmetric cut-feasible $n=3$ star-plus-perimeter candidate for
+$Q^{\otimes 3}$ below $2\sqrt{2}\log 4$ over~$\C$. We also establish an exact
+one-sided step bound for $W_{13}^{\otimes n}$ and sharpen the ambient off-image
+excess and cross-slice correlation bounds at the single surviving exact four-copy
+test point $(n,q,r)=(4,2,9)$.
 The overall $\Sym^2$ addition interval $[4\log 3-2\sqrt{2}\log 4,(4-2\sqrt{2})\log 3]$
 remains unchanged.
 \end{abstract}
@@ -1099,28 +1109,393 @@ $\alpha\in\PP^2$. Consequently $\im(A_1)=\sum_{\alpha\in\PP^2}L_1(\alpha)=L_1(\a
 has dimension $12<27$, contradicting $\rk_1(Q^{\otimes 3})=27$.
 \end{proof}
 
-\begin{remark}[Scope, border separation, and remaining symmetric cut-feasible candidates]
+\subsection{Unconditional border exclusion at \texorpdfstring{$(n,q,r)=(3,4,3)$}{(n, q, r) = (3, 4, 3)}}
+
+We now carry the one-edge slack inequality and the exact rigidity exclusion of
+$(n,q,r)=(3,4,3)$ through arbitrary formal Laurent-series (in particular,
+polynomial and Laurent-polynomial) degenerations over $K=\C((\varepsilon))$
+with valuation ring $R=\C[[\varepsilon]]$, without using shared-flag
+interpolation and without assuming that the limit of a sliced image equals the
+slice of a limit.
+
+\begin{proposition}[Border transfer of the one-edge slack inequality via saturated lattices]\label{prop:border-slack}
+Let $R=\C[[\varepsilon]]$ and $K=\C((\varepsilon))$. Suppose a formal
+Laurent-series star-plus-perimeter degeneration over~$K$ realizes $Q^{\otimes n}$:
+\begin{equation}\label{eq:laurent-deg}
+T(\varepsilon)
+\;=\; \Bigl(\bigotimes_{i=1}^4 A_i(\varepsilon)\Bigr)\bigl(C(\varepsilon)\otimes\mathrm{Perim}_{\mathbf{r}}\bigr)
+\;=\; Q^{\otimes n} + \sum_{k\ge 1}\varepsilon^k T_k \;\in\; R^{(3^n)^4},
+\end{equation}
+where $C(\varepsilon)\in\bigotimes_{i=1}^4 K^{q_i}$ and
+$A_i(\varepsilon):K^{q_i r_{e_1}r_{e_2}}\to K^{3^n}$ have arbitrary Laurent-series
+entries (any polynomial degeneration of leading order~$d$ reduces to
+\eqref{eq:laurent-deg} upon absorbing $\varepsilon^{-d}$ into~$C(\varepsilon)$).
+Then \eqref{eq:one-edge-slack} holds on all eight directed square edges:
+\[
+3^n - q_4 r_{24}(r_{14}-1) \;\le\; \left(\frac{q_1 r_{13}}{2^n}\right)^\kappa.
+\]
+In particular, no border degeneration exists at $(3,7,2)$, $(3,3,3)$, $(3,2,4)$,
+or at $(4,9,3)$, $(4,10,3)$, $(4,6,4)$.
+\end{proposition}
+
+\begin{proof}
+Absorb the constant invertible local isomorphisms $S^{\otimes n},R^{\otimes n}\in\mathrm{GL}_{3^n}(\C)\subset\mathrm{GL}_{3^n}(R)$
+into $A_i(\varepsilon)$ and $T(\varepsilon)$, preserving $T(\varepsilon)\in R^{(3^n)^4}$
+and replacing its constant term by the canonical $W_{14}^{\otimes n}$ form.
+Since $\rk_4(Q^{\otimes n})=3^n$, some $3^n\times 3^n$ minor of
+$\Flat_{4|123}(T(\varepsilon))$ has nonzero constant term and is therefore a
+unit in~$R$. Hence $\rk_K(A_4(\varepsilon))=3^n$, so
+$A_4(\varepsilon)^{\mathsf T}:(K^{3^n})^*\hookrightarrow(K^{q_4 r_{24}}\otimes_K K^{r_{14}})^*$
+is injective with image $K_4(\varepsilon)^\perp$ of codimension
+$k_4=q_4 r_{24}r_{14}-3^n$.
+
+Fix any nonzero $\alpha\in(K^{r_{14}})^*$ and define over~$K$
+\[
+P_4(\alpha)=\bigl\{z\in(K^{q_4 r_{24}})^* : z\otimes\alpha\in K_4(\varepsilon)^\perp\bigr\},\qquad
+Z(\alpha)=\bigl(A_4(\varepsilon)^{\mathsf T}\bigr)^{-1}(P_4(\alpha)\otimes\alpha)\subseteq(K^{3^n})^*_4,
+\]
+and $L_1(\alpha)=A_1(\varepsilon)(K^{q_1 r_{13}}\otimes\alpha^\vee)\subseteq K^{3^n}$,
+where $\alpha^\vee=\langle\alpha,\EPR_{r_{14}}(1,4)\rangle_4\in K^{r_{14}}$.
+Then $\dim_K Z(\alpha)=\dim_K P_4(\alpha)\ge 3^n-q_4 r_{24}(r_{14}-1)$ and
+$\dim_K L_1(\alpha)\le q_1 r_{13}$. Contracting leg~$4$ of \eqref{eq:laurent-deg}
+over~$K$ with any $\xi\in Z(\alpha)$ (writing $A_4(\varepsilon)^{\mathsf T}\xi=z\otimes\alpha$)
+and legs~$2,3$ with any $\eta_{23}\in(K^{3^n})^*_2\otimes(K^{3^n})^*_3$ evaluates
+$\EPR_{r_{14}}(1,4)$ against~$\alpha$, yielding
+$\langle\xi\otimes\eta_{23},T(\varepsilon)\rangle_{234}\in L_1(\alpha)$.
+
+Now intersect with the integral lattices: set
+$\mathcal{Z}(\alpha)=Z(\alpha)\cap(R^{3^n})^*$ and
+$\mathcal{L}_1(\alpha)=L_1(\alpha)\cap R^{3^n}$. Because $R=\C[[\varepsilon]]$
+is a discrete valuation ring (in particular a PID), the quotients
+$(R^{3^n})^*/\mathcal{Z}(\alpha)$ and $R^{3^n}/\mathcal{L}_1(\alpha)$ are
+torsion-free and hence free; thus $\mathcal{Z}(\alpha)$ and $\mathcal{L}_1(\alpha)$
+are free $R$-direct summands of ranks $\dim_K Z(\alpha)$ and $\dim_K L_1(\alpha)$,
+and their reductions modulo~$\varepsilon$,
+\[
+Z_0(\alpha)=\mathcal{Z}(\alpha)/\varepsilon\mathcal{Z}(\alpha)\subseteq(\C^{3^n})^*_4,
+\qquad
+L_{1,0}(\alpha)=\mathcal{L}_1(\alpha)/\varepsilon\mathcal{L}_1(\alpha)\subseteq\C^{3^n},
+\]
+have exact dimensions $\dim_\C Z_0(\alpha)=\dim_K Z(\alpha)$ and
+$\dim_\C L_{1,0}(\alpha)=\dim_K L_1(\alpha)$. Because $T(\varepsilon)\in R^{(3^n)^4}$
+is $R$-integral (no integrality of $A_i(\varepsilon)$ or $C(\varepsilon)$ is
+required), for every $\xi\in\mathcal{Z}(\alpha)$ and
+$\eta_{23}\in(R^{3^n})^*_2\otimes(R^{3^n})^*_3$ the contraction
+$\langle\xi\otimes\eta_{23},T(\varepsilon)\rangle_{234}$ lies in
+$L_1(\alpha)\cap R^{3^n}=\mathcal{L}_1(\alpha)$. Reducing modulo~$\varepsilon$
+(where $T(\varepsilon)\equiv Q^{\otimes n}\pmod\varepsilon$) gives
+$\langle\xi_0\otimes\eta_{23,0},Q^{\otimes n}\rangle_{234}\in L_{1,0}(\alpha)$
+for all $\xi_0\in Z_0(\alpha)$ and $\eta_{23,0}\in(\C^{3^n})^*_2\otimes(\C^{3^n})^*_3$,
+i.e.\ $Z_0(\alpha)\subseteq Z_4(L_{1,0}(\alpha))$. Applying
+Theorem~\ref{thm:z4-compress} yields
+\[
+3^n-q_4 r_{24}(r_{14}-1)\;\le\;\dim_\C Z_0(\alpha)\;\le\;\left(\frac{\dim_\C L_{1,0}(\alpha)}{2^n}\right)^\kappa
+\;\le\;\left(\frac{q_1 r_{13}}{2^n}\right)^\kappa. \qedhere
+\]
+\end{proof}
+
+At $(n,q,r)=(3,4,3)$, Proposition~\ref{prop:border-slack} hits exact equality
+$3=3$, and leading-coefficient cancellation can create a nonempty Pl\"ucker
+base locus on $\PP^2_\C$, breaking the constant-map argument of
+Theorem~\ref{thm:n3-exclusion}. To exclude border degenerations at $(3,4,3)$
+unconditionally, we compute the Pl\"ucker degree of the conic-product
+components $\mathcal{X}_j\subset\Gr(12,27)$ and compare Euler characteristics
+on the Grassmannian graph closure over $\Spec(R)$.
+
+\begin{lemma}[Pl\"ucker embedding and degree of $\mathcal{X}_j$]\label{lem:xj-degree}
+For each $j\in\{1,2,3\}$, the parametrization
+$\iota_j:\PP^1\times\PP^1\xrightarrow{\sim}\mathcal{X}_j\hookrightarrow\Gr(12,27)$
+of Theorem~\ref{thm:n3-exclusion} is a closed embedding satisfying
+\[
+\iota_j^*\mathcal{O}_{\Gr(12,27)}(1)\;\cong\;\mathcal{O}_{\PP^1\times\PP^1}(12,12),
+\qquad
+\chi\bigl(\mathcal{X}_j,\;\mathcal{O}_{\Gr(12,27)}(m)|_{\mathcal{X}_j}\bigr)\;=\;(12m+1)^2\;=\;144m^2+24m+1.
+\]
+In particular, each component $\mathcal{X}_j$ has Pl\"ucker degree $2\cdot 12\cdot 12=288$.
+\end{lemma}
+
+\begin{proof}
+By permutation of the three tensor factors, assume $j=3$. Each conic point
+$v(u,v)=(u^2,uv,v^2)\in\mathcal{C}$ ($[u:v]\in\PP^1$) has
+$H(u,v)=L_{\min}^{(1)}(\C v(u,v))=\im B(u,v)$, where
+$B(u,v)=\bigl(\begin{smallmatrix}u&0\\v&u\\0&v\end{smallmatrix}\bigr)$, with
+annihilator spanned by $(v^2,-uv,u^2)$ (recovering $[u:v]$ uniquely and
+isomorphically on the smooth conic $\mathcal{C}^*\subset\PP((\C^3)^*)$).
+Therefore $\iota_3$ maps $([u_1:v_1],[u_2:v_2])$ to
+$\im\bigl(B(u_1,v_1)\otimes B(u_2,v_2)\otimes I_3\bigr)\in\Gr(12,27)$.
+Because $B(u_1,v_1)\otimes B(u_2,v_2)$ is a $9\times 4$ matrix whose entries are
+bihomogeneous of bidegree $(1,1)$ and which has rank~$4$ everywhere on
+$(\C^2\setminus\{0\})\times(\C^2\setminus\{0\})$, its $4\times 4$ minors are
+bihomogeneous of exact bidegree $(4,4)$ with no common zero on $\PP^1\times\PP^1$
+(hence $\gcd=1$; explicitly, they include $u_1^4 u_2^4$, $u_1^4 u_2^3 v_2$,
+$u_1^3 v_1 u_2^4$, and $v_1^4 v_2^4$, whose ratios recover the affine
+coordinates $(v_1/u_1,v_2/u_2)$ on the chart $u_1 u_2\ne 0$ and symmetrically
+on all four standard charts, confirming that $\iota_3$ is a closed embedding).
+Since $B(u_1,v_1)\otimes B(u_2,v_2)\otimes I_3$ is block-diagonal with three
+identical $9\times 4$ blocks, its nonzero $12\times 12$ Pl\"ucker minors are
+products of three $4\times 4$ minors of $B(u_1,v_1)\otimes B(u_2,v_2)$, hence
+have exact bidegree $(12,12)$ and $\gcd=1$. Thus
+$\iota_3^*\mathcal{O}_{\Gr(12,27)}(1)\cong\mathcal{O}_{\PP^1\times\PP^1}(12,12)$,
+and K\"unneth gives
+$\chi(\PP^1\times\PP^1,\mathcal{O}(12m,12m))=(12m+1)^2=144m^2+24m+1$.
+\end{proof}
+
+\begin{theorem}[Unconditional border exclusion at $(n,q,r)=(3,4,3)$ and all symmetric $n=3$ candidates below $2\sqrt{2}\log 4$]\label{thm:border-343}
+Over $K=\C((\varepsilon))$, there is no formal Laurent-series (in particular,
+no polynomial or Laurent-polynomial) star-plus-perimeter degeneration
+$T(\varepsilon)=(\bigotimes_{i=1}^4 A_i(\varepsilon))(C(\varepsilon)\otimes\mathrm{Perim}_r)=Q^{\otimes 3}+O(\varepsilon)\in R^{27^4}$
+with $C(\varepsilon)\in(K^q)^{\otimes 4}$ whose per-copy cost
+$\frac{4\log q+4\sqrt{2}\log r}{3}$ is strictly less than $2\sqrt{2}\log 4$.
+Consequently, $Q^{\otimes 3}$ does not lie in the Zariski (or Euclidean) closure
+of the star-plus-perimeter locus for $(n,q,r)=(3,4,3)$ or any other symmetric
+$n=3$ pair below $2\sqrt{2}\log 4$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:border-slack} and the complete $n=3$ enumeration of
+Theorem~\ref{thm:n3-exclusion}, $(7,2)$, $(3,3)$, and $(2,4)$ are already ruled
+out in the border setting. Assume for contradiction that a Laurent-series
+degeneration \eqref{eq:laurent-deg} exists at $(n,q,r)=(3,4,3)$.
+
+\emph{Step~1 (Constant rank and conic-product specialization over all Puiseux arcs).}
+For every integer $m\ge 1$, let $R_m=\C[[\pi]]$ ($\pi=\varepsilon^{1/m}$) be the
+degree-$m$ ramified DVR extension of $R=\C[[\varepsilon]]$ with fraction field
+$K_m=\C((\pi))$ and residue field $R_m/(\pi)=\C$. Because $T(\varepsilon)\in R^{27^4}\subseteq R_m^{27^4}$
+satisfies $T(\varepsilon)\equiv Q^{\otimes 3}\pmod{\pi}$, repeating the exact
+saturated-lattice proof of Proposition~\ref{prop:border-slack} over $R_m$ shows
+that for every $\alpha\in\PP^2(K_m)$,
+\[
+3 \;\le\; \dim_{K_m} Z(\alpha) \;=\; \dim_\C Z_0(\alpha)
+\;\le\; \left(\frac{\dim_\C L_{1,0}(\alpha)}{8}\right)^\kappa
+\;=\; \left(\frac{\dim_{K_m} L_1(\alpha)}{8}\right)^\kappa
+\;\le\; \left(\frac{12}{8}\right)^\kappa \;=\; 3.
+\]
+Hence every inequality is an equality: $\dim_{K_m} L_1(\alpha)=12$,
+$\dim_{K_m} Z(\alpha)=3$, and by Theorem~\ref{thm:rigidity}(2),
+$L_{1,0}(\alpha)=L_{\min}^{(3)}(Z_0(\alpha))\in\mathcal{X}_1\sqcup\mathcal{X}_2\sqcup\mathcal{X}_3\subset\Gr(12,27)(\C)$.
+
+\emph{Step~2 (Regularity and Pl\"ucker pullback on the generic fiber $\PP^2_K$).}
+By the Newton--Puiseux theorem, $\overline{K}=\bigcup_{m\ge 1} K_m$, so
+$M_1(\alpha;\varepsilon):u\mapsto A_1(\varepsilon)(u\otimes\alpha^\vee)$
+has rank~$12$ at every $\overline{K}$-point $\alpha\in\PP^2(\overline{K})$.
+Thus $M_1(\alpha;\varepsilon)$ defines a fiberwise-injective vector-bundle map
+$\mathcal{O}_{\PP^2_K}(-1)^{\oplus 12}\hookrightarrow\mathcal{O}_{\PP^2_K}^{\oplus 27}$
+with locally free cokernel, and its classifying morphism
+$\psi_K:\PP^2_K\to\Gr(12,27)_K$ is regular and satisfies
+$\psi_K^*\mathcal{S}\cong\mathcal{O}_{\PP^2_K}(-1)^{\oplus 12}$. Therefore
+$\psi_K^*\mathcal{O}_{\Gr(12,27)}(1)\cong\det(\mathcal{O}_{\PP^2_K}(1)^{\oplus 12})\cong\mathcal{O}_{\PP^2_K}(12)$,
+giving
+\[
+\chi\bigl(\PP^2_K,\;\psi_K^*\mathcal{O}_{\Gr(12,27)}(m)\bigr)
+\;=\; \binom{12m+2}{2} \;=\; 72m^2 + 18m + 1.
+\]
+
+\emph{Step~3 (Grassmannian graph closure and special-fiber incidence).}
+Let $\Gamma\subset\PP^2_R\times_R\Gr(12,27)_R$ be the scheme-theoretic closure
+of the graph $\Gamma_K\cong\PP^2_K$ of $\psi_K$, with projections
+$\pi_1:\Gamma\to\PP^2_R$ and $\pi_2:\Gamma\to\Gr(12,27)_R$. Because $\Gamma_K$
+is integral and $R$ is a DVR, $\Gamma$ is integral, projective, and flat over
+$\Spec(R)$ of relative dimension~$2$. Let $\Gamma_0=\Gamma\times_R\Spec(\C)$ be
+the scheme-theoretic special fiber; we claim that
+$\pi_2(\Gamma_0(\C))\subseteq\mathcal{X}_1\sqcup\mathcal{X}_2\sqcup\mathcal{X}_3$.
+Indeed, fix any closed point $(p,L)\in\Gamma_0(\C)$ and let
+$A=\mathcal{O}_{\Gamma,(p,L)}$, a $3$-dimensional Noetherian local domain with
+residue field~$\C$ and $\varepsilon\in\mathfrak{m}_A\setminus\{0\}$. By prime
+avoidance, choose $f_1\in\mathfrak{m}_A$ outside the finitely many minimal
+primes of $(\varepsilon)$ and $f_2\in\mathfrak{m}_A$ outside the finitely many
+minimal primes of $(f_1,\varepsilon)$ (which have height~$2<3=\mathrm{ht}(\mathfrak{m}_A)$).
+Any minimal prime $\mathfrak{p}$ of $(f_1,f_2)$ has height~$2$ (Krull's height
+theorem) and cannot contain~$\varepsilon$ (else $\mathfrak{p}$ would equal a
+minimal prime of $(f_1,\varepsilon)$, contradicting $f_2\notin\mathfrak{p}$).
+Thus $B=A/\mathfrak{p}$ is a $1$-dimensional local domain with
+$\varepsilon\in\mathfrak{m}_B\setminus\{0\}$ and $B/\mathfrak{m}_B=\C$. Since
+$\dim_\C(B/\varepsilon B)<\infty$, its completion $\widehat{B}$ is a finite
+$R$-module; passing to the normalization of $\widehat{B}$ modulo a minimal
+prime produces a finite complete DVR extension of $R=\C[[\varepsilon]]$ with
+residue field~$\C$, which by Hensel's lemma over~$\C$ is isomorphic to
+$R_m=\C[[\pi]]$ ($\pi^m=\varepsilon$) for some $m\ge 1$. The induced $R$-morphism
+$\sigma:\Spec(R_m)\to\Gamma$ sends the closed point to $(p,L)$ and the generic
+point to $(\alpha,L_1(\alpha))\in\Gamma_K(K_m)$ for some $\alpha\in\PP^2(K_m)$.
+By separatedness of $\Gr(12,27)_R$, the unique $R_m$-point extending
+$L_1(\alpha)$ is the saturated lattice $\mathcal{L}_1(\alpha)=L_1(\alpha)\cap R_m^{27}$,
+whose reduction modulo~$\pi$ is $L_{1,0}(\alpha)$. Hence
+$L=L_{1,0}(\alpha)\in\mathcal{X}_1\sqcup\mathcal{X}_2\sqcup\mathcal{X}_3$ by Step~1.
+
+\emph{Step~4 (Euler-characteristic degree contradiction: $72$ vs.\ $144N$).}
+Set $\mathcal{L}=\pi_2^*\mathcal{O}_{\Gr(12,27)}(1)|_\Gamma$ and
+$\mathcal{L}_0=\mathcal{L}|_{\Gamma_0}$. Because $\Gamma$ is integral and
+$\varepsilon\ne 0$, the exact sequence
+$0\to\mathcal{L}^{\otimes m}\xrightarrow{\cdot\varepsilon}\mathcal{L}^{\otimes m}\to\mathcal{L}_0^{\otimes m}\to 0$
+yields finitely generated $R$-modules $H^q=H^q(\Gamma,\mathcal{L}^{\otimes m})$
+with $H^0[\varepsilon]=0$ (as $\Gamma$ is integral) and
+$\dim_\C H^q(\Gamma_0,\mathcal{L}_0^{\otimes m})=\dim_\C(H^q/\varepsilon H^q)+\dim_\C(H^{q+1}[\varepsilon])$.
+Taking the alternating sum over $q\ge 0$ and using
+$\dim_\C(H^q/\varepsilon H^q)-\dim_\C(H^q[\varepsilon])=\rk_R H^q=\dim_K H^q(\Gamma_K,\mathcal{L}_K^{\otimes m})$
+gives
+\begin{equation}\label{eq:chi-invariance}
+\chi(\Gamma_0,\mathcal{L}_0^{\otimes m})
+\;=\; \chi(\Gamma_K,\mathcal{L}_K^{\otimes m})
+\;=\; 72m^2 + 18m + 1 \qquad\text{for all } m\ge 0.
+\end{equation}
+On the other hand, since $\Gamma\to\Spec(R)$ is flat of relative dimension~$2$,
+every irreducible component of $(\Gamma_0)_{\mathrm{red}}$ has dimension~$2$.
+Let $E_1,\dots,E_s$ be these $2$-dimensional components, with generic points
+$\eta_a$ and multiplicities
+$m_a=\length_{\mathcal{O}_{\Gamma_0,\eta_a}}(\mathcal{O}_{\Gamma_0,\eta_a})\ge 1$.
+By Noetherian devissage of $\mathcal{O}_{\Gamma_0}$, $\mathcal{O}_{\Gamma_0}$
+admits a finite filtration whose subquotients are $\mathcal{O}_{Z_i}$ for
+integral closed subschemes $Z_i\subseteq\Gamma_0$, in which each $E_a$ appears
+exactly $m_a$ times and all other $Z_i$ have $\dim Z_i\le 1$.
+For each integral $Z\subseteq\Gamma_0$, let $f=\pi_2|_Z:Z\to Y=\pi_2(Z)\subseteq\mathcal{X}_1\sqcup\mathcal{X}_2\sqcup\mathcal{X}_3$:
+\begin{itemize}
+\item If $\dim Y\le 1$ (automatic whenever $\dim Z\le 1$), the Leray spectral
+sequence gives
+$\chi(Z,\mathcal{L}_0|_Z^{\otimes m})=\sum_{q=0}^2(-1)^q\chi(Y,(R^q f_*\mathcal{O}_Z)\otimes\mathcal{O}_Y(m))=O(m)$,
+since each coherent sheaf $R^q f_*\mathcal{O}_Z$ lives on a projective scheme
+$Y$ of dimension $\le 1$.
+\item If $\dim Y=2$, then $Z=E_a$ is a $2$-dimensional component and $Y=\mathcal{X}_{j_a}\cong\PP^1\times\PP^1$
+for a single $j_a\in\{1,2,3\}$, so $f_a:E_a\to\mathcal{X}_{j_a}$ is surjective
+and generically finite of some degree $d_a=[K(E_a):K(\mathcal{X}_{j_a})]\ge 1$.
+For $q\ge 1$, $R^q f_{a,*}\mathcal{O}_{E_a}$ is supported on the locus of
+positive-dimensional fibers, which is finite in $\mathcal{X}_{j_a}$, hence
+contributes $O(1)$ to $\chi$. For $q=0$, $\mathcal{F}=f_{a,*}\mathcal{O}_{E_a}$
+is a torsion-free coherent sheaf on $\PP^1\times\PP^1$ of generic rank~$d_a$;
+clearing denominators of a $K(\PP^1\times\PP^1)$-basis of $K(E_a)$ yields an
+exact sequence
+$0\to\mathcal{O}(-k,-k)^{\oplus d_a}\to\mathcal{F}\to\mathcal{Q}\to 0$
+(for some $k\ge 0$) with $\dim\Supp(\mathcal{Q})\le 1$. Tensoring with
+$\iota_{j_a}^*\mathcal{O}_{\Gr}(m)\cong\mathcal{O}(12m,12m)$ (Lemma~\ref{lem:xj-degree})
+gives
+\[
+\chi(E_a,\mathcal{L}_0|_{E_a}^{\otimes m})
+\;=\; d_a(12m-k+1)^2 + O(m)
+\;=\; 144 d_a\,m^2 + O(m).
+\]
+\end{itemize}
+Summing over the filtration and comparing the $m^2$-coefficients with
+\eqref{eq:chi-invariance} yields
+\[
+72 \;=\; 144 \sum_{a\,:\,\dim\pi_2(E_a)=2} m_a d_a,
+\]
+which has no solution with $m_a,d_a\in\Z_{\ge 1}$, a contradiction.
+
+Finally, because $(C,A_1,A_2,A_3,A_4)\mapsto(\bigotimes_{i=1}^4 A_i)(C\otimes\mathrm{Perim}_r)$
+is a polynomial morphism of affine varieties over~$\C$, its image is
+constructible; by the Curve Selection Lemma, any point in its Zariski (or
+Euclidean) closure is approached by an algebraic Puiseux curve, which upon
+reparametrizing $\tilde\varepsilon=\varepsilon^{1/m}$ yields a Laurent-series
+degeneration \eqref{eq:laurent-deg} over $\C((\tilde\varepsilon))$. Hence
+$Q^{\otimes 3}$ lies outside the closure.
+\end{proof}
+
+\subsection{Single-point exact analysis at \texorpdfstring{$(n,q,r)=(4,2,9)$}{(n, q, r) = (4, 2, 9)}}
+
+As a concrete check on one surviving exact four-copy candidate below
+$2\sqrt{2}\log 4$, we record an exact one-sided step bound for
+$W_{13}^{\otimes n}$ and the resulting quantitative excess and correlation
+constraints at the single test point $(n,q,r)=(4,2,9)$ (maps
+$\C^{162}\to\C^{81}$, cost $\log 2+\sqrt{2}\log 9=3.800492\ldots$). This is a
+single-point analysis, not an all-power or unequal-capacity result, and
+$(4,2,9)$ itself remains open.
+
+\begin{lemma}[Exact one-sided step bound for $W_{13}^{\otimes n}$]\label{lem:one-sided-step}
+For every $n\ge 1$ and every linear subspace $L_1\subseteq\C^{3^n}$:
+\begin{enumerate}
+\item if $\dim L_1 < 2^n$, then $\dim\bigl(W_{13}^{\otimes n}\cap(L_1\otimes\C^{3^n})\bigr)=0$;
+\item if $\dim L_1 < 3\cdot 2^{n-1}$, then $\dim\bigl(W_{13}^{\otimes n}\cap(L_1\otimes\C^{3^n})\bigr)\le 2^n$
+(attained at $\dim L_1=2^n$ by $L_1=\Span(\{0,1\}^n)$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the torus degeneration in Theorem~\ref{thm:compress-xy} with
+$S_3=\{0,1,2\}^n$, it suffices to bound the dimension
+$v(S_1)=\dim V(S_1,\{0,1,2\}^n)$ for any coordinate subset
+$S_1\subseteq\{0,1,2\}^n$ of size $k=\dim L_1$. At $n=1$, direct inspection
+gives $v(S_1)=0$ for $k\le 1$ and $v(S_1)\le 2$ for $k=2$. For $n\ge 2$,
+slicing $S_1=\bigsqcup_{i=0}^2(A_i\times\{i\})$ by the last coordinate
+($|A_0|+|A_1|+|A_2|=k$) in the proof of Theorem~\ref{thm:compress-xy} yields
+\[
+v(S_1) \;\le\; v_{01}+v_{12}+\min(v_0+v_{12},\;v_2+v_{01}),
+\]
+where $v_i=v(A_i)$, $v_{01}=v(A_0\cap A_1)$, and $v_{12}=v(A_1\cap A_2)$.
+For~(1), if $k<2^n$, then $|A_0|+|A_1|<2^n$ forces $|A_0\cap A_1|<2^{n-1}$, so
+$v_{01}=0$ by induction; symmetrically $v_{12}=0$, and
+$\min(|A_0|,|A_2|)<2^{n-1}$ gives $\min(v_0,v_2)=0$, hence $v(S_1)=0$.
+For~(2), suppose $k<3\cdot 2^{n-1}$. Then $|A_0|+|A_1|<3\cdot 2^{n-1}$ forces
+$|A_0\cap A_1|<3\cdot 2^{n-2}$, so $v_{01}\le 2^{n-1}$ by induction;
+symmetrically $v_{12}\le 2^{n-1}$. If $|A_1|<2^{n-1}$, then $v_{01}=v_{12}=0$
+and $\min(|A_0|,|A_2|)\le k/2<3\cdot 2^{n-2}$, giving
+$v(S_1)\le\min(v_0,v_2)\le 2^{n-1}<2^n$. If $|A_1|\ge 2^{n-1}$, then
+$|A_0|+|A_2|=k-|A_1|<2^n$, so $\min(|A_0|,|A_2|)<2^{n-1}$; by
+$A_0\leftrightarrow A_2$ symmetry assume $|A_2|<2^{n-1}$, whence $v_2=v_{12}=0$
+and $v(S_1)\le v_{01}+\min(v_0,v_{01})\le 2v_{01}\le 2^n$.
+\end{proof}
+
+\begin{proposition}[Quantitative exact constraints at $(n,q,r)=(4,2,9)$]\label{prop:429}
+Suppose $Q^{\otimes 4}=(A_1\otimes A_2\otimes A_3\otimes A_4)(C\otimes\mathrm{Perim}_9)$
+is an exact star-plus-perimeter restriction over~$\C$ with $C\in(\C^2)^{\otimes 4}$
+(arbitrary $A_i,C$, no symmetry or label-preservation assumptions). Let
+$X_{13}=(A_1\otimes A_3)(U_{13})\supseteq W_{13}^{\otimes 4}$,
+$d=\dim(X_{13}/W_{13}^{\otimes 4})$, and
+$k_{13}=\dim\ker((A_1\otimes A_3)|_{U_{13}})$. Then:
+\begin{enumerate}
+\item both $4\times 4$ opposite-edge flattenings of~$C$ are invertible:
+$\rk_{13|24}(C)=\rk_{14|23}(C)=4$ (so $\dim U_{13}=4\cdot 9^2=324$);
+\item every crossing-label slice $L_1(a),L_3(b)$ ($\dim\le 18$) satisfies
+$\dim\bigl(W_{13}^{\otimes 4}\cap(L_1(a)\otimes\C^{81})\bigr)\le 16$
+(improving the continuous Theorem~\ref{thm:compress-xy} bound
+$\lfloor(18\cdot 81/256)^\alpha\rfloor=19$) and
+$\dim\bigl(W_{13}^{\otimes 4}\cap(L_1(a)\otimes L_3(b))\bigr)\le 1$;
+\item the ambient $13|24$ off-image excess and kernel obey $d+k_{13}=68$,
+$14\le d\le 68$, and $k_{13}\le 54$;
+\item in Proposition~\ref{prop:corr-1324}, the $13|24$ cross-slice correlation
+term obeys $\dim\Psi(E_2\otimes K_4^\perp)\ge 256-9\cdot 16=112$ (and
+symmetrically on $E_4$ and across $14|23$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $256=\rk_{13|24}(Q^{\otimes 4})\le\dim U_{13}=\rk_{13|24}(C)\cdot 81$,
+we must have $\rk_{13|24}(C)\ge\lceil 256/81\rceil=4$, and symmetrically on $14|23$.
+(2) Because $\dim L_1(a)\le qr=18<24=3\cdot 2^3$, Lemma~\ref{lem:one-sided-step}(2)
+gives $\dim(W_{13}^{\otimes 4}\cap(L_1(a)\otimes\C^{81}))\le 16$, while
+Theorem~\ref{thm:compress-xy} gives
+$\dim(W_{13}^{\otimes 4}\cap(L_1(a)\otimes L_3(b)))\le(18^2/256)^\alpha=1.4959\ldots$,
+hence $\le 1$.
+(3) By rank-nullity on $(A_1\otimes A_3)|_{U_{13}}$,
+$324=\dim X_{13}+k_{13}=(256+d)+k_{13}$, so $d+k_{13}=68$. Decomposing
+$U_{13}$ by the nine basis labels $a\in[9]$ of $\EPR_9(1,4)$ gives
+$X_{13}=\sum_{a=1}^9 X_a$ with $X_a\subseteq L_1(a)\otimes\C^{81}$. Under the
+quotient map $\pi:X_{13}\to X_{13}/W_{13}^{\otimes 4}$ (of rank~$d$),
+$\dim X_a=\dim(X_a\cap W_{13}^{\otimes 4})+\dim\pi(X_a)\le 16+d$. Summing over
+$a=1,\dots,9$ gives $256+d=\dim X_{13}\le 9(16+d)$, whence
+$d\ge\lceil(256-144)/8\rceil=14$ and $k_{13}=68-d\le 54$.
+(4) Replacing the continuous bound $(3^4\cdot 18/4^4)^\alpha=19.5689\ldots$ in
+the proof of Proposition~\ref{prop:corr-1324} by the exact bound~$16$ from~(2)
+gives $256\le 9\cdot 16+\dim\Psi(E_2\otimes K_4^\perp)$.
+\end{proof}
+
+\begin{remark}[Scope and remaining symmetric cut-feasible candidates]
 \leavevmode
 \begin{enumerate}
-\item Corollary~\ref{cor:slack} is nontrivial only when $k_4<q_4 r_{24}$ (i.e.\
-$q_4 r_{24}(r_{14}-1)<3^n$). Multiplying $q_i^k$ by $m_k=O(k)$ in
-Theorem~\ref{thm:border} drives $q_4 r_{24}(r_{14}-1)$ above $3^{kn}$, so the
-exact exclusion of $(3,4,3)$ in Theorem~\ref{thm:n3-exclusion} does \emph{not}
-automatically transfer to border degenerations at $(3,4,3)$; we keep the border
-question separate.
-\item At $n=4$, Corollary~\ref{cor:slack} additionally excludes the symmetric
-cut-feasible candidates $(q,r)=(9,3)$, $(10,3)$, and $(6,4)$, while
-$(q,r)=(2,8)$ is cut-tight ($q^2r^2=256=4^4$) and excluded by
-Theorem~\ref{thm:clean-xy}. The remaining $n=4$ \emph{symmetric cut-feasible
-candidates} strictly below $2\sqrt{2}\log 4$ (neither constructions nor a
-classification of unequal capacities) are $(q,r)=(7,4)$, $(4,5)$, $(5,5)$,
-$(3,6)$, $(4,6)$, $(3,7)$, and $(2,9)$ for $Q=xy$; for $H+J+D$, the smallest
-symmetric cut-feasible candidate is $(n,q,r)=(13,8164,14)$ (cost
-$3.919902\ldots$).
+\item Proposition~\ref{prop:border-slack} and Theorem~\ref{thm:border-343}
+settle the entire symmetric $n=3$ regime below $2\sqrt{2}\log 4$ for $Q=xy$ in
+both the exact and border settings (and exclude border degenerations at
+$(4,9,3)$, $(4,10,3)$, and $(4,6,4)$). Because Corollary~\ref{cor:slack} is
+nontrivial only when $k_4<q_4 r_{24}$, higher-power slack regimes still do not
+transfer via shared-flag interpolation.
+\item At $n=4$, the remaining exact \emph{symmetric cut-feasible candidates}
+strictly below $2\sqrt{2}\log 4$ (neither constructions nor a classification of
+unequal capacities) are $(q,r)=(7,4)$, $(4,5)$, $(5,5)$, $(3,6)$, $(4,6)$,
+$(3,7)$, and $(2,9)$ for $Q=xy$ (with $(2,8)$ cut-tight and excluded in the
+exact setting by Theorem~\ref{thm:clean-xy}, and $(2,9)$ constrained by
+Proposition~\ref{prop:429}); for $H+J+D$, the smallest symmetric cut-feasible
+candidate is $(n,q,r)=(13,8164,14)$ (cost $3.919902\ldots$).
 \item Deciding whether arbitrary off-image cancellation ($k_i\ge q_i r$) can
 be ruled out across all powers---or exploited to construct a sub-$2\sqrt{2}\log 4$
 preparation---and determining the actual values $F(Q)$, $F(H+J+D)$ for
-arbitrary flats remain open.
+arbitrary flats remain open; the overall $\Sym^2$ interval is unchanged.
 \end{enumerate}
 \end{remark}
 

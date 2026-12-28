@@ -541,6 +541,115 @@ def section5_slack_and_343_checks():
     assert first_hjd[0] == 13 and first_hjd[1] == (8164, 14)
     print(f"  [EXACT] Smallest symmetric cut-feasible H+J+D candidate below 2sqrt2 log 4: (n=13, q=8164, r=14, cost={first_hjd[2]:.6f}).")
 
+    # 5d. Exact integer polynomial verification of Lemma 18 & Theorem 19 (Plucker degree 288 vs 144)
+    # Represent polynomials in Z[u1, v1, u2, v2] as dicts {(a,b,c,d): coeff}
+    def poly_add(p, q):
+        res = dict(p)
+        for k, v in q.items():
+            nv = res.get(k, 0) + v
+            if nv == 0:
+                res.pop(k, None)
+            else:
+                res[k] = nv
+        return res
+
+    def poly_sub(p, q):
+        res = dict(p)
+        for k, v in q.items():
+            nv = res.get(k, 0) - v
+            if nv == 0:
+                res.pop(k, None)
+            else:
+                res[k] = nv
+        return res
+
+    def poly_mul(p, q):
+        res = {}
+        for (a1, b1, c1, d1), v1 in p.items():
+            for (a2, b2, c2, d2), v2 in q.items():
+                key = (a1 + a2, b1 + b2, c1 + c2, d1 + d2)
+                nv = res.get(key, 0) + v1 * v2
+                if nv == 0:
+                    res.pop(key, None)
+                else:
+                    res[key] = nv
+        return res
+
+    def poly_det(M):
+        n = len(M)
+        if n == 1:
+            return M[0][0]
+        if n == 2:
+            return poly_sub(poly_mul(M[0][0], M[1][1]), poly_mul(M[0][1], M[1][0]))
+        acc = {}
+        for j in range(n):
+            if not M[0][j]:
+                continue
+            sub = [[M[r][c] for c in range(n) if c != j] for r in range(1, n)]
+            term = poly_mul(M[0][j], poly_det(sub))
+            acc = poly_add(acc, term) if j % 2 == 0 else poly_sub(acc, term)
+        return acc
+
+    Z0 = {}
+    U1, V1 = {(1, 0, 0, 0): 1}, {(0, 1, 0, 0): 1}
+    U2, V2 = {(0, 0, 1, 0): 1}, {(0, 0, 0, 1): 1}
+    B1 = [[U1, Z0], [V1, U1], [Z0, V1]]
+    B2 = [[U2, Z0], [V2, U2], [Z0, V2]]
+    M9 = [[poly_mul(B1[i1][j1], B2[i2][j2]) for j1 in range(2) for j2 in range(2)]
+          for i1 in range(3) for i2 in range(3)]
+    nonzero_minors = {}
+    bidegrees = set()
+    for rows in combinations(range(9), 4):
+        det = poly_det([M9[r] for r in rows])
+        if det:
+            nonzero_minors[rows] = det
+            for (a, b, c, d) in det:
+                bidegrees.add((a + b, c + d))
+    assert len(nonzero_minors) == 81 and bidegrees == {(4, 4)}
+    # Verify extreme pure monomials appear (forcing gcd=1 over Z[u1,v1,u2,v2] and affine chart recovery)
+    assert nonzero_minors[(0, 1, 3, 4)] == {(4, 0, 4, 0): 1}  # u1^4 u2^4
+    assert nonzero_minors[(0, 1, 3, 5)] == {(4, 0, 3, 1): 1}  # u1^4 u2^3 v2  (ratio -> v2/u2)
+    assert nonzero_minors[(0, 1, 3, 7)] == {(3, 1, 4, 0): 1}  # u1^3 v1 u2^4  (ratio -> v1/u1)
+    assert nonzero_minors[(1, 2, 4, 5)] == {(4, 0, 0, 4): 1}  # u1^4 v2^4
+    assert nonzero_minors[(3, 4, 6, 7)] == {(0, 4, 4, 0): 1}  # v1^4 u2^4
+    assert nonzero_minors[(4, 5, 7, 8)] == {(0, 4, 0, 4): 1}  # v1^4 v2^4
+    # Generic fiber chi(P^2, O(12m)) = (12m+2)(12m+1)/2 = 72m^2 + 18m + 1; X_j chi(O(12m,12m)) = (12m+1)^2 = 144m^2 + 24m + 1
+    for m in range(5):
+        assert (12 * m + 2) * (12 * m + 1) // 2 == 72 * m * m + 18 * m + 1
+        assert (12 * m + 1) ** 2 == 144 * m * m + 24 * m + 1
+    assert 72 % 144 != 0
+    print("  [EXACT] Lemma 18 & Theorem 19: 81 nonzero 4x4 minors of B1xB2 all bidegree (4,4) with gcd=1 -> X_j bidegree (12,12), deg=288 vs 144 (72 != 144*N).")
+
+    # 5e. Exact DP check of Lemma 20 (one-sided step bound) and Proposition 21 at (n,q,r) = (4,2,9)
+    f_dp = {1: {0: 0, 1: 0, 2: 2, 3: 4}}
+    for n in range(2, 5):
+        fn = {}
+        prev = f_dp[n - 1]
+        mp = 3 ** (n - 1)
+        for k in range(3 ** n + 1):
+            best = 0
+            for a0 in range(min(k, mp) + 1):
+                for a1 in range(min(k - a0, mp) + 1):
+                    a2 = k - a0 - a1
+                    if a2 > mp:
+                        continue
+                    v01 = prev[min(a0, a1)]
+                    v12 = prev[min(a1, a2)]
+                    val = v01 + v12 + min(prev[a0] + v12, prev[a2] + v01)
+                    if val > best:
+                        best = val
+            fn[k] = best
+        f_dp[n] = fn
+        assert all(fn[k] == 0 for k in range(2 ** n))
+        assert all(fn[k] <= 2 ** n for k in range(3 * (2 ** (n - 1))))
+    assert f_dp[4][18] == 16
+    alpha = math.log(2.0) / math.log(1.5)
+    assert math.ceil(256 / 81) == 4
+    assert ((18 * 18) / 256.0) ** alpha < 2.0
+    d_min = math.ceil((256 - 9 * f_dp[4][18]) / 8)
+    assert d_min == 14 and 68 - d_min == 54 and 256 - 9 * f_dp[4][18] == 112
+    print(f"  [EXACT] Lemma 20 & Proposition 21 at (4,2,9): f_4(18)={f_dp[4][18]} (sharpens 19), rk(C)=4, 14<=d<=68, k_13<=54, corr>=112.")
+
 
 def main():
     section1_audit_checks()
