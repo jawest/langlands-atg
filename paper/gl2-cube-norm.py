@@ -75,3 +75,23 @@ for p in (2,3,5,7,11,13):
         assert (n0%p==0)==(j in (0,p))
         assert (f0%p!=0)==(j in (0,p))
 print("Prime-power norm coefficients checked at six primes.")
+
+# An intermediate-depth example: two independent 3-cycles.
+P=list(product(range(3),repeat=2))
+words=list(product((0,1),repeat=6))
+def rotate(w,i,j):
+    a,b=w[:3],w[3:]
+    return a[i:]+a[:i]+b[j:]+b[:j]
+profiles=set()
+for w in words:
+    orbit={rotate(w,i,j) for i,j in P}
+    stab=[(i,j) for i,j in P if rotate(w,i,j)==w]
+    assert len(orbit)*len(stab)==9
+    v={1:0,3:1,9:2}[len(stab)]
+    for s in range(5):
+        scalar=3**max(0,s-v)
+        assert scalar*len(stab)%3**s==0
+        if scalar>1:assert scalar//3*len(stab)%3**s
+    profiles.add(len(stab))
+assert profiles=={1,3,9}
+print("Intermediate depth with stabilizers 1, 3 and 9: OK.")
