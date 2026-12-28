@@ -186,6 +186,22 @@ $$
 $$
 Permutation coinvariants can be used here because of averaging. The computation also checks the norm defect, both original actions through degree eight, and the split Hermite count through degree four. In particular $(h_5(2),h_1(2))=(5,4)$ and $(h_5(8),h_1(8))=(106,81)$. The all-degree result rests on the estimates above, independently of the finite tests.
 
+
+## Aligned first block: an exact piece of the profile
+
+There is a direct formula when one block has length $PA$, where $P=p^j$, and all the other blocks together have translation degree less than $P$. Write $V=\bigotimes_{i=2}^{\ell}E_{a_i}$, assume the $a_i$ are positive, and assume $\sum_{i=2}^{\ell}(a_i-1)<P$. Then
+$
+ c(PA,a_2,\ldots,a_\ell)=s_p(A)\prod_{i=2}^{\ell}a_i
+$
+with $s_p(A)$ the number of nonzero base-$p$ digits. In particular, for $P_0=p^k$ with integer $k$, $A$ a positive integer and $\sum_{i\ge2}x_i\le P_0$, the scaled limit satisfies
+$
+ F(P_0 A,x_2,\ldots,x_\ell)=s_p(A)\prod_{i=2}^\ell x_i.
+$
+
+Here is a proof that keeps the full algebraic action. By grouping digits, $E_{PA}=E_P\otimes E_A^{(j)}$, and the high factor is trivial for the kernel of $t\mapsto t^P$. The restricted low tensor $E_P\otimes V$ is free of rank $\dim V$ over the distribution algebra of that kernel. Its full algebraic coinvariants also have dimension $\dim V$: dualize, use self-duality of $E_P$ (the binomial coefficients in degree $P-1$ are units), and regard an invariant as a polynomial $f(z)$ with values in $V^\vee$. It satisfies $f(z)=R_{V^\vee}(-z)f(0)$. Every choice of $f(0)$ gives such a polynomial of degree less than $P$, because the dual translation has the same degree bound. Hence the residual translation on the low coinvariant quotient is trivial. Tensoring with the high factor and taking its remaining coinvariants gives the exact formula, using the one-block digit count. For the limiting formula, let the scale tend to infinity; the first length stays a multiple of a $p$-power and the inequality still holds for the floored lengths. Axes follow by zero coinvariants.
+
+This supplies exact profile values at aligned scales; it does not by itself establish a strict quintic relative gap.
+
 ## Appendix: executable checks
 
 ```python
