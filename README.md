@@ -48,6 +48,7 @@ The [split GLₙ Weil comparison](paper/split-gln-weil-thresholds.md) identifies
 | [Integral Weil modification](paper/tate-weil-modification.md) | One additional Frobenius digit recovers the missing Tate shear in an explicit rank-two model. The modular construction alone cannot produce it. |
 | [Affine-flag realization, odd primes](paper/gl2-odd-geometry.md) and [coefficient two](paper/gl2-binary-geometry.md) | The elementary modification is performed on integral split GL₂ perverse objects before modular projection. In characteristic two, mixed Weil Hom detects the correction even though the usual invariant Hom does not. |
 | [Higher-rank geometric construction](paper/gln-double-modification.md) and [removing rank cancellation](paper/gln-rank-cancellation.md) | Two inverse images recover the comparison in split GLₙ. A polynomial change of monodromy removes the rank-dependent cancellation, including the binary GL₃ exception. |
+| [Marked point probes](paper/gl2-mod16.md), [binary leg bound](paper/gl2-leg-bound.md), [odd-prime leg bound](paper/gl2-odd-legs.md) | Fixed geometric point lattices detect arbitrarily deep Frobenius digits with sharp standard-leg counts. These are marked comparisons, not Jordan-type invariants or bounds for arbitrary geometric modifications. |
 
 These are statements about specified observations. The arithmetic Frobenius lift and its affine offset are not assumed to be canonical.
 
