@@ -20,6 +20,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **E₇ weight and root check** — [The 56 weights and 126 roots](E7_WEIGHTS.md) are checked by their finite coordinate models, including the shortest-difference characterization and reflection closure. The group-recognition and arithmetic arguments are separate.
 
+**Split SO₆ collision** — [Finite group certificate](SO6_COLLISION.md) checks all 256 elements, the local sign counts and global twist obstruction; independent pinned build, 12 tests and 30 theorem axiom audits passed. The number-field and exact automorphic multiplicity arguments are paper proofs.
+
 **Orthogonal blocks** — [Orientation on distinct irreducible orthogonal blocks](BLOCK_ORIENTATION.md) detects an orientation-reversing commuting isometry exactly when some block has odd dimension. Both Weil/action and block-preserving monodromy comparisons are retained. This is not an automorphic orientation theorem.
 
 | Milestone | Target |
