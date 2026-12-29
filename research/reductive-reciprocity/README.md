@@ -59,3 +59,5 @@ Next milestones:
 [Classical norm-one torus reconstruction ambiguity](norm-one-torus.md): an explicit pair of globally distinct but everywhere locally conjugate parameters with isomorphic GL comparisons. The finite cocycle identities have a standalone Lean audit.
 
 [Split F₄ Whittaker kernel and sharp Poincaré obstruction](f4-whittaker-poincare.md): exact local construction and Euler factors, sharp height cutoffs and finite global interpolation, but no ordinary summation at the intended Hecke eigenvalue and no global automorphic realization.
+
+[Split F₄ height-Mellin regularization](f4-height-mellin.md): automorphic L² continuation beyond the absolute summation line, a scalar natural boundary and a separate spherical Borel obstruction. These rule out a particular extraction method, not automorphic existence by other methods.
