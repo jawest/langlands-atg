@@ -923,3 +923,47 @@ For attainment use the shifted raw recurrence $zy=2(T-3)y$ with
  y=z^5+(43130880z-17971200z^2+11306880z^3-8213280z^4)/6432001 .
 \]
 The five orbit vectors give $L_*\subset zA$ with $2^{22}zA\subseteq L_*$ and $zL_*\subseteq2L_*$. These inclusions follow by exact inversion on the five positive degrees. Put $Y=y(N_J)$ and $H=(Y-N_J^5)/2$ and take their five conjugate images on $J,K$ respectively with $2^{22}J$. The usual characteristic polynomial gives two-sided stability, and $Y|_K=2H|_K$ gives actual point descent. The full test is $2^{22}A+L_*$, with the reduced shifted block of length five; it detects precisely the differences of valuation two among positive powers divisible by four. Exact replay checks include $j=4,8,12$ and nonconstant normalization.
+
+## No depth saving at rank eleven over base four
+
+At $p=3$, $B=4$, and $v_3(j)=2$, the exact one-leg depth at rank eleven is **35**, the same as at the least separating rank ten. The lower bound allows the extra direction to mix with the marked orbit.
+
+Suppose $3^{34}A\subseteq L$, $A=\mathcal O[z]/z^{11}$, and choose a detecting marked lift $y$. Its reduced orbit has dimension at least ten and is killed by raw $z$-precomposition, so $z$ on $L/3L$ has rank at most one. For every $r\ge1$,
+\[
+ z^rL\subseteq3^{r-1}L .
+\]
+Indeed the $r$-minors of $z$ on $L$ are divisible by $3^{r-1}$, and the identity $(1-tz)^{-1}=\operatorname{adj}(1-tz)$, valid by nilpotence, expresses the $r$-th power using those minors. In rational logarithmic coordinates $w=\log(1+z)$, the coefficient from degree $r$ to $k$ loses at most $(k-r)/2$ digits. Thus $w^rL\subseteq3^{r-1}L$, and $wy'\in3L$ for any marked lift $y'$ (use $zy'\in3L$ for the first term).
+
+Choose $\psi$ unit on $(T-1)^9y$, set $\lambda=3^{34}\psi$, and write $y=\sum b_iw^i$, $c_i=\lambda(w^i)$, $A_i=v_3(b_i)$, $C_i=v_3(c_i)$. Put $f(i)=v_3(i!)$ and $d_r=34,35,33+r$ for $r=0,1,r\ge2$, respectively. The shifted moments on the actual marked orbit give the integral polynomials
+\[
+ G_r(X)=3^{-d_r}\sum_{i=0}^{10-r}b_i c_{i+r}
+       \prod_{\substack{0\le h\le10-r\\h\ne i}}(X-4^h)\ \in\mathcal O[X].
+\]
+For integrality, apply $\lambda(w^r\,\cdot\, y)$ to the polynomial in $T$ obtained as the divided difference of $\prod_h(X-4^h)$; its coefficients are integral combinations of shifted orbit moments. At $4^i$ this gives
+\[
+ A_i+C_{i+r}=\beta_{i,r}+v_3(G_r(4^i)),\qquad
+ \beta_{i,r}=d_r-(10-r)-f(i)-f(10-r-i).
+\]
+The rows used below are
+\[
+\begin{array}{c|l}
+0&20,20,22,21,21,22,21,21,22,20,20\\
+1&22,24,24,23,24,24,23,24,24,22\\
+2&25,25,25,25,25,25,25,25,25\\
+9&41,41\\
+10&43.
+\end{array}
+\]
+For any index with $A_i+C_i\le21$, both $A_i$ and $C_i$ are nonnegative: every positive-shift bound exceeds $21+r/2$, so converting each of the two leading readings back to the raw integral coordinate cannot cancel it.
+
+If $G_0(1)$ were a unit, all diagonal floors would be attained. Indices 0 and 9 would have sum 20 individually, contradicting $A_0+C_9\ge41$ and nonnegativity. Detection implies $G_0'(1)$ is a unit, since its reduction reads exactly the scaled $(T-1)^9$ moment. Therefore $G_0(4^i)/3\equiv G_0(1)/3+iG_0'(1)\pmod3$: in at least two residue classes modulo three, the diagonal orders equal $\beta_{i,0}+1$. Call these indices active.
+
+Every shift-one order is at least $\beta_{i,1}+1$. Otherwise $G_1(1)$ is a unit, all shift-one floors are attained, and summing them minus the internal diagonal orders gives $A_0+C_{10}\le234-199=35$, contradicting 43. At every active interior index $j$, combining two shift-one bounds with the active diagonal equality gives $A_{j-1}+C_{j+1}\ge27$. Hence $G_2$ vanishes modulo nine at arguments $4^{j-1}$ in at least two distinct residue classes of the exponent. The first-order Taylor expansion then gives this vanishing at all $4^i$. Thus shift two always gains two digits over its floor.
+
+Join active indices by steps of one or two, from $i_0$ to $i_0+9$ with $i_0=0$ or $1$. For each step $i\to i+r$ subtract its active diagonal from the strengthened shift bound; the result is
+\[
+ C_{i+r}-C_i\ \ge\ 2r+f(10-i)-f(10-i-r).
+\]
+The right sides telescope to 22, since $f(10-i_0)-f(1-i_0)=4$. Both endpoints have diagonal order 21 and nonnegative individual orders, an impossibility. This rules out every depth at most 34.
+
+For attainment, use the shifted raw recurrence $zy=3(4^{-1}T-1)y$ with leading coefficient $[z^{10}]y=1$. Its orbit lies in $zA$ and has length ten after reduction. Exact modular elimination verifies that its depth-35 ambient generators in that block are contained and that its $z$-shifts are divisible by three on the orbit lattice. The whole test adds the ambient $3^{35}A$ without changing that cyclic block. The conjugate kernel corrections are as above with $H=(Y-N_J^{10})/3$, so the full geometric point map descends. The ninth-power difference survives. The full orbit-plus-ambient pivot valuations in an independent replay were $(35,22,21,20,19,18,17,16,15,14,13)$.
