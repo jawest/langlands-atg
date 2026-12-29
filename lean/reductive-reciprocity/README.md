@@ -8,6 +8,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **Orthogonal regression** — [A rational four-dimensional example](ORTHOGONAL.md) distinguishes conjugacy by an isometry from conjugacy by a proper similitude when monodromy is retained.
 
+**Odd orthogonal comparison** — [Determinant correction](ORIENTATION.md) makes a given isometric intertwiner proper without changing its action or monodromy equations. The rank-seven regression retains a nonzero operator; the rank-four control shows why this correction alone fails in even dimension.
+
 **Exceptional torus check** — [G₂’s exterior-cube character](G2_CHARACTER.md) equals the standard character plus the symmetric-square character, for the supplied seven lattice weights. The identity is a checked multiset statement, not an automorphic result.
 
 | Milestone | Target |
