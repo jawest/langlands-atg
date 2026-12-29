@@ -14,4 +14,27 @@ Apply [Hundley–Liu, Theorem 1.0.2](https://ems.press/content/serial-article-fi
 
 **The matching is genuine G₂-conjugacy at the good places.** [Griess, Theorem 1](https://doi.org/10.1007/BF01884298) shows that the defining embedding of $G_2(\mathbf C)$ into GL₇ controls fusion: conjugacy in GL₇ of two elements already in $G_2$ implies conjugacy inside $G_2$. Thus the weak transfer comparison identifies the unramified $G_2$ classes, not just their eigenvalues in the standard representation. This uses the original $G_2$-valued parameter; it is not an assertion that arbitrary GL₇ classes lie in $G_2$.
 
-The result is generic cuspidal existence with almost-everywhere matching over number fields. It does not give uniqueness, prescribe the archimedean member, or compare full Weil–Deligne parameters at the ramified places. No Lean formalization of exceptional descent is claimed.
+This forward argument alone gives existence and almost-everywhere matching. The reverse argument below upgrades it to a two-way statement at precisely that scope.
+
+## Conditional two-way reciprocity up to near-equivalence
+
+Fix a number field $F$, a prime $\ell$, and $\iota:\overline{\mathbf Q}_\ell\simeq\mathbf C$. Assume the classical GL₇ reciprocity statement in both directions, with geometric Frobenius, normalized Satake parameters, and the correspondence between absolutely irreducible geometric representations and $L$-algebraic cuspidal representations. In particular, the reverse arrow uses the irreducibility clause, not just semisimple matching. Compare the [pinned isobaric statement](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22460-L22476) and the [cuspidality clause](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23721-L23730).
+
+**Theorem (conditional).** The following sets are in bijection by almost-everywhere Frobenius–Satake matching:
+
+* Continuous $G_2(\overline{\mathbf Q}_\ell)$-valued representations of $G_F$ whose standard representation is geometric and absolutely irreducible, modulo $G_2$-conjugacy.
+* Near-equivalence classes of globally generic cuspidal automorphic representations of split $G_2(\mathbf A_F)$ admitting an $L$-algebraic cuspidal weak standard transfer to GL₇. Here near-equivalence means that the local representations agree at almost all places.
+
+The forward construction is the descent above. At almost every place it determines the unramified $G_2$ class, hence the spherical representation, so it determines a near-equivalence class independently of the descent choice.
+
+For the reverse arrow let $\Pi$ be the weak transfer. Strong multiplicity one makes $\Pi$ unique. Let $R$ be its attached seven-dimensional geometric representation, absolutely irreducible by the assumed GL₇ cuspidality clause. At good Frobenius elements $\det R=1$ and $\mathrm{tr}(R)=\mathrm{tr}(R^\vee)$. Chebotarev and continuity extend both identities to $G_F$; Brauer–Nesbitt gives $R\simeq R^\vee$. The nondegenerate invariant form given by this isomorphism is unique up to scalar. Transposition and Schur's lemma make it symmetric or alternating, and odd dimension rules out the latter. Thus the image lies in $\mathrm{SO}(R,B)$ for a nondegenerate symmetric form $B$.
+
+At good Frobenius elements we also have the trace identity
+$
+\mathrm{tr}(\wedge^3R)=\mathrm{tr}(R)+\mathrm{tr}(\mathrm{Sym}^2R),
+$
+since the matching Satake classes are of $G_2$ type. Again the identity extends to every element by Chebotarev and continuity. The Zariski closure of the image has reductive identity component: the connected unipotent radical has a nonzero fixed space, which is stable under the full closure by normality. Irreducibility makes this the whole space, so the radical is trivial. In characteristic zero, complete reducibility for the identity component and averaging over the finite component group give complete reducibility for the full closure. Consequently the tensors in the trace identity are semisimple, and Brauer–Nesbitt identifies their classes as required by [Chenevier, Proposition 4.4](https://arxiv.org/pdf/1606.02991#page=27). That proposition gives the $G_2$ characteristic-polynomial condition on the whole image. [Chenevier, Theorem 4.5](https://arxiv.org/pdf/1606.02991#page=28) then places the image in a single standard $G_2$ subgroup, after conjugation over $\overline{\mathbf Q}_\ell$. The resulting $G_2$-valued representation is continuous because the defining representation is a closed immersion. This use of Chenevier's theorem in the irreducible case is anticipated in his Remark 6.6.
+
+The reverse arrow is unique up to $G_2$-conjugacy. Indeed, after a GL₇ identification of two candidate standard representations, their invariant forms are proportional. Rescale the intertwiner to an isometry, then multiply by $-I_7$ if necessary to make its determinant one. The two containing $G_2$ subgroups now agree by Chenevier's uniqueness theorem, and the induced automorphism of split $G_2$ is inner. At good places Griess's fusion result gives equality of the actual unramified $G_2$ classes. These uniqueness statements show that the arrows are inverse on exactly the stated sets.
+
+Absolute irreducibility is a genuine restriction: Chenevier's §4.6 gives reducible subgroups for which each characteristic polynomial is of $G_2$ type but there is no single containing $G_2$ subgroup. The theorem neither identifies individual automorphic representations within a near-equivalence class nor proves ramified or archimedean compatibility. No global part of this theorem is asserted to be Lean-checked.
