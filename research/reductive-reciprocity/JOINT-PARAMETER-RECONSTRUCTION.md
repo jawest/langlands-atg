@@ -1,6 +1,6 @@
 # Joint Parameter Reconstruction: What Data Recover a Global Reductive Parameter?
 
-> **Role in `jawest/langlands-atg`:** Standalone mathematical companion to [`READERS-GUIDE.md`](./READERS-GUIDE.md) (pinned to `main` at [`80043d9465a33e2098a307d897733e474ed4902f`](https://github.com/jawest/langlands-atg/tree/80043d9465a33e2098a307d897733e474ed4902f)). Isolates the **reconstruction problem** — what algebraic and arithmetic data recover a global homomorphism $\rho : \Gamma \to H(k)$ up to $H(k)$-conjugacy — separately from the automorphic existence problem (`finite-gl-cuspidality.md`, `f4-whittaker-poincare.md`).
+> **Role in `jawest/langlands-atg`:** Standalone mathematical companion to [`READERS-GUIDE.md`](./READERS-GUIDE.md) (tested against `main` at [`2698006410aa422cbbfc80dbaafa0bfba25aa947`](https://github.com/jawest/langlands-atg/tree/2698006410aa422cbbfc80dbaafa0bfba25aa947)). Isolates the **reconstruction problem** — what algebraic and arithmetic data recover a global homomorphism $\rho : \Gamma \to H(k)$ up to $H(k)$-conjugacy — separately from the automorphic existence problem (`finite-gl-cuspidality.md`, `f4-whittaker-poincare.md`).
 >
 > **Discipline:** Proves the strongest reconstruction theorem available in a clearly bounded algebraic setting (Zariski-reductive / finite-image parameters over algebraically closed fields of characteristic zero), distinguishes exact data tiers, and states explicitly what is missing over number fields without assuming that joint arithmetic excursion operators exist.
 
