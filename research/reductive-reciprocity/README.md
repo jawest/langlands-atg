@@ -82,6 +82,8 @@ Next milestones:
 
 [Odd GSpin depth-zero supercuspidals](odd-gspin-depth-zero.md): defining transfer is injective for fixed multiplier in odd residue characteristic, without requiring a square root of that multiplier.
 
+[Odd GSpin reverse depth zero](odd-gspin-reverse-depth.md): at odd primes a tame defining transfer forces a generic supercuspidal to have depth zero, using forward congruence of transfers at auxiliary coefficient prime 2.
+
 [Odd GSpin finite automorphic defining parameters](odd-gspin-local-wd.md): tempered-core cancellation and Deligne-block inversion give full finite-place automorphic comparison under the named transfer input, independently of the nonsquare generic uniqueness criterion.
 
 [Regular level-one split E₈ realization](split-e8-endoscopic-existence.md): a conditional construction through half-spin endoscopy, with exact finite classes supplied by eight elliptic forms.
