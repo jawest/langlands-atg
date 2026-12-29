@@ -19,3 +19,32 @@ example {K V I : Type*} [Field K] [AddCommGroup V] [Module K V]
 #print axioms ReductiveReciprocity.Comparison.polynomial_commutes
 #print axioms ReductiveReciprocity.Comparison.polynomial_selfAdjoint
 #print axioms ReductiveReciprocity.Comparison.isometry
+
+-- Orientation check. Scaling the second form by four must give 4 I,
+-- not its inverse. Construct nondegeneracy of the scaled form here.
+example {K V : Type*} [Field K] [CharZero K] [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] {B : LinearMap.BilinForm K V} (b : B.Nondegenerate) :
+    ∃ d : ((4 : K) • B).Nondegenerate, ∀ x, relativeMap b d x = (4 : K) • x := by
+  have four : (4 : K) ≠ 0 := by norm_num
+  have d : ((4 : K) • B).Nondegenerate := by
+    intro x hx
+    apply b
+    intro y
+    have e : (4 : K) * B x y = 0 := hx y
+    exact (mul_eq_zero.mp e).resolve_left four
+  refine ⟨d, fun x => relativeMap_unique b d x _ ?_⟩
+  intro y
+  exact B.smul_left 4 x y
+
+-- A repeated primary factor, including all four orders of contact.
+example {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] :
+    ∃ q : K[X], (X - C (1 : K)) ^ 4 ∣ q ^ 2 - X :=
+  sqrtMod _ (by simp)
+
+#print axioms ReductiveReciprocity.relativeMap
+#print axioms ReductiveReciprocity.relativeMap_apply
+#print axioms ReductiveReciprocity.relativeMap_unique
+#print axioms ReductiveReciprocity.finiteIsometry
+#print axioms ReductiveReciprocity.sqrtMod
+#print axioms ReductiveReciprocity.polynomialSquareRoot
+#print axioms ReductiveReciprocity.fixedMultiplierIsometry

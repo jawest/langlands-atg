@@ -2,7 +2,7 @@
 
 This directory accompanies the [conditional arithmetic reciprocity note](../../research/reductive-reciprocity/README.md). Like the individual Lean developments in [tor-lifting](https://github.com/jawest/tor-lifting/tree/main/lean), it is organized by self-contained, reproducible milestones.
 
-**First checked milestone:** [fixed-multiplier comparison with monodromy](COMPARISON.md). Given the relating automorphism and a polynomial square root, Lean proves that the resulting isometry commutes with the action and monodromy. The pinned build and axiom audit passed. The relating automorphism and square-root existence remain separate inputs; no descent or global reciprocity theorem is claimed here.
+**Checked milestone** — [fixed-multiplier comparison with monodromy](COMPARISON.md). In finite dimension over an algebraically closed field of characteristic zero, Lean constructs the comparison automorphism and its polynomial square root from the forms. The resulting isometry commutes with the action and monodromy. The pinned build and axiom audit passed. Arithmetic descent and global reciprocity remain outside this theorem.
 
 | Milestone | Target |
 |---|---|
