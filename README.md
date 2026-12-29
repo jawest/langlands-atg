@@ -2,7 +2,16 @@
 
 ## Arithmetic Langlands for reductive groups
 
-The main results are **conditional deductions** from the classical interpretation of the arithmetic GL reciprocity statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the transfer theorems specified in each note. The notes also give Galois-side recognition results and counterexamples, including for split E₈. Neither kind of result establishes the full correspondence for general reductive groups.
+The reciprocity notes make **conditional deductions** from the classical interpretation of the arithmetic GL statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the stated transfer and packet theorems. Separate existence and recognition notes specify their own inputs. The result is a collection of scoped theorems, not the full correspondence for general reductive groups.
+
+### Recent milestones
+
+- **Split F₄:** [regular level-one existence from PGSp₈](research/reductive-reciprocity/split-f4-endoscopic-existence.md) gives cuspidal occurrence with the exact pushed Satake classes at every finite prime. This is conditional on ordinary discrete stabilization and compatible transfers. It does not select an individual generic member or cover dense F₄ parameters.
+- **Split G₂:** the [irreducible standard locus](research/reductive-reciprocity/split-g2-all-places.md), [ordered SO₄ endoscopic locus](research/reductive-reciprocity/split-g2-so4-endoscopy.md) and [long-root A₂ locus](research/reductive-reciprocity/split-g2-long-root-a2.md) now have separate all-place results under their stated hypotheses. Their existence and comparison inputs are not interchangeable.
+- **Classical groups:** [odd GSpin](research/reductive-reciprocity/odd-gspin-nonsquare.md) now has generic uniqueness on a specified nonsquare locus, with a [separate finite automorphic monodromy comparison](research/reductive-reciprocity/odd-gspin-local-wd.md). [Tempered Yoshida packets](research/reductive-reciprocity/gsp4-yoshida.md) have an exact global parity rule. [Split SLₙ](research/reductive-reciprocity/split-sl-cyclic.md) covers projective parameters that acquire a geometric linear lift after cyclic base change.
+- **General reconstruction:** the [split SL₄ example](research/reductive-reciprocity/split-sl4-projective-ambiguity.md) has 28 distinct global parameters with identical local classes and individual GL transfers. The finite certificate checks that six fixed commutator-sign tests are necessary and sufficient in this family; Lean does not check the global arithmetic argument.
+
+The [research index](research/reductive-reciprocity/README.md) links the proofs and examples. The largest remaining gaps are automorphic existence beyond the established loci and recovery of global parameters from joint arithmetic data.
 
 **What “depends only on `gln`” means here.** Beyond published classical theorems and the stated restrictions on the input, there is no further unproved arithmetic conjecture on the indicated locus. This is conditional on interpreting the pinned Lean interfaces as the conventional number-field statements. It does not mean the downstream proof is checked in Lean, or that a standard GL transfer determines an entire packet.
 
