@@ -75,3 +75,5 @@ Next milestones:
 [Regular level-one split F₄ realization from PGSp₈](split-f4-endoscopic-existence.md): conditional on ordinary discrete stabilization and the stated transfers, Spin₉ endoscopy gives exact finite Satake classes and cuspidal occurrence. Includes a nonempty weight family and an explicit four-eigenform source. This is not unrestricted or necessarily generic F₄ reciprocity.
 
 [Long-root A₂ family for split G₂](split-g2-long-root-a2.md): the direct split E₆ theta construction gives generic cuspidal occurrence with full finite standard parameters. A separate conditional Siegel constant-term comparison covers arbitrary generic representatives of this family and gives all-place uniqueness under the stated integral assumptions.
+
+[Odd GSpin finite automorphic defining parameters](odd-gspin-local-wd.md): tempered-core cancellation and Deligne-block inversion give full finite-place automorphic comparison under the named transfer input, independently of the nonsquare generic uniqueness criterion.
