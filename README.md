@@ -19,7 +19,8 @@ The main results are **conditional deductions** from the classical interpretatio
 | [Inner forms GLₘ(D)](research/reductive-reciprocity/inner-gl.md) | Conditional two-way reciprocity on the cuspidal split-transfer locus. The local division index must divide every Weil–Deligne block degree, with intrinsic finite-place matching under the stated split compatibility. |
 | [Quasi-split U(n)](research/reductive-reciprocity/quasi-split-unitary.md) | Conditional two-way reciprocity for multiplicity-free discrete generic packets over quadratic extensions. Every constituent has the ambient Asai sign; the global product condition selects individual packet members. |
 | SLₙ and PGLₙ | N/A on `main`. |
-| E₆ (including the outer form) | N/A on `main`; split adjoint E₆ via its dual’s 27-dimensional representation is under review. |
+| [Split adjoint E₆](research/reductive-reciprocity/split-e6.md) | **Galois-side recognition:** the 27-dimensional Frobenius spectra force E₆ monodromy if the rank-six identity component acts irreducibly. The 45-versus-36 weight-triple test is checked in Lean. No automorphic descent is proved. |
+| Outer E₆ | N/A on `main`. |
 | E₇ and E₈ | N/A on `main`. |
 | Tori and general connected reductive groups | No new group-specific result here. [General tensor-data criteria](research/reductive-reciprocity/tensor-data.md) isolate what separate GL transfers do not determine. |
 

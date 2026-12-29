@@ -14,6 +14,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **F₄ weight check** — [The squared-weight obstruction](F4_MOMENT.md) rules out the two 13-dimensional block patterns in the finite weight calculation. The Weyl dimension replay is separate from the Lean proof.
 
+**E₆ weight check** — [Zero-sum triples](E6_TRIPLES.md) separate its 27-weight minuscule character from the (A_2^3) tensor character. The finite count is checked in Lean; the group recognition uses separate mathematics.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |
