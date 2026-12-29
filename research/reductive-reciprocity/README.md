@@ -65,3 +65,5 @@ Next milestones:
 [Cyclic potential liftability for split SLₙ](split-sl-cyclic.md): extends the [geometric-linear-lift locus](split-sl.md) to cyclic potential lifts, conditional on GL reciprocity, with a mixed-parity example and a separate density-one versus all-finite comparison.
 
 [Tempered Yoshida packets for GSp₄](gsp4-yoshida.md): distinct equal-determinant pairs give conditional arithmetic packets with an exact even-parity rule, including coincident square-integrable local inputs. This separate result uses almost-everywhere arithmetic comparison, not finite-place pairing transport.
+
+[Split SL₄ projective reconstruction ambiguity](split-sl4-projective-ambiguity.md): 28 globally distinct, projectively irreducible parameters agree everywhere locally and on every individual GL transfer. Six fixed commutator signs are sharp within this family, with a standalone finite Lean audit.
