@@ -61,3 +61,5 @@ Next milestones:
 [Split F₄ Whittaker kernel and sharp Poincaré obstruction](f4-whittaker-poincare.md): exact local construction and Euler factors, sharp height cutoffs and finite global interpolation, but no ordinary summation at the intended Hecke eigenvalue and no global automorphic realization.
 
 [Split F₄ height-Mellin regularization](f4-height-mellin.md): automorphic L² continuation beyond the absolute summation line, a scalar natural boundary and a separate spherical Borel obstruction. These rule out a particular extraction method, not automorphic existence by other methods.
+
+[Cyclic potential liftability for split SLₙ](split-sl-cyclic.md): extends the [geometric-linear-lift locus](split-sl.md) to cyclic potential lifts, conditional on GL reciprocity, with a mixed-parity example and a separate density-one versus all-finite comparison.
