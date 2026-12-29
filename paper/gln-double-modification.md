@@ -611,3 +611,29 @@ Compare $F(Y)$ to $B^pY$ and $F(H)$ on $K$ to $B^{p-m}H$. The lower coefficients
  tB^{(p-m)j}(1-B^{mj})-c_jt^{h+1},\qquad c_j=(B^j-B^{pj})/p .
 \]
 The first term has order $d$ and the second strictly greater order. Nonzero initial powers give the same valuation, by applying the integral lattice automorphism $T^a$ to the nonzero reduced comparison. For instance $p=3,B=2$ has $Y=9z+z^3$ and the detecting value at $j=2$ is $1080=27\cdot40$. Exact controls checked 10,416 prime-base pairs (including three starting exponents); an independent replay used the original monodromy coordinate and verified lattice stability, descent and survival in eight cases.
+
+## Beyond rank p+1 before the second nonlinear term
+
+For odd $p$, $p+2\le n\le2p-1$, $B\equiv1\bmod p$, and differences prime to $p$, the exact minimum in the same inherited, quotient-point-marked model is **$s+\lfloor s/(n-1)\rfloor+1$**, $s=v_p(B-1)$. This theorem does not address differences divisible by $p$.
+
+The primitive geometric test extends as above, with top power $N^{n-1}=\iota\rho$. To obtain the integral coordinate, let $w$ be the fraction-field logarithm and $X_0$ the logarithm with degree $p$ omitted. Then $w=X_0+N^p/p$ and $w^p=X_0^p$ in this range, since the cross terms start in degree $2p-1$. The correct integral coordinate is
+\[
+ X=w-w^p/p=X_0+(N^p-X_0^p)/p .
+\]
+The correction is integral by reduction modulo $p$. It is needed: at $p=3,n=5$, $X_0^3=N^3-3N^4/2$. In the corrected coordinate $X^p=w^p$ exactly and normalized transport with slope $A=B^j$ is $T_A(z)=Az+c_Az^p$, $c_A=(A-A^p)/p$. Its mixed term on $z^i$ is $iA^{i-1}c_Az^{i+p-1}$, with no double mixed terms before degree $2p-1$.
+
+For the lower bound use the same ordinary cyclic test and the reversed dual product at depth $D\ge1$. All off-diagonal pairings from transport are in product degree $b=n-p$. If one such term has valuation $R$ with $nR<p(D+1)$, choose Gauss weight $R/p<\omega<(D+1-R)/b$. Multiplicativity gives an upper bound $R+b\omega$; every product coefficient has higher weighted order, using $D+1$ below the middle, $D+(p-1)\omega>R$ in the middle, and $p\omega>R$ above. Thus the off-diagonal valuation is at least $\lceil p(D+1)/n\rceil\ge\lfloor D/n\rfloor+2$, paying the one-digit loss from $c_A$. Diagonal terms obey the earlier bound $\lfloor D/n\rfloor+1$. A detecting functional consequently requires $(n-1)D>ns$. Depth zero cannot detect on the actual top point line.
+
+For attainment set $L_0=n-1$, $k=\lfloor s/L_0\rfloor+1$, $t=p^k$, $d=s+k$, and use
+\[
+ Y=\sum_{i=0}^{L_0}t^{L_0-i}X^i,\qquad
+ H=(Y-X^{L_0})/p,\qquad
+ \Lambda=p^dJ+H(K)+p^sX^{L_0-1}(K)+Y(J).
+\]
+The map descends since $Y|_K=pH|_K$. A mixed term into degree $L_0-u$ in $Y$ has order at least $s-1+(p-1+u)k$. The top term is absorbed by $p^sX^{L_0-1}(K)$, and the lower terms are sufficiently divisible by $p^d$. On $H(K)$ the top term vanishes, and the next mixed term after division by $p$ has valuation at least $s-2+pk\ge d$. The diagonal degree-$(L_0-1)$ term of $H$ only needs valuation $s$. These estimates apply to inverse transport as well.
+
+The functional $\lambda(a)=a_{L_0-1}-ta_{L_0}$ takes values in $p^d$ on the test since $L_0k\ge s+1$. On $(T_A-1)Y$ it gives
+\[
+ tA^{L_0-1}(1-A)+c_At^p\big((b-1)A^{b-2}-bA^{b-1}\big).
+\]
+For $p\nmid j$ the first term has valuation $d$ and the second strictly higher valuation, proving genuine geometric survival. Exact coefficient checks covered 8,496 rank-prime-base triples; the independent replay also checked raw monodromy substitution in both coordinates and inverse transport, including the upper endpoint. At $p=3,n=5,B=4$, the corrected-coordinate reading is $3204$, of valuation two.
