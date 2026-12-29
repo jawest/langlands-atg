@@ -43,3 +43,5 @@ Next milestones:
 [Split and quadratic quasi-split even orthogonal groups](quasi-split-even-orthogonal.md): conditional two-way generic reciprocity modulo one rational outer involution with a fixed Whittaker datum, and finite-place WD comparison in that quotient. This does not establish oriented reciprocity.
 
 [Unitary groups on the pure-inner generic discrete locus](pure-inner-unitary.md): arithmetic parametrization, local enhancement completion criterion and compact U(4) nonoccurrence despite local relevance everywhere. Extends the [quasi-split case](quasi-split-unitary.md).
+
+[Compact-at-infinity F₄: geometric parameters for Shan’s theta lifts](compact-f4-theta-parameter.md). This related example realizes a reducible, proper-image family, separate from split generic F₄ and its open automorphic descent.
