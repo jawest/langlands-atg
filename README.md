@@ -21,7 +21,8 @@ The main results are **conditional deductions** from the classical interpretatio
 | SLₙ and PGLₙ | N/A on `main`. |
 | [Split adjoint E₆](research/reductive-reciprocity/split-e6.md) | **Galois-side recognition:** the 27-dimensional Frobenius spectra force E₆ monodromy if the rank-six identity component acts irreducibly. The 45-versus-36 weight-triple test is checked in Lean. No automorphic descent is proved. |
 | Outer E₆ | N/A on `main`. |
-| E₇ and E₈ | N/A on `main`. |
+| E₇ | N/A on `main`; minuscule recognition is under review. |
+| [Split E₈](research/reductive-reciprocity/split-e8.md) | **Galois-side recognition:** full-rank adjoint Frobenius spectra recover a closed-root-subsystem reduction of connected monodromy. Absolute irreducibility forces full E₈; an order-five example shows that unrestricted adjoint matching does not give uniqueness. No number-field automorphic descent is proved. |
 | Tori and general connected reductive groups | No new group-specific result here. [General tensor-data criteria](research/reductive-reciprocity/tensor-data.md) isolate what separate GL transfers do not determine. |
 
 “N/A” means no result published in this repository for that target, not that the group has no results in the literature.
