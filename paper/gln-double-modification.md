@@ -880,3 +880,46 @@ Inductively the coefficients preceding $a_{i-1}$ are multiples of it; moving the
 It follows that $v_p(a_0)\ge N+S_0$ with $S_0=\sum_{i=1}^N v_p(Q^i-1)=Ns+v_p(N!)$. If $p^dA\subseteq L$ then its constant vector belongs to $L_0$. Write $p^d=R(S)a$ of degree at most $N$. Rational cyclicity forces $R$ to vanish at $Q,\ldots,Q^N$, so $R(1)$ is divisible by $\prod_{i=1}^N(1-Q^i)$. Thus $d\ge v_p(a_0)+S_0\ge N+2S_0$, matching the upper bound.
 
 The proof is denominator-free and covers the borderline $m=p-1$. In particular the same formula gives exact depth 35 at rank ten for $p=3,B=4,j$ of valuation two, and exact depth 87 at rank 101 for $p=5,B=2$ when $4\mid j$ and $v_5(j)=2$. Exact checks of the recurrence and endpoint include $N=49$ and a quadratic control $f(U)=(U-1)^2$, which raises the endpoint requirement by $S_0$.
+
+## No depth saving at binary rank six over base three
+
+For $p=2$, $B=3$ and $v_2(j)=2$, the exact minimum depth is **22 also at rank six**, over every finite unramified coefficient extension with coefficient-linear transport. Rank five is the least separating rank; one extra rank does not buy a digit here.
+
+Suppose a witness has $2^{21}A\subseteq L$ in $A=\mathcal O[z]/z^6$. Set $T(z)=3z+3z^2+z^3$, $\delta=T-1$. We may choose a marked lift $y$ with $\delta^4y\notin2L$, $\delta^5y\in2L$: if the chosen generator's fifth difference survives, use its first difference as the new lift. A nonzero fourth difference gives at least five independent marked classes, hence $\operatorname{rank}\bar z\le1$. Thus $z^2L,z\delta L\subseteq2L$, the latter since $\bar T$ is unipotent on the at-most-one-dimensional quotient by $\ker\bar z$. Normalization does not change the marked action. For any marked lift $w$,
+\[
+ z^2\delta w=z\delta zw+z(z-T(z))Tw\in4L .
+\]
+Indeed $zw\in2L$ and $z(z-T(z))=-2z^2-3z^3-z^4$, with $z^3Tw\in4L$ by markedness. Iterating $z^2L\subseteq2L$ gives the normalized moment divisibilities below.
+
+Let $\psi:L\to\mathcal O$ be unit on $\delta^4y$, put $\lambda_j=\psi(2^{21}z^j)$, and let $x_{ij}=v_2(a_i\lambda_j)$ for $y=\sum a_i z^i$. In particular $a_i$ is even for $i<5$. For $0\le r+k\le5$ write
+\[
+ m_{rk}=2^{-b_{rk}}\psi(2^{21}z^r\delta^k y),\qquad
+ b_{rk}=21+\lceil r/2\rceil+\mathbf1_{\{r>0\ {\rm even},\,k>0\}\cup\{k=5\}} .
+\]
+These 21 moments are integral and $m_{04}$ is a unit. List them lexicographically in $(r,k)$, starting at zero, with reduced residues denoted $m_0,\ldots,m_{20}$. The following inverse-matrix certificate gives order bounds on the products and their residues after division by the stated power.
+
+| Products, in index notation | Minimum order | Residue |
+| --- | ---: | --- |
+| 00, 44 | 12 | $m_4+m_5$ |
+| 22 | 13 | $m_4+m_5$ |
+| 11, 55 | 12 | $m_5$ |
+| 33 | 13 | $m_5$ |
+| 02, 13, 24, 35 | 18 | $m_{14}$ |
+| 03, 25 | 19 | $m_{17}$ |
+| 14 | 21 | $m_{17}$ |
+| 04 | 23 | $m_{18}+m_{19}$ |
+| 15 | 23 | $m_{19}$ |
+
+To reproduce the certificate, form the rational $21\times21$ matrix with rows $(r,k)$, columns $(i,j)$ with $0\le i\le j\le5$, and entries $2^{-b_{rk}}[z^j]z^r(T-1)^k(z^i)$ in the truncation $z^6=0$. Invert it over $\mathbf Q$. In each listed inverse row, take the least two-adic valuation and reduce the row after dividing by that power. Both the lower-bound proof and independent exact replay use this finite matrix, not an optimization heuristic.
+
+As $m_4\ne0$, either $m_4+m_5\ne0$ or $m_5\ne0$. In the first case $x_{00}=x_{44}=12$, $x_{22}=13$, and $x_{04}\le23$ since $a_4$ is even, so $x_{04}=23$. Then $x_{02}+x_{24}=x_{04}+x_{22}=36$ forces both summands to be 18. In the second case $x_{11}=x_{55}=12$, $x_{33}=13$, hence $x_{15}\le24$ and $x_{13}+x_{35}\le37$. Their shared residue forces both to be 18. Thus in either case $m_{14}\ne0$. All four second-shift orders are 18, and the first two give $x_{04}=23$ since $x_{22}\ge13$. Consequently
+\[
+ x_{03}+x_{14}=x_{04}+x_{13}=41.
+\]
+The left side is 40 if $m_{17}\ne0$, and at least 42 otherwise. This contradiction excludes every depth at most 21.
+
+For attainment use the shifted raw recurrence $zy=2(T-3)y$ with
+\[
+ y=z^5+(43130880z-17971200z^2+11306880z^3-8213280z^4)/6432001 .
+\]
+The five orbit vectors give $L_*\subset zA$ with $2^{22}zA\subseteq L_*$ and $zL_*\subseteq2L_*$. These inclusions follow by exact inversion on the five positive degrees. Put $Y=y(N_J)$ and $H=(Y-N_J^5)/2$ and take their five conjugate images on $J,K$ respectively with $2^{22}J$. The usual characteristic polynomial gives two-sided stability, and $Y|_K=2H|_K$ gives actual point descent. The full test is $2^{22}A+L_*$, with the reduced shifted block of length five; it detects precisely the differences of valuation two among positive powers divisible by four. Exact replay checks include $j=4,8,12$ and nonconstant normalization.
