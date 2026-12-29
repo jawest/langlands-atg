@@ -855,3 +855,28 @@ Inductively the earlier coefficients are all multiples of $a_{i-1}$. Moving the 
 If $2^dA\subseteq L$, write $2^d=R(T)a$, reducing $R$ to degree at most $N$. In the rational eigenbasis every component of $a$ is nonzero. The right side is constant, so $R$ vanishes at $B,B^2,\ldots,B^N$. It is an integral scalar times their monic root polynomial. Evaluating at the constant coordinate gives $d\ge v_2(a_0)+F(N)\ge D$. This is an absolute lower bound over the allowed unramified coefficients, not just for the constructed cyclic lattice.
 
 Exact raw-coordinate replay tested $B=3,5,7,9,15,17$ and $N=1,2,4,8$, including nonconstant normalization, kernel correction, and survival for differences of valuation $e$ but not $e+1$.
+
+## Sharp depth at the minimum odd-prime rank
+
+**Theorem.** In the same fixed-base, quotient-point-marked one-standard-leg model, let $p$ be odd, $m=\operatorname{ord}_{\mathbf F_p^\times}(B)$, and $m\mid j$. Put $N=p^{v_p(j)}$ and $s=v_p(B^m-1)$. At the least separating rank $mN+1$, the **exact** minimum depth is
+\[
+ \boxed{D=N(2s+1)+2v_p(N!).}
+\]
+The case $m=1$ is included. At $m\nmid j$ the least rank is two and the depth is zero. This result does not assert the same depth at larger ranks.
+
+The constructions in the rank theorem give the upper bound. For the lower bound use raw monodromy precomposition as in the binary depth proof: the ordinary modular image of the quotient lift is equivariant and has a cyclic regular projection, so its point-projective test is the whole test. Ordinary projectivity, integral endomorphism reduction, and Nakayama lift precomposition realizing multiplication by $z=N_J$ and annihilating the quotient generator. Thus $zL\subseteq L$, and $z$ kills every reduced marked lift. Since the unit factor in actual transport has constant term one, normalized transport $T$ preserves $L$ and agrees with the actual arrow on the marked subspace.
+
+Use the averaged coordinate for $m>1$ and its integral residue projectors. At rank $mN+1$ only residue zero has dimension $N+1$; every other block has dimension $N$ and cannot separate the given difference. The detecting marked orbit in the zero block fills the whole reduction of its lattice $L_0$. For $U=X^m$ this gives $UL_0\subset pL_0$, because $X$ is a multiple of $z$ and kills marked classes on reduction. When $m=1$ take $U=z$, $L_0=L$. The normalized substitution $S$ on this block has diagonal entries $Q^i$, where $Q=B^m$.
+
+Choose a cyclic detecting lift $a$. Nakayama gives $L_0=\mathcal O[S]a$, so $Ua=p f(S)a$ for an integral polynomial $f$. The constant term $a_0$ cannot vanish by rational cyclicity, hence $f(1)=0$. In the raw $U$ basis the coefficient equation in degree $i$ is
+\[
+ a_{i-1}=p f(Q^i)a_i+p\sum_{h<i}c_{ih}a_h,\qquad c_{ih}\in\mathcal O.
+\]
+Inductively the coefficients preceding $a_{i-1}$ are multiples of it; moving their contribution to the left multiplies $a_{i-1}$ by a unit. Hence
+\[
+ v_p(a_{i-1})=1+v_p(f(Q^i))+v_p(a_i)
+ \ge1+v_p(Q^i-1)+v_p(a_i).
+\]
+It follows that $v_p(a_0)\ge N+S_0$ with $S_0=\sum_{i=1}^N v_p(Q^i-1)=Ns+v_p(N!)$. If $p^dA\subseteq L$ then its constant vector belongs to $L_0$. Write $p^d=R(S)a$ of degree at most $N$. Rational cyclicity forces $R$ to vanish at $Q,\ldots,Q^N$, so $R(1)$ is divisible by $\prod_{i=1}^N(1-Q^i)$. Thus $d\ge v_p(a_0)+S_0\ge N+2S_0$, matching the upper bound.
+
+The proof is denominator-free and covers the borderline $m=p-1$. In particular the same formula gives exact depth 35 at rank ten for $p=3,B=4,j$ of valuation two, and exact depth 87 at rank 101 for $p=5,B=2$ when $4\mid j$ and $v_5(j)=2$. Exact checks of the recurrence and endpoint include $N=49$ and a quadratic control $f(U)=(U-1)^2$, which raises the endpoint requirement by $S_0$.
