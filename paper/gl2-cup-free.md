@@ -287,3 +287,35 @@ In the modular regular projection the simultaneous kernel of the corrected excha
 Since $Z$ commutes with Frobenius and $D$, it acts on this whole rational chain by its scalar $\lambda$ on $y$. Thus $M(Z)|_S=\lambda\,\mathrm{id}$ with $\lambda\in\mathbf Z_p$, and the same scalar acts on the highest line. If $\lambda=0$, the terminal kills $x$ before reduction. A terminal that descends through the point is detected by evaluation at $\bar x$, so its point class vanishes.
 
 Otherwise put $l=v_p(\lambda)$. The tested composition $M(a_0)M(C)=p^A\lambda M(C)$ has image in $pM(\Lambda)$ by descent, exactly as in §12. Applying the same short interpolation polynomial shows that $A+l\le s_r$ would kill the entire tested terminal. Survival therefore gives $A+l\ge s_r+1$. Evaluation at $x$ gives a vector of $L$ divisible by $p^{A+s_r+l}$, so survival further requires ambient depth at least $A+s_r+l\ge2s_r+1$. This includes monodromy-compatible combinations of corrected exchanges and integral cup operators, not arbitrary terminals or a different descent mechanism.
+
+
+## 14. One extra leg lowers the sharp depth for the full standard source
+
+Use the all-cardinality parameters of §7 with $g\ge2$, $h=gr$ and $s_j=\sum_{a=1}^jv_p(Q^a-1)$. For the full standard source with its usual point quotient, the reversed Newton construction with monodromy-compatible weight-zero terminal has sharp depth $2s_r+1$ on $h$ legs (§13) and **$s_r+1$ on $h+1$ legs**. The numerical upper depth on the larger leg count was already available with a different source in §7; here the source remains the full standard tensor power. No minimum outside this reversed Newton family is asserted.
+
+Let $n=h+1$, $X=J^{\star n}$, $K=\ker(X\to P)$ and $d=s_r+1$. For odd $p$, use one disjoint pair per index with projector $(1+\tau)/2$ and signed direction $ev-ve$. For $p=2$, use disjoint triples with cyclic average $(1+\sigma+\sigma^2)/3$ and two signed directions $eve-vee$ and $eev-vee$. Here the exchanges are corrected and $\sigma$ is the three-cycle. Let $Z$ be the product of all block projectors. Place one signed cup per index $i$ in its assigned block, lower the other letters in the first $gi+1$ positions, and leave the suffix free. The block fits since $2i\le gi+1$ for pairs and $3\lceil i/2\rceil\le2i+1$ for triples. The resulting weight-$gi$ map $U_i=d_i b_i$ has the integral descended-cup factorization, with $b_i(K)$ contained in the full free-tail quotient kernel $K_i$. In particular $K_r=0$. The exchanges preserve the full quotient, so $Z(K)$ is a flat direct summand of $K$.
+
+Use $a_0=U_r+p\sum_{0<i<r}U_i+pZ$, let $a_j=\widetilde P_j(\mathcal B)a_0$ be the reversed Newton columns with $\mathcal B U_i=Q^iU_i$ and $\mathcal B Z=Z$, and take
+\[
+\Lambda=p^d X+Z(K)+\sum_{0<i<r}d_i(K_i)+\sum_{0\le j<r}\operatorname{im}a_j .
+\]
+Each $a_j(K)$ lies in $p\Lambda$: the only unscaled positive map at $j=0$ kills $K$, and for $j>0$ its Newton coefficient is zero. This is descent in the geometric category, not in projection.
+
+For survival let $D=2^n$, let $z$ be the rank of the projected $Z$, and put $b=z-1+\sum_{i=1}^{r-1}(2^{n-gi-1}-1)$. Thus $z=3^r2^{n-2r}$ for pairs and $z=4^{\lceil r/2\rceil}2^{n-3\lceil r/2\rceil}$ for triples. Positive projected columns lie outside the invariant block: an earlier block is all-$e$ in every later group, and within a triple the two signed directions are independent, including modulo two. Consequently their free-tail columns are independent of one another and of the image of $Z$. The presentation has dimension $b+(r+1)D$ and target dimension $D$. Its kernel is exhausted by $r(D-1)$ middle directions from geometric descent, $b$ unscaled directions in the final summand and $r$ extra Newton pivots. The first extra pivot comes from $p^da_0$ and is the top $U_r$ column. For $1\le j<r$, multiply $a_j$ by $p^{s_r-s_j}$; dividing the resulting relation by the ambient $p^d$ gives an integral pivot with unit $U_{r-j}$ coefficient, by the reversed Newton valuation. The terminal $a_r$ is a unit times $p^dZ$ and its top word $Z(v^{\otimes n})=v^{\otimes n}$ is independent of these directions. Thus all $r+1$ point maps survive.
+
+The base transport is integral triangular, $\mathcal B a_j=Q^{r-j}a_j+a_{j+1}$, with $a_{r+1}=0$. The other generators are independently stable. All allowed $q^g$ belong to the pro-$p$ cyclic closure of $Q$; continuous powers of the triangular operator give actual transport, since they act on the integral eigenmaps with the specified weights. In reduction the marked chain is $(1+D_0)^{\theta(q)}$, where $Q^{\theta(q)}=q^g$ and $D_0$ is the single shift. The exponent-difference criterion of §7 therefore gives the same uniform separation.
+
+For the matching lower bound, keep the geometric point quotient and monodromy-compatible terminal from §13 and first column $p^AZ$ plus positive weights. Let $\lambda$ be the terminal scalar on the saturated symmetric lift of that section, with $l=v_p(\lambda)$ if nonzero. If it is zero, the terminal point map vanishes. Otherwise reducing $a_0$ into the unmodified $X$ shows $A+l\ge1$: the quotient coefficient of a point map into $X$ is zero, because the first raised-degree term of projected total monodromy applied to the all-$v$ word has nonzero one-$e$ coefficients, which no other word can contribute. Positive-weight terms have zero quotient component by the test of §11. Evaluating the terminal on the saturated lift now forces depth at least $A+s_r+l\ge s_r+1$.
+
+Exact projected checks, separate from the geometric proof, give the following presentation and kernel dimensions. These counts are reproduced directly by the formulas for $b$ and $D$ above.
+
+| Coefficient prime | Legs | Depth | Presentation | Kernel |
+|---:|---:|---:|---:|---:|
+| 2 | 3 | 4 | 19 | 11 |
+| 2 | 5 | 8 | 114 | 82 |
+| 2 | 9 | 16 | 2768 | 2256 |
+| 3 | 3 | 2 | 21 | 13 |
+| 3 | 7 | 5 | 583 | 455 |
+| 5 | 5 | 2 | 87 | 55 |
+
+For the binary five-leg example, $Q=9$, $r=2$, $a_0=C+2U+2Z$, $a_1=-144U-160Z$, and $a_2=1280Z$. The depth changes from 15 on four legs to 8 on five. The other benchmark changes are 9 to 5 on six versus seven ternary legs and 31 to 16 on eight versus nine binary legs.
