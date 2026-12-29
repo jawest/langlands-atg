@@ -13,6 +13,8 @@ The main results are **conditional deductions** from the classical interpretatio
 
 **Checked in Lean:** [fixed-similitude comparison](lean/reductive-reciprocity/COMPARISON.md) constructs the isometry preserving the action and monodromy; [the exterior-square result](lean/reductive-reciprocity/EXTERIOR.md) splits off the multiplier line equivariantly and independently of a basis. These are the linear-algebra steps, not a Lean proof of the analytic pole or automorphic descent. See the [replay instructions and status](lean/reductive-reciprocity/README.md).
 
+**Roadmap:** Add a related-work section comparing [Christian Johansson’s work on classicality and Galois representations](https://spiral.imperial.ac.uk/entities/publication/c200a475-0fec-4572-b2ce-7dd89d4f4660) with the hypotheses and conclusions of the conditional GSp₄ descent argument.
+
 ## Arithmetic tensor geometry
 
 **How much more can the sum of two equivariant maps cost than either summand?** The first open case here is the irreducible symmetric square of the standard representation of $\mathrm{SL}_2$. The notes bound the optimal loss between **0.473416 and 1.287105 nats**. The exact value is open.
