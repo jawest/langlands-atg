@@ -85,3 +85,5 @@ Next milestones:
 [Odd GSpin finite automorphic defining parameters](odd-gspin-local-wd.md): tempered-core cancellation and Deligne-block inversion give full finite-place automorphic comparison under the named transfer input, independently of the nonsquare generic uniqueness criterion.
 
 [Regular level-one split E₈ realization](split-e8-endoscopic-existence.md): a conditional construction through half-spin endoscopy, with exact finite classes supplied by eight elliptic forms.
+
+[Square-multiplier GSpin₆ and GSpin₈](even-gspin-square.md): a conditional two-way correspondence modulo one rational outer involution, with an exact transported finite comparison under strong GL inputs.
