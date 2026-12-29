@@ -319,3 +319,20 @@ Exact projected checks, separate from the geometric proof, give the following pr
 | 5 | 5 | 2 | 87 | 55 |
 
 For the binary five-leg example, $Q=9$, $r=2$, $a_0=C+2U+2Z$, $a_1=-144U-160Z$, and $a_2=1280Z$. The depth changes from 15 on four legs to 8 on five. The other benchmark changes are 9 to 5 on six versus seven ternary legs and 31 to 16 on eight versus nine binary legs.
+
+
+## 15. A single cyclic projector handles the fixed-base unit case
+
+Fix a base $B\equiv1\bmod p$, and put $r=p^e$ with $e\ge1$. For marked separation of induced powers with $v_p(a'-a)=e$, the sharp depth in the full-standard-source reversed Newton family is $2s_r+1$ on $r$ legs and **$s_r+1$ on $r+1$ legs**, with $s_j=\sum_{i=1}^jv_p(B^i-1)$. This is a fixed-base result, including $B\equiv3\bmod4$ at coefficient two. It does not compare unrelated cardinalities.
+
+The disjoint blocks of §14 do not fit when the weight step is one. Instead take $n=r+1$, let $\sigma$ cyclically permute all $n$ standard legs using corrected exchanges, and set $Z=n^{-1}\sum_{j=0}^{n-1}\sigma^j$. The denominator is a unit. For $1\le i\le r$, the geometric map $U_i$ uses the descended cup on $(0,i)$, lowers positions $1,\ldots,i-1$, and leaves the suffix free. It has relative weight $i$ and factors through the first $i+1$ point quotients; it takes the full geometric source kernel into the corresponding free-tail kernel under the factorization, as in §14.
+
+Here the columns are not individually killed by $Z$. Instead use the following independence argument. A column of $U_i$ is the difference of words with $v$-sets $\{i\}\cup T$ and $\{0\}\cup T$, for $T\subseteq\{i+1,\ldots,r\}$. The non-anchor word is a unique pivot. Their joint span consists of vectors with zero empty coefficient and with
+\[
+c_{\{0\}\cup T}+\sum_{i=1}^{\min T-1}c_{\{i\}\cup T}=0,\qquad \min\varnothing=n.
+\]
+Its intersection with the cyclic invariants is zero. For singletons the empty-$T$ equation is multiplication by the unit $n$. For a subset with at least two letters, rotate a smallest cyclic gap $\delta$ to begin at zero. Every other term of its equation has a smaller gap, at most $\delta-i$. Induction on the gap, starting at one, kills all coefficients. Thus the column span is disjoint from the image of $Z$ in every residue characteristic in scope.
+
+Use the same $a_0=U_r+p\sum_{0<i<r}U_i+pZ$, lattice, and geometric descent as §14, now with Newton base $B$. Set $z=n^{-1}\sum_{j=0}^{n-1}2^{\gcd(n,j)}$, the number of cyclic orbits, and $b=z-1+\sum_{i=1}^{r-1}(2^{r-i}-1)$. The presentation has dimension $b+(r+1)2^n$ and target dimension $2^n$. The kernel relations are the same three groups as in §14; the terminal word survives by the disjoint-span lemma. The Newton valuations follow by counting multiples of each order of $B$ modulo $p^\ell$ in consecutive intervals, so apply without change at binary slope $3\bmod4$. Modulo $p$ the marked classes carry $1+D_0$ with one shift of size $r+1$; $F_B^{a'}-F_B^a$ sends the first class to $((a'-a)/r\bmod p)$ times the last. The saturated-lift lower bound of §14 still applies to this monodromy-compatible terminal and gives depth $s_r+1$ on $r+1$ legs.
+
+For $(p,B,r)=(2,3,2)$ and $(3,4,3)$, the respective leg counts change from two to three and from three to four, and in both examples depth changes from nine to five. Independent finite-field row reductions of the cyclic coefficient equations give rank $z-1$ in these cases and for $(2,3,4)$, $(5,11,5)$, $(2,5,8)$ and $(3,4,9)$.
