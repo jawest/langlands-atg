@@ -45,3 +45,5 @@ Next milestones:
 [Unitary groups on the pure-inner generic discrete locus](pure-inner-unitary.md): arithmetic parametrization, local enhancement completion criterion and compact U(4) nonoccurrence despite local relevance everywhere. Extends the [quasi-split case](quasi-split-unitary.md).
 
 [Compact-at-infinity F₄: geometric parameters for Shan’s theta lifts](compact-f4-theta-parameter.md). This related example realizes a reducible, proper-image family, separate from split generic F₄ and its open automorphic descent.
+
+[Split E₇ minuscule recognition](split-e7-recognition.md): a rank-seven Galois-side result, its prior-work dependencies and an explicit disconnected counterexample. No automorphic descent is claimed.
