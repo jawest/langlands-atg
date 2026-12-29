@@ -48,3 +48,60 @@ example {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] :
 #print axioms ReductiveReciprocity.sqrtMod
 #print axioms ReductiveReciprocity.polynomialSquareRoot
 #print axioms ReductiveReciprocity.fixedMultiplierIsometry
+
+-- The determinant pairing on a plane detects the sign of a coordinate swap.
+section Plane
+variable (K : Type*) [Field K]
+
+private def area : LinearMap.BilinForm K (K × K) :=
+  LinearMap.mk₂ K (fun x y : K × K => x.1 * y.2 - x.2 * y.1)
+    (by intros; simp; ring) (by intros; simp; ring)
+    (by intros; simp; ring) (by intros; simp; ring)
+
+private theorem area_alt : (area K).IsAlt := by
+  intro x
+  change x.1 * x.2 - x.2 * x.1 = 0
+  ring
+
+private theorem area_nondeg : (area K).Nondegenerate := by
+  intro x hx
+  have a : x.1 * 1 - x.2 * 0 = 0 := hx (0, 1)
+  have b : x.1 * 0 - x.2 * 1 = 0 := hx (1, 0)
+  exact Prod.ext (by simpa using a) (by simpa using b)
+
+example :
+    contraction (area_alt K) (exteriorPower.ιMulti K 2 ![((1,0) : K × K), (0,1)]) = 1 := by
+  rw [contraction_apply]
+  change (1 : K) * 1 - 0 * 0 = 1
+  simp
+
+example [CharZero K] :
+    contraction (area_alt K)
+      (exteriorPower.map 2 (LinearEquiv.prodComm K K K).toLinearMap
+        (multiplierSection (area_nondeg K) 1)) = -1 := by
+  have sim (x y : K × K) :
+      area K (LinearEquiv.prodComm K K K x) (LinearEquiv.prodComm K K K y) =
+        -1 * area K x y := by
+    change x.2 * y.1 - x.1 * y.2 = -1 * (x.1 * y.2 - x.2 * y.1)
+    ring
+  rw [multiplierSection_map _ _ (-1) sim, contraction_section, mul_one]
+
+end Plane
+
+#print axioms ReductiveReciprocity.alternatingPair
+#print axioms ReductiveReciprocity.contraction
+#print axioms ReductiveReciprocity.contraction_apply
+#print axioms ReductiveReciprocity.contraction_map
+#print axioms ReductiveReciprocity.contraction_kernel_map
+#print axioms ReductiveReciprocity.contraction_surjective
+#print axioms ReductiveReciprocity.contraction_ne_zero
+#print axioms ReductiveReciprocity.bivector
+#print axioms ReductiveReciprocity.bivector_map
+#print axioms ReductiveReciprocity.bivector_independent
+#print axioms ReductiveReciprocity.contraction_bivector
+#print axioms ReductiveReciprocity.multiplierSection
+#print axioms ReductiveReciprocity.multiplierSection_apply
+#print axioms ReductiveReciprocity.multiplierSection_map
+#print axioms ReductiveReciprocity.contraction_section
+#print axioms ReductiveReciprocity.multiplierSection_injective
+#print axioms ReductiveReciprocity.multiplier_complement

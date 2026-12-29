@@ -4,10 +4,12 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **Checked milestone** — [fixed-multiplier comparison with monodromy](COMPARISON.md). In finite dimension over an algebraically closed field of characteristic zero, Lean constructs the comparison automorphism and its polynomial square root from the forms. The resulting isometry commutes with the action and monodromy. The pinned build and axiom audit passed. Arithmetic descent and global reciprocity remain outside this theorem.
 
+**Exterior square** — [The multiplier line](EXTERIOR.md) is a checked direct summand in nonzero finite dimension over fields of characteristic zero. The contraction and its section have the same pointwise multiplier law.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |
-| Exterior-square constituent | An equivariant alternating contraction and the specified character summand. |
+| Exterior-square constituent | Checked equivariant contraction, canonical section and invariant kernel. |
 | Conditional descent | State the automorphic transfer, normalizations, pole criterion and descent inputs explicitly; assemble them without treating them as proved in this directory. |
 
 Each published code milestone should give its exact Lean and dependency pins, the replay command, the declaration names and their transitive axiom audit. The external arithmetic GL(n) formalization and the classical descent inputs are separate from any declarations checked here.
