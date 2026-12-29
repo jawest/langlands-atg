@@ -18,6 +18,8 @@ The main results are **conditional deductions** from the classical interpretatio
  > ^ <   Lean [▒▒...▒▒▒.....▒.▒▒.]  0 complete | 8 with checked pieces
 ```
 
+[General reductive groups: finite GL test for cuspidality](research/reductive-reciprocity/finite-gl-cuspidality.md). Under finite companion hypotheses, this rules out proper constant terms for an automorphic eigenfunction with the prescribed Satake parameters on the stated locus. It does not produce the eigenfunction and is not a general reciprocity theorem.
+
 Read left to right in table order, skipping the upstream GLₙ row. The last column separates published work used outside `gln` from inputs still missing.
 
 - `#` **Complete on the stated scope:** the published correspondence, or the stated existence-and-uniqueness result, follows from `gln` and published theorems. This does not mean full reciprocity for the group or a Lean proof of the deduction.
