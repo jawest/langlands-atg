@@ -717,3 +717,38 @@ If $(U_0,U_3)=(6,6)$, the first pair-sum bound forces $(A_0,C_0,A_3,C_3)=(6,0,1,
 Finally the unweighted shift-two moment and its first difference force $A_1+C_3,A_2+C_4\ge11$: the $a_0\lambda_2$ term is already divisible by $3^{11}$ and the two remaining coefficient rows, after dividing the difference by three, are $(1,1)$ and $(1,5)$, independent modulo three. Thus $U_2\ge8$ and, by excluding the first active pair, $U_3\ge7$. The unshifted polynomial with roots $\{0,1\}$ leaves valuations at least ten, at least ten, and exactly nine at indices $2,3,4$. The last term cannot cancel, contradicting the order-ten condition. This excludes all depths at most ten.
 
 The endpoint valuations and two-by-two moment determinant were independently replayed. The witness at eleven is the preceding shifted vector; its orbit basis has index of valuation 22 and the four ambient coordinate exponents are $(11,8,6,4)$.
+
+## The second coordinate boundary: rank \(2p\)
+
+For odd $p$, fixed $B\equiv1\bmod p$, and prime-to-$p$ extension-degree differences, the exact minimum at rank $n=2p$ is **$s+\lfloor s/(2p-1)\rfloor+1$**, where $s=v_p(B-1)$. This uses the same primitive geometric quotient-point test and inherited flat modifications with coefficient-linear transport. It does not address $p$-divisible differences at this rank.
+
+Put $R=2p-1$, let $w$ be the rational logarithm, and $X_0$ its integral truncation omitting degree $p$. Here $w^p=X_0^p+N^R$ and $w^R=N^R$, so the integral coordinate is
+\[
+ X=w-w^p/p+w^R/p=X_0+(N^p-X_0^p)/p .
+\]
+Indeed $X^p=w^p-w^R$ and $w=X+X^p/p$. In the cyclic test the exact normalized transport for slope $A$ is
+\[
+ T_A(z)=Az+c_Az^p+e_Az^R,\qquad
+ c_A=(A-A^p)/p,\quad e_A=(A^R-A^p)/p .
+\]
+For $A=B^j$ with $p\nmid j$ both exceptional coefficients have valuation $s-1$. The first shifts power indices by $p-1$ and the second only joins indices $1,R$; any double mixed term is beyond the truncation. The geometric test transfers because the coordinate is integral unitriangular and has the same primitive highest power as the raw monodromy.
+
+For depth $D\ge2$, take Gauss weight $\omega=(D+1)/(2p)$ on the same reversed dual polynomial product. All coefficients, including the middle and higher ones, have weighted order at least $D+1$. Multiplicativity gives
+\[
+ v_p(a_i\lambda_{i+r})\ge\left\lceil\frac{(r+1)(D+1)}{2p}\right\rceil.
+\]
+At $r=0$ this is $\lfloor D/(2p)\rfloor+1$. At $r=p-1$ it is $\lceil(D+1)/2\rceil\ge\lfloor D/(2p)\rfloor+2$, and the last shift has a stronger bound. A detecting functional consequently forces $D\ge s+\lfloor D/(2p)\rfloor+1$.
+
+At depth one the image of $L$ in $A/pA$ is an ideal, so $L=pA+z^uA$ for some $u$. For an interior tail the kernel of $z$ on $L/pL$ is spanned by $pz^{u-1}$ and $z^R$. Upper-triangular transport with diagonal entries congruent to one fixes both: the off-diagonal terms from $pz^{u-1}$ lie in $pL$. The endpoint tails are immediate. Since marked classes lie in this kernel, depth one cannot separate; depth zero is excluded by the top point line.
+
+Take $k=\lfloor s/R\rfloor+1$, $t=p^k$, $d=s+k$ and the dense construction
+\[
+ Y=\sum_{i=0}^Rt^{R-i}X^i,\quad H=(Y-X^R)/p,\quad
+ \Lambda=p^dJ+H(K)+p^sX^{R-1}(K)+Y(J).
+\]
+The primitive point factorization gives $Y|_K=pH|_K$ and hence genuine descent. The first mixed contribution to slot $R-u$ in $Y$ has order at least $s-1+(p-1+u)k$, sufficient also after division by $p$ in $H$ for nontop mixed slots. The new $e_A$ term only contributes at the top, has order at least $s$ in $Y$, and vanishes on $H(K)$. The ordinary degree-$(R-1)$ term of $H$ needs only order $s$, as before. The same checks apply in inverse transport. The functional $\lambda(a)=a_{R-1}-ta_R$ takes the lattice into $p^d$ and reads
+\[
+ \lambda((T_A-1)Y)=
+ tA^{R-1}(1-A)+c_A t^p\big((p-1)A^{p-2}-pA^{p-1}\big)-e_A t^R.
+\]
+The first term has order $d$ and the other two strictly larger order. For $p=3,n=6,B=4$ the reading is $-58464$, of valuation two. Independent raw substitution checks include both forward and inverse transport; Dot replayed 151 coordinate and 1,726 lattice/functional controls.
