@@ -80,4 +80,6 @@ Next milestones:
 
 [Repeated-adjoint family for split G₂](split-g2-repeated-adjoint.md): direct split E₆ theta existence and full finite localization for 1+Ad(π)+Ad(π), including nonzero monodromy.
 
+[Odd GSpin depth-zero supercuspidals](odd-gspin-depth-zero.md): defining transfer is injective for fixed multiplier in odd residue characteristic, without requiring a square root of that multiplier.
+
 [Odd GSpin finite automorphic defining parameters](odd-gspin-local-wd.md): tempered-core cancellation and Deligne-block inversion give full finite-place automorphic comparison under the named transfer input, independently of the nonsquare generic uniqueness criterion.
