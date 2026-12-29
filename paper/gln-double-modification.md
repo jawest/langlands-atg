@@ -554,3 +554,35 @@ The point map descends since $Y|_K=pH|_K$. The extra top term on $Y$ has order $
 The first term has valuation $d$ and the second strictly larger valuation for $p\nmid j$. This gives survival of an actual marked class. The reduced annihilator $(T-1)^{p+1}$ also shows that the prime-to-$p$ powers have the same fixed space as $T$ on the marked reduction.
 
 The nonlinear substitution, top correction and functional were replayed for 4,774 slope-prime pairs. An independent replay checked inverse transport and included $p=3,B=109$, where the depth is five and the ordinary top correction has order four, so it must use the separate kernel term.
+
+### The first divisible difference in rank p+1
+
+In the same geometric model, for $v_p(j)=1$ the exact minimum is **$2ps+p+2$**. A difference divisible by $p^2$ is undetectable, by the reduced annihilator $(T-1)^{p+1}$. Together with the preceding result this classifies extension-degree differences at the fixed bases $B\equiv1\bmod p$ in this rank.
+
+For the lower bound, detection of $j=pu$, $p\nmid u$, requires $(\bar T-1)^p\bar y\ne0$. Hence the detecting marked class is cyclic in the whole rank-$(p+1)$ test. Its orbit consists of marked classes, all killed by $z$ on reduction. Thus **$zL\subseteq pL$**, strengthening the usual precomposition constraint on an individual point class. In particular $z^pL\subseteq p^pL$.
+
+Over the fraction field use $w=z+z^p/p$ with $T(w)=Bw$. The endpoint polynomials $E_i(T)=\prod_{\nu\ne i}(T-B^\nu)$ at $i=0,p$ both reduce to $(T-1)^p$. For $y=\sum_i a_i z^i$ they give
+\[
+ E_0(T)y=A_0a_0,\qquad E_p(T)y=A_p(a_p-a_1/p)z^p,\qquad
+ v_p(A_0)=v_p(A_p)=ps+1.
+\]
+Here $A_i=\prod_{\nu\ne i}(B^i-B^\nu)$. The off-diagonal term in the second endpoint vanishes modulo $pL$ because $z^{p-1}(T-1)y=(B-1)a_1z^p\in pL$ and $v_p(A_p/p)=ps\ge s$. Survival of $A_pa_p z^p$ now determines the exponent of $L$ on the top coordinate line to be $ps+1+v_p(a_p)$. Since $z^py=a_0z^p\in p^pL$, it forces $v_p(a_0)\ge ps+p+1+v_p(a_p)$. The surviving constant endpoint then forces ambient depth at least $2ps+p+2$.
+
+For equality set $\delta_i=p(B^i-1)$ and use the cyclic vector
+\[
+ a_i=\prod_{\nu=i+1}^p\delta_\nu \quad(0\le i<p),\qquad
+ a_p=1-pc\prod_{\nu=2}^{p-1}\delta_\nu,\qquad y=\sum_{i=0}^p a_i z^i .
+\]
+The coefficients satisfy $zy=p(T-1)y$. In the $w$-basis all coefficients are nonzero, and the top coefficient $a_p-a_1/p$ is a unit. Thus $y,Ty,\ldots,T^py$ form a basis of $L_*=\mathcal O[T]y$, whose reduction is the full cyclic block. The top endpoint puts $p^{ps+1}z^p$ in $L_*$, and $v_p(a_0)=ps+p+1$ gives $z^py\in p^pL_*$. The identity
+\[
+ zT^iy=B^{-i}T^i(zy)+\frac{B^{-i}-B^{-ip}}pT^i(z^py)
+\]
+then gives $zL_*\subseteq pL_*$. The endpoint polynomials on all coordinates also give $p^DA\subseteq L_*$ at $D=2ps+p+2$: their scalar valuations are $ps+1$ at the endpoints and $ps$ in the interior. The constant coordinate requires exactly $D$ by this calculation; the fraction-field conversion $z=w-w^p/p$ costs at most one more digit on the top-coordinate term, still within $D$.
+
+To realize the test geometrically write $Y=y(X)$, $H=(Y-a_pX^p)/p$, and $Y_i,H_i$ for the Frobenius conjugates, $0\le i\le p$. Set
+\[
+ \Lambda=p^D J+\sum_iY_i(J)+\sum_iH_i(K).
+\]
+The unit constant coefficient of the integral transport annihilator gives stability in both directions, on the kernel corrections as well as on the full images. The primitive point factorization gives $X^pK=0$, so $Y(K)=pH(K)\subseteq p\Lambda$ and $Y$ descends. In the exact test the full images generate $L_*$ since $L_*$ is $z$-stable; the kernel corrections add nothing because their test is $(zT^iy/p)A\subseteq L_*$. Thus the actual descended point class tests as the cyclic generator $\bar y$, proving separation.
+
+For $p=3$ and $B=4,19,109$ the minimum depths are $11,17,23$. The recurrence and endpoint-order checks were replayed for 3,452 slope-prime pairs; independent determinant checks included $p=5,7,11$ and several differences of valuation one.
