@@ -37,3 +37,5 @@ Next milestones:
 3. Test the same strategy for split odd GSpin using [Hundley–Sayag descent](https://arxiv.org/abs/1110.6788): the symplectic type condition is similar, but the descent and local assertions must be checked at the right rank. For even GSpin, test the symmetric-square condition, discriminant and outer-automorphism ambiguity separately. Neither step supplies the tensor data or automorphic descent needed for arbitrary exceptional groups.
 
 [Inner forms of GL with discrete split transfer](inner-gl-speh.md): the residual Speh extension of [the cuspidal split-transfer case](inner-gl.md), with separate tests for transfer and full intrinsic Weil–Deligne equality.
+
+[Conditional all-place standard reciprocity for split G₂](split-g2-all-places.md): integral generic locus with absolutely irreducible standard parameter and cuspidal GL₇ transfer, including singular infinite places and finite monodromy. See also [the near-equivalence note](split-g2.md).
