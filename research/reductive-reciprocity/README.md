@@ -71,3 +71,5 @@ Next milestones:
 [Odd GSpin generic uniqueness beyond square multipliers](odd-gspin-nonsquare.md): exact local support parity, a nonsquare GSpin₇ Artin example and the remaining residual supercuspidal boundary.
 
 [Nongeneric unitary examples](unitary-nongeneric-examples.md): a quasi-split U(2,2) simple Arthur label occurs both residually and cuspidally; an anisotropic U₂ example separates ordinary monodromy from the Arthur specialization.
+
+[Regular level-one split F₄ realization from PGSp₈](split-f4-endoscopic-existence.md): conditional on ordinary discrete stabilization and the stated transfers, Spin₉ endoscopy gives exact finite Satake classes and cuspidal occurrence. Includes a nonempty weight family and an explicit four-eigenform source. This is not unrestricted or necessarily generic F₄ reciprocity.
