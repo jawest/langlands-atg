@@ -379,3 +379,25 @@ Let $C=ve-ev$ denote the integral signed determinant cup in projection. On four 
 c_0=u_2+u_3+u_4,\qquad c_1=18u_3+72u_4,\qquad c_2=3888u_4.
 \]
 Transport sends $c_0\mapsto9c_0+c_1$, $c_1\mapsto27c_1+c_2$, and $c_2\mapsto81c_2$. If $W'$ is their integral span, ordinary triangular elimination gives $16W\subseteq W'$ (the column Smith orders are $0,1,4$). Take $\Lambda=16X_4+W'$. Its exact quotient by $W'$ is $16(X_4/W)$, which is flat; thus all three classes survive as actual geometric point maps on reduction. The reduced transport is one unipotent block of size three, distinguishing every pair in scope. The displayed identities and Smith orders are finite integer controls for the construction.
+
+
+## 18. The complete fixed-base marked depth sequence
+
+Keep the notation and hypotheses of §17 and assume $h\ge2$. Among inherited flat finite-index modifications of the full standard power with the quotient-point reference, the minimum depth at each leg count is
+\[
+d_{\min}(n)=
+\begin{cases}
+2s+1,&n=h,\\
+s+1,&h<n<2h,\\
+s,&n\ge2h.
+\end{cases}
+\]
+No leg count below $h$ suffices uniformly by §11. The minimum here is for marked comparison of induced powers of one base, with $m\mid(a'-a)$ and $v_p(a'-a)=e$.
+
+**Intermediate lower bound.** In §16's diagonal test the ambient reduction of any point lift is killed by all positive elementary symmetric lowerings, equivalently fixed by the algebraic translation $\prod_i(1+t z_i)$. Its homogeneous degree-$j$ component has torus weight $2j-n$ in the standard $\mathrm{SL}_2$ tensor power. A nonzero upper-unipotent-fixed weight vector has nonnegative weight in any characteristic: a nonzero matrix coefficient of that vector descends along the first-column map $\mathrm{SL}_2\to\mathbf A^2\setminus\{0\}$, a locally trivial upper-unipotent torsor. The matrix coefficient is homogeneous of the same weight as the vector by right-torus scaling. Regular functions on the punctured plane extend to polynomials, so its degree cannot be negative. Consequently all point-lift components of degree $j<\lceil n/2\rceil$ are divisible by $p$ in the ambient test module. For $n<2h$, §17's polynomial kills degrees above $n-h<\lceil n/2\rceil$, so its value is in $p^{s+1}A$. That value must survive in the reduced modified test, forcing depth at least $s+1$.
+
+**Intermediate upper bound.** Pad the depth-$s+1$ modification $\Lambda_0\subset X_{h+1}$ of §§14–16 by convolving with $t=n-h-1$ standard central legs. The padded object is flat perverse: derived reduction commutes with convolution, the modular convolution is perverse by [BRR Theorem 4.2(2)](https://arxiv.org/pdf/2005.05583v2#page=20), and the multiplication-by-$p$ triangle and perverse Nakayama then give integral perversity and flatness. The original inclusion and reverse multiplication-by-$p^{s+1}$ map have both composites equal to $p^{s+1}$. After convolution this still holds, so flatness gives an actual monic inherited modification of depth at most $s+1$. Append the point inclusion on each spare leg to the existing marked maps. The [exact monoidal regular quotient](https://arxiv.org/pdf/2005.05583v2#page=25) reads the appended maps as the original independent vectors tensored with $e^{\otimes t}$, so the geometric point maps remain independent. The additional transport scalar is $B^t$, which cannot affect separation for differences divisible by $m$.
+
+**Attainment of the floor for $n\ge2h$.** Take the integral point maps $u_i$, $0\le i\le r$, whose projected words have $h-mi$ determinant cups and $n-2(h-mi)$ point letters. They have distinct lowering degrees, independent reductions, and weights $n-h+mi$. Their integral joint image $W$ is a saturated free point subobject as in §17. Let $\lambda_i=B^{n-h+mi}$, $f=\sum_i u_i$ and $c_j=\prod_{\ell<j}(F-\lambda_\ell)f$, where $F$ denotes transport on the maps. The coefficient of $u_i$ is zero for $i<j$, and for $i\ge j$ has valuation at least $s_j=\sum_{\ell=1}^j v_p(B^{m\ell}-1)$, with equality at the diagonal, by interval counts of multiples of the orders of $B^m$ modulo $p^a$. Thus the normalized columns form an integral unit triangular basis, and the span $W'$ of the $c_j$ contains $p^sW$. The modification $p^sX_n+W'$ has flat quotient by $W'$ and all integral point classes survive after reduction. On them transport is $\alpha I+D$ with $\alpha=B^{n-h}\bmod p$ and $D$ a shift of size $r+1$. If $a'-a=ru$ with $p\nmid u$ and $m\mid a'-a$, the difference on the first class is $u\alpha^{a-r}$ times the last, hence nonzero. This attains §17's universal floor.
+
+For example, $p=2,B=3,e=2$ gives $h=4,s=9$: depth 19 at four legs, 10 at five through seven, and 9 from eight onward. At $p=3,B=2,e=1$ it gives $h=6,s=4$: depth 9 at six legs, 5 at seven through eleven, and 4 from twelve onward. The intermediate polynomial valuations and the normalized Newton triangular identities admit independent exact integer checks in these and the other displayed benchmarks.
