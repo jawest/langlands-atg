@@ -22,6 +22,8 @@ There is a direct linear-algebra check that retains monodromy. On the common WD 
 
 ## 3. Packet question and the next groups
 
+[Continuation: conditional descent for odd and even GSpin](gspin-descent.md). The odd result extends generic existence to all split odd GSpin ranks under the indicated GL hypotheses. In even rank, a four-dimensional example shows why the standard transfer and multiplier cannot recover orientation.
+
 For two distinct absolutely irreducible rank-two Galois summands of equal determinant, their determinant pairings give a direct-sum symplectic form. If normalized GL(2) reciprocity produces distinct cuspidal partners with the same central character, the established Yoshida packet machinery applies. The global selection rule matters: in the tempered Yoshida case, an even number of nongeneric local choices (including at infinity) is required. This follows from the global component-character condition in [Gee–Taïbi](https://arxiv.org/abs/1807.03988), §§6–7. This does not address repeated summands, CAP cases, or mixed symmetric and alternating blocks.
 
 Next milestones:
