@@ -2,9 +2,16 @@
 
 ## Arithmetic Langlands for reductive groups
 
-**First result: conditional reciprocity for split GSp₄ over number fields.** Assume the arithmetic GL₁, GL₄ and GL₆ reciprocity statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) in their classical interpretation, and compatible exterior-square transfer. An absolutely irreducible four-dimensional geometric Galois representation with a specified symplectic similitude then has a unique globally generic cuspidal GSp₄ partner with the prescribed character and spin transfer. The key step turns the Galois alternating pairing into the exterior-square L-function pole required for descent.
+The main results are **conditional deductions** from the classical interpretation of the arithmetic GL reciprocity statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the transfer theorems specified in each note. They concern the indicated generic cuspidal cases over number fields, not the full correspondence for general reductive groups.
 
-[Read the theorem, its assumptions, and the research roadmap.](research/reductive-reciprocity/README.md) · [Lean formalization and status](lean/reductive-reciprocity/README.md). The note treats ramified parameters and packet selection separately. It is a conditional mathematical deduction, not a proof or Lean formalization of Langlands for general reductive groups.
+| Group | Strongest result so far |
+|---|---|
+| [Split GSp₄](research/reductive-reciprocity/README.md) | An absolutely irreducible four-dimensional geometric parameter with a specified symplectic similitude has a **unique globally generic cuspidal partner** under GL₁/GL₄/GL₆ reciprocity and compatible exterior-square transfer. The pairing gives the exterior-square L-function pole needed for descent. |
+| [Split odd GSpin](research/reductive-reciprocity/gspin-descent.md#odd-gspin-generic-existence-in-every-rank) | The exterior-square argument gives **generic cuspidal existence in every rank** under the stated GL hypotheses. The generic partner is unique when the prescribed central character is a global square. |
+| [Split Sp₂ₙ](research/reductive-reciprocity/split-symplectic.md) | An irreducible determinant-one orthogonal geometric parameter of degree 2n+1 has a **generic cuspidal realization** assuming GL₂ₙ₊₁ reciprocity. The classical descent needs no separate reciprocity assumption for either square representation. |
+| [Even GSpin](research/reductive-reciprocity/gspin-descent.md#even-gspin-the-discriminant-and-orientation) | The symmetric-square pole gives generic descent to the quasi-split form specified by the discriminant. The GL transfer and multiplier do not determine connected-group conjugacy; [Pfaffian data](research/reductive-reciprocity/even-orientation.md) distinguish the orientations in the stated cases, but an automorphic construction of those data is not supplied. |
+
+**Checked in Lean:** [fixed-similitude comparison](lean/reductive-reciprocity/COMPARISON.md) constructs the isometry preserving the action and monodromy; [the exterior-square result](lean/reductive-reciprocity/EXTERIOR.md) splits off the multiplier line equivariantly and independently of a basis. These are the linear-algebra steps, not a Lean proof of the analytic pole or automorphic descent. See the [replay instructions and status](lean/reductive-reciprocity/README.md).
 
 ## Arithmetic tensor geometry
 
