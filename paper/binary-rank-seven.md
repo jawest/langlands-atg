@@ -348,3 +348,39 @@ for j in (4, 8, 12):
     assert (min(map(v, (F**j - I[:5, :5])[:, 0])) == 0) == (j != 8)
 print(y.T, "passed")
 ```
+
+## Integral depth-21 witnesses at ranks eight and nine
+
+Over $\mathbf Z_2$ itself, at $B=3$ and $v_2(j)=2$, depth **21 is attainable at both ranks eight and nine**. This is a strict saving over the exact depth 22 at ranks five, six and seven over $\mathbf Z_2$. It is an upper bound only at the new ranks.
+
+In $A=\mathbf Z_2[z]/z^n$ take $y_n=\sum_{i=0}^{n-1}8^{n-1-i}z^i$. The identity $(8-z)y_n=8^n$ makes the first $z$-shift of the generator divisible by two in the orbit-ideal lattice with ambient scalar $2^{21}$ as soon as $3n\ge22$. This property is preserved on its arithmetic conjugates by dividing by the unit $T^i(z)/z$. The exact detecting functionals, in ascending degree order, are
+$$
+\begin{aligned}
+f_8&=(0,0,0,3822225,3101888,258432,1380352,561152),\\
+f_9&=(0,0,0,0,1226241,3614912,792960,3936256,2592768).
+\end{aligned}
+$$
+For $\delta=T-1$ and $T(z)=3z+3z^2+z^3$, $f_n(\delta^4y_n)$ has valuation 21; the other $f_n(\delta^ky_n)$ for $0\le k<n$ have valuation at least 22. Every positive-shift pairing $f_n(z^r\delta^ky_n)$ over the same range has valuation at least 24 (the lower bound 22 would suffice).
+
+For genuine descent put $Y=y_n(N_J)$ and $H=(Y-N_J^{n-1})/2$, and use the first $n$ arithmetic conjugates of $Y(J)$ and $H(K)$ with $2^{21}J$. The primitive top factorization gives $Y|_K=2H|_K$ on the full kernel; both transport directions preserve the modification by the integral annihilator with unit constant coefficient. The functional divided by $2^{21}$ is integral on the exact test, including kernel generators $z T^iy_n/2$, and is a unit on the fourth difference. The multiplier with constant coefficient one is trivial on the marked orbit since $zY_i=2zH_i$ in the test. The resulting reading of $T^iy_n$ is $\binom i4\bmod2$: it holds for the initial basis by the checked difference pairings and continues by the annihilator $(T-1)^n$. Thus every difference of valuation two is detected.
+
+The following standalone Python check reproduces the integral pairings.
+
+```python
+def check(f):
+    n = len(f)
+    def mul(a,b):
+        return [sum(a[j]*b[i-j] for j in range(i+1)) for i in range(n)]
+    z = [0,3,3,1]+[0]*(n-4)
+    columns = [[1]+[0]*(n-1)]
+    for _ in range(n-1):
+        columns.append(mul(columns[-1],z))
+    y = [8**(n-1-i) for i in range(n)]
+    for k in range(n):
+        for r in range(n):
+            q = sum(y[i]*f[i+r] for i in range(n-r))
+            assert q % (2**22) == (2**21 if (r,k)==(0,4) else 0)
+        y = [sum(y[j]*columns[j][i] for j in range(n))-y[i] for i in range(n)]
+check([0,0,0,3822225,3101888,258432,1380352,561152])
+check([0,0,0,0,1226241,3614912,792960,3936256,2592768])
+```
