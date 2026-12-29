@@ -495,3 +495,33 @@ Set $k=\lfloor s/(n-1)\rfloor+1$, $t=p^k$, $d=s+k$, and let
 Since $X^{n-1}|_K=0$, the point map descends by $Y|_K=pH|_K$. For $F(Y)-Y$, coefficients below the top are divisible by $p^d$, while the top term belongs to $p^s X^{n-2}(K)$ since $X(J)\subseteq K$. For $F(H)-H$ on $K$, all coefficients below degree $n-2$ have valuation at least $s+2k-1\ge d$, and the degree-$n-2$ term has valuation at least $s+k-1\ge s$. The same holds in inverse transport, giving a genuine inherited flat modification.
 
 In the test $M(K)=zA$. The functional $\ell(a)=a_{n-2}-ta_{n-1}$ takes values on the lattice divisible by $p^d$: on the shifted $Y,H$ generators the only possibly limiting nonzero values are $-t^n$ and $-t^n/p$, and $nk-1\ge d$. But $\ell((T-1)Y)=-tB^{n-2}(B-1)$ has valuation $d$, so the geometric comparison survives. Finally the integral annihilator $\prod_{i=0}^{n-1}(T-B^i)$ reduces to $(T-1)^n$. As $n\le p$, this gives $T^p=1$; on the marked space each power difference prime to $p$ has the same kernel as $T-1$. The arithmetic generator check was replayed across 12,243 rank-prime-base triples, and an independent replay included $n=p$ and nonzero starting powers.
+
+### All odd-prime base residues in ranks up to p
+
+The same geometric test works for arbitrary fixed $B$ prime to $p$ and $2\le n\le p$, $p$ odd. Let $N_0=n-1$, $m=\operatorname{ord}_{\mathbf F_p^\times}(B)$, $\ell=1+\lfloor N_0/m\rfloor$, $s=v_p(B^m-1)$, and $j>0$ be the extension-degree difference. The following table gives the exact minimum in the same inherited, quotient-point-marked model.
+
+| Condition | Depth |
+| --- | --- |
+| $m\nmid N_0j$ | $0$ |
+| $m\mid N_0j$ but $m\nmid j$ | $1$ |
+| $m\mid j$, $p\nmid j$, $\ell\ge2$ | $s+\lfloor s/(\ell-1)\rfloor+1$ |
+| $m\mid j$ and either $p\mid j$ or $\ell=1$ | no separation with one leg |
+
+At depth zero only the primitive $X^{N_0}$ point line survives, with character $B^{N_0}$. At depth one $\Lambda=pJ+X^{N_0-1}(K)$ has test $pA+\mathcal O z^{N_0}$. The point map $pX^{N_0-1}$ sends the full kernel into $p\Lambda$, and its test is primitive with character $B^{N_0-1}$. These two characters prove the first two rows.
+
+For $m\mid j$, split the integral transport by residues of the diagonal exponents modulo $m$: the polynomials for distinct residue blocks have unit resultants, giving integral projectors. They preserve the marked subspace and commute with $z^m$. In a detecting block of length $b\le\ell$, use $u=z^m$ after factoring its initial power of $z$. Precomposition gives $uy\in pL$ in this block. Apply the weighted Gauss argument in rank $b$ to a functional detecting $T^j-1$. All its diagonal entries are divisible by $p^s$, so the lower inequality is $D\ge s+\lfloor D/b\rfloor+1\ge s+\lfloor D/\ell\rfloor+1$. A length-one block has scalar reduction; in general each block of the reduced $T^m$ is unipotent of size at most $\ell\le p$, hence $T^{mp}=1$.
+
+For attainment choose the top residue $r=N_0\bmod m$, set $b=\ell-1$, $k=\lfloor s/b\rfloor+1$, $t=p^k$, and use $d=s+k$ and
+\[
+ Y=\sum_{i=0}^{b}t^{b-i}X^{r+mi},\qquad
+ H=(Y-X^{N_0})/p,\qquad
+ \Lambda=p^dJ+H(K)+p^sX^{N_0-1}(K)+Y(J).
+\]
+Again $Y|_K=pH|_K$. For stability compare $F(Y)$ with $B^{N_0}Y$ and $F(H)$ with $B^{N_0-m}H$, respectively. The largest term cancels in each comparison. The other $Y$ coefficients have valuation at least $s+k=d$ and the other $H$ coefficients at least $s+2k-1\ge d$; the same estimates hold in inverse transport. Comparing both generators to $B^r$ would not give this estimate.
+
+Use the test functional $\lambda(a)=a_{N_0-m}-t a_{N_0}$. On the shifted $Y,H$ generators the exceptional values are $-t^\ell,-t^\ell/p$, divisible by $p^d$ since $(\ell-1)k\ge s+1$; the additional kernel generator tests to $-tp^s$. On the point comparison,
+\[
+ \lambda((T^{a'}-T^a)Y)
+ =t\bigl[B^{a'(N_0-m)}(1-B^{a'm})-B^{a(N_0-m)}(1-B^{am})\bigr].
+\]
+For $m\mid j=|a'-a|$ the two outside factors agree modulo $p$, and $(1-B^{hm})/p^s\equiv-h(B^m-1)/p^s\bmod p$. Thus the displayed value has valuation $d$ precisely in the claimed prime-to-$p$ detection case. The test includes nonzero starting powers, nonzero $r$, and the endpoint $n=p$. Dot's replay checked 8,235 rank-prime-base triples; an independent replay checked over 160,000 power differences, with explicit lattice-index checks in five nontrivial cases.
