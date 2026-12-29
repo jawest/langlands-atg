@@ -402,3 +402,25 @@ The maps descend through the actual quotient point since $Y|_K=2H|_K$ and $V(K)\
 Here $v_2(tC+\mu)\ge s+1$ and $N^2(J)\subseteq N(K)$, so stability holds in both directions and the extra terms in $N^2$ vanish on reduction. Flatness follows from the inclusion in $J$.
 
 In the projective test the functional $\ell(a+bz+cz^2)=b-tc$ takes values in $2^d\mathcal O$ on $\Lambda$: on the nontrivial test generators the only nonzero values are $-t^3$, $-t^3/2$, and $-2^d$, using $2k\ge s+1$. But $\ell(V)=2^d$, so the descended point map $\bar V$ survives. The reduced action sends $\bar Y$ to $\bar Y+\overline{\delta/2^s}\bar V$ and fixes $\bar V$, detecting every odd difference. Examples at $B=5,9,17,97$ give depths $4,5,7,8$. The two functional divisibilities and the boundary inequality were replayed for every $B\equiv1\bmod4$ from $5$ to $8189$.
+
+### Complete binary one-leg classification
+
+For any fixed odd base $B>1$, let $s=v_2(B-1)$, $t=v_2(B+1)$, and let $e$ be the valuation of the extension-degree difference. The following minima are over inherited flat modifications of the standard split GL₃ central leg with quotient-point marking and coefficient-linear Weil transport over a finite unramified coefficient ring $\mathcal O$.
+
+| Difference | Base and coefficients | Exact depth |
+| --- | --- | --- |
+| $e=0$ | $B\equiv1\bmod4$, any $\mathcal O$ | $\lfloor 3s/2\rfloor+1$ |
+| $e=0$ | $B\equiv3\bmod4$, $\mathcal O=\mathbf Z_2$ | $3$ |
+| $e=0$ | $B\equiv3\bmod4$, larger residue field | $2$ |
+| $e=1$ | any odd base and any $\mathcal O$ | $4s+2t+2$ |
+| $e\ge2$ | any odd base and any $\mathcal O$ | no separation with one leg |
+
+For the remaining $B\equiv3\bmod4$ branch, write $\delta=B-1$, $\beta=\binom B2$, and $\mu=B^2-1$. Thus $\delta$ has valuation one, $\beta$ is odd, and $8\mid\mu$. Over $\mathbf Z_2$ the depth-three modification is $\Lambda=8J+2N(K)+C(J)$ for $C=4N+N^2$, with quotient-point maps $C,V=8N$. Indeed $C(K)=4N(K)$ and $V(K)=8N(K)$; transport sends $C$ to $BC+6\beta N^2$, and the extra term belongs to $2N(K)$ as $N^2(J)\subseteq N(K)$. The tested lattice has basis $8,4z+z^2,2z^2$, and $8z=2(4z+z^2)-2z^2$. The reduced difference $(F-1)\bar C$ is $\overline{\delta/2}\bar V$, a nonzero class.
+
+For a larger residue field choose $\theta$ with residue outside $\{0,1\}$. Take $H=2+\theta N$, $\Lambda=4J+H(K)+2N(K)$ and $Y=4+2\theta N+\theta^2N^2$, $D=2N^2$. Here $Y=4+\theta HN$, $Y|_K=2H|_K$, $D|_K=0$, and transport changes $H$ on $K$ by $\delta\theta N|_K$. The tested basis is $4,w=2z+\theta z^2,2z^2$, and $Y,D$ survive independently. The identity
+\[
+ (F-1)Y=\delta\theta HN+\beta(\theta+\theta^2)D
+\]
+gives separation since the first term is in $2\Lambda$ and the second coefficient is a unit. This is a modification defined over the larger ring, not scalar extension of a modification defined over $\mathbf Z_2$.
+
+For the lower bound a marked lift $y=a+bz+cz^2$ has $a,b$ even and $2y,zy,z^2y\in2L$. At depth one work modulo $4A$; the only possible term in $(T-1)y$ is $\beta bz^2$. If $v_2(a)=1$, use $z^2y$ to kill it; otherwise use $zy$. Over $\mathbf Z_2$ at depth two the difference is $\delta bz+\beta bz^2$ modulo $8A$. If $v_2(a)=1$, the same two vectors supply $2z^2$ and $2z$. If $v_2(a)=2$ and $b$ is divisible by four, $z^2y$ suffices. If $v_2(a)=2$ and $v_2(b)=1$, subtract $\beta zy$: both $\delta b$ and $\beta a$ are four modulo eight. Finally if $8\mid a$, use $zy$ for the quadratic term, and when $v_2(b)=1$ use it again with $2y$ to obtain $2bz$; otherwise the linear term is already zero modulo eight. These cases were replayed for all even $a,b$ and all $c$ modulo eight at every $B\equiv3\bmod4$ below 1024. The cubic annihilator $(T-1)(T-B)(T-B^2)$ reduces to $(T-1)^3$, so the marked reduction has $T^4=1$ at every odd base, giving the final row.
