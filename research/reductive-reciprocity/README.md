@@ -53,3 +53,5 @@ Next milestones:
 [Finite companion criterion for F₄ recognition](f4-finite-companions.md): simultaneous degree-26, 52, 273, 324 and 2652 data with stated multiplicity tests give a Galois reduction, even for finite image. Automorphic existence is not part of this deduction.
 
 [Split SLₙ for geometric projective parameters admitting irreducible geometric lifts](split-sl.md): conditional correspondence with embedded cuspidal restriction packets. This is distinct from [split PGLₙ on the determinant-one locus](split-pgl.md).
+
+[Ordered SO₄ endoscopy for split G₂](split-g2-so4-endoscopy.md): conditional all-place compatibility for two globally generic lifts on the 3+4 standard-support locus. The exterior-cube pole has exact order two on this family; a simple pole alone does not give exceptional descent.
