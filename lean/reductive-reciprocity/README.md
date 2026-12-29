@@ -6,6 +6,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **Exterior square** — [The multiplier line](EXTERIOR.md) is a checked direct summand in nonzero finite dimension over fields of characteristic zero. The contraction and its section have the same pointwise multiplier law.
 
+**Orthogonal regression** — [A rational four-dimensional example](ORTHOGONAL.md) distinguishes conjugacy by an isometry from conjugacy by a proper similitude when monodromy is retained.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |

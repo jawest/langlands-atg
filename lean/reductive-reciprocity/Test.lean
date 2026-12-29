@@ -105,3 +105,48 @@ end Plane
 #print axioms ReductiveReciprocity.contraction_section
 #print axioms ReductiveReciprocity.multiplierSection_injective
 #print axioms ReductiveReciprocity.multiplier_complement
+
+-- Orthogonal control. The two monodromies are nonzero and are intertwined by
+-- an orthogonal involution. The same pairs have no determinant-one isometry.
+section OrthogonalControl
+open ReductiveReciprocity.Orthogonal Matrix
+
+example : N ≠ 0 ∧ N' ≠ 0 := by
+  constructor
+  · intro h
+    have e : (1 : ℚ) = 0 := congrArg (fun Y : Mat => Y 1 0) h
+    exact one_ne_zero e
+  · intro h
+    have e : (1 : ℚ) = 0 := congrArg (fun Y : Mat => Y 2 0) h
+    exact one_ne_zero e
+
+example : H * N * H = N' ∧ H.det = -1 := by
+  exact ⟨by rw [conjugates, mul_assoc, involution, mul_one], det_H⟩
+
+example (Y : Mat) (hr : Y * R = R * Y) (hn : Y * N = N' * Y) (hj : Yᵀ * J * Y = J) :
+    Y.det ≠ 1 := by
+  simpa using no_proper_intertwiner Y 1 one_ne_zero hr hn (by simpa using hj)
+
+end OrthogonalControl
+
+#print axioms ReductiveReciprocity.Orthogonal.det_H
+#print axioms ReductiveReciprocity.Orthogonal.det_R
+#print axioms ReductiveReciprocity.Orthogonal.symmetric
+#print axioms ReductiveReciprocity.Orthogonal.nondegenerate
+#print axioms ReductiveReciprocity.Orthogonal.orthogonal_R
+#print axioms ReductiveReciprocity.Orthogonal.monodromy_square
+#print axioms ReductiveReciprocity.Orthogonal.monodromy_skew
+#print axioms ReductiveReciprocity.Orthogonal.frobenius
+#print axioms ReductiveReciprocity.Orthogonal.involution
+#print axioms ReductiveReciprocity.Orthogonal.orthogonal_H
+#print axioms ReductiveReciprocity.Orthogonal.commutes_R
+#print axioms ReductiveReciprocity.Orthogonal.conjugates
+#print axioms ReductiveReciprocity.Orthogonal.distinct
+#print axioms ReductiveReciprocity.Orthogonal.monodromy_square'
+#print axioms ReductiveReciprocity.Orthogonal.monodromy_skew'
+#print axioms ReductiveReciprocity.Orthogonal.frobenius'
+#print axioms ReductiveReciprocity.Orthogonal.centralizer_shape
+#print axioms ReductiveReciprocity.Orthogonal.centralizer_det
+#print axioms ReductiveReciprocity.Orthogonal.centralizer_shear
+#print axioms ReductiveReciprocity.Orthogonal.intertwiner_det
+#print axioms ReductiveReciprocity.Orthogonal.no_proper_intertwiner
