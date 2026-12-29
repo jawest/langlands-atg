@@ -69,3 +69,5 @@ Next milestones:
 [Split SL₄ projective reconstruction ambiguity](split-sl4-projective-ambiguity.md): 28 globally distinct, projectively irreducible parameters agree everywhere locally and on every individual GL transfer. Six fixed commutator signs are sharp within this family, with a standalone finite Lean audit.
 
 [Odd GSpin generic uniqueness beyond square multipliers](odd-gspin-nonsquare.md): exact local support parity, a nonsquare GSpin₇ Artin example and the remaining residual supercuspidal boundary.
+
+[Nongeneric unitary examples](unitary-nongeneric-examples.md): a quasi-split U(2,2) simple Arthur label occurs both residually and cuspidally; an anisotropic U₂ example separates ordinary monodromy from the Arthur specialization.
