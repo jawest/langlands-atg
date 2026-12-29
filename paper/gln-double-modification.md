@@ -586,3 +586,28 @@ To realize the test geometrically write $Y=y(X)$, $H=(Y-a_pX^p)/p$, and $Y_i,H_i
 The unit constant coefficient of the integral transport annihilator gives stability in both directions, on the kernel corrections as well as on the full images. The primitive point factorization gives $X^pK=0$, so $Y(K)=pH(K)\subseteq p\Lambda$ and $Y$ descends. In the exact test the full images generate $L_*$ since $L_*$ is $z$-stable; the kernel corrections add nothing because their test is $(zT^iy/p)A\subseteq L_*$. Thus the actual descended point class tests as the cyclic generator $\bar y$, proving separation.
 
 For $p=3$ and $B=4,19,109$ the minimum depths are $11,17,23$. The recurrence and endpoint-order checks were replayed for 3,452 slope-prime pairs; independent determinant checks included $p=5,7,11$ and several differences of valuation one.
+
+### Other base residues in rank p+1
+
+This completes the fixed-base one-leg classification in rank $p+1$ for odd $p$. When $m=\operatorname{ord}(B\bmod p)>1$, set $h=(p-1)/m$ and $s=v_p(B^m-1)$. In the same marked model the exact depth is
+
+| Difference $j>0$ | Depth |
+| --- | --- |
+| $m\nmid j$ | $0$ |
+| $m\mid j$, $p\nmid j$ | $s+\lfloor s/h\rfloor+1$ |
+| $mp\mid j$ | no separation with one leg |
+
+The normalized $T$ is still $T(z)=Bz+c z^p$. The single off-diagonal entry stays within one residue block since $p\equiv1\bmod m$. The integral CRT projectors from the grouped transport annihilator are the coordinate residue projectors. They preserve the marked subspace and commute with $z^m$. The primitive depth-zero line has character $B^p$, giving the first row. The reduced $T^m$ is unipotent on each block of length at most $h+1\le p$, proving the last row.
+
+If $m\mid j$ and $p\nmid j$, take a detecting block of length $b\le h+1$ and use its $z^m$ precomposition condition to apply the weighted Gauss proof from above. The diagonal products of the scaled dual coefficients have valuation at least $\lfloor D/b\rfloor+1$. The off-diagonal pairing, present only in the block of exponents $1,1+m,\ldots,p$, is the constant coefficient of the reversed product, divisible by $p^{D+1}$. Its transport multiplier has valuation $s-1$, so that term cannot cause detection. The diagonal terms force $D\ge s+\lfloor D/b\rfloor+1$ and give the claimed lower bound.
+
+For equality put $k=\lfloor s/h\rfloor+1$, $t=p^k$, $d=s+k$, and use
+\[
+ Y=\sum_{i=0}^h t^{h-i}X^{1+mi},\qquad H=(Y-X^p)/p,\qquad
+ \Lambda=p^dJ+H(K)+p^sX^{p-1}(K)+Y(J).
+\]
+Compare $F(Y)$ to $B^pY$ and $F(H)$ on $K$ to $B^{p-m}H$. The lower coefficients of the first difference have valuation at least $s+k$; the nonlinear top contribution $ct^h$ has valuation at least $s$ and is absorbed by $p^sX^{p-1}(K)$. In the second difference the nonlinear term vanishes on $K$, the largest remaining term cancels, and the others have valuation at least $s+2k-1$. These bounds hold for inverse transport. Since $Y|_K=pH|_K$, the map descends through the geometric quotient point. In the test, $\lambda(a)=a_{p-m}-ta_p$ reads the shifted lattice generators in $p^d$, using $hk\ge s+1$. Its reading on $(T^j-1)Y$ is
+\[
+ tB^{(p-m)j}(1-B^{mj})-c_jt^{h+1},\qquad c_j=(B^j-B^{pj})/p .
+\]
+The first term has order $d$ and the second strictly greater order. Nonzero initial powers give the same valuation, by applying the integral lattice automorphism $T^a$ to the nonzero reduced comparison. For instance $p=3,B=2$ has $Y=9z+z^3$ and the detecting value at $j=2$ is $1080=27\cdot40$. Exact controls checked 10,416 prime-base pairs (including three starting exponents); an independent replay used the original monodromy coordinate and verified lattice stability, descent and survival in eight cases.
