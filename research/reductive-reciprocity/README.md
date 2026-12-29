@@ -51,3 +51,5 @@ Next milestones:
 [Finite GL companion criterion for cuspidality](finite-gl-cuspidality.md): a proper constant term forces a signed cancellation among global Hecke twists of finitely many GL companions. This gives an obstruction in split and nonsplit settings, not an existence theorem.
 
 [Finite companion criterion for F₄ recognition](f4-finite-companions.md): simultaneous degree-26, 52, 273, 324 and 2652 data with stated multiplicity tests give a Galois reduction, even for finite image. Automorphic existence is not part of this deduction.
+
+[Split SLₙ for geometric projective parameters admitting irreducible geometric lifts](split-sl.md): conditional correspondence with embedded cuspidal restriction packets. This is distinct from [split PGLₙ on the determinant-one locus](split-pgl.md).
