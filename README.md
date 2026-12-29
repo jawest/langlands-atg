@@ -1,5 +1,13 @@
 # Langlands and arithmetic tensor geometry
 
+## Arithmetic Langlands for reductive groups
+
+**First result: conditional reciprocity for split GSp₄ over number fields.** Assume the arithmetic GL₁, GL₄ and GL₆ reciprocity statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) in their classical interpretation, and compatible exterior-square transfer. An absolutely irreducible four-dimensional geometric Galois representation with a specified symplectic similitude then has a unique globally generic cuspidal GSp₄ partner with the prescribed character and spin transfer. The key step turns the Galois alternating pairing into the exterior-square L-function pole required for descent.
+
+[Read the theorem, its assumptions, and the research roadmap.](research/reductive-reciprocity/README.md) The note treats ramified parameters and packet selection separately. It is a conditional mathematical deduction, not a proof or Lean formalization of Langlands for general reductive groups.
+
+## Arithmetic tensor geometry
+
 **How much more can the sum of two equivariant maps cost than either summand?** The first open case here is the irreducible symmetric square of the standard representation of $\mathrm{SL}_2$. The notes bound the optimal loss between **0.473416 and 1.287105 nats**. The exact value is open.
 
 The connection to Langlands comes through [integral geometric Satake](https://arxiv.org/abs/math/0401222) for $\mathrm{PGL}_2$, whose dual group is $\mathrm{SL}_2$. We study the representation side with four tensor legs placed at specified points in the plane. An intrinsic construction compatible with Hecke convolution remains a longer-term goal.
