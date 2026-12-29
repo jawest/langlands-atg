@@ -686,3 +686,34 @@ The reversed dual product and weighted Gauss valuation at weight $\alpha$ give $
 Otherwise choose one exponent from each residue modulo $p$, including all active indices, and form the product of its $p$ linear spectral factors. This reduces to $(T-1)^p$. At each omitted index the diagonal evaluation has valuation at least $ps+1$, so no diagonal term can detect. The nonlinear shift of $p-1$ has scalar coefficient of order at least $ps$ (the eigenbasis correction divides the diagonal difference by $p$). A detecting pairing therefore requires $D\ge ps+p\alpha$. Since $\alpha\ge D/n$ and $n\le2p-1$, this implies $(p-1)\alpha\ge2$ and hence the same boxed inequality above. This argument does not assume the detecting orbit spans the whole test.
 
 For example $p=3,n=5,B=4$ gives the bounds $8\le D_{\min}\le11$. The witness can be read as $z(76545+8505z+25704z^2+5536z^3)$. Exact recurrence and eigenvaluation checks covered 3,368 configurations; an independent lattice replay checked 109 rank/base pairs, including descent, containment and detecting powers.
+
+### Exact depth eleven at rank five over base four
+
+For split GL₅ with $p=3$, $B=4$, and $v_3(j)=1$, the minimum in the same marked model is **eleven**, also over finite unramified coefficient extensions. The preceding shifted witness attains eleven; here is the absolute lower bound, allowing arbitrary mixing with the fifth direction.
+
+Suppose $3^{10}A\subseteq L$. A detecting lift $y$ has $zy\in3L$ and $(T-1)^3y\notin3L$, with $T(z)=4z-20z^3$. Its reduced marked orbit has dimension at least four. Thus $\bar z$ has rank at most one, is nilpotent, and its kernel is $T$-stable. Since $\bar T$ is unipotent, it acts trivially on the quotient by that kernel. In particular $z^2 L,z(T-1)L\subseteq3L$. For a marked lift $w$ the identity
+\[
+ z^2(T-1)w=z(T-1)zw+z(z-T(z))Tw
+\]
+strengthens this to $z^2(T-1)w\in9L$: the first term uses $zw\in3L$, and the second uses $z(z-T(z))=-3z^2+20z^4$.
+
+Choose a functional on $L$ unit on $(T-1)^3y$; write $\lambda_i=\psi(3^{10}z^i)$, $y=\sum a_i z^i$, $A_i=v_3(a_i)$, $C_i=v_3(\lambda_i)$ and $U_i=A_i+C_i$. For $P_S(T)=\prod_{i\in S}(T-4^i)$ with $S$ nonempty, the scaled functional on $z^rP_S(T)y$ has order at least $10,11,12,12,12$ for $r=0,1,2,3,4$, respectively. At $r=0$ and $|S|=3$ the order is exactly ten. The empty product at shift two gives order at least eleven. These conditions follow from the marked lift property and the preceding inclusions.
+
+At shift three, use $T-1$ and the empty product; at shift two use $P_{\{0,1\}}$, $T-1$ and the empty product. They give
+\[
+ A_0+C_3,\ A_1+C_4\ge11,\qquad
+ A_0+C_2,\ A_1+C_3,\ A_2+C_4\ge10.
+\]
+These inequalities kill the nonlinear terms at shifts zero and one modulo their required precisions, so only diagonal evaluations matter there. The polynomials with roots indexed by $\{1,2,4\}$ and $\{0,2,3\}$ leave pairs $(0,3)$ and $(1,4)$ respectively, both with coefficients of valuation three. If the minimum order in either pair is below seven, the two $U$-orders in that pair must agree. Their pair sums are at least twelve and eleven, respectively, by the displayed bounds, integrality and $A_3\ge1$. The polynomial with roots indexed by $\{0,1,2\}$ leaves indices three and four with valuation-four coefficients; detection therefore forces at least one pair to have both $U$-orders equal to six.
+
+The shift-one polynomials with roots $\{1,2\}$ and $\{0,2\}$ also give
+\[
+ x_0,x_3\ge8,\qquad x_1\ge9,\qquad x_i=A_i+C_{i+1}.
+\]
+Indeed the first leaves $x_0+2,x_3+2$. If one of $x_0,x_3$ is below eight they agree, while $x_1=U_1+(A_0+C_2)-x_0\ge9$. Then the second leaves $x_1+2,x_3+3$ with a unique term below eleven, impossible. Now that same second polynomial forces $x_1\ge9$.
+
+If $(U_0,U_3)=(6,6)$, the first pair-sum bound forces $(A_0,C_0,A_3,C_3)=(6,0,1,5)$. Since $x_3\ge8$, we have $C_4\ge7$. Cancellation in the unweighted shift-three moment forces $A_1+C_4=11$, so $A_1\le4$, contradicting $A_1+C_3\ge10$. Thus $(U_1,U_4)=(6,6)$. We have $11\le A_1+C_4\le12$. Equality to eleven would force $A_0+C_3=11$ by the same unweighted moment, contrary to $A_0+C_3=x_0+(A_1+C_3)-U_1\ge12$. So $(A_1,C_1,A_4,C_4)=(6,0,0,6)$, and the shift-one bounds give $A_0\ge8$, $C_2\ge3$.
+
+Finally the unweighted shift-two moment and its first difference force $A_1+C_3,A_2+C_4\ge11$: the $a_0\lambda_2$ term is already divisible by $3^{11}$ and the two remaining coefficient rows, after dividing the difference by three, are $(1,1)$ and $(1,5)$, independent modulo three. Thus $U_2\ge8$ and, by excluding the first active pair, $U_3\ge7$. The unshifted polynomial with roots $\{0,1\}$ leaves valuations at least ten, at least ten, and exactly nine at indices $2,3,4$. The last term cannot cancel, contradicting the order-ten condition. This excludes all depths at most ten.
+
+The endpoint valuations and two-by-two moment determinant were independently replayed. The witness at eleven is the preceding shifted vector; its orbit basis has index of valuation 22 and the four ambient coordinate exponents are $(11,8,6,4)$.
