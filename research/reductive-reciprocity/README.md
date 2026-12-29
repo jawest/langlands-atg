@@ -55,3 +55,5 @@ Next milestones:
 [Split SLₙ for geometric projective parameters admitting irreducible geometric lifts](split-sl.md): conditional correspondence with embedded cuspidal restriction packets. This is distinct from [split PGLₙ on the determinant-one locus](split-pgl.md).
 
 [Ordered SO₄ endoscopy for split G₂](split-g2-so4-endoscopy.md): conditional all-place compatibility for two globally generic lifts on the 3+4 standard-support locus. The exterior-cube pole has exact order two on this family; a simple pole alone does not give exceptional descent.
+
+[Classical norm-one torus reconstruction ambiguity](norm-one-torus.md): an explicit pair of globally distinct but everywhere locally conjugate parameters with isomorphic GL comparisons. The finite cocycle identities have a standalone Lean audit.
