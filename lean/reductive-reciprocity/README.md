@@ -20,6 +20,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **E₇ weight and root check** — [The 56 weights and 126 roots](E7_WEIGHTS.md) are checked by their finite coordinate models, including the shortest-difference characterization and reflection closure. The group-recognition and arithmetic arguments are separate.
 
+**Orthogonal blocks** — [Orientation on distinct irreducible orthogonal blocks](BLOCK_ORIENTATION.md) detects an orientation-reversing commuting isometry exactly when some block has odd dimension. Both Weil/action and block-preserving monodromy comparisons are retained. This is not an automorphic orientation theorem.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |
