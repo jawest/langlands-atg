@@ -2,7 +2,7 @@
 
 > **Tested `main` pin:** `jawest/langlands-atg` on `main` at [`fa6e713a2b5da5e703246e18d09366b2a4c5b90d`](https://github.com/jawest/langlands-atg/tree/fa6e713a2b5da5e703246e18d09366b2a4c5b90d), referencing upstream `constantterm/gln` at [`9924a353b78b2920c20fdf585ae0e302d6206451`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451).
 >
-> **Authority & discipline:** Uses only the **published proofs on `main`** as authority; no drafts or working ideas are promoted into theorems, and active proof-guide work is not duplicated. Companion deep-dives on global parameter recovery, the minimal arithmetic bridge, and the type-$D_3$ degree-$4$ lift test: [`JOINT-PARAMETER-RECONSTRUCTION.md`](./JOINT-PARAMETER-RECONSTRUCTION.md), [`MINIMAL-RECONSTRUCTION-BRIDGE.md`](./MINIMAL-RECONSTRUCTION-BRIDGE.md), and [`SO6-DEGREE-FOUR-LIFT.md`](./SO6-DEGREE-FOUR-LIFT.md).
+> **Authority & discipline:** Uses only the **published proofs on `main`** as authority; no drafts or working ideas are promoted into theorems, and active proof-guide work is not duplicated. Companion deep-dives on global parameter recovery, the minimal arithmetic bridge, and the type-$D_3$ degree-$4$ lift / all-place $\mathrm{SO}_6$ collision: [`JOINT-PARAMETER-RECONSTRUCTION.md`](./JOINT-PARAMETER-RECONSTRUCTION.md), [`MINIMAL-RECONSTRUCTION-BRIDGE.md`](./MINIMAL-RECONSTRUCTION-BRIDGE.md), [`SO6-DEGREE-FOUR-LIFT.md`](./SO6-DEGREE-FOUR-LIFT.md), and [`SO6-ALL-PLACE-COLLISION.md`](./SO6-ALL-PLACE-COLLISION.md).
 
 ---
 
@@ -26,7 +26,7 @@ Every result on `main` falls into one of **four clearly separated buckets** — 
 
 ### Reading roadmap by question
 - **Three flagship conditional architectures:** Read **§2** (worked examples: Split $G_2$, Even $\mathrm{SO}_{2n}$, Cyclic-lift $\mathrm{SL}_n$).
-- **Why general reductive groups remain open:** Read **§3** (Gap 1: producing an automorphic representation via `finite-gl-cuspidality.md`; Gap 2: recovering a global parameter from individual $\mathrm{GL}$ transfers via `norm-one-torus.md`), [`JOINT-PARAMETER-RECONSTRUCTION.md`](./JOINT-PARAMETER-RECONSTRUCTION.md), [`MINIMAL-RECONSTRUCTION-BRIDGE.md`](./MINIMAL-RECONSTRUCTION-BRIDGE.md) (exact finite-data bounds, runnable checks, and the even-orthogonal orientation test), and [`SO6-DEGREE-FOUR-LIFT.md`](./SO6-DEGREE-FOUR-LIFT.md) (concrete type-$D_3$ degree-$4$ lift test).
+- **Why general reductive groups remain open:** Read **§3** (Gap 1: producing an automorphic representation via `finite-gl-cuspidality.md`; Gap 2: recovering a global parameter from individual $\mathrm{GL}$ transfers via `norm-one-torus.md`), [`JOINT-PARAMETER-RECONSTRUCTION.md`](./JOINT-PARAMETER-RECONSTRUCTION.md), [`MINIMAL-RECONSTRUCTION-BRIDGE.md`](./MINIMAL-RECONSTRUCTION-BRIDGE.md) (exact finite-data bounds, runnable checks, and the even-orthogonal orientation test), [`SO6-DEGREE-FOUR-LIFT.md`](./SO6-DEGREE-FOUR-LIFT.md), and [`SO6-ALL-PLACE-COLLISION.md`](./SO6-ALL-PLACE-COLLISION.md) (unconditional all-place split $\mathrm{SO}_6$ collision).
 - **Exact per-family scope, `gln` tier, stabilization/transfer inputs, and Lean status:** Consult **Appendix A** (A.1 Conditional on `gln`; A.2 Independent of `gln`, conditional on automorphic stabilization/transfers/companions; A.3 Truly unconditional results).
 
 ---
