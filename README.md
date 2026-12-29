@@ -6,7 +6,7 @@ The main results are **conditional deductions** from the classical interpretatio
 
 **What “depends only on `gln`” means here.** Beyond published classical theorems and the stated restrictions on the input, there is no further unproved arithmetic conjecture on the indicated locus. This is conditional on interpreting the pinned Lean interfaces as the conventional number-field statements. It does not mean the downstream proof is checked in Lean, or that a standard GL transfer determines an entire packet.
 
-- **Basic GL reciprocity** means the correspondence, matching and uniqueness in the required ranks, including the sum and character clauses where used. The cleanest published deductions are split G₂ on the stated generic locus, the irreducible forward case for split Sp₂ₙ, and inner GL with cuspidal split transfer.
+- **Basic GL reciprocity** means the correspondence, matching and uniqueness in the required ranks, including the sum and character clauses where used. The cleanest published deductions are split G₂ on the stated generic locus, the irreducible forward case for split Sp₂ₙ, inner GL with cuspidal split transfer, and split PGLₙ on the determinant-one locus.
 - **Full GL package** additionally uses the pinned [algebraic lifts and norm-twist laws](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/Lifts/Statement.lean#L33-L40), [subquotient, square-sign and Asai clauses](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/Transfers/Statement.lean#L43-L69), or [Weil–Deligne comparison](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/WeilDeligne/Statement.lean#L93-L101) as indicated. These are stronger inputs than almost-everywhere reciprocity alone.
 
 
@@ -14,7 +14,7 @@ The main results are **conditional deductions** from the classical interpretatio
 
 ```text
  /\_/\
-( o.o )  [############.....]  12/17 rows with a result
+( o.o )  [#############....]  13/17 rows with a result
  > ^ <
 ```
 
@@ -34,7 +34,7 @@ The main results are **conditional deductions** from the classical interpretatio
 | [Split GLₙ (type A)](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) | Upstream input, not a result of this repository. [Independent Lean verification status](https://math.mit.edu/~drew/gln/). | **Upstream input.** Not counted as a downstream result. |
 | [Inner forms GLₘ(D)](research/reductive-reciprocity/inner-gl.md) | Conditional two-way reciprocity on the cuspidal split-transfer locus. The local division index must divide every Weil–Deligne block degree, with intrinsic finite-place matching under the stated split compatibility. | **Basic GLₙ** plus global and local Jacquet–Langlands on the cuspidal split-transfer locus. GL local compatibility adds finite-place matching. |
 | [Quasi-split U(n)](research/reductive-reciprocity/quasi-split-unitary.md) | Conditional two-way reciprocity for multiplicity-free discrete generic packets over quadratic extensions. Every constituent has the ambient Asai sign; the global product condition selects individual packet members. | **Full package** (or the stated tensor-induction/GL route) plus Mok and its stated hypotheses, for packets and the specified normalization, not individual parametrization. |
-| SLₙ and PGLₙ | N/A on `main`. | **Drafts under review.** PGLₙ: determinant-one/trivial-central-character locus. SLₙ: packets coming from irreducible geometric GL lifts. |
+| [Split PGLₙ](research/reductive-reciprocity/split-pgl.md) and SLₙ | **PGLₙ:** conditional two-way correspondence for irreducible determinant-one geometric parameters and individual L-algebraic cusp forms. **SLₙ:** lift-marked restriction packets remain under review. | **Basic GLₙ** and rank-one reciprocity give the PGLₙ result by the central quotient. GL local compatibility adds the finite-place comparison. |
 | [Split adjoint E₆](research/reductive-reciprocity/split-e6.md) | **Galois-side recognition:** the 27-dimensional Frobenius spectra force E₆ monodromy if the rank-six identity component acts irreducibly. The 45-versus-36 weight-triple test is checked in Lean. No automorphic descent is proved. | **Recognition only.** Exceptional automorphic descent is missing. |
 | Outer E₆ | N/A on `main`. | **Not established here.** |
 | E₇ | N/A on `main`; minuscule recognition is under review. | **Recognition drafts under review.** No automorphic descent proved. |
@@ -43,7 +43,7 @@ The main results are **conditional deductions** from the classical interpretatio
 
 “N/A” means no result published in this repository for that target, not that the group has no results in the literature.
 
-**Upstream submission order.** First package the generic GSp₄ existence and uniqueness argument, with the GL clauses and external descent theorem identified exactly. Use the determinant-one PGLₙ draft as the next compact candidate once its source review is complete. Treat the all-finite-place GSp₄ comparison and the stronger G₂ local extensions as separate follow-ups, not prerequisites for the first submission. An upstream contribution should say exactly which theorem is new, which inputs are already published, and which steps Lean checks.
+**Upstream submission order.** First package the generic GSp₄ existence and uniqueness argument, with the GL clauses and external descent theorem identified exactly. The determinant-one PGLₙ deduction is the next compact candidate; keep it separate from the SLₙ packet draft. Treat the all-finite-place GSp₄ comparison and the stronger G₂ local extensions as separate follow-ups, not prerequisites for the first submission. An upstream contribution should say exactly which theorem is new, which inputs are already published, and which steps Lean checks.
 
 [Tensor-data comparison](research/reductive-reciprocity/tensor-data.md) explains what compatible data a general reductive parameter needs beyond separate GL transfers.
 
