@@ -49,3 +49,5 @@ Next milestones:
 [Split E₇ minuscule recognition](split-e7-recognition.md): a rank-seven Galois-side result, its prior-work dependencies and an explicit disconnected counterexample. No automorphic descent is claimed.
 
 [Finite GL companion criterion for cuspidality](finite-gl-cuspidality.md): a proper constant term forces a signed cancellation among global Hecke twists of finitely many GL companions. This gives an obstruction in split and nonsplit settings, not an existence theorem.
+
+[Finite companion criterion for F₄ recognition](f4-finite-companions.md): simultaneous degree-26, 52, 273, 324 and 2652 data with stated multiplicity tests give a Galois reduction, even for finite image. Automorphic existence is not part of this deduction.
