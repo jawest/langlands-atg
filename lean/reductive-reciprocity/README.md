@@ -18,6 +18,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **E₈ spectrum check** — [The order-five collision](E8_COLLISION.md) certifies the 240 roots, two distinct alcove representatives, and their equal adjoint residue multiplicities. The root-datum interpretation remains external to Lean.
 
+**E₇ weight and root check** — [The 56 weights and 126 roots](E7_WEIGHTS.md) are checked by their finite coordinate models, including the shortest-difference characterization and reflection closure. The group-recognition and arithmetic arguments are separate.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |
