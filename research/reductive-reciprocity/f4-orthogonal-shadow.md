@@ -45,3 +45,5 @@ Infinite image excludes $H^\circ=1$. The remaining possibility is the minimal $F
 The proposition is a **Galois-side** recognition theorem. It leaves the finite-image case and generic automorphic realization on split $F_4$ open in this argument. In particular, it does not turn a pointwise Satake test or a symmetric-cube pole into a descent theorem.
 
 The [squared-weight identity and the two finite block obstructions are checked in Lean](../../lean/reductive-reciprocity/F4_MOMENT.md). The accompanying script replays the Weyl dimension enumeration. Neither check formalizes Chebotarev or the monodromy recognition argument as a whole.
+
+The infinite-image restriction is essential. [A finite PSL₂(25) counterexample](f4-finite-counterexample.md) has elementwise F₄ spectra and two invariant cubics, but no global F₄ reduction.
