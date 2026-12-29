@@ -378,3 +378,27 @@ The term in $W_0$ is killed by $z(T-1)y$; survival of the second endpoint then f
 belongs to $L$ and has coefficient of valuation $u$: the first and third terms have valuation at least $u+1$. Hence $2^uz^2\in L$, which kills the second endpoint, a contradiction. The inequalities are strict and remain valid over unramified coefficient extensions.
 
 As exact replay controls, the depths for $B=3,5,7,9,17,31,81,257$ are $10,12,12,16,20,16,20,36$. The triangular-column checks can be reproduced using integers: multiply each column by $1-2C$, solve the three triangular equations in order for each coordinate vector scaled by $2^{2S+2}$, and check that the solved denominators are odd after cancellation. For the first coordinate vector the last solved coefficient has valuation zero, so scaling one digit less fails. This checks the test-lattice calculation, not the geometric descent in isolation.
+
+### Odd differences when the base is one modulo four
+
+For $B\equiv1\bmod4$, set $s=v_2(B-1)\ge2$. In the same one-leg marked model, the exact depth for odd extension-degree differences is **$\lfloor3s/2\rfloor+1$** over every finite unramified coefficient ring with coefficient-linear transport. In particular, enlarging the coefficient ring does not lower this depth.
+
+For the lower bound put $\delta=B-1$, $\mu=B^2-1$, $C=\binom{B}{2}$, of valuations $s,s+1,s-1$ respectively. A separating lift $y=a+bz+cz^2$ at depth $d$ satisfies $zy,z^2y\in2L$ and $(T-1)y\notin2L$. Applying a functional on $L$ that takes a unit value there and scaling it by $2^d$ yields a functional $(f,g,h)$ on $A$ with
+\[
+ af+bg+ch\equiv0\pmod{2^d},\qquad ag+bh\equiv ah\equiv0\pmod{2^{d+1}},\qquad
+ v_2(\delta bg+Cbh+\mu ch)=d.
+\]
+(The functional need not be geometrically realized.) Depth zero is impossible since $T$ reduces to the identity on $A$. For $d\ge1$ put $q=\lfloor d/3\rfloor+1$. If $R=v_2(bg)<q$, the first congruence forces $\min(v_2(a),v_2(h))\le R$. In the second congruence the term using that smaller valuation has order at most $2R<d+1$, so the other term must match it. Hence the larger valuation is at most $2R$, contradicting $v_2(ah)\ge d+1$. Thus $v_2(bg)\ge q$. If $v_2(ch)<q$, the first congruence forces $v_2(af)=v_2(ch)$ and contradicts the bound on $ah$. Lastly $v_2(bh)\le q$ would imply $v_2(ag)=v_2(bh)$ by the second congruence, whence $2v_2(bh)=v_2(ah)+v_2(bg)\ge d+1+q>2q$. These three estimates give $d\ge s+q$, equivalently $2d>3s$.
+
+For the matching modification put $k=\lfloor s/2\rfloor+1$, $t=2^k$, $d=s+k$, and use
+\[
+ Y=t^2+tN+N^2,\quad H=(t^2+tN)/2,\quad V=2^dN,\qquad
+ \Lambda=2^dJ+H(K)+2^sN(K)+Y(J).
+\]
+The maps descend through the actual quotient point since $Y|_K=2H|_K$ and $V(K)\subset2\Lambda$. The correction $F(H)-H$ on $K$ is $(t\delta/2)N|_K$, of valuation $d-1\ge s$, and the subobject $2^sN(K)$ transforms by the unit $B$. Moreover
+\[
+ F(Y)-Y=t\delta N+(tC+\mu)N^2,\qquad F(V)-BV=2^d C N^2 .
+\]
+Here $v_2(tC+\mu)\ge s+1$ and $N^2(J)\subseteq N(K)$, so stability holds in both directions and the extra terms in $N^2$ vanish on reduction. Flatness follows from the inclusion in $J$.
+
+In the projective test the functional $\ell(a+bz+cz^2)=b-tc$ takes values in $2^d\mathcal O$ on $\Lambda$: on the nontrivial test generators the only nonzero values are $-t^3$, $-t^3/2$, and $-2^d$, using $2k\ge s+1$. But $\ell(V)=2^d$, so the descended point map $\bar V$ survives. The reduced action sends $\bar Y$ to $\bar Y+\overline{\delta/2^s}\bar V$ and fixes $\bar V$, detecting every odd difference. Examples at $B=5,9,17,97$ give depths $4,5,7,8$. The two functional divisibilities and the boundary inequality were replayed for every $B\equiv1\bmod4$ from $5$ to $8189$.
