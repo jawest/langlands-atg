@@ -45,6 +45,8 @@ A representation has *level one* if its finite part has a nonzero vector fixed b
 
 Identify the real infinitesimal-character spaces using the common dual maximal torus. Write \(W_G,W_H\) for the corresponding Weyl groups and \(\rho_G,\rho_H\) for the half-sums of positive roots of the original groups.
 
+The [real-generic supplement](split-f4-real-generic.md) strengthens the conclusion to genericity at infinity under additional stabilization and transfer hypotheses for two smaller endoscopes.
+
 ### Theorem 1. Regular level-one endoscopic realization
 
 Assume the ordinary stabilized discrete trace identities and compatible transfer results specified in §2.

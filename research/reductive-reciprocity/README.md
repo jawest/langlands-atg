@@ -74,7 +74,7 @@ Next milestones:
 
 [Nongeneric unitary examples](unitary-nongeneric-examples.md): a quasi-split U(2,2) simple Arthur label occurs both residually and cuspidally; an anisotropic U₂ example separates ordinary monodromy from the Arthur specialization.
 
-[Regular level-one split F₄ realization from PGSp₈](split-f4-endoscopic-existence.md): conditional on ordinary discrete stabilization and the stated transfers, Spin₉ endoscopy gives exact finite Satake classes and cuspidal occurrence. Includes a nonempty weight family and an explicit four-eigenform source. This is not unrestricted or necessarily generic F₄ reciprocity.
+[Regular level-one split F₄ realization from PGSp₈](split-f4-endoscopic-existence.md): conditional on ordinary discrete stabilization and the stated transfers, Spin₉ endoscopy gives exact finite Satake classes and cuspidal occurrence. Includes a nonempty weight family and an explicit four-eigenform source. The [real-generic supplement](split-f4-real-generic.md) selects a Whittaker-generic member at infinity with the same exact finite sequence, under additional stabilization and transfer inputs. It does not prove global genericity.
 
 [Long-root A₂ family for split G₂](split-g2-long-root-a2.md): the direct split E₆ theta construction gives generic cuspidal occurrence with full finite standard parameters. A separate conditional Siegel constant-term comparison covers arbitrary generic representatives of this family and gives all-place uniqueness under the stated integral assumptions.
 
