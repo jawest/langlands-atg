@@ -63,3 +63,5 @@ Next milestones:
 [Split F₄ height-Mellin regularization](f4-height-mellin.md): automorphic L² continuation beyond the absolute summation line, a scalar natural boundary and a separate spherical Borel obstruction. These rule out a particular extraction method, not automorphic existence by other methods.
 
 [Cyclic potential liftability for split SLₙ](split-sl-cyclic.md): extends the [geometric-linear-lift locus](split-sl.md) to cyclic potential lifts, conditional on GL reciprocity, with a mixed-parity example and a separate density-one versus all-finite comparison.
+
+[Tempered Yoshida packets for GSp₄](gsp4-yoshida.md): distinct equal-determinant pairs give conditional arithmetic packets with an exact even-parity rule, including coincident square-integrable local inputs. This separate result uses almost-everywhere arithmetic comparison, not finite-place pairing transport.
