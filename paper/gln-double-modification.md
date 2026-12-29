@@ -463,3 +463,35 @@ In the diagonal coordinate $X=N-N^2/2$, precomposition in the depth-zero test bo
 For $m=2$ the polynomial projector $(T-1)(T-B^2)/((B-1)(B-B^2))$ splits the minus line $z$ from the plus span $1,z^2$, preserving the marked subspace on reduction. The minus line does not matter for even $j$; the plus block has reduced annihilator $(T-1)^2$, excluding $p\mid j$. If $j$ is even and prime to $p$, separation is equivalent to survival of the difference $T-1$ on the plus block. For a separating plus lift $y=a+cz^2$, both endpoints $(B^2-1)cz^2$ and $(1-B^2)a$ must survive. Multiplication by $z^2$ commutes with parity projection and gives $az^2\in pL$. This forces $v_p(a)>v_p(B^2-1)+v_p(c)$. The constant endpoint then forces depth at least $2s+1$, for $s=v_p(B^2-1)$.
 
 For equality take $Y=p^{s+1}+X^2$, $D=p^sX^2$ and $\Lambda=p^{2s+1}J+p^sK+Y(J)$. The full-kernel restrictions are $Y|_K=p^{s+1}$ and $D|_K=0$; both descend. Transport sends $Y$ to $Y+((B^2-1)/p^s)D$ and scales $D$ by $B^2$, so the modification is stable. The basis of the tested lattice is $p^{s+1}+z^2,p^sz,p^sz^2$. The first and last columns survive independently and give the required nontrivial unipotent block on the plus part. For example, at $p=3$ the bases $B=2,8,53$ give depths $3,5,7$ for even differences prime to three. The endpoint containment and valuation were checked across 4,775 slopes congruent to minus one at $p=3,5,7,11,13,17,19$ below 5000; independent projector and power checks covered all four branches.
+
+## A sharp all-rank depth in logarithmic coordinates
+
+Let $2\le n\le p$, with $p$ an odd coefficient prime distinct from the geometric characteristic, and fix a base cardinality $B\equiv1\bmod p$. Put $s=v_p(B-1)$. In the split GLₙ standard central leg with the primitive tame marking, induced quotient-point arrow, and inherited flat finite-index modifications, the exact depth for distinguishing extension-degree differences prime to $p$ is
+\[
+ d_{\min}=s+\left\lfloor\frac{s}{n-1}\right\rfloor+1 .
+\]
+A difference divisible by $p$ is undetectable with one leg. The coefficient ring may be any finite unramified extension of $\mathbf Z_p$ with coefficient-linear transport.
+
+### The geometric test in rank n
+
+The minuscule support has dimension $n-1$. The rotation description of monodromy in [Achar–Riche](https://riche.perso.math.cnrs.fr/central.pdf), §§2.2.4, 5.3.1 and Corollary 9.5.3, gives the support filtration for successive perverse images of $N$: restriction to their open, top-dimensional orbits is constant, so $N^n=0$ and $N^{n-1}$ is point-supported. [BRR](https://arxiv.org/pdf/2005.05583v2), Theorem 5.4, Proposition 5.8 and §9, identify the modular projected standard as a regular block. The type-A lattice quotients are free, also at $p=n$. The maximal integral point subobject is saturated, since torsion in the quotient would be point-supported; its reduction injects into the regular kernel and contains the image of the top power. This gives the primitive factorization $N^{n-1}=\iota\rho$ through the rank-one point, with quotient map $\rho:J\to P$ and kernel $K$.
+
+The ordinary point projective cover has a flat lift $E$ by [RSW](https://arxiv.org/pdf/1209.3760v1), §2.1 and Proposition 2.4.1, using affine-root coordinate sections to verify constancy on strata. The exact ordinary test commutes with reduction on flat objects. For a lift $x:E\to J$ of the quotient generator, $x,Xx,\ldots,X^{n-1}x$ form a basis, where $X=\log(1+N)$, integral because the denominators stop at $n-1<p$. The ordinary image of $\bar x$ is equivariant by the forgetful argument in BRR, Lemma 7.12. Its projection contains a cyclic vector and hence the entire regular block, so the exact ordinary test of this image is the full test of $\bar J$. Lifting ordinary endomorphisms of the projective cover by RSW, Corollary 2.4.2, realizes $Xx$ by precomposition with an endomorphism killing the point quotient. Thus in $A=\mathcal O[z]/z^n$ the test lattice $L$ satisfies $zL\subseteq L$ and every marked point lift $y$ satisfies $zy\in pL$. On those reductions the factor $g(z)$ from $F(x)=g(z)x$ acts as one, since $g(0)=1$. The tested transport may therefore be normalized to $T(z^i)=B^iz^i$. This argument only uses the modular regular comparison, not an integral Satake or quotient equivalence.
+
+### Lower bound by a weighted polynomial valuation
+
+At depth $D\ge1$, scale a detecting functional on $L$ by $p^D$ to obtain integral coefficients $\lambda_i$ on $A$. For a lift $y=\sum_i y_i z^i$, the product of $\sum_i y_i u^i$ and $\sum_i\lambda_i u^{n-1-i}$ has coefficients below degree $n-1$ divisible by $p^{D+1}$, since $z^j y\in pL$ for $j\ge1$. The middle coefficient is divisible by $p^D$ and the rest are integral.
+
+Suppose a diagonal term has order $R=v_p(y_i\lambda_i)$ with $nR<D+1$. Choose rational $w$ with $R<w<(D+1-R)/(n-1)$. The multiplicative weighted Gauss valuation (assigning $u$ the valuation $w$) bounds the product valuation above by $R+(n-1)w$ using that term in the two factors. Every coefficient has strictly greater weighted valuation: below the middle use $D+1$, at the middle use $D>R$, and above it use $nw>R+(n-1)w$. This contradiction proves that every diagonal term has order at least $\lfloor D/n\rfloor+1$. Since every $B^i-1$ is divisible by $p^s$, a functional detecting $(T-1)y$ requires $D\ge s+\lfloor D/n\rfloor+1$, or $(n-1)D>ns$. Depth zero cannot detect because $T$ reduces to one on $A$.
+
+### Geometric attainment
+
+Set $k=\lfloor s/(n-1)\rfloor+1$, $t=p^k$, $d=s+k$, and let
+\[
+ Y=\sum_{i=0}^{n-1}t^{n-1-i}X^i,\qquad
+ H=(Y-X^{n-1})/p,\qquad
+ \Lambda=p^dJ+H(K)+p^s X^{n-2}(K)+Y(J).
+\]
+Since $X^{n-1}|_K=0$, the point map descends by $Y|_K=pH|_K$. For $F(Y)-Y$, coefficients below the top are divisible by $p^d$, while the top term belongs to $p^s X^{n-2}(K)$ since $X(J)\subseteq K$. For $F(H)-H$ on $K$, all coefficients below degree $n-2$ have valuation at least $s+2k-1\ge d$, and the degree-$n-2$ term has valuation at least $s+k-1\ge s$. The same holds in inverse transport, giving a genuine inherited flat modification.
+
+In the test $M(K)=zA$. The functional $\ell(a)=a_{n-2}-ta_{n-1}$ takes values on the lattice divisible by $p^d$: on the shifted $Y,H$ generators the only possibly limiting nonzero values are $-t^n$ and $-t^n/p$, and $nk-1\ge d$. But $\ell((T-1)Y)=-tB^{n-2}(B-1)$ has valuation $d$, so the geometric comparison survives. Finally the integral annihilator $\prod_{i=0}^{n-1}(T-B^i)$ reduces to $(T-1)^n$. As $n\le p$, this gives $T^p=1$; on the marked space each power difference prime to $p$ has the same kernel as $T-1$. The arithmetic generator check was replayed across 12,243 rank-prime-base triples, and an independent replay included $n=p$ and nonzero starting powers.
