@@ -2,7 +2,17 @@
 
 ## Arithmetic Langlands for reductive groups
 
-The main results are **conditional deductions** from the classical interpretation of the arithmetic GL reciprocity statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the transfer theorems specified in each note. They concern the indicated generic cuspidal cases over number fields, not the full correspondence for general reductive groups.
+The main results are **conditional deductions** from the classical interpretation of the arithmetic GL reciprocity statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the transfer theorems specified in each note. The notes also give Galois-side recognition results and counterexamples, including for split E₈. Neither kind of result establishes the full correspondence for general reductive groups.
+
+**Roadmap coverage**
+
+```text
+ /\_/\
+( o.o )  [############.....]  12/17 rows with a result
+ > ^ <
+```
+
+`#` = a published result or obstruction in this repo. `.` = no group-specific result yet. The upstream GLₙ row is excluded. This counts table rows, not how close we are to full reciprocity.
 
 | Group or family | Strongest result on `main` |
 |---|---|
