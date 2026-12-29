@@ -12,4 +12,6 @@ The standard factor does not vanish at $1$ for a unitary cuspidal GL representat
 
 Apply [Hundley–Liu, Theorem 1.0.2](https://ems.press/content/serial-article-files/32966?nt=1#page=5). Its two hypotheses are the partial exterior-cube pole at $1$ and that the unramified Satake class meets the standard $G_2(\mathbf C)$ subgroup almost everywhere. The latter is supplied independently by the original $G_2$-valued input and the normalized GL match; we do not infer it from the pole.
 
-The result is generic cuspidal existence with almost-everywhere standard matching over number fields. It does not give uniqueness, prescribe the archimedean member, or compare full Weil–Deligne parameters at the ramified places. No Lean formalization of exceptional descent is claimed.
+**The matching is genuine G₂-conjugacy at the good places.** [Griess, Theorem 1](https://doi.org/10.1007/BF01884298) shows that the defining embedding of $G_2(\mathbf C)$ into GL₇ controls fusion: conjugacy in GL₇ of two elements already in $G_2$ implies conjugacy inside $G_2$. Thus the weak transfer comparison identifies the unramified $G_2$ classes, not just their eigenvalues in the standard representation. This uses the original $G_2$-valued parameter; it is not an assertion that arbitrary GL₇ classes lie in $G_2$.
+
+The result is generic cuspidal existence with almost-everywhere matching over number fields. It does not give uniqueness, prescribe the archimedean member, or compare full Weil–Deligne parameters at the ramified places. No Lean formalization of exceptional descent is claimed.
