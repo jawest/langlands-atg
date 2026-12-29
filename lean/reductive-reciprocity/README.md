@@ -22,6 +22,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **Orthogonal blocks** — [Orientation on distinct irreducible orthogonal blocks](BLOCK_ORIENTATION.md) detects an orientation-reversing commuting isometry exactly when some block has odd dimension. Both Weil/action and block-preserving monodromy comparisons are retained. This is not an automorphic orientation theorem.
 
+**Split SO₆ collision group** — [The order-256 group certificate](SO6_COLLISION.md) verifies the local $\pm$ characteristic-polynomial comparison on all 256 elements of $(\mathbb{Z}/4\mathbb{Z})^3 \rtimes V_4$, the `26 / 26 / 204` sign-class split, and the global twist obstruction from the three test elements summing to $(2,2,2)$ in exact $\mathbb{Z}[i]$ arithmetic. The number-field and automorphic arguments are external to Lean.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |
