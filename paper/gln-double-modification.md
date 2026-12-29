@@ -658,3 +658,31 @@ For the upper bound put $l=\ell-1$, $r=N_0-lm$, $k=\lfloor s/l\rfloor+1$, $t=p^k
 The point map descends as before. Compare $F(Y)$ with $B^{N_0}Y$ and $F(H)$ on $K$ with $B^{N_0-m}H$. A mixed term landing $u$ residue steps below the top has valuation at least $s-1+(h+u)k$ in $Y$. In $H(K)$ the top term vanishes; the others lose one digit on division by $p$. There is only one possible shortfall at $u=1$, $hk=1$, which forces $m=p-1$, $N_0=2p-2$, $s=k=1$, and $r=0$. That term would arise from $X^0$, whose mixed coefficient is zero. These estimates hold also for inverse transport.
 
 The functional on the last two slots of the top residue block, $\lambda(a)=a_{N_0-m}-ta_{N_0}$, takes values in $p^d$ on the lattice because $lk\ge s+1$. Its nonlinear correction to the comparison has strictly higher valuation than $d$ except in the same exceptional case. There, at $A=B^j$, the ratio of the correction to the diagonal reading $tA^{N_0-m}(1-A^m)$ is exactly $-m$, using $c_A=A(1-A^m)/p$ and $t=p$. Hence the total is multiplied by $2-p$, a unit. This proves survival in all fields in scope. At $p=3,n=5,B=2,j=2$, the diagonal reading $-720$ and correction $1440$ give depth two. Dot checked 11,427 exact rank-prime-base triples, and an independent raw-coordinate replay covered 68 valuation ties, inverse transport and kernel containment.
+
+### Bounds for the first divisible difference above rank p+1
+
+For odd $p$, $p+2\le n\le2p-1$, $B\equiv1\bmod p$, $s=v_p(B-1)$, and $v_p(j)=1$, there is a geometric witness of depth **$2ps+p+2$**. The exact minimum in this range remains open. Differences divisible by $p^2$ are impossible by the annihilator, since $n<p^2$.
+
+Put $q=n-p-1$, $c=(B-B^p)/p$, and $S=B^{-q}T$ on the shifted space $z^qA$. In its basis $z^{q+i}$ the off-diagonal terms of $S$ are $q(c/B)$ from index $0$ to $p-1$ and $(q+1)c$ from index $1$ to $p$. Let $\delta_i=p(B^i-1)$, $A_0=\prod_{i=1}^{p-2}\delta_i$, and $U=1-pq(c/B)A_0$. Define $y=z^q\sum_{i=0}^p a_i z^i$ by
+\[
+ a_{p-1}=U\delta_p,\quad a_{p-2}=\delta_{p-1}\delta_p,\quad
+ a_{i-1}=\delta_i a_i\ (1\le i\le p-2),\qquad
+ a_p=U-p(q+1)c\,a_1/\delta_p .
+\]
+These choices give the exact relation $zy=p(S-1)y$. In the eigenbasis $w^{q+i}$ only the last two coefficients change, to $a_{p-1}-qa_0/p$ and $a_p-(q+1)a_1/p$, preserving their orders. In particular the top remains a unit, and the $i$th coefficient for $i<p$ has valuation $(p-i)(s+1)+1$.
+
+As before, the orbit lattice $L_*=\mathcal O[S]y$ in $z^qA$ has a cyclic reduction of length $p+1$. Interpolation at the endpoints has scalar valuation $ps+1$, and at interior exponents $ps$; together with the coefficient orders this gives $p^Dz^qA\subseteq L_*$ for $D=2ps+p+2$, even after the one-digit corrections in the last two eigenvectors. The top endpoint gives $z^py\in p^pL_*$, and the inverse-substitution identity for $zS^iy$, together with $zy=p(S-1)y$, then gives $zL_*\subseteq pL_*$.
+
+For geometric realization let $Y=y(X)$ and $H=(Y-a_pX^{n-1})/p$. Use their arithmetic conjugates $Y_i,H_i$, $0\le i\le p$, and $\Lambda=p^DJ+\sum_iY_i(J)+\sum_iH_i(K)$. The shifted annihilator has a unit constant coefficient and gives inverse stability. Since $X^{n-1}K=0$, the identity $Y|_K=pH|_K$ supplies actual point descent. In the test the kernel generators lie in $L_*$ by $zL_*\subseteq pL_*$, and the full lattice is $L_*\oplus p^D\langle1,z,\ldots,z^{q-1}\rangle$. Thus the shifted block retains all its reduced classes and $\bar y$ detects $v_p(j)=1$.
+
+Here is a separate lower bound. A detecting marked orbit has dimension at least $p+1$ on reduction, so the rank of $\bar z$ is at most $q$. Nilpotence gives $z^{q+1}L\subseteq pL$, hence $z^iy\in p^{\lceil i/(q+1)\rceil}L$ for a marked lift. For any detecting functional scaled by $p^D$, put
+\[
+ \alpha=\min_{0\le i<n}\frac{D+\lceil i/(q+1)\rceil}{i+1}.
+\]
+The reversed dual product and weighted Gauss valuation at weight $\alpha$ give $v_p(a_i\lambda_j)\ge(j-i+1)\alpha$ for $j\ge i$: each coefficient of the product has weighted valuation at least $n\alpha$. Call $i$ active when $v_p(a_i\lambda_i)\le D-ps-1$. If two active indices coincide modulo $p$ they differ by $p$, so their cross pairing, together with the integral reverse pairing, forces
+\[
+ 2(D-ps-1)\ \ge\ (p+1)\alpha .
+\]
+Otherwise choose one exponent from each residue modulo $p$, including all active indices, and form the product of its $p$ linear spectral factors. This reduces to $(T-1)^p$. At each omitted index the diagonal evaluation has valuation at least $ps+1$, so no diagonal term can detect. The nonlinear shift of $p-1$ has scalar coefficient of order at least $ps$ (the eigenbasis correction divides the diagonal difference by $p$). A detecting pairing therefore requires $D\ge ps+p\alpha$. Since $\alpha\ge D/n$ and $n\le2p-1$, this implies $(p-1)\alpha\ge2$ and hence the same boxed inequality above. This argument does not assume the detecting orbit spans the whole test.
+
+For example $p=3,n=5,B=4$ gives the bounds $8\le D_{\min}\le11$. The witness can be read as $z(76545+8505z+25704z^2+5536z^3)$. Exact recurrence and eigenvaluation checks covered 3,368 configurations; an independent lattice replay checked 109 rank/base pairs, including descent, containment and detecting powers.
