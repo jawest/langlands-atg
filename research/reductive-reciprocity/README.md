@@ -76,4 +76,6 @@ Next milestones:
 
 [Long-root A₂ family for split G₂](split-g2-long-root-a2.md): the direct split E₆ theta construction gives generic cuspidal occurrence with full finite standard parameters. A separate conditional Siegel constant-term comparison covers arbitrary generic representatives of this family and gives all-place uniqueness under the stated integral assumptions.
 
+[Repeated-adjoint family for split G₂](split-g2-repeated-adjoint.md): direct split E₆ theta existence and full finite localization for 1+Ad(π)+Ad(π), including nonzero monodromy.
+
 [Odd GSpin finite automorphic defining parameters](odd-gspin-local-wd.md): tempered-core cancellation and Deligne-block inversion give full finite-place automorphic comparison under the named transfer input, independently of the nonsquare generic uniqueness criterion.
