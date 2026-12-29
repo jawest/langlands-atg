@@ -35,3 +35,5 @@ Next milestones:
 1. Check the exact upstream common-exponent and exterior-square interfaces against conventional transfer; record the minimal ranked dependency for the pole argument and give a finite-place normalization example.
 2. Check tensor compatibility of the specific WD implementation and separate all-place parameter comparison from the global multiplicity assertions used to select a member.
 3. Test the same strategy for split odd GSpin using [Hundley–Sayag descent](https://arxiv.org/abs/1110.6788): the symplectic type condition is similar, but the descent and local assertions must be checked at the right rank. For even GSpin, test the symmetric-square condition, discriminant and outer-automorphism ambiguity separately. Neither step supplies the tensor data or automorphic descent needed for arbitrary exceptional groups.
+
+[Inner forms of GL with discrete split transfer](inner-gl-speh.md): the residual Speh extension of [the cuspidal split-transfer case](inner-gl.md), with separate tests for transfer and full intrinsic Weil–Deligne equality.
