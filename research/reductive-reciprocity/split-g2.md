@@ -1,6 +1,6 @@
 # Split G₂: conditional generic descent from GL₇
 
-This is an application of existing exceptional descent, conditional on classical GL₇ reciprocity. It does not require automorphy of the exterior cube or an intermediate automorphic Spin₇ lift.
+This is an application of existing exceptional descent, conditional on classical GL₇ reciprocity. It does not require automorphy of the exterior cube or an intermediate automorphic Spin₇ lift. The [torus-weight identity is checked in Lean](../../lean/reductive-reciprocity/G2_CHARACTER.md); that check does not formalize the descent.
 
 **Proposition.** Let $F$ be a number field and let $\rho:G_F\to G_2(\overline{\mathbf Q}_\ell)$ be a continuous parameter whose seven-dimensional standard representation $r$ is geometric and absolutely irreducible. Suppose a cuspidal GL₇ representation $\Pi$ matches the semisimple standard image of geometric Frobenius at almost every finite place, with normalized Satake parameters. Then there is a globally generic cuspidal representation of split $G_2(\mathbf A_F)$ whose degree-seven standard transfer matches $\Pi$ almost everywhere.
 
