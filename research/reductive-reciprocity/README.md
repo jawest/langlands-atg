@@ -39,3 +39,5 @@ Next milestones:
 [Inner forms of GL with discrete split transfer](inner-gl-speh.md): the residual Speh extension of [the cuspidal split-transfer case](inner-gl.md), with separate tests for transfer and full intrinsic Weil–Deligne equality.
 
 [Conditional all-place standard reciprocity for split G₂](split-g2-all-places.md): integral generic locus with absolutely irreducible standard parameter and cuspidal GL₇ transfer, including singular infinite places and finite monodromy. See also [the near-equivalence note](split-g2.md).
+
+[Split and quadratic quasi-split even orthogonal groups](quasi-split-even-orthogonal.md): conditional two-way generic reciprocity modulo one rational outer involution with a fixed Whittaker datum, and finite-place WD comparison in that quotient. This does not establish oriented reciprocity.
