@@ -21,6 +21,8 @@ t'=\mathrm{diag}(2,1/3,3,1/2).
 $$
 The transposition of basis vectors two and three conjugates $t$ to $t'$ in the full orthogonal group. Its determinant is $-1$. Any element centralizing $t$ in the full linear group is diagonal, and any diagonal similitude of this form satisfies $d_1d_4=d_2d_3=\nu(d)$, so its determinant is $\nu(d)^2$ and it is in the connected similitude group. Thus there cannot also be a conjugation of $t$ to $t'$ in the connected group. The GL conjugacy class and multiplier see the outer orbit, but not its orientation. The same argument works with distinct reciprocal pairs on the unit circle. See [Gee–Taïbi's discussion after Definition 2.5.2](https://arxiv.org/pdf/1807.03988#page=13) for the distinction in parameter language.
 
+[Companion: how Pfaffian data recover orientation](even-orientation.md), including the limits of single-element data.
+
 ## What this does not do
 
 The odd and even results concern generic descent under explicit GL hypotheses. They do not construct arbitrary Galois parameters, classify nongeneric members, or give reciprocity for all reductive groups. A next step is to identify group-specific invariants that descend correctly and distinguish connected conjugacy classes, and then identify an actual automorphic realization theorem for those invariants.
