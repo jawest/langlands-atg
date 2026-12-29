@@ -796,3 +796,29 @@ Set $Y=y(N_J)$, $H=(Y-N_J^N)/p$, and let $Y_i,H_i$ be their arithmetic conjugate
 The integral substitution polynomial has unit constant coefficient, so both forward and inverse transport preserve these sums. The primitive factorization of $N_J^N$ gives $Y|_K=pH|_K$ and hence the actual descended point map. The exact test is $L_*$: the full images generate it, and the kernel corrections test inside it since $H_i(z)zA=(zT^iy/p)A\subseteq L_*$. On reduction $g$ acts as one by $zL_*\subseteq pL_*$. The cyclic orbit has reduced module $k[U]/(U-1)^{N+1}$; the descended generator therefore has nonzero difference at $j=Nu$ for $p\nmid u$. Here $k$ is the coefficient residue field. This realizes the lower bound on rank.
 
 Exact controls include coefficient $3$, $B=4$, $N=9$ (rank ten, extension-degree differences of valuation two), where the construction has depth 35 and orbit index valuation 175. Independent modular lattice elimination also checked $N=27,25,49$ at coefficients $3,5,7$ respectively, including kernel corrections and both $j=N,2N$; separate fixed-point controls covered 148 parameter sets.
+
+### Minimum rank for arbitrary fixed-base residues
+
+Let $p$ be odd and $m=\operatorname{ord}_{\mathbf F_p^\times}(B)>1$, with all other hypotheses of the preceding rank theorem unchanged. If $m\nmid j$, the least rank is **two**, at depth zero. If $m\mid j$ and $e=v_p(j)$, the least rank is **$mp^e+1$**. At this rank the construction has depth at most
+\[
+ D=N(2s+1)+2v_p(N!),\qquad N=p^e,\quad s=v_p(B^m-1).
+\]
+No depth optimality is asserted.
+
+For the lower bound, the characteristic polynomial of actual transport in the full test is $\prod_{i=0}^{n-1}(U-B^i)$, even with its unit normalization factor and on an arbitrary inherited full lattice. Grouping roots by exponents modulo $m$ gives integral projectors by unit resultants. The size of each reduced primary block is at most $1+\lfloor(n-1)/m\rfloor$. For $n\le mN$ the $j$-th power kills both the residue-field character and the unipotent block, so it acts identically on the actual marked point Hom. If $m\nmid j$, the primitive top point line in rank two has character $B$, while rank one is trivial.
+
+At rank $mN+1$ use the integral coordinate
+\[
+ X=\frac1m\sum_{\zeta\in\mu_m}\zeta^{-1}\bigl((1+z)^\zeta-1\bigr),\qquad U=X^m .
+\]
+The coordinate has linear coefficient one, and the finite Teichmüller substitutions scale $X$ by their character. The arithmetic substitution commutes with them, so it preserves the exponent residue grading in $X$. On grade zero $A_0=\mathcal O[U]/U^{N+1}$ let $S$ be its restriction, with diagonal entries $B^{mi}$. The finite recurrence above, using $\delta_i=p(B^{mi}-1)$, gives $Uy=p(S-1)y$ and top coefficient one. Its coefficients have orders $E_i=\sum_{k=i+1}^N(1+s+v_p(k))$.
+
+Rationally $X=\sum_{a\equiv1\bmod m}w^a/a!$ with $w=\log(1+z)$. Passing from $U^i$ to $(w^m)^k$ loses at most $m(k-i)/(p-1)\le k-i$ digits, less than the strict difference in the $E_i$. Thus the eigen coefficients retain those orders. The same interpolation proves $p^DA_0\subseteq L_*=\mathcal O[S]y$; the inverse-substitution and Nakayama argument gives $UL_*\subseteq pL_*$.
+
+Set $Y=y(X^m)$, $H=(Y-X^{mN})/p$, and use the ambient scalar and conjugate images as before:
+\[
+ \Lambda=p^D J+\sum_{i=0}^N Y_i(J)+\sum_{i=0}^N H_i(K).
+\]
+The invariant-block annihilator has unit constant coefficient, so the modification is stable in both directions. The primitive factorization of $X^{mN}$ gives $Y|_K=pH|_K$ and actual descent. These tested generators are homogeneous for the residue grading. In grade zero the full images generate $L_*$ and the kernel terms test inside it by $UH_i=US^iy/p\in L_*$. Thus the full test contains $L_*$ as its grade-zero summand. This grading need not be preserved by the actual Weil normalization factor $g(X)$, but $XY_i=pXH_i$ in the full truncated test, since the difference $Y_i-pH_i$ is a multiple of the top power. Therefore $(g(X)-1)Y_i\in pL$ on every marked orbit column. The actual transport agrees with $S$ there on reduction, and the cyclic block of length $N+1$ detects the required difference.
+
+For example $p=5,B=2,m=4$ and $v_5(j)=2$ with $4\mid j$ give least rank 101 and sufficient depth 87. Independent exact lattice checks included that example, a nonconstant normalization factor mixing residues, and several intermediate values of $m$. All-depth optimality is separate from this rank theorem.
