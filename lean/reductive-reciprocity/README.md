@@ -12,6 +12,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **Exceptional torus check** — [G₂’s exterior-cube character](G2_CHARACTER.md) equals the standard character plus the symmetric-square character, for the supplied seven lattice weights. The identity is a checked multiset statement, not an automorphic result. The [reciprocal cubic converse](G2_CUBIC.md) recovers torus coordinates from the coefficient test, including repeated roots.
 
+**F₄ weight check** — [The squared-weight obstruction](F4_MOMENT.md) rules out the two 13-dimensional block patterns in the finite weight calculation. The Weyl dimension replay is separate from the Lean proof.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |
