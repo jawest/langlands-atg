@@ -384,3 +384,27 @@ def check(f):
 check([0,0,0,3822225,3101888,258432,1380352,561152])
 check([0,0,0,0,1226241,3614912,792960,3936256,2592768])
 ```
+
+## Exact bounds within the progression family
+
+Keep $p=2$, $B=3$, and $v_2(j)=2$. Depth **17** is attainable over $\mathbf Z_2$ at every rank $n\ge9$. Depth **13** is attainable at every rank $n\ge14$ over any larger finite unramified coefficient ring. These are geometric upper bounds in the full model; the following sharpness assertion concerns only the progression generator, not arbitrary inherited modifications.
+
+For $c\in2\mathcal O$, $c\ne0,-2$, set
+$$s=v_2(c),\qquad h=v_2(c)+v_2(c+2)-1,\qquad D=4h+9.$$
+For the prescribed marked progression $y_c=\sum_{r=0}^{n-1}c^{n-1-r}z^r$, the exact conditions for separation at depth at most $d$ are
+$$d\ge D,\qquad ns\ge D+1.$$
+Over $\mathbf Z_2$ one always has $h\ge2$, and $c=4$ attains $D=17$ beginning at rank nine. In any larger residue field take $c=2\theta$, $\bar\theta\notin\{0,1\}$; then $s=h=1$ and $D=13$ from rank fourteen. The earlier choice $c=8$ gives $D=21$ from rank eight.
+
+### Detector from the four orbit nodes
+
+Let $x_i=(1+c)^{3^{-i}}-1$ using integral two-adic powers. The factorization $c-T^i(z)=(x_i-z)U_i(z)$ has $U_i$ a unit. Since $(c-z)y_c=c^n$, modulo $c^nA$ the conjugate $T^iy_c$ is a unit multiple of the coefficient vector $v(x_i)=(x_i^{n-1},\ldots,x_i,1)$. This follows by comparing coefficients in the kernel of $x_i-z$ in the truncated ring; the scalar is one modulo two by the top coordinate.
+
+For $i\ne a$ the node distance has order $h+v_2(3^{i-a}-1)$ by binary lifting. For $P(X)=\prod_{a=0}^3(X-x_a)$ the four factors have total order at least $4h+9$: among the four consecutive differences there are two odd, one of valuation one, and one divisible by four. Equality occurs precisely at $i\equiv4,5,6,7\bmod8$. The normalized unit residue of a node difference is the same for all nonzero differences, because each exponent difference is even and its odd part reduces to one. Thus a fixed unit normalization gives the reading $\binom i4\bmod2$ after division by $2^D$.
+
+Use the reversed coefficients of $P$ as the functional, padding by initial zeros to length $n$. Every positive-shift orbit pairing gains at least one digit because $x_i\in2\mathcal O$. The congruences hold modulo $2^{D+1}$ by $ns\ge D+1$. To obtain the actual geometric modification, use the conjugate images of $Y=y_c(N_J)$ and $H=(Y-N_J^{n-1})/2$ on $J$ and $K$ respectively, and the ambient $2^DJ$. The primitive highest power gives $Y|_K=2H|_K$, and the integral substitution annihilator gives both directions of stability. In the exact test the positive-shift pairings make the functional integral also on the full-kernel correction generators. Normalization is trivial on each reduced marked conjugate by $zY_i=2zH_i$. Since adding a difference of valuation two flips $\binom i4\bmod2$, the construction detects all comparisons in scope.
+
+For $c=4$ the detector modulo $2^{18}$ is $(0^{n-5},1,114368,5088,87040,114944)$ in ascending degree order, using nodes $(4,151132,141732,117052)$ modulo $2^{18}$. The rank-nine replay gives fourth-difference reading $2^{17}$ and zero on every other initial difference and every positive shift modulo $2^{18}$. For $c=2\omega$ with $\omega^2+\omega+1=0$, independent quadratic integer arithmetic at rank fourteen gives fourth-difference reading $2^{13}$, and zero on all analogous other pairings modulo $2^{14}$. The formula over every larger residue field follows from the node distances, not from extending the quadratic example to fields not containing it.
+
+### Obstruction for this generator below the stated bounds
+
+In any inherited lattice admitting this marked lift, precomposition gives $zy_c\in2L$, and therefore $c^n A\subseteq2L$ by $(c-z)y_c=c^n$. Also $2^{d+1}A\subseteq2L$. If either $d<D$ or $ns\le D$, vector-valued Lagrange interpolation at $x_0,x_1,x_2,x_3$ gives $T^4y_c\equiv y_c\bmod2L$. Indeed the remainder at $x_4$ is divisible by $P(x_4)$ of order $D$, and the Lagrange coefficients are integral with reduction $(1,0,0,0)$ by the node-distance orders. Corrections from the congruence modulo $c^nA$ do not affect the test. Thus no comparison of powers with difference of valuation two separates via that progression. This does not rule out other geometric generators at a lower depth.
