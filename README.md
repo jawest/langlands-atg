@@ -16,7 +16,7 @@ The main results are **conditional deductions** from the classical interpretatio
 | [Split SO₂ₙ₊₁](research/reductive-reciprocity/split-odd-orthogonal.md) | Conditional two-way reciprocity on the generic cuspidal locus corresponding to distinct symplectic GL constituents. The generic partner is unique; full finite-place comparison uses the stated extra inputs. |
 | Other split GSp and classical inner forms | N/A for these groups beyond the results listed above. |
 | [Split GLₙ (type A)](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) | Upstream input, not a result of this repository. [Independent Lean verification status](https://math.mit.edu/~drew/gln/). |
-| Inner forms GLₘ(D) | N/A on `main`; conditional Jacquet–Langlands reduction under review. |
+| [Inner forms GLₘ(D)](research/reductive-reciprocity/inner-gl.md) | Conditional two-way reciprocity on the cuspidal split-transfer locus. The local division index must divide every Weil–Deligne block degree, with intrinsic finite-place matching under the stated split compatibility. |
 | Quasi-split unitary groups | N/A on `main`; simple generic packets under review. |
 | SLₙ and PGLₙ | N/A on `main`. |
 | E₆ (including the outer form) | N/A on `main`; split adjoint E₆ via its dual’s 27-dimensional representation is under review. |
