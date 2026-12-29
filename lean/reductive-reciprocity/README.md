@@ -16,6 +16,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **E₆ weight check** — [Zero-sum triples](E6_TRIPLES.md) separate its 27-weight minuscule character from the (A_2^3) tensor character. The finite count is checked in Lean; the group recognition uses separate mathematics.
 
+**E₈ spectrum check** — [The order-five collision](E8_COLLISION.md) certifies the 240 roots, two distinct alcove representatives, and their equal adjoint residue multiplicities. The root-datum interpretation remains external to Lean.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |
