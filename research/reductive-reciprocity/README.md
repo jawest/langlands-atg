@@ -67,3 +67,5 @@ Next milestones:
 [Tempered Yoshida packets for GSp₄](gsp4-yoshida.md): distinct equal-determinant pairs give conditional arithmetic packets with an exact even-parity rule, including coincident square-integrable local inputs. This separate result uses almost-everywhere arithmetic comparison, not finite-place pairing transport.
 
 [Split SL₄ projective reconstruction ambiguity](split-sl4-projective-ambiguity.md): 28 globally distinct, projectively irreducible parameters agree everywhere locally and on every individual GL transfer. Six fixed commutator signs are sharp within this family, with a standalone finite Lean audit.
+
+[Odd GSpin generic uniqueness beyond square multipliers](odd-gspin-nonsquare.md): exact local support parity, a nonsquare GSpin₇ Artin example and the remaining residual supercuspidal boundary.
