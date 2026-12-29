@@ -822,3 +822,36 @@ Set $Y=y(X^m)$, $H=(Y-X^{mN})/p$, and use the ambient scalar and conjugate image
 The invariant-block annihilator has unit constant coefficient, so the modification is stable in both directions. The primitive factorization of $X^{mN}$ gives $Y|_K=pH|_K$ and actual descent. These tested generators are homogeneous for the residue grading. In grade zero the full images generate $L_*$ and the kernel terms test inside it by $UH_i=US^iy/p\in L_*$. Thus the full test contains $L_*$ as its grade-zero summand. This grading need not be preserved by the actual Weil normalization factor $g(X)$, but $XY_i=pXH_i$ in the full truncated test, since the difference $Y_i-pH_i$ is a multiple of the top power. Therefore $(g(X)-1)Y_i\in pL$ on every marked orbit column. The actual transport agrees with $S$ there on reduction, and the cyclic block of length $N+1$ detects the required difference.
 
 For example $p=5,B=2,m=4$ and $v_5(j)=2$ with $4\mid j$ give least rank 101 and sufficient depth 87. Independent exact lattice checks included that example, a nonconstant normalization factor mixing residues, and several intermediate values of $m$. All-depth optimality is separate from this rank theorem.
+
+## Binary minimum rank and sharp depth
+
+**Theorem.** At coefficient prime two, fix an odd base $B>1$, a primitive tame marking and the quotient-point reference, over a finite unramified coefficient extension with coefficient-linear transport. For a difference $j>0$ with $e=v_2(j)$, the exact least separating rank in the inherited one-standard-leg model is **$N+1$**, $N=2^e$. At that rank the exact minimum depth is
+\[
+ D=N+2F(N),\qquad F(r)=\sum_{i=1}^r v_2(B^i-1).
+\]
+In terms of $s=v_2(B-1)$ and $t=v_2(B+1)$,
+$F(r)=rs+\lfloor r/2\rfloor(t-1)+v_2(r!)$. For $e=0$ the depth is $2s+1$; for $e\ge1$ it is $N(2s+3)-2$ when $B\equiv1\bmod4$ and $N(t+4)-2$ when $B\equiv3\bmod4$. For example rank five has depth 22 at base three and 26 at base five. This theorem concerns depth at the least rank only.
+
+### Raw-coordinate attainment
+
+Use the same arbitrary-rank primitive quotient and projective test, now at coefficient two (type A in the modular regular comparison has coefficient bound $p>1$). The unipotent reduced characteristic polynomial at smaller rank gives the rank obstruction. In $A=\mathcal O[z]/z^{N+1}$ solve $zy=2(T-1)y$, $y_N=1$, for $T(z)=(1+z)^B-1$. The finite recurrence in the preceding theorem applies with $\delta_i=2(B^i-1)$. It gives
+\[
+ v_2(y_i)=E_i=N-i+F(N)-F(i).
+\]
+The inverse-substitution and Nakayama argument gives $zL_*\subseteq2L_*$ for the orbit lattice $L_*=\mathcal O[T]y$.
+
+In passing rationally to $w=\log(1+z)$ the coefficient at index $i$ retains order $E_i$: the loss to degree $k>i$ is at most $k-i$, while $E_i-E_k\ge2(k-i)$. The interpolation scalar at $B^i$ costs $F(i)+F(N-i)$, so together with the coefficient its order is $N-i+F(N)+F(N-i)\le D-i$. This bound also covers the change back to the ambient $z$ basis, giving $2^DA\subseteq L_*$. The geometric modification uses $Y=y(N_J)$, $H=(Y-N_J^N)/2$, the full kernel $K$, the conjugate images $Y_i(J),H_i(K)$, and $2^DJ$. Its exact test is $L_*$ by the same kernel and interpolation identities. The actual marked orbit descends and the normalization factor acts trivially there. Reduction is the full cyclic block of size $N+1$; its $N$-th difference survives.
+
+### Absolute sharpness of depth
+
+In any separating rank-$N+1$ lattice the normalized test precomposition realizes multiplication by **raw** $z=N_J$. To see this, the ordinary modular image of the quotient lift $x:E\to J$ is equivariant by the connected-group forgetful argument, and its regular projection contains a cyclic vector. Thus its ordinary point test is the full test. Ordinary projectivity, integral endomorphism reduction and Nakayama give a precomposition $xu=N_Jx$ killing the quotient generator. No integral logarithm is needed.
+
+A detecting marked lift $a$ has full reduced cyclic orbit, all killed by this precomposition. Therefore $zL\subseteq2L$, the quotient-normalized transport agrees with $T$ on reduction, and $L=\mathcal O[T]a$ by Nakayama. Write $za=2Q(T)a$ for an integral polynomial $Q$. Rational cyclicity gives $a_0\ne0$, so the constant equation forces $Q(1)=0$. The degree-$i$ equation is
+\[
+ a_{i-1}=2Q(B^i)a_i+2\sum_{h<i}c_{ih}a_h .
+\]
+Inductively the earlier coefficients are all multiples of $a_{i-1}$. Moving the correction left therefore multiplies $a_{i-1}$ by a unit, and $Q(1)=0$ yields $v_2(a_{i-1})\ge1+v_2(B^i-1)+v_2(a_i)$. In particular $v_2(a_0)\ge N+F(N)$.
+
+If $2^dA\subseteq L$, write $2^d=R(T)a$, reducing $R$ to degree at most $N$. In the rational eigenbasis every component of $a$ is nonzero. The right side is constant, so $R$ vanishes at $B,B^2,\ldots,B^N$. It is an integral scalar times their monic root polynomial. Evaluating at the constant coordinate gives $d\ge v_2(a_0)+F(N)\ge D$. This is an absolute lower bound over the allowed unramified coefficients, not just for the constructed cyclic lattice.
+
+Exact raw-coordinate replay tested $B=3,5,7,9,15,17$ and $N=1,2,4,8$, including nonconstant normalization, kernel correction, and survival for differences of valuation $e$ but not $e+1$.
