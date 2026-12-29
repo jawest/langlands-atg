@@ -446,3 +446,20 @@ Then $Y|_K=pH|_K$, so $Y$ descends. The Weil difference of $H$ on $K$ is $t(B-1)
 of valuation exactly $d$ for $p\nmid(a'-a)$. Thus the difference survives after reduction. Conversely, the integral cubic annihilator gives $(T-1)^3=0$ on the reduction, hence $T^p=1$, including for $p=3$. When $p\nmid(a'-a)$ the difference polynomial is $(T-1)$ times an invertible operator modulo $p$, justifying the lower-bound test with $T-1$.
 
 For example $(p,B)=(3,4),(3,19),(3,109),(5,11),(7,8)$ give depths $2,4,5,2,2$. The diagonal transport and functional valuation were checked by exact integer arithmetic at 4,774 slope-prime pairs with $B<5000$ and $p=3,5,7,11,13,17,19$.
+
+### Other odd-prime base residues
+
+This completes the fixed-base marked one-leg GL₃ classification. Let $p$ be odd, $m=\operatorname{ord}_{\mathbf F_p^\times}(B)>1$, and $j>0$ the difference of extension degrees. Use the same quotient point, inherited flat modifications and coefficient-linear transport as above, over any finite unramified coefficient extension of $\mathbf Z_p$.
+
+| Condition | Exact depth |
+| --- | --- |
+| $m\nmid 2j$ | $0$ |
+| $m\mid 2j$ but $m\nmid j$ | $1$ |
+| $m=2$, $2\mid j$, $p\nmid j$ | $2v_p(B^2-1)+1$ |
+| Otherwise | no separation with one leg |
+
+In the diagonal coordinate $X=N-N^2/2$, precomposition in the depth-zero test bounds the marked point space by the line $z^2$ in $A/pA$. The primitive geometric point map induced by $X^2$ realizes that line and has relative eigenvalue $B^2$, because the point carries the quotient arrow. For depth one take $\Lambda=pJ+X(K)$. The map $pX$ sends $K$ into $p\Lambda$, and its reading $pz$ is primitive in $L=pA+\mathcal O z^2$. It realizes eigenvalue $B$. If $m>2$, all three characters $1,B,B^2$ are distinct modulo $p$. Their integral polynomial projectors split any tested lattice, so the reduced operator has order dividing $m$ and cannot separate a multiple of $m$.
+
+For $m=2$ the polynomial projector $(T-1)(T-B^2)/((B-1)(B-B^2))$ splits the minus line $z$ from the plus span $1,z^2$, preserving the marked subspace on reduction. The minus line does not matter for even $j$; the plus block has reduced annihilator $(T-1)^2$, excluding $p\mid j$. If $j$ is even and prime to $p$, separation is equivalent to survival of the difference $T-1$ on the plus block. For a separating plus lift $y=a+cz^2$, both endpoints $(B^2-1)cz^2$ and $(1-B^2)a$ must survive. Multiplication by $z^2$ commutes with parity projection and gives $az^2\in pL$. This forces $v_p(a)>v_p(B^2-1)+v_p(c)$. The constant endpoint then forces depth at least $2s+1$, for $s=v_p(B^2-1)$.
+
+For equality take $Y=p^{s+1}+X^2$, $D=p^sX^2$ and $\Lambda=p^{2s+1}J+p^sK+Y(J)$. The full-kernel restrictions are $Y|_K=p^{s+1}$ and $D|_K=0$; both descend. Transport sends $Y$ to $Y+((B^2-1)/p^s)D$ and scales $D$ by $B^2$, so the modification is stable. The basis of the tested lattice is $p^{s+1}+z^2,p^sz,p^sz^2$. The first and last columns survive independently and give the required nontrivial unipotent block on the plus part. For example, at $p=3$ the bases $B=2,8,53$ give depths $3,5,7$ for even differences prime to three. The endpoint containment and valuation were checked across 4,775 slopes congruent to minus one at $p=3,5,7,11,13,17,19$ below 5000; independent projector and power checks covered all four branches.
