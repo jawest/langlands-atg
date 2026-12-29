@@ -57,3 +57,5 @@ Next milestones:
 [Ordered SO₄ endoscopy for split G₂](split-g2-so4-endoscopy.md): conditional all-place compatibility for two globally generic lifts on the 3+4 standard-support locus. The exterior-cube pole has exact order two on this family; a simple pole alone does not give exceptional descent.
 
 [Classical norm-one torus reconstruction ambiguity](norm-one-torus.md): an explicit pair of globally distinct but everywhere locally conjugate parameters with isomorphic GL comparisons. The finite cocycle identities have a standalone Lean audit.
+
+[Split F₄ Whittaker kernel and sharp Poincaré obstruction](f4-whittaker-poincare.md): exact local construction and Euler factors, sharp height cutoffs and finite global interpolation, but no ordinary summation at the intended Hecke eigenvalue and no global automorphic realization.
