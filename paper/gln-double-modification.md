@@ -637,3 +637,24 @@ The functional $\lambda(a)=a_{L_0-1}-ta_{L_0}$ takes values in $p^d$ on the test
  tA^{L_0-1}(1-A)+c_At^p\big((b-1)A^{b-2}-bA^{b-1}\big).
 \]
 For $p\nmid j$ the first term has valuation $d$ and the second strictly higher valuation, proving genuine geometric survival. Exact coefficient checks covered 8,496 rank-prime-base triples; the independent replay also checked raw monodromy substitution in both coordinates and inverse transport, including the upper endpoint. At $p=3,n=5,B=4$, the corrected-coordinate reading is $3204$, of valuation two.
+
+### Other base residues through rank 2p−1
+
+For odd $p$, $p+2\le n\le2p-1$, and $m=\operatorname{ord}(B\bmod p)>1$, the classification in ranks at most $p$ continues to hold. With $N_0=n-1$, $\ell=1+\lfloor N_0/m\rfloor$ and $s=v_p(B^m-1)$, the depth is zero if $m\nmid N_0j$, one if $m\mid N_0j$ but $m\nmid j$, and $s+\lfloor s/(\ell-1)\rfloor+1$ if $m\mid j$, $p\nmid j$. If $mp\mid j$, one leg cannot separate the marked powers.
+
+In the corrected integral coordinate the only nonlinear shift is $p-1=mh$, with $h=(p-1)/m$. Integral CRT projectors therefore again split the tested lattice by exponent residues modulo $m$ and commute with $z^m$. The first two depth assertions use the primitive top point line and the map $pX^{N_0-1}$ into $pJ+X^{N_0-1}(K)$, respectively. All residue blocks have length at most $\ell\le 2h+1\le p$, giving the impossibility claim by the reduced annihilator.
+
+For the positive-depth lower bound in a detecting block of length $b$, the reversed dual product in $u=z^m$ has nonlinear pairings in degree $e=b-1-h$. For $e<0$ there are none, and for $e=0$ the constant coefficient already has valuation at least $D+1$. If $e>0$ and a pairing has valuation $R$ with $bR<(h+1)(D+1)$, the weight
+\[
+ R/(h+1)<\omega<(D+1-R)/e
+\]
+gives a Gauss upper bound $R+e\omega$. All coefficients have larger weighted order, by $D+1$ in the low degrees, $D+h\omega>R$ in the middle, and $(h+1)\omega>R$ above. Thus such pairings have order at least $\lceil(h+1)(D+1)/b\rceil\ge\lfloor D/b\rfloor+2$. This pays the one-digit nonlinear loss and leaves the earlier diagonal depth lower bound intact.
+
+For the upper bound put $l=\ell-1$, $r=N_0-lm$, $k=\lfloor s/l\rfloor+1$, $t=p^k$, $d=s+k$, and take
+\[
+ Y=\sum_{i=0}^l t^{l-i}X^{r+mi},\qquad H=(Y-X^{N_0})/p,\qquad
+ \Lambda=p^dJ+H(K)+p^sX^{N_0-1}(K)+Y(J).
+\]
+The point map descends as before. Compare $F(Y)$ with $B^{N_0}Y$ and $F(H)$ on $K$ with $B^{N_0-m}H$. A mixed term landing $u$ residue steps below the top has valuation at least $s-1+(h+u)k$ in $Y$. In $H(K)$ the top term vanishes; the others lose one digit on division by $p$. There is only one possible shortfall at $u=1$, $hk=1$, which forces $m=p-1$, $N_0=2p-2$, $s=k=1$, and $r=0$. That term would arise from $X^0$, whose mixed coefficient is zero. These estimates hold also for inverse transport.
+
+The functional on the last two slots of the top residue block, $\lambda(a)=a_{N_0-m}-ta_{N_0}$, takes values in $p^d$ on the lattice because $lk\ge s+1$. Its nonlinear correction to the comparison has strictly higher valuation than $d$ except in the same exceptional case. There, at $A=B^j$, the ratio of the correction to the diagonal reading $tA^{N_0-m}(1-A^m)$ is exactly $-m$, using $c_A=A(1-A^m)/p$ and $t=p$. Hence the total is multiplied by $2-p$, a unit. This proves survival in all fields in scope. At $p=3,n=5,B=2,j=2$, the diagonal reading $-720$ and correction $1440$ give depth two. Dot checked 11,427 exact rank-prime-base triples, and an independent raw-coordinate replay covered 68 valuation ties, inverse transport and kernel containment.
