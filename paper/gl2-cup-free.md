@@ -366,3 +366,16 @@ The geometric lifting and diagonal normalization above did not use $B\equiv1\bmo
 At $n=h+1\ge3$, use the product over $j=2,\ldots,h+1$. It reduces to the same polynomial and leaves only degrees zero and one. The multipliers in both degrees have valuation $s$ because the shifted intervals $[1,h]$ and $[2,h+1]$ contain the same multiples of $m$. Both coefficients of $y$ carry an extra $p$, giving the lower bound $s+1$. The constructions of §§9–10 and §14, with step $g=m$ and Newton base $Q=B^m$, attain these bounds for induced powers of the fixed base. When $r=1$ the intermediate Newton relations are empty.
 
 For example, at $p=3,B=2,e=0$, the depths are 3 and 2 on two and three legs; for $e=1$ they are 9 and 5 on six and seven legs. For $p=5,B=2,e=1$, they are 13 and 7 on twenty and twenty-one legs. These endpoint valuations can also be computed from $s=r\,v_p(B^m-1)+v_p(r!)$.
+
+
+## 17. A universal depth floor, attained on four legs in the smallest binary case
+
+In the fixed-base marked model of §16, retain $m=\operatorname{ord}_{\mathbf F_p^\times}(B)$, $r=p^e$, $h=mr$ and $s=\sum_{i=1}^rv_p(B^{mi}-1)$. Require $m\mid a'-a$. For every leg count $n\ge h$, **depth at least $s$** is necessary. In the normalized diagonal test use $\prod_{j=n-h+1}^n(T-B^j)$. It reduces to $(T^m-1)^r$, and its nonzero values on lower degrees have valuation at least $s$: the valuations count multiples of the orders of $B$ modulo $p^\ell$ in an interval of $h$ consecutive positive integers, and each count is minimized on $1,\ldots,h$. Thus the polynomial value lies in $p^s A$ and must survive in $L/pL$ for separation. This lower bound is independent of the number of spare standard legs.
+
+For $p=2,B=3,e=1$, this gives depth four as a lower bound. It is attained at **four standard legs**, so the first three finite minima, at two, three and four legs, are **nine, five and four**. This construction uses integral point maps rather than genuinely modular first classes.
+
+Let $C=ve-ev$ denote the integral signed determinant cup in projection. On four legs choose the integral ballot maps with readings $u_2=C\otimes C$, $u_3=C\otimes ee$, $u_4=eeee$, of quotient-reference weights $2,3,4$. Their projected reductions are independent, so their joint map from three free point lines has flat cokernel and identifies a saturated point subobject $W$ of $X_4$. Set
+\[
+c_0=u_2+u_3+u_4,\qquad c_1=18u_3+72u_4,\qquad c_2=3888u_4.
+\]
+Transport sends $c_0\mapsto9c_0+c_1$, $c_1\mapsto27c_1+c_2$, and $c_2\mapsto81c_2$. If $W'$ is their integral span, ordinary triangular elimination gives $16W\subseteq W'$ (the column Smith orders are $0,1,4$). Take $\Lambda=16X_4+W'$. Its exact quotient by $W'$ is $16(X_4/W)$, which is flat; thus all three classes survive as actual geometric point maps on reduction. The reduced transport is one unipotent block of size three, distinguishing every pair in scope. The displayed identities and Smith orders are finite integer controls for the construction.
