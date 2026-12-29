@@ -63,7 +63,7 @@
 
 \title[Addition of equivariant maps in ATG]{Addition of Equivariant Maps in Arithmetic Tensor Geometry}
 \author{Working research note}
-\date{27 December 2026}
+\date{29 December 2026}
 
 \begin{document}
 \begin{abstract}
@@ -97,9 +97,14 @@ constraints confining near-minimal maps for every flat to a curve of degree at
 most~$9$, establish a uniform lower bound above $2\sqrt{2}\log 3$ on the two
 punctured coordinate lines through the diagonal pairing, and separate all-flat
 theorems from modular-flat consequences and the proposed geometric Satake
-context. Separately, for split GL$_2$ we give a geometric marked transport
-construction saving one standard leg relative to the sharp fixed integral
-point-lattice counts, with no optimality claim for the enlarged model.
+context. Separately, geometric marked Frobenius transport on split
+affine flags admits a uniform $\mathrm{GL}_2$ construction using half the
+sharp standard-leg count of the ordinary integral point-lattice model.
+For powers induced from one fixed base, one standard $\mathrm{GL}_n$ leg
+gives sharp depth formulas through rank $2p-1$ at odd coefficient primes
+for prime-to-$p$ extension-degree differences, with a separate classification
+of divisible differences in rank $p+1$. At coefficient $3$ over base $4$,
+depth eleven is sharp in rank five for the first divisible difference.
 \end{abstract}
 \maketitle
 
@@ -389,8 +394,11 @@ $U_d=I-s$ and an algebraic obstruction to direct modular reduction.
 Section~\ref{sec:plane} investigates the projective plane $\PP(E_2)$ on the
 upper-bound side, establishing interpolation constraints, uniform lower bounds
 on coordinate lines, and the separation between all flats and modular flats.
-Section~\ref{sec:satake} places the results in the context of integral
-geometric Satake \cite{MV2007} and records provenance.
+Section~\ref{sec:marked-frobenius} studies marked Frobenius transport
+separately, distinguishing uniform $\mathrm{GL}_2$ leg counts from sharp
+lattice depths for one standard $\mathrm{GL}_n$ leg over a fixed base.
+Section~\ref{sec:satake} places the tensor-cost results in the context of
+integral geometric Satake \cite{MV2007} and records provenance.
 
 \section{Standard representation, symmetric square, and tensor square}\label{sec:examples}
 
@@ -1049,8 +1057,10 @@ Lemma~\ref{lem:entropy} and continuity in $t$ give
  \qquad(0\le t\le 1/2).
 \]
 Maximizing at $t=1/(1+2^{2\sqrt{2}-1})\in(0,1/2)$ yields
-$F(U_3)\ge 4\log 2+w\log(1+2^{1-2\sqrt{2}})=3.47428474\ldots$, proving
-\eqref{eq:U3}.
+\[
+  F(U_3)\ge 4\log 2+w\log(1+2^{1-2\sqrt{2}})=3.47428474\ldots .
+\]
+This proves \eqref{eq:U3}.
 
 Put $g_d:=F(U_d)-w\log d$.
 For even $d=2r$, split the $2r$ letters into $r$ two-letter blocks.
@@ -1569,7 +1579,7 @@ identification of arithmetic information with rational tensor rank.
 Only after the symmetric-square mechanism is understood should it be
 extrapolated to a sharp formula for general \(\operatorname{Sym}^m V\).
 
-\section{Marked Frobenius transport on split \texorpdfstring{$\mathrm{GL}_2$}{GL2} point Hom}\label{sec:marked-frobenius}
+\section{Marked Frobenius transport on split affine-flag point Hom}\label{sec:marked-frobenius}
 
 This section concerns a geometric marking in the integral affine-flag
 perverse category, not the placed-tensor cost \(F\) or the
@@ -1585,7 +1595,25 @@ The constructions use the ordinary geometric arrows and their
 induced source and target transports. The regular projection is
 used after reduction only.
 
-\begin{theorem}[Uniform marked separation]\label{thm:marked-separation}
+In the literature, Gaitsgory's central sheaves~\cite{Gaitsgory2001} and the
+modular nearby-cycle and convolution framework of Achar--Riche~\cite{AR2024}
+supply the affine-flag category and central convolution setting, while
+Bezrukavnikov--Riche--Rider~\cite[Theorem~5.4]{BRR2020} identifies the modular
+regular quotient used after reduction modulo~\(p\) (no integral equivalence is
+assumed).
+On the arithmetic side, Dat--Helm--Kurinczuk--Moss~\cite{DHKM2025} provides
+context for the Frobenius--inertia relation in moduli of Langlands parameters,
+rather than a competing tensor-length theorem.
+The contribution here is an explicit leg-count upper bound realized by a
+genuinely geometric, nonliftable modular point class of a flat integral
+modification.
+By contrast, the sharp ordinary integral point-lattice benchmarks quoted
+below---\(2h=2(p-1)p^{k-1}\) for odd~\(p\) and \(2h=4\cdot 2^{k-2}\) for
+\(p=2\), giving \(12\)~legs modulo~\(27\) at \(p=3,\ k=2\) and \(16\)~legs
+modulo~\(32\) at \(p=2,\ k=4\)---are our own lower-bound baselines, not prior
+literature.
+
+\begin{theorem}[Initial uniform marked separation]\label{thm:marked-separation}
 For odd \(p\) and \(k\ge1\), one prescription using
 \(2(p-1)p^{k-1}-1\) standard legs separates every pair of prime-power
 cardinalities \(q,q'\) with \(v_p(q'-q)=k\).
@@ -1612,10 +1640,15 @@ reduces the uniform upper bound further to
 This compares with the sharp integral-lattice minimum \(2h\).
 In particular the refined bounds are eight legs at coefficient \(3\)
 for modulus \(27\) (\(k=2\)), and eleven legs at coefficient \(2\)
-for modulus \(32\) (\(k=4\)). The first marked point class
-still does not lift integrally. These comparisons do not establish optimality in the enlarged
-model. Nor do they recover a literal digit by one linear reading or
-distinguish unmarked Jordan forms.
+for modulus \(32\) (\(k=4\)). A shared-anchor refinement gives \(h+1\)
+legs. Finally a \href{https://github.com/jawest/langlands-atg/blob/fd8591dc59f0042c490a89357f9d23bdf9e5bf61/research/gl2-h-leg-bound.md}{reversed-Newton construction}
+gives \(h\) legs uniformly, hence six and eight in the two examples, compared
+with the sharp ordinary-lattice counts twelve and sixteen. These are upper
+bounds in the enlarged marked model, not proofs of its optimality. In the
+different unmarked common-base problem, one leg already separates the first
+binary order (modulo \(8\)) over extensions of \(\F_5\); it does not compete
+with the arbitrary-base bounds. See the
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-cup-free.md}{fixed-base comparison} for the scope of the exception.
 
 \paragraph{Construction and readout.}
 For odd \(p\) put \(r=p^{k-1}\), \(h=(p-1)r\); for \(p=2\) put
@@ -1693,6 +1726,88 @@ a new point-Hom system. This
 \href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-cube-norm.md}{obstruction}
 applies only to these canonical norm lattices.
 
+
+\subsection{Exact depths over one fixed base}\label{subsec:fixed-base-depth}
+Here the comparison is between powers \(T^a,T^{a'}\) of the induced
+transport at one base field of cardinality \(B\) prime to the coefficient
+prime \(p\). Write \(j=|a'-a|>0\), and fix the primitive tame marking and
+the \emph{quotient} point arrow. Use one standard leg \(J\) of split
+\(\mathrm{GL}_n\), with an inherited flat finite-index modification
+\(p^d J\subseteq\Lambda\subseteq J\), and coefficient-linear transport over
+a finite unramified extension of \(\Z_p\). The depth is the least such \(d\).
+These depths do not give uniform leg counts for comparing arbitrary fields.
+
+\paragraph{Leg count versus depth for \(\mathrm{GL}_2\).}
+For \(m=\operatorname{ord}_{\F_p^\times}(B)\), \(m\mid j\),
+\(r=p^{v_p(j)}\), put \(h=mr\) and \(s=\sum_{i=1}^r v_p(B^{mi}-1)\).
+The sharp uniform leg threshold for this fixed-base class is \(h\).
+On the full standard convolution power with \(n\) legs, the minimum
+depth is \(2s+1\) at \(n=h\), \(s+1\) for \(h<n<2h\), and \(s\)
+at \(n\ge2h\). See the
+\href{https://github.com/jawest/langlands-atg/blob/main/paper/gl2-cup-free.md#18-the-complete-fixed-base-marked-depth-sequence}{fixed-base depth proof}.
+The use of \(n\) for the group rank below, rather than the number of
+convolution factors, changes the problem: the following results use
+just one standard leg.
+
+\paragraph{The odd-prime classification.}
+For odd \(p\), \(2\le n\le2p-1\), and
+\(m=\operatorname{ord}_{\F_p^\times}(B)>1\), set
+\[
+ N_0=n-1,\qquad \ell=1+\lfloor N_0/m\rfloor,\qquad s=v_p(B^m-1).
+\]
+The exact one-leg depths \(d_{\min}\) are
+\[
+\begin{array}{ll}
+0 & m\nmid N_0j,\\
+1 & m\mid N_0j,\ m\nmid j,\\
+s+\lfloor s/(\ell-1)\rfloor+1 & m\mid j,\ p\nmid j,\ \ell\ge2,\\
+\text{no separation} & m\mid j,\ \text{and either }p\mid j\text{ or }\ell=1 .
+\end{array}
+\]
+When \(B\equiv1\bmod p\), put \(s=v_p(B-1)\). A prime-to-\(p\) difference
+has exact depth \(s+\lfloor s/(n-1)\rfloor+1\) in the same rank range.
+If \(p\mid j\), there is no separation for \(n\le p\), and if \(p^2\mid j\)
+there is none through \(n=2p-1\). For \(v_p(j)=1\) the exact depth in
+rank \(p+1\) is \(2ps+p+2\); the same number is a geometric upper bound
+through rank \(2p-1\). It is also the exact depth at \(p=3,n=5,B=4\),
+where the minimum is eleven. The general higher-rank lower bound is
+not known to be sharp.
+
+\paragraph{The binary rank-three classification.}
+Let \(s=v_2(B-1)\) and \(t=v_2(B+1)\). An odd difference has exact
+depth \(\lfloor3s/2\rfloor+1\) if \(B\equiv1\bmod4\). For
+\(B\equiv3\bmod4\) it has depth three over \(\Z_2\) and depth two
+when the unramified residue field is larger than \(\F_2\).
+A difference of valuation one has depth \(4s+2t+2\), irrespective of
+the unramified coefficient extension; a difference divisible by four
+cannot be detected with one leg. The lower depth over a larger residue
+field requires a modification defined there, not just scalar extension
+of a fixed \(\Z_2\)-defined modification.
+
+\paragraph{Method and scope.}
+The primitive top power of monodromy factors through the geometric
+point quotient. An ordinary projective-cover test identifies the
+underlying module with the truncated polynomial ring in a nilpotent
+coordinate \(z\). The tested lattice \(L\) is \(z\)-stable, and a lift
+\(y\) of a marked point class satisfies \(zy\in pL\). Reversing the
+coefficients of a detecting dual functional converts this condition
+into divisibility of coefficients of a product. A weighted Gauss
+valuation then bounds individual pairings, retaining enough precision
+to absorb the nonlinear transport terms beyond the integral logarithm.
+At the first \(p\)-divisible difference at rank \(p+1\), a detecting
+marked orbit fills the entire reduced test, strengthening the condition
+to \(zL\subseteq pL\). The construction attaining the depth descends
+on the actual geometric kernel, not just in the projected representation.
+At rank five over base four the orbit need not fill the test: the
+sharp lower bound instead uses the at-most-one-dimensional image of
+\(z\) on reduction and the corresponding shifted-moment divisibilities.
+
+Precise hypotheses, proofs and exact replay controls are in the
+\href{https://github.com/jawest/langlands-atg/blob/08eb90f04e5845cf5c79eba79b11ff24ccdcb765/paper/gln-double-modification.md}{higher-rank companion note}.
+The integral projective test does not assume an integral equivalence
+with the modular regular quotient. Neither this classification nor the
+uniform leg counts above is a claim about the intrinsic Satake cost.
+
 \section{Geometric Satake context and provenance}\label{sec:satake}
 
 All theorems proved in Sections~\ref{sec:intro}--\ref{sec:estimates} belong purely
@@ -1727,7 +1842,7 @@ outside the scope of this note.
 \paragraph{Provenance.}
 This manuscript is a standalone, independently audited draft derived from the
 research repository \href{https://github.com/jawest/langlands-atg}{\texttt{jawest/langlands-atg}}
-at commit \texttt{ca36e99} (\texttt{ca36e99ee2ffb6e494ff3ea26068cdbb59c7f0d4}),
+at \href{https://github.com/jawest/langlands-atg/commit/ca36e99ee2ffb6e494ff3ea26068cdbb59c7f0d4}{commit \texttt{ca36e99}},
 using \texttt{Symmetric-powers-ATG.md} as mathematical source of record, with
 background from \cite{Eto2026,MV2007,CVZ2019,OAIATG2026}.
 Proposition~\ref{prop:ranks}(c), Theorem~\ref{thm:upper-audit}, and the
