@@ -22,6 +22,8 @@ There is a direct linear-algebra check that retains monodromy. On the common WD 
 
 ## 3. Packet question and the next groups
 
+[The F₄ orthogonal shadow](f4-orthogonal-shadow.md) derives conditional symmetric-square and symmetric-cube poles and descent to split SO₂₆, and identifies the missing descent to F₄ itself.
+
 [Split symplectic groups](split-symplectic.md): conditional generic descent from irreducible determinant-one orthogonal GL(2n+1) parameters over arbitrary number fields. This is a different transfer from the GSp₄ spin comparison.
 
 [Continuation: conditional descent for odd and even GSpin](gspin-descent.md). The odd result extends generic existence to all split odd GSpin ranks under the indicated GL hypotheses. In even rank, a four-dimensional example shows why the standard transfer and multiplier cannot recover orientation.
