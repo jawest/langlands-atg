@@ -424,3 +424,25 @@ For a larger residue field choose $\theta$ with residue outside $\{0,1\}$. Take 
 gives separation since the first term is in $2\Lambda$ and the second coefficient is a unit. This is a modification defined over the larger ring, not scalar extension of a modification defined over $\mathbf Z_2$.
 
 For the lower bound a marked lift $y=a+bz+cz^2$ has $a,b$ even and $2y,zy,z^2y\in2L$. At depth one work modulo $4A$; the only possible term in $(T-1)y$ is $\beta bz^2$. If $v_2(a)=1$, use $z^2y$ to kill it; otherwise use $zy$. Over $\mathbf Z_2$ at depth two the difference is $\delta bz+\beta bz^2$ modulo $8A$. If $v_2(a)=1$, the same two vectors supply $2z^2$ and $2z$. If $v_2(a)=2$ and $b$ is divisible by four, $z^2y$ suffices. If $v_2(a)=2$ and $v_2(b)=1$, subtract $\beta zy$: both $\delta b$ and $\beta a$ are four modulo eight. Finally if $8\mid a$, use $zy$ for the quadratic term, and when $v_2(b)=1$ use it again with $2y$ to obtain $2bz$; otherwise the linear term is already zero modulo eight. These cases were replayed for all even $a,b$ and all $c$ modulo eight at every $B\equiv3\bmod4$ below 1024. The cubic annihilator $(T-1)(T-B)(T-B^2)$ reduces to $(T-1)^3$, so the marked reduction has $T^4=1$ at every odd base, giving the final row.
+
+### Odd coefficient primes at a base congruent to one
+
+Let $p$ be an odd coefficient prime, let $B\equiv1\bmod p$ be the fixed base cardinality, and put $s=v_p(B-1)$. Over $\mathbf Z_p$ or a finite unramified coefficient extension with coefficient-linear transport, the minimum one-leg depth is **$\lfloor3s/2\rfloor+1$** for extension-degree differences prime to $p$; no such modification separates a difference divisible by $p$.
+
+The primitive integral factorization and cyclic test used above also apply here. The two type-A lattice quotients in [BRR, Theorem 5.4](https://arxiv.org/pdf/2005.05583v2#page=26) are free and the bound is $p>1$; Proposition 5.8 and §9 give regular monodromy, including at $p=3$. The finite Schubert union has the requisite constant strata via its affine-root subgroup sections, so [RSW, Proposition 2.4.1 and Corollary 2.4.2](https://arxiv.org/pdf/1209.3760v1) give the flat ordinary projective lift and reduction of its endomorphisms. Primitivity and the regular rank-three block give the basis $x,Nx,N^2x$ for a lift $x$ of the quotient generator. The ordinary modular image is equivariant by the connected-group forgetful argument (BRR, Lemma 7.12); projectivity and endomorphism reduction lift multiplication by the nilpotent to precomposition killing the quotient. This gives $zL\subseteq L$ and $zy\in pL$ for a marked lift.
+
+Now use the integral coordinate $X=N-N^2/2$, with $X^2=N^2$ and $F(X)=BX$. In the test use $z=X$, so normalized transport is diagonal, $T(z)=Bz$. The same dual-functional proof as in the base-one-modulo-four section applies with $p$ in place of two: a detecting functional at depth $d$ obeys the same three congruences with $p^d,p^{d+1}$, hence $v_p(bg),v_p(ch)\ge\lfloor d/3\rfloor+1$. No mixed term in $bh$ occurs in the diagonal coordinate. Since $B-1$ and $B^2-1$ have valuation $s$, this forces $2d>3s$.
+
+For equality set $k=\lfloor s/2\rfloor+1$, $t=p^k$, $d=s+k$, and use the actual geometric kernel $K$:
+\[
+ Y=t^2+tX+X^2,\quad H=(t^2+tX)/p,\qquad
+ \Lambda=p^dJ+H(K)+p^sX(K)+Y(J).
+\]
+Then $Y|_K=pH|_K$, so $Y$ descends. The Weil difference of $H$ on $K$ is $t(B-1)X/p$, in $p^sX(K)$; the difference of $Y$ is in $p^dJ+p^sX(K)$ because $X^2(J)\subseteq X(K)$. These triangular identities give stability in both directions. The test functional $\ell(a,b,c)=b-tc$ takes values in $p^d\mathcal O$ on the lattice, by $2k\ge s+1$. On the geometric comparison it gives
+\[
+ \ell((F^{a'}-F^{a})Y)
+ =t(B^{a'}-B^a)(1-B^{a'}-B^a),
+\]
+of valuation exactly $d$ for $p\nmid(a'-a)$. Thus the difference survives after reduction. Conversely, the integral cubic annihilator gives $(T-1)^3=0$ on the reduction, hence $T^p=1$, including for $p=3$. When $p\nmid(a'-a)$ the difference polynomial is $(T-1)$ times an invertible operator modulo $p$, justifying the lower-bound test with $T-1$.
+
+For example $(p,B)=(3,4),(3,19),(3,109),(5,11),(7,8)$ give depths $2,4,5,2,2$. The diagonal transport and functional valuation were checked by exact integer arithmetic at 4,774 slope-prime pairs with $B<5000$ and $p=3,5,7,11,13,17,19$.
