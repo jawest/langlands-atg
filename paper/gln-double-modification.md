@@ -967,3 +967,39 @@ Join active indices by steps of one or two, from $i_0$ to $i_0+9$ with $i_0=0$ o
 The right sides telescope to 22, since $f(10-i_0)-f(1-i_0)=4$. Both endpoints have diagonal order 21 and nonnegative individual orders, an impossibility. This rules out every depth at most 34.
 
 For attainment, use the shifted raw recurrence $zy=3(4^{-1}T-1)y$ with leading coefficient $[z^{10}]y=1$. Its orbit lies in $zA$ and has length ten after reduction. Exact modular elimination verifies that its depth-35 ambient generators in that block are contained and that its $z$-shifts are divisible by three on the orbit lattice. The whole test adds the ambient $3^{35}A$ without changing that cyclic block. The conjugate kernel corrections are as above with $H=(Y-N_J^{10})/3$, so the full geometric point map descends. The ninth-power difference survives. The full orbit-plus-ambient pivot valuations in an independent replay were $(35,22,21,20,19,18,17,16,15,14,13)$.
+
+## No depth saving at rank twelve over base four
+
+At $p=3$, $B=4$ and $v_3(j)=2$, the exact one-leg depth is **35 also at rank twelve**, with unramified coefficients in the same inherited marked model. The extra two directions can mix arbitrarily with the marked orbit.
+
+Suppose $3^{34}A\subseteq L$ in $A=\mathcal O[z]/z^{12}$, with raw $T(z)=(1+z)^4-1$, $\Delta=T-1$. A detecting marked lift $y$ has $\Delta^9y$ nonzero on reduction. Its orbit $W$ has dimension at least ten and is killed by $\bar z$, so the adjugate argument gives $z^rL\subseteq3^{\max(0,r-2)}L$. With $w=\log(1+z)$ this implies $wL\subseteq L$, and on reduction only $z-z^2/2+z^3/3$ contributes. On $\ker\bar z$ its image is contained in $\operatorname{im}\bar z^2$. If $\bar z^2\ne0$, there is a single length-three string; on the one-dimensional quotient by $\ker\bar z^2$ the commuting nilpotent $\bar w$ acts trivially. It follows also that $\bar w(\operatorname{im}\bar z)\subseteq\operatorname{im}\bar z^2$. Thus $\operatorname{rank}\bar w\le2$ and $\dim \bar w(W)\le1$.
+
+Since $Tw=4wT$, the reductions commute, and unipotence gives $w\Delta^2 L,w\Delta y\subseteq3L$ (the latter for the marked lift). Moving further $w$ factors left through the differences, with scalar twists congruent to one, gives
+\[
+ w^r\Delta^k y\in3^{\min(r,\lfloor(k+1)/2\rfloor)}L.
+\]
+For the first marked step one uses $w\Delta y\in3L$ when $k$ is odd; pairs of differences use $w\Delta^2 L\subseteq3L$. The rank-two adjugate bound applies to $w$ as well, giving also exponent $r-2$.
+
+Choose $\psi:L\to\mathcal O$ unit on $\Delta^9y$, put $\lambda=3^{34}\psi$, and write $y=\sum b_iw^i$, $A_i=v_3(b_i)$, $C_i=v_3(\lambda(w^i))$, and $f(i)=v_3(i!)$. Use the shifted divided differences
+\[
+ G_r(X)=3^{-34}\sum_{i=0}^{11-r} b_i\lambda(w^{i+r})
+       \prod_{0\le h\le 11-r,\ h\ne i}(X-4^h).
+\]
+Define $M_r(i)=v_3(G_r(4^i))-r$ and $t_i=M_0(i)$. Interpolation gives $M_r(i)=A_i+C_{i+r}-23-2r+f(i)+f(11-i-r)$ and, for finite orders,
+\[
+ M_{r+s}(i)=M_r(i)+M_s(i+r)-t_{i+r}.
+\]
+All shifted orders $M_r$ are at least $-2$ by the adjugate bound. For $0\le r\le3$, the coefficient of $x^j$ in $Q_r(x)=3^{-r}G_r(1+3x)$ has valuation at least $\min(j,3)$. In fact the $k$-th difference moment contributes only for $j+k\le11-r$ and its coefficient has order at least $11-2r-k+\min(r,\lfloor(k+1)/2\rfloor)$. The quadratic coefficient of $Q_0$ has order exactly two, since divided by nine it reads $\psi(\Delta^9y)$ on reduction.
+
+It follows that each $M_r$ for $r\le3$ is nonnegative. If its minimum is zero, all its values are zero; if its minimum is one, at least two entire residue classes of $i$ attain it. For $t=\min_i t_i\le2$, call the indices attaining $t$ active. All classes are active when $t=0$, at least two when $t=1$, and at least one when $t=2$. We claim a path from an active $i\in\{0,1,2\}$ to $i+9$ through active indices, each step of length $r$ satisfying $M_r\ge t$:
+- If $t=0$, use unit steps.
+- If $t=1$, neither $M_1$ nor $M_2$ can be identically zero: composing four such steps would give $M_{4r}\le-3$. Use steps one and two.
+- If $t=2$, composing three zero steps excludes zero minima for $M_1,M_2,M_3$. A minimum-one $M_1$ would give consecutive minimizing classes and hence $M_2\le0$. Thus $M_1\ge2$. When at least two classes are active, $M_2\ge2$ on every starting class with active intermediate class, which rules out a minimum one on two classes. Use steps one and two. Otherwise $M_3$ cannot have a minimum one on an inactive class: three such steps would give $M_9\le3-3-3=-3$. Use steps of length three along the active class.
+
+Set $V_i=C_i-2i+f(11-i)$. The identity $M_r(i)=t_i+V_{i+r}-V_i$ gives $V_{i+9}\ge V_i$ along the path. At an active index $i$, the shift bounds imply
+\[
+ A_{i-r}-A_i\ \ge\ 2r+f(i)-f(i-r)-t+M_r(i-r)>r/2,
+\]
+and likewise $C_{i+r}-C_i>r/2$. Here for $r\ge4$ use $M_r\ge-2$; for smaller $r$ use the preceding improved bounds. Thus in each conversion back to the raw coordinate the leading term strictly dominates, so $A_i,C_i\ge0$ at the path endpoints. Both endpoints have $A_i+C_i=19+t$, because $f(i)+f(11-i)=4$ there. But $V_{i+9}-V_i=C_{i+9}-C_i-22\le19+t-22<0$, the contradiction.
+
+For attainment, on $z^2A$ solve the shifted raw recurrence $zy=3(4^{-2}T-1)y$ with top coefficient one. The ten orbit columns span $L_*$, contain $3^{35}z^2A$, and satisfy $zL_*\subseteq3L_*$ by the integral recurrence and Nakayama. Use their geometric images, the full-kernel corrections from $H=(Y-N_J^{11})/3$, and $3^{35}J$. As before the actual quotient point descends and its test is $3^{35}\mathcal O\{1,z\}\oplus L_*$; the length-ten cyclic block detects. Independently replaying the recurrence and exact elimination modulo $3^{37}$ gives pivot orders $(35,35,22,21,20,19,18,17,16,15,14,13)$ and survival of the ninth-power difference. This is the specified rank-two-defect example, not an all-rank depth curve.
