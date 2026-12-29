@@ -321,3 +321,27 @@ for n,p in [(2,2),(3,2),(4,2),(5,2),(2,3),(3,3),(4,3),(5,3),(2,5),(3,5),(4,5),(3
 print('All checks passed.')
 
 ```
+
+
+## Exact binary GL₃ one-leg depths over base three
+
+Use the fixed arithmetic base $B=3$ and a standard central GL₃ leg $J$. Mark the point with the induced quotient arrow. Among inherited flat finite-index modifications defined over $\mathbf Z_2$, the exact depth is **3** for odd extension-degree difference, **10** for difference of valuation one, and **no one-leg separation** for a difference divisible by four. The first bound changes if the modification itself can be defined over a larger coefficient ring.
+
+**Geometric linear test.** The primitive factorization above gives $N^3=0$, $N^2=\iota\rho$ and $N(J)\subset K=\ker\rho$, where $N$ is monodromy minus identity. Use the ordinary point-projective test from [the GL₂ depth note](gl2-cup-free.md#16-absolute-depth-bounds-on-the-first-two-leg-counts); the RSW hypotheses on this finite Schubert union follow from the affine-root orbit sections. The exact modular regular quotient gives rank three. A lift $x$ of the quotient generator has basis $x,Nx,N^2x$. Its ordinary modular image is an equivariant subobject by the connected-group forgetful argument, so its projection, containing a cyclic vector of the regular block, has dimension three. Projectivity and endomorphism reduction therefore lift multiplication by $z=N$ to precomposition, killing the quotient. In $A=\mathbf Z_2[z]/z^3$ the tested lattice $L$ satisfies $zL\subset L$ and $zy\in2L$ for a lift of any marked point class. Dividing the tested action by $F(x)/x$ does not change its marked reduction, since this series has constant term one. The resulting operator is substitution $z\mapsto3z+3z^2$, namely $T(a,b,c)=(a,3b,3b+9c)$. A change $z\mapsto z+\gamma z^2$ linearizing it would require $\gamma=-1/2$.
+
+**Odd difference.** Set $C=4N+N^2$ and $\Lambda=8J+2N(K)+C(J)$. The maps $C,8N$ descend geometrically since they send $K$ into $2\Lambda$. Transport sends $C$ to $3C+18N^2$ and preserves $\Lambda$ in both directions. The test has basis $8,4z+z^2,2z^2$, so the two columns survive independently and carry a nontrivial unipotent block. For the lower bound suppose $4A\subseteq L$ and work modulo $8A\subseteq2L$. The point condition forces $a,b$ even, and $(T-1)y\equiv2bz+3bz^2$. The vectors $2y,zy,z^2y$ are in $2L$. If $v_2(a)=1$, they supply $2z^2$ and then $2z$. If $v_2(a)=2$, they supply $4z^2$; for $b\equiv2\bmod4$, subtract $3zy$ to kill the result modulo eight. If $8\mid a$, then $bz^2$ is already supplied by $zy$, and $2y$ supplies the linear term when needed. This proves that depth two cannot separate over $\mathbf Z_2$.
+
+**Difference of valuation one.** Set $Y=64+16N+N^2$, $V=32N+8N^2$, $D=16N^2$, and take
+\[
+\Lambda=1024J+(32+8N)K+16N(K)+Y(J).
+\]
+On $K$ the first map is twice the first kernel correction, the second is $32N|_K$, and the third is zero. The kernel correction changes under transport by $16N|_K$. Transport sends $Y\mapsto Y+V+3D$, $V\mapsto3V+9D$ and $D\mapsto9D$. The test has basis $Y,V,D$; the ambient generators are accounted for by $16Y-8V+3D=1024$ and $32V-16D=1024z$. Thus all three descended geometric maps survive and $(F-1)^2\bar Y=\bar D$.
+
+Conversely, for a separating point lift $y=a+bz+cz^2$, the polynomial values $(24b+48c)z^2$ and $16a$ of $(T-1)(T-3)$ and $(T-3)(T-9)$ must survive. Since $z(T-1)y=2bz^2\in2L$, the first reduces to $48cz^2$ and forces $v_2(b)\ge4+v_2(c)$. The relation $z^2y=az^2\in2L$ forces $v_2(a)>4+v_2(c)$. At depth at most nine this implies that $c$ is odd and $v_2(a)=5$. However
+\[
+(T-1)y-\frac{4b}{a}\frac{zy}{2}
+ =\left(3b+8c-\frac{2b^2}{a}\right)z^2\in L
+\]
+has coefficient of valuation three. This kills $48cz^2$ on reduction, a contradiction. Finally the cubic annihilator of $T$ gives $T^4=1$ on the marked reduction.
+
+**Dependence on the coefficient ring.** Over the unramified quadratic ring $\mathbf Z_2[\omega]$ with $\omega^2+\omega+1=0$, a modification defined over that ring has depth two for odd difference. Use $\Lambda=4J+(2+\omega N)K+2N(K)$ and the point columns $Y=4+2\omega N+\omega^2N^2$, $D=2N^2$. Full-kernel descent follows from $Y(K)=2(2+\omega N)K$ and $D(K)=0$, and the transport correction to $(2+\omega N)|_K$ is $2\omega N|_K$. With $t=2z+\omega z^2$, the test basis is $4,t,2z^2$ and $(T-1)Y=2\omega t-3D$. The two point columns survive. Depth one cannot work: modulo $4A$, the only possible nonzero term of $(T-1)y$ is $3bz^2$ with $a,b$ even. If $a$ has valuation one, $z^2y$ already kills it modulo $2L$; otherwise $zy$ does. Thus the depth over this larger ring is exactly two. This is a newly coefficient-defined lattice, not scalar extension of a $\mathbf Z_2$-defined modification.
