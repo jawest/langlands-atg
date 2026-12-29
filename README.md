@@ -4,6 +4,15 @@
 
 The reciprocity notes make **conditional deductions** from the classical interpretation of the arithmetic GL statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the stated transfer and packet theorems. Separate existence and recognition notes specify their own inputs. The result is a collection of scoped theorems, not the full correspondence for general reductive groups.
 
+### Roadmap
+
+1. **Full proof conditional on `gln` and existing results.** Prove number-field Langlands reciprocity for connected reductive groups assuming the relevant `gln` results and established theorems. Formalize the whole deduction in Lean, name the imported inputs, and verify the pinned build and axiom audit.
+2. **Full self-contained proof.** Replace those arithmetic inputs as black boxes with their formal proofs and verify the integrated Lean development end to end. This is a separate milestone from a checked conditional deduction.
+3. **Human-friendly companion exposition.** Explain the main ideas, proof structure and genuinely difficult steps in the self-contained proof at several lengths: a short overview, a guided proof map, and a detailed companion.
+4. **Further arithmetic tensor geometry applications.** Develop and test new applications of ATG to the Langlands program. Keep proposals, exploratory arguments and counterexamples in [`ideas/`](ideas/), clearly separated from established results.
+
+These are goals in priority order, not claims of completion. The table below records what is currently proved and what Lean checks.
+
 ### Recent milestones
 
 - **Split F₄:** [regular level-one existence from PGSp₈](research/reductive-reciprocity/split-f4-endoscopic-existence.md) gives cuspidal occurrence with the exact pushed Satake classes at every finite prime. This is conditional on ordinary discrete stabilization and compatible transfers. With the additional stated stabilization inputs, the [real-generic supplement](research/reductive-reciprocity/split-f4-real-generic.md) selects a Whittaker-generic member at infinity with the same finite classes. This does not prove global genericity or cover dense F₄ parameters.
@@ -82,7 +91,7 @@ Read left to right in table order, skipping the upstream GLₙ row. The last col
 
 **Checked in Lean:** [fixed-similitude comparison](lean/reductive-reciprocity/COMPARISON.md) constructs the isometry preserving the action and monodromy; [the exterior-square result](lean/reductive-reciprocity/EXTERIOR.md) splits off the multiplier line equivariantly and independently of a basis. These are the linear-algebra steps, not a Lean proof of the analytic pole or automorphic descent. See the [replay instructions and status](lean/reductive-reciprocity/README.md).
 
-**Roadmap:** Add a related-work section comparing [Christian Johansson’s work on classicality and Galois representations](https://spiral.imperial.ac.uk/entities/publication/c200a475-0fec-4572-b2ce-7dd89d4f4660) with the hypotheses and conclusions of the conditional GSp₄ descent argument.
+**Related-work item:** Add a section comparing [Christian Johansson’s work on classicality and Galois representations](https://spiral.imperial.ac.uk/entities/publication/c200a475-0fec-4572-b2ce-7dd89d4f4660) with the hypotheses and conclusions of the conditional GSp₄ descent argument.
 
 ## Arithmetic tensor geometry
 
