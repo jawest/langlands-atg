@@ -8,6 +8,8 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **Orthogonal regression** — [A rational four-dimensional example](ORTHOGONAL.md) distinguishes conjugacy by an isometry from conjugacy by a proper similitude when monodromy is retained.
 
+**Exceptional torus check** — [G₂’s exterior-cube character](G2_CHARACTER.md) equals the standard character plus the symmetric-square character, for the supplied seven lattice weights. The identity is a checked multiset statement, not an automorphic result.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |
