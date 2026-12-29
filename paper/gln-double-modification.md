@@ -345,3 +345,36 @@ Conversely, for a separating point lift $y=a+bz+cz^2$, the polynomial values $(2
 has coefficient of valuation three. This kills $48cz^2$ on reduction, a contradiction. Finally the cubic annihilator of $T$ gives $T^4=1$ on the marked reduction.
 
 **Dependence on the coefficient ring.** Over the unramified quadratic ring $\mathbf Z_2[\omega]$ with $\omega^2+\omega+1=0$, a modification defined over that ring has depth two for odd difference. Use $\Lambda=4J+(2+\omega N)K+2N(K)$ and the point columns $Y=4+2\omega N+\omega^2N^2$, $D=2N^2$. Full-kernel descent follows from $Y(K)=2(2+\omega N)K$ and $D(K)=0$, and the transport correction to $(2+\omega N)|_K$ is $2\omega N|_K$. With $t=2z+\omega z^2$, the test basis is $4,t,2z^2$ and $(T-1)Y=2\omega t-3D$. The two point columns survive. Depth one cannot work: modulo $4A$, the only possible nonzero term of $(T-1)y$ is $3bz^2$ with $a,b$ even. If $a$ has valuation one, $z^2y$ already kills it modulo $2L$; otherwise $zy$ does. Thus the depth over this larger ring is exactly two. This is a newly coefficient-defined lattice, not scalar extension of a $\mathbf Z_2$-defined modification.
+
+### Arbitrary odd base, valuation-one differences
+
+For an odd base cardinality $B>1$, put $s=v_2(B-1)$, $t=v_2(B+1)$ and $S=2s+t$. For extension-degree differences of valuation one, the exact minimum depth in the same one-leg quotient-point-marked model is **$2S+2$**. This holds over any finite unramified coefficient extension of $\mathbf Z_2$ with coefficient-linear Weil transport. It does not classify valuation-zero differences over other bases or coefficient rings.
+
+Use the same primitive point factorization and cyclic projective test as above. Set $\delta=B-1$, $\mu=B^2-1$, $C=\binom B2$, $u=s+t$, and normalize the tested action to $T(z)=Bz+Cz^2$. Define
+\[
+ b=\frac{2\mu}{1-2C},\quad a=2\delta b,\quad
+ v_1=\delta b,\quad v_2=b/2,\quad d=B^2v_1/2.
+\]
+With $Y=a+bN+N^2$, $V=v_1N+v_2N^2$ and $D=dN^2$, the transport identities are $F(Y)=Y+V$, $F(V)=BV+D$, $F(D)=B^2 D$. Their coefficients $a,b,v_1,v_2,d$ have valuations $S+2,u+1,S+1,u,S$, respectively.
+
+For $H=v_1+v_2N$ take
+\[
+ \Lambda=2^{2S+2}J+H(K)+dN(K)+Y(J).
+\]
+On the full geometric kernel, $Y|_K=2H|_K$, $V|_K=2B^{-2}dN|_K$ and $D|_K=0$. Moreover $V(J)\subseteq H(K)$, $D(J)\subseteq dN(K)$, and the two kernel corrections transform by $F(H)|_K=H|_K+B^{-2}dN|_K$ and $F(dN)|_K=BdN|_K$. This gives descent through the actual quotient point after reduction and Weil stability in both directions. The modification is flat by its integral inclusion in $J$.
+
+In the cyclic test the columns $y=(a,b,1)$, $v=(0,v_1,v_2)$ and $w=(0,0,d)$ generate the image apart from the ambient scalar; multiplication by $z$ sends $y$ to $2v$ and $v$ to $2B^{-2}w$. Inverting their triangular matrix gives bottom-left entry $(bv_2-v_1)/(av_1d)$, of valuation $-2S-2$ because $v_2(bv_2)=2u+1>S+1$. All other entries have larger valuation. Thus the columns already contain $2^{2S+2}A$ and form a tested basis. Their independent reductions give independent geometric point maps. On their span the reduced action has a size-three unipotent block, detecting all extension-degree differences of valuation one.
+
+For the lower bound, let $L$ be any tested lattice from an inherited modification and take a separating point lift $y=A_0+W_0z+C_0z^2$. Precomposition gives $zL\subseteq L$ and $zy\in2L$. Since $T(zy)=z(B+Cz)T(y)$ and $B+Cz$ acts invertibly, we have $z(T-1)y=\delta W_0z^2\in2L$. Both endpoint polynomials reduce to $(T-1)^2$ and must survive:
+\[
+ (T-B)(T-B^2)y=\delta\mu A_0,\qquad
+ (T-1)(T-B)y=(C\mu W_0+B\delta\mu C_0)z^2.
+\]
+The term in $W_0$ is killed by $z(T-1)y$; survival of the second endpoint then forces $v_2(W_0)\ge u+1+v_2(C_0)$ and, using $z^2y\in2L$, $v_2(A_0)\ge S+1+v_2(C_0)$. If the depth were at most $2S+1$, survival of the constant endpoint would require $C_0$ a unit and $v_2(A_0)=S+1$. But the integral combination
+\[
+ (T-1)y-\frac{2\delta W_0}{A_0}\frac{zy}{2}
+ =\left(CW_0+\mu C_0-\frac{\delta W_0^2}{A_0}\right)z^2
+\]
+belongs to $L$ and has coefficient of valuation $u$: the first and third terms have valuation at least $u+1$. Hence $2^uz^2\in L$, which kills the second endpoint, a contradiction. The inequalities are strict and remain valid over unramified coefficient extensions.
+
+As exact replay controls, the depths for $B=3,5,7,9,17,31,81,257$ are $10,12,12,16,20,16,20,36$. The triangular-column checks can be reproduced using integers: multiply each column by $1-2C$, solve the three triangular equations in order for each coordinate vector scaled by $2^{2S+2}$, and check that the solved denominators are odd after cancellation. For the first coordinate vector the last solved coefficient has valuation zero, so scaling one digit less fails. This checks the test-lattice calculation, not the geometric descent in isolation.
