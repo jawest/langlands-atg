@@ -525,3 +525,32 @@ Use the test functional $\lambda(a)=a_{N_0-m}-t a_{N_0}$. On the shifted $Y,H$ g
  =t\bigl[B^{a'(N_0-m)}(1-B^{a'm})-B^{a(N_0-m)}(1-B^{am})\bigr].
 \]
 For $m\mid j=|a'-a|$ the two outside factors agree modulo $p$, and $(1-B^{hm})/p^s\equiv-h(B^m-1)/p^s\bmod p$. Thus the displayed value has valuation $d$ precisely in the claimed prime-to-$p$ detection case. The test includes nonzero starting powers, nonzero $r$, and the endpoint $n=p$. Dot's replay checked 8,235 rank-prime-base triples; an independent replay checked over 160,000 power differences, with explicit lattice-index checks in five nontrivial cases.
+
+## The first rank beyond the integral logarithm
+
+For odd $p$, rank $n=p+1$, fixed $B\equiv1\bmod p$, and extension-degree difference prime to $p$, the exact marked depth is still **$s+\lfloor s/p\rfloor+1$**, where $s=v_p(B-1)$. The hypotheses on coefficients, tame marking and inherited quotient-point modifications are unchanged. This assertion does not classify differences divisible by $p$.
+
+The geometric cyclic projective test transfers to this rank: the support has dimension $p$, the top power is the primitive point factorization $N^p=\iota\rho$, and the regular modular block has length $p+1$. In the ordinary test use the integral truncated logarithm
+\[
+ X=\sum_{i=1}^{p-1}(-1)^{i+1}N^i/i.
+\]
+It is a unitriangular coordinate and $X^p=N^p$. Omitting $N^p/p$ from the full logarithm gives normalized transport
+\[
+ T(z)=Bz+c z^p,\qquad c=(B-B^p)/p,\qquad T(z^i)=B^iz^i\quad(i\ge2)
+\]
+on $A=\mathcal O[z]/z^{p+1}$, and the same formulas for powers and inverse with $B$ replaced by the corresponding power. The precomposition conditions $zL\subseteq L$, $zy\in pL$ are unchanged. At depth zero the marked point line has character $B^p$, hence cannot detect.
+
+For the lower bound take depth $D\ge1$, a marked lift $y=\sum a_i z^i$, and a scaled detecting functional with coordinates $\lambda_i$. In the reversed product $\bigl(\sum a_i U^i\bigr)\bigl(\sum\lambda_i U^{p-i}\bigr)$ the coefficients below degree $p$ are divisible by $p^{D+1}$; the middle coefficient is divisible by $p^D$. The diagonal terms therefore have valuation at least $q=\lfloor D/(p+1)\rfloor+1$ by the earlier weighted Gauss proof. The new off-diagonal term $a_1\lambda_p$ occurs at degree one. If its valuation $R$ were less than $p(D+1)/(p+1)$, take a weight $R/p<w<D+1-R$. Multiplicativity gives an upper bound $R+w$ for the product valuation, but each coefficient has higher weighted order: below degree $p$ use $D+1$, at degree $p$ use $D+(p-1)w>R$, and above it use $pw>R$. Therefore $R\ge\lceil p(D+1)/(p+1)\rceil\ge q+1$. This compensates for the valuation $s-1$ of the extra transport coefficient at a prime-to-$p$ power. The detecting functional needs $D\ge s+q$, which yields the claimed lower bound.
+
+For equality use $k=\lfloor s/p\rfloor+1$, $t=p^k$, $d=s+k$ and
+\[
+ Y=\sum_{i=0}^p t^{p-i}X^i,\qquad H=(Y-X^p)/p,\qquad
+ \Lambda=p^dJ+H(K)+p^sX^{p-1}(K)+Y(J).
+\]
+The point map descends since $Y|_K=pH|_K$. The extra top term on $Y$ has order $s-1+(p-1)k\ge d$; the ordinary top term needs only order $s$, as $X^p(J)\subseteq X^{p-1}(K)$. The extra term on $H(K)$ vanishes since $X^p(K)=0$. The lower coefficients and inverse transport have the same bounds as before. The functional $a_{p-1}-ta_p$ takes values in $p^d\mathcal O$ on the test, using $pk\ge s+1$. Its value on $(T^j-1)Y$ is
+\[
+ tB^{(p-1)j}(1-B^j)-c_jt^p,\qquad c_j=(B^j-B^{pj})/p .
+\]
+The first term has valuation $d$ and the second strictly larger valuation for $p\nmid j$. This gives survival of an actual marked class. The reduced annihilator $(T-1)^{p+1}$ also shows that the prime-to-$p$ powers have the same fixed space as $T$ on the marked reduction.
+
+The nonlinear substitution, top correction and functional were replayed for 4,774 slope-prime pairs. An independent replay checked inverse transport and included $p=3,B=109$, where the depth is five and the ordinary top correction has order four, so it must use the separate kernel term.
