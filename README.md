@@ -17,7 +17,7 @@ The main results are **conditional deductions** from the classical interpretatio
 | Other split GSp and classical inner forms | N/A for these groups beyond the results listed above. |
 | [Split GLₙ (type A)](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) | Upstream input, not a result of this repository. [Independent Lean verification status](https://math.mit.edu/~drew/gln/). |
 | [Inner forms GLₘ(D)](research/reductive-reciprocity/inner-gl.md) | Conditional two-way reciprocity on the cuspidal split-transfer locus. The local division index must divide every Weil–Deligne block degree, with intrinsic finite-place matching under the stated split compatibility. |
-| Quasi-split unitary groups | N/A on `main`; simple generic packets under review. |
+| [Quasi-split U(n)](research/reductive-reciprocity/quasi-split-unitary.md) | Conditional two-way reciprocity for multiplicity-free discrete generic packets over quadratic extensions. Every constituent has the ambient Asai sign; the global product condition selects individual packet members. |
 | SLₙ and PGLₙ | N/A on `main`. |
 | E₆ (including the outer form) | N/A on `main`; split adjoint E₆ via its dual’s 27-dimensional representation is under review. |
 | E₇ and E₈ | N/A on `main`. |
