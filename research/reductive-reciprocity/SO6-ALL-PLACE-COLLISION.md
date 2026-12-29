@@ -1,6 +1,6 @@
 # An Unconditional All-Place Collision and Exact Generic Multiplicity Two for Split $\mathrm{SO}_6$
 
-> **Role in `jawest/langlands-atg`:** Self-contained proof note completing the worked all-place collision example of [`SO6-DEGREE-FOUR-LIFT.md`](./SO6-DEGREE-FOUR-LIFT.md) (companion to [`MINIMAL-RECONSTRUCTION-BRIDGE.md`](./MINIMAL-RECONSTRUCTION-BRIDGE.md) and [`READERS-GUIDE.md`](./READERS-GUIDE.md)).
+> **Role in `jawest/langlands-atg`:** Self-contained proof note completing the worked all-place collision example of [`SO6-DEGREE-FOUR-LIFT.md`](./SO6-DEGREE-FOUR-LIFT.md) (companion to [`MINIMAL-RECONSTRUCTION-BRIDGE.md`](./MINIMAL-RECONSTRUCTION-BRIDGE.md) and [`READERS-GUIDE.md`](./READERS-GUIDE.md)). For the primary-source literature audit, the minimal order-$64$ $2$-group simplification, the irreducible/stable $S_\psi = \{1\}$ strengthening, and higher-rank $\mathrm{SO}_{2n}$ ($n \ge 3$) extensions and obstructions, see [`SO2N-LITERATURE-AND-EXTENSIONS.md`](./SO2N-LITERATURE-AND-EXTENSIONS.md).
 >
 > **Finite Lean certificate:** The finite group and exact $\mathbb{Z}[i]$ matrix-algebraic core ($\Gamma = (\mathbb{Z}/4\mathbb{Z})^3 \rtimes V_4$, all-256 local $\pm$ characteristic-polynomial comparison, `26 / 26 / 204` regression, and global twist obstruction) is certified in [`ReductiveReciprocity.SO6Collision`](../../lean/reductive-reciprocity/ReductiveReciprocity/SO6Collision.lean) ([certificate note](../../lean/reductive-reciprocity/SO6_COLLISION.md)). All number-field and automorphic arguments below are paper proofs external to Lean.
 >
