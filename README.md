@@ -4,13 +4,25 @@
 
 The main results are **conditional deductions** from the classical interpretation of the arithmetic GL reciprocity statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the transfer theorems specified in each note. They concern the indicated generic cuspidal cases over number fields, not the full correspondence for general reductive groups.
 
-| Group | Strongest result so far |
+| Group or family | Strongest result on `main` |
 |---|---|
-| [Split GSp₄](research/reductive-reciprocity/README.md) | An absolutely irreducible four-dimensional geometric parameter with a specified symplectic similitude has a **unique globally generic cuspidal partner** under GL₁/GL₄/GL₆ reciprocity and compatible exterior-square transfer. The pairing gives the exterior-square L-function pole needed for descent. |
-| [Split odd GSpin](research/reductive-reciprocity/gspin-descent.md#odd-gspin-generic-existence-in-every-rank) | The exterior-square argument gives **generic cuspidal existence in every rank** under the stated GL hypotheses. The generic partner is unique when the prescribed central character is a global square. |
-| [Split Sp₂ₙ](research/reductive-reciprocity/split-symplectic.md) | An irreducible determinant-one orthogonal geometric parameter of degree 2n+1 has a **generic cuspidal realization** assuming GL₂ₙ₊₁ reciprocity. The classical descent needs no separate reciprocity assumption for either square representation. |
-| [Even GSpin](research/reductive-reciprocity/gspin-descent.md#even-gspin-the-discriminant-and-orientation) | The symmetric-square pole gives generic descent to the quasi-split form specified by the discriminant. The GL transfer and multiplier do not determine connected-group conjugacy; [Pfaffian data](research/reductive-reciprocity/even-orientation.md) distinguish the orientations in the stated cases, but an automorphic construction of those data is not supplied. |
-| [Split G₂](research/reductive-reciprocity/split-g2.md) | Conditional two-way reciprocity up to near-equivalence over number fields in the irreducible standard, generic cuspidal case. For [regular totally real inputs](research/reductive-reciprocity/split-g2.md#regular-totally-real-case-a-unique-generic-partner-and-finite-place-compatibility), the partner is unique and the finite-place comparison retains monodromy, under the stated GL₇ compatibility. |
+| [Split GSp₄](research/reductive-reciprocity/README.md) | **Unique globally generic cuspidal partner** for an absolutely irreducible four-dimensional geometric spin parameter with specified symplectic similitude, under GL₁/GL₄/GL₆ reciprocity and compatible exterior-square transfer. Finite-place matching retains monodromy when the GL comparison transports the pairing and similitude. |
+| [Split G₂](research/reductive-reciprocity/split-g2.md) | **Two-way reciprocity up to near-equivalence**, conditional on classical GL₇ reciprocity, on the irreducible standard, generic cuspidal locus over number fields. In the regular totally real case the generic partner is unique and the comparison covers all finite places with the stated GL₇ compatibility. The [torus coefficient criterion](lean/reductive-reciprocity/G2_CUBIC.md) is checked in Lean. |
+| [Split Sp₂ₙ](research/reductive-reciprocity/split-symplectic.md) | **Generic cuspidal existence** from absolutely irreducible determinant-one orthogonal geometric parameters of degree 2n+1, conditional on GL₂ₙ₊₁ reciprocity. No separate reciprocity assumption for either square representation is needed in this case. |
+| [Split odd GSpin](research/reductive-reciprocity/gspin-descent.md#odd-gspin-generic-existence-in-every-rank) | Conditional **generic cuspidal existence in every rank**. The generic partner is unique when the prescribed central character is a global square. |
+| [Even GSpin, split or quasi-split](research/reductive-reciprocity/gspin-descent.md#even-gspin-the-discriminant-and-orientation) | Conditional generic descent to the quasi-split form specified by the discriminant. The standard transfer and multiplier leave an orientation ambiguity; [Pfaffian data](research/reductive-reciprocity/even-orientation.md) distinguish orientations in the stated cases, but are not constructed automorphically. |
+| [Split F₄](research/reductive-reciprocity/f4-orthogonal-shadow.md) | **Galois-side recognition:** for absolutely irreducible 26-dimensional representations of infinite image, almost-everywhere F₄ Frobenius spectra force monodromy group F₄. Separately, conditional degree-26 transfer gives a split SO₂₆ realization, **not** an F₄ automorphic descent. |
+| Split SO₂ₙ (type D) | [Orientation comparison and counterexamples](research/reductive-reciprocity/even-orientation.md); [conditional SO₂₆ realization](research/reductive-reciprocity/f4-orthogonal-shadow.md) in the stated F₄-derived case. No general SO₂ₙ reciprocity result. |
+| Split SO₂ₙ₊₁ and other split GSp or classical inner forms | N/A for these groups beyond the results listed above. |
+| [Split GLₙ (type A)](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) | Upstream input, not a result of this repository. [Independent Lean verification status](https://math.mit.edu/~drew/gln/). |
+| Inner forms GLₘ(D) | N/A on `main`; conditional Jacquet–Langlands reduction under review. |
+| Quasi-split unitary groups | N/A on `main`; simple generic packets under review. |
+| SLₙ and PGLₙ | N/A on `main`. |
+| E₆ (including the outer form) | N/A on `main`; split adjoint E₆ via its dual’s 27-dimensional representation is under review. |
+| E₇ and E₈ | N/A on `main`. |
+| Tori and general connected reductive groups | No new group-specific result here. [General tensor-data criteria](research/reductive-reciprocity/tensor-data.md) isolate what separate GL transfers do not determine. |
+
+“N/A” means no result published in this repository for that target, not that the group has no results in the literature.
 
 [Tensor-data comparison](research/reductive-reciprocity/tensor-data.md) explains what compatible data a general reductive parameter needs beyond separate GL transfers.
 
