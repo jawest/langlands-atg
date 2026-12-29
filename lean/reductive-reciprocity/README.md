@@ -10,7 +10,7 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **Odd orthogonal comparison** — [Determinant correction](ORIENTATION.md) makes a given isometric intertwiner proper without changing its action or monodromy equations. The rank-seven regression retains a nonzero operator; the rank-four control shows why this correction alone fails in even dimension.
 
-**Exceptional torus check** — [G₂’s exterior-cube character](G2_CHARACTER.md) equals the standard character plus the symmetric-square character, for the supplied seven lattice weights. The identity is a checked multiset statement, not an automorphic result.
+**Exceptional torus check** — [G₂’s exterior-cube character](G2_CHARACTER.md) equals the standard character plus the symmetric-square character, for the supplied seven lattice weights. The identity is a checked multiset statement, not an automorphic result. The [reciprocal cubic converse](G2_CUBIC.md) recovers torus coordinates from the coefficient test, including repeated roots.
 
 | Milestone | Target |
 |---|---|
