@@ -1,0 +1,693 @@
+#!/usr/bin/env python3
+"""Deterministic verification suite for GSP4-FULL-CLOSURE.md.
+
+Uses only the Python 3 standard library. Checks:
+  1. Root datum of split GSp_4, spin weights, rho_G, and ^C GSp_4 isomorphism.
+  2. Exhaustive 7-class classification & injectivity of Arthur evaluation (11 types).
+  3. 4-coroot reducibility of all unitary proper-Levi inductions & HPS Borel dual cone.
+  4. All 4 symplectic nilpotent orbits, Sym^3(W_m) / W_m+W_m(-2) / L+W_m(-1)+L(-3),
+     and the Subcase B2 Schur-lemma vanishing obstruction.
+  5. Multi-weight real conjugation GSp_4-compatibility (square & nonsquare multipliers)
+     and packet-wide Hodge-type multiset invariance.
+  6. Exact arithmetic of Diagnostic D2 (empty discrete SK packet over Q(sqrt(-15))).
+  7. Polynomial square-root isometry correction on non-diagonalizable matrices.
+"""
+
+from fractions import Fraction
+import cmath
+import math
+
+
+# ---------- Small exact matrix helpers (Fraction / complex) ----------
+
+def mat_mul(A, B):
+    n = len(A)
+    m = len(B[0])
+    k = len(B)
+    return [[sum(A[i][r] * B[r][j] for r in range(k)) for j in range(m)] for i in range(n)]
+
+
+def mat_T(A):
+    return [[A[j][i] for j in range(len(A))] for i in range(len(A[0]))]
+
+
+def mat_add(A, B):
+    return [[A[i][j] + B[i][j] for j in range(len(A[0]))] for i in range(len(A))]
+
+
+def mat_scale(c, A):
+    return [[c * A[i][j] for j in range(len(A[0]))] for i in range(len(A))]
+
+
+def mat_eye(n, one=Fraction(1)):
+    zero = one - one
+    return [[one if i == j else zero for j in range(n)] for i in range(n)]
+
+
+def mat_pow(A, e, one=Fraction(1)):
+    res = mat_eye(len(A), one)
+    base = A
+    while e > 0:
+        if e & 1:
+            res = mat_mul(res, base)
+        base = mat_mul(base, base)
+        e >>= 1
+    return res
+
+
+def mat_rank_frac(A):
+    M = [[Fraction(x) for x in row] for row in A]
+    rows, cols = len(M), len(M[0])
+    r = 0
+    for c in range(cols):
+        piv = None
+        for i in range(r, rows):
+            if M[i][c] != 0:
+                piv = i
+                break
+        if piv is None:
+            continue
+        M[r], M[piv] = M[piv], M[r]
+        inv = Fraction(1, M[r][c])
+        M[r] = [x * inv for x in M[r]]
+        for i in range(rows):
+            if i != r and M[i][c] != 0:
+                f = M[i][c]
+                M[i] = [M[i][j] - f * M[r][j] for j in range(cols)]
+        r += 1
+    return r
+
+
+def mat_det_3x3(M):
+    return (
+        M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1])
+        - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+        + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0])
+    )
+
+
+def mat_close(A, B, tol=1e-11):
+    return all(
+        abs(A[i][j] - B[i][j]) < tol
+        for i in range(len(A))
+        for j in range(len(A[0]))
+    )
+
+
+# ---------- 1. Root datum, spin weights, rho_G, ^C GSp_4 ----------
+
+def check_root_datum_and_cgroup():
+    # Basis of X^*(T): e1, e2, e0; dual basis of X_*(T): f1, f2, f0
+    def pair(alpha, cochar):
+        return sum(Fraction(a) * Fraction(b) for a, b in zip(alpha, cochar))
+
+    a1 = (1, -1, 0)       # e1 - e2
+    a2 = (0, 2, -1)       # 2e2 - e0
+    a12 = (1, 1, -1)      # e1 + e2 - e0
+    a21 = (2, 0, -1)      # 2e1 - e0
+    pos_roots = [a1, a2, a12, a21]
+
+    c1 = (1, -1, 0)       # f1 - f2
+    c2 = (0, 1, 0)        # f2
+    c12 = (1, 1, 0)       # f1 + f2
+    c21 = (1, 0, 0)       # f1
+    pos_coroots = [c1, c2, c12, c21]
+
+    # Cartan pairings <alpha, alpha^vee> = 2 and C_2 off-diagonals
+    for r, cr in zip(pos_roots, pos_coroots):
+        assert pair(r, cr) == 2
+    assert pair(a1, c2) == -1 and pair(a2, c1) == -2
+
+    # Weyl reflections on X_*(T)
+    def refl(alpha, coroot, x):
+        k = pair(alpha, x)
+        return tuple(x[i] - int(k) * coroot[i] for i in range(3))
+
+    f0 = (0, 0, 1)
+    w1 = f0
+    w2 = refl(a2, c2, w1)
+    w3 = refl(a1, c1, w2)
+    w4 = refl(a2, c2, w3)
+    spin_weights = [w1, w2, w3, w4]
+    assert spin_weights == [(0, 0, 1), (0, 1, 1), (1, 0, 1), (1, 1, 1)]
+
+    # Verify spin weights span X_*(T) over Z
+    basis_mat = [list(w1), [w2[i] - w1[i] for i in range(3)], [w3[i] - w1[i] for i in range(3)]]
+    assert abs(mat_det_3x3(basis_mat)) == 1
+
+    # Verify sim = w1 + w4 = w2 + w3 = (1, 1, 2)
+    sim = tuple(w1[i] + w4[i] for i in range(3))
+    assert sim == tuple(w2[i] + w3[i] for i in range(3)) == (1, 1, 2)
+
+    # rho_G = 1/2 sum of positive roots = (2, 1, -3/2)
+    two_rho = tuple(sum(r[i] for r in pos_roots) for i in range(3))
+    assert two_rho == (4, 2, -3)
+    rho_G = tuple(Fraction(x, 2) for x in two_rho)
+    assert rho_G == (Fraction(2), Fraction(1), Fraction(-3, 2))
+
+    # Pairings of rho_G with spin weights and sim
+    spin_pairings = [pair(rho_G, w) for w in spin_weights]
+    assert spin_pairings == [Fraction(-3, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(3, 2)]
+    assert pair(rho_G, sim) == 0
+
+    # e = 2*rho_G(-1) acts as (-1)^{<2*rho_G, w>} = -1 on every spin weight => e = -I_4
+    assert all(int(pair(two_rho, w)) % 2 == 1 for w in spin_weights)
+
+    # Check ^C GSp_4 = (GSp_4 x C^*) / <(-I_4, -1)> -> GSp_4 x C^*, [g, mu] |-> (mu*g, mu^2)
+    # Test kernel & surjectivity on finite cyclic scalar group mu_12
+    N = 12
+    zs = [cmath.exp(2j * math.pi * k / N) for k in range(N)]
+    # Quotients of (g_scalar, mu) mod (-1, -1)
+    images = {}
+    for a in range(N):
+        for b in range(N):
+            g, mu = zs[a], zs[b]
+            key = (round((mu * g).real, 9), round((mu * g).imag, 9),
+                   round((mu * mu).real, 9), round((mu * mu).imag, 9))
+            images.setdefault(key, []).append((a, b))
+    # Every fiber has exact size 2, differing by (N/2, N/2) = (-1, -1)
+    for key, fib in images.items():
+        assert len(fib) == 2
+        (a1_, b1_), (a2_, b2_) = fib
+        assert (a2_ - a1_) % N == N // 2 and (b2_ - b1_) % N == N // 2
+    assert len(images) == N * (N // 2)
+    print("[PASS] 1. Root datum, spin weights, rho_G, and ^C GSp_4 isomorphism.")
+
+
+# ---------- 2. Exhaustive 11-Arthur-type injectivity & eligibility ----------
+
+def classify_arthur(blocks, w_mu, special_flags):
+    """Classify a semisimple GSp_4 datum from its irreducible block dimensions,
+    purity weights, and exact multiplier/self-duality flags.
+
+    blocks: sorted tuple of (dim, weight)
+    special_flags: dict with keys:
+      'distinct_planes' (bool), 'det_eq_mu' (bool), 'quad_self_twist' (bool),
+      'distinct_low_chars' (bool), 'ratio_quad' (bool), 'mu_eq_low_sq_m1' (bool)
+    """
+    assert sum(d for d, _ in blocks) == 4
+    dims = tuple(sorted((d for d, _ in blocks), reverse=True))
+    weights = tuple(sorted(w for d, w in blocks for _ in range(d)))
+    if w_mu % 2 != 0:
+        return "NON_ARTHUR"
+    w = w_mu // 2
+
+    if dims == (4,):
+        assert weights == (w, w, w, w)
+        return ("ELL_a_GENERAL", w)
+    if dims == (2, 2):
+        w1, w2 = blocks[0][1], blocks[1][1]
+        if w1 == w2 == w:
+            if special_flags["distinct_planes"] and special_flags["det_eq_mu"]:
+                return ("ELL_b_YOSHIDA", w)
+            if (not special_flags["distinct_planes"]) and special_flags["det_eq_mu"]:
+                return ("NE_n1_KLINGEN_REP", w)
+            return ("NE_n2_KLINGEN_OTHER", w)
+        if sorted([w1, w2]) == [w - 1, w + 1] and special_flags["quad_self_twist"]:
+            return ("ELL_c_SOUDRY", w)
+        return "NON_ARTHUR"
+    if dims == (2, 1, 1):
+        w_plane = [wt for d, wt in blocks if d == 2][0]
+        w_lines = sorted(wt for d, wt in blocks if d == 1)
+        if w_plane == w and w_lines == [w - 1, w + 1]:
+            return ("ELL_d_SK", w)
+        if w_plane == w and w_lines == [w, w]:
+            return ("NE_n3_SIEGEL_TEMP", w)
+        return "NON_ARTHUR"
+    if dims == (1, 1, 1, 1):
+        if weights == (w - 3, w - 1, w + 1, w + 3):
+            return ("ELL_f_PRINCIPAL", w)
+        if weights == (w - 1, w - 1, w + 1, w + 1):
+            if special_flags["distinct_low_chars"] and special_flags["ratio_quad"] and special_flags["mu_eq_low_sq_m1"]:
+                return ("ELL_e_HPS", w)
+            if (not special_flags["distinct_low_chars"]) or (not special_flags["mu_eq_low_sq_m1"]):
+                return ("NE_n5_DEG_KLINGEN", w)
+            return "NON_ARTHUR"
+        if weights == (w - 1, w, w, w + 1):
+            return ("NE_n4_DEG_SIEGEL", w)
+        if weights == (w, w, w, w):
+            return ("NE_n3_BOREL_TEMP", w)
+        return "NON_ARTHUR"
+    raise AssertionError("unreachable")
+
+
+def check_arthur_injectivity():
+    w = 3
+    w_mu = 2 * w
+    default = {
+        "distinct_planes": False, "det_eq_mu": False, "quad_self_twist": False,
+        "distinct_low_chars": False, "ratio_quad": False, "mu_eq_low_sq_m1": False,
+    }
+    cases = [
+        ("ELL_a_GENERAL", ((4, w),), default),
+        ("ELL_b_YOSHIDA", ((2, w), (2, w)), {**default, "distinct_planes": True, "det_eq_mu": True}),
+        ("ELL_c_SOUDRY", ((2, w - 1), (2, w + 1)), {**default, "quad_self_twist": True}),
+        ("ELL_d_SK", ((2, w), (1, w - 1), (1, w + 1)), default),
+        ("ELL_e_HPS", ((1, w - 1), (1, w - 1), (1, w + 1), (1, w + 1)),
+         {**default, "distinct_low_chars": True, "ratio_quad": True, "mu_eq_low_sq_m1": True}),
+        ("ELL_f_PRINCIPAL", ((1, w - 3), (1, w - 1), (1, w + 1), (1, w + 3)), default),
+        ("NE_n1_KLINGEN_REP", ((2, w), (2, w)), {**default, "distinct_planes": False, "det_eq_mu": True}),
+        ("NE_n2_KLINGEN_OTHER", ((2, w), (2, w)), {**default, "distinct_planes": True, "det_eq_mu": False}),
+        ("NE_n3_SIEGEL_TEMP", ((2, w), (1, w), (1, w)), default),
+        ("NE_n3_BOREL_TEMP", ((1, w), (1, w), (1, w), (1, w)), default),
+        ("NE_n4_DEG_SIEGEL", ((1, w - 1), (1, w), (1, w), (1, w + 1)), default),
+        ("NE_n5_DEG_KLINGEN", ((1, w - 1), (1, w - 1), (1, w + 1), (1, w + 1)),
+         {**default, "distinct_low_chars": False}),
+        ("NE_n5_DEG_KLINGEN", ((1, w - 1), (1, w - 1), (1, w + 1), (1, w + 1)),
+         {**default, "distinct_low_chars": True, "ratio_quad": False}),
+        # Nonsquare-multiplier quadratic Degenerate Klingen (chi_1 quadratic, mu = chi_1 * eta^2(-1) != eta^2(-1))
+        ("NE_n5_DEG_KLINGEN", ((1, w - 1), (1, w - 1), (1, w + 1), (1, w + 1)),
+         {**default, "distinct_low_chars": True, "ratio_quad": True, "mu_eq_low_sq_m1": False}),
+    ]
+    seen_signatures = set()
+    for expected, blocks, flags in cases:
+        out = classify_arthur(blocks, w_mu, flags)
+        assert out == (expected, w), f"Got {out}, expected {(expected, w)}"
+        sig = (blocks, tuple(sorted(flags.items())))
+        assert sig not in seen_signatures
+        seen_signatures.add(sig)
+
+    # Non-Arthur controls (odd w_mu over totally imaginary field; non-Soudry dual Klingen; D1)
+    assert classify_arthur(((1, 0), (1, 0), (1, 1), (1, 1)), 1, default) == "NON_ARTHUR"
+    assert classify_arthur(((2, w - 1), (2, w + 1)), w_mu, default) == "NON_ARTHUR"
+    assert classify_arthur(((1, -2), (1, -1), (1, 1), (1, 2)), 0, default) == "NON_ARTHUR"
+    print("[PASS] 2. All 11 Arthur types (6 elliptic + 5 non-elliptic) disjoint & injective.")
+
+
+# ---------- 3. Unitary Levi reducibility & HPS Borel dual cone ----------
+
+def check_unitary_reducibility_and_hps_cone():
+    # 3a. Weyl group W(C_2) action on (chi1, chi2, chi0) in C_2^3 (quadratic chars in Z/2 x Z/2)
+    # Represent character values as elements of (Z/2)^2 (e.g. (0,0)=1, (1,0)=xi1, (0,1)=xi2, (1,1)=xi1*xi2)
+    def add2(a, b):
+        return (a[0] ^ b[0], a[1] ^ b[1])
+
+    # Generators of W(C_2) acting on (chi1, chi2, chi0):
+    # s1 (swap): (c1, c2, c0) -> (c2, c1, c0)
+    # s2 (negate c2): (c1, c2, c0) -> (c1, c2^{-1}, c2*c0) = (c1, c2, c2+c0) for quadratic chars
+    def s1(st):
+        return (st[1], st[0], st[2])
+
+    def s2(st):
+        return (st[0], st[1], add2(st[1], st[2]))
+
+    # Generate all 8 elements of W(C_2) as words in s1, s2 and record their actions
+    def apply_word(word, st):
+        for g in word:
+            st = s1(st) if g == 1 else s2(st)
+        return st
+
+    # Check every quadratic configuration (chi1, chi2, chi0) for trivial R-group
+    # Reflection roots: a1 -> c1-c2, a2 -> c2, a1+a2 -> c1+c2, 2a1+a2 -> c1
+    words = [(), (1,), (2,), (1, 2), (2, 1), (1, 2, 1), (2, 1, 2), (1, 2, 1, 2)]
+    # Reflections corresponding to the 4 positive roots:
+    # r_{a1} = (1,) [coroot f1-f2], r_{a2} = (2,) [coroot f2],
+    # r_{a1+a2} = (2,1,2) [coroot f1+f2], r_{2a1+a2} = (1,2,1) [coroot f1]
+    refl_roots = [
+        ((1,), lambda st: add2(st[0], st[1])),
+        ((2,), lambda st: st[1]),
+        ((2, 1, 2), lambda st: add2(st[0], st[1])),  # for quadratic chars c1*c2 = c1/c2
+        ((1, 2, 1), lambda st: st[0]),
+    ]
+    chars = [(0, 0), (1, 0), (0, 1), (1, 1)]
+    for c1 in chars:
+        for c2 in chars:
+            st0 = (c1, c2, (0, 0))
+            stab = {w for w in words if apply_word(w, st0) == st0}
+            # Subgroup W' generated by reflections with chi(alpha^vee) = 1
+            gens = [w for w, fn in refl_roots if fn(st0) == (0, 0)]
+            # Closure of gens in W(C_2) by action on a faithful point
+            # Better: represent W(C_2) elements by their action on (x1, x2) in {+-1, +-2}
+            def act_signed(word, v):
+                x, y = v
+                for g in word:
+                    x, y = (y, x) if g == 1 else (x, -y)
+                return (x, y)
+
+            w_id = {w: (act_signed(w, (1, 2))) for w in words}
+            stab_imgs = {w_id[w] for w in stab}
+            wp = {(1, 2)}
+            changed = True
+            while changed:
+                changed = False
+                for img in list(wp):
+                    for g in gens:
+                        nxt = act_signed(g, img)
+                        if nxt not in wp:
+                            wp.add(nxt)
+                            changed = True
+            assert stab_imgs == wp, f"Non-trivial R-group at {st0}: stab={stab_imgs}, W'={wp}"
+
+    # 3b. Degenerate Siegel & Klingen 4-coroot hits
+    # For Borel (c1, c2) with (unitary_label, real_exp):
+    # Siegel (lambda o det) rtimes chi0 -> c1 = (lam, -1/2), c2 = (lam, +1/2)
+    for lam in ["1", "xi", "other"]:
+        # Four root values: c1, c2, c1*c2, c1/c2
+        roots_siegel = [
+            (lam, Fraction(-1, 2)),
+            (lam, Fraction(1, 2)),
+            ("1" if lam in ("1", "xi") else "other2", Fraction(0)),
+            ("1", Fraction(-1)),
+        ]
+        hits = [r for r in roots_siegel if r == ("1", Fraction(1)) or r == ("1", Fraction(-1))]
+        assert len(hits) == 1
+
+    # Klingen chi1 rtimes (eta o det) -> c1 = (chi1, 0), c2 = (1, -1)
+    for chi1, expected_hits in [("1", 3), ("xi", 1), ("other", 1)]:
+        roots_klingen = [
+            (chi1, Fraction(0)),
+            ("1", Fraction(-1)),
+            (chi1, Fraction(-1)),
+            (chi1, Fraction(1)),
+        ]
+        hits = [r for r in roots_klingen if r == ("1", Fraction(1)) or r == ("1", Fraction(-1))]
+        assert len(hits) == expected_hits
+
+    # 3c. HPS strict negative Borel dual cone: spin multiset {1/2, 1/2, -1/2, -1/2}
+    # Spin exponents from (s1, s2) with sigma = -(s1+s2)/2 are:
+    # {-(s1+s2)/2, -(s1-s2)/2, (s1-s2)/2, (s1+s2)/2}
+    target = [Fraction(-1, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(1, 2)]
+    all_hps = []
+    strict_neg = []
+    for s1_num in range(-4, 5):
+        for s2_num in range(-4, 5):
+            s1_v, s2_v = Fraction(s1_num, 2), Fraction(s2_num, 2)
+            spin_exp = sorted([
+                -(s1_v + s2_v) / 2, -(s1_v - s2_v) / 2,
+                (s1_v - s2_v) / 2, (s1_v + s2_v) / 2,
+            ])
+            if spin_exp == target:
+                all_hps.append((s1_v, s2_v))
+                # Dual cone to alpha1^vee = f1-f2, alpha2^vee = f2:
+                # fundamental weights varpi1 = e1 (s1 < 0), varpi2 = e1+e2 (s1+s2 < 0)
+                if s1_v < 0 and (s1_v + s2_v) < 0:
+                    strict_neg.append((s1_v, s2_v))
+    assert set(all_hps) == {(1, 0), (-1, 0), (0, 1), (0, -1)}
+    assert strict_neg == [(-1, 0)]
+    print("[PASS] 3. Unitary Levi reducibility (Borel/Siegel/Klingen) & unique HPS dual-cone (-1,0).")
+
+
+# ---------- 4. Four symplectic nilpotent orbits & Prop. 9.2 + Subcase B2 ----------
+
+def check_nilpotent_orbits_and_kummer_cuts():
+    q = Fraction(7)  # arbitrary prime power
+
+    # 4a. Type IVa: Sym^3(W_m) on basis e1^3, e1^2 e2, e1 e2^2, e2^3
+    # r(Phi) on W_m is diag(1, q), so on Sym^3 is diag(1, q, q^2, q^3), multiplier q^3
+    r_IVa = [
+        [Fraction(1), Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0), q,           Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), q**2,        Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), q**3],
+    ]
+    # N(e2) = e1, N(e1) = 0 => N(e2^3)=3 e1 e2^2, N(e1 e2^2)=2 e1^2 e2, N(e1^2 e2)=e1^3
+    N_IVa = [
+        [Fraction(0), Fraction(1), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(2), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(3)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+    ]
+    # Canonical alternating form on Sym^3(W_m): antidiag(1, -1/3, 1/3, -1)
+    J_IVa = [
+        [Fraction(0),  Fraction(0),     Fraction(0),    Fraction(1)],
+        [Fraction(0),  Fraction(0),     Fraction(-1,3), Fraction(0)],
+        [Fraction(0),  Fraction(1,3),   Fraction(0),    Fraction(0)],
+        [Fraction(-1), Fraction(0),     Fraction(0),    Fraction(0)],
+    ]
+    assert mat_T(J_IVa) == mat_scale(-1, J_IVa)
+    assert mat_rank_frac(J_IVa) == 4
+    assert mat_mul(mat_mul(mat_T(r_IVa), J_IVa), r_IVa) == mat_scale(q**3, J_IVa)
+    assert mat_add(mat_mul(mat_T(N_IVa), J_IVa), mat_mul(J_IVa, N_IVa)) == [[0]*4 for _ in range(4)]
+    assert mat_mul(r_IVa, N_IVa) == mat_scale(Fraction(1, q), mat_mul(N_IVa, r_IVa))
+    assert [mat_rank_frac(mat_pow(N_IVa, k)) for k in (1, 2, 3, 4)] == [3, 2, 1, 0]
+
+    # 4b. Type IVb: W_m + W_m(-2) on basis (e1, e2, f1, f2) with r = diag(1, q, q^2, q^3)
+    # Cross-pairing pairs e1 with f2 (weight 0+3=3) and e2 with f1 (weight 1+2=3)
+    # Wait: W_m has determinant form <e1, e2> = 1; dual pairing on W_m x W_m(-2) uses
+    # B((e1,e2;0,0), (0,0;f1,f2)) = e1*f2 - e2*f1 => antidiag(1, -1, 1, -1)? Check skew!
+    # For B((x,y),(x',y')) = <x,y'> + <x',y> where <x,y> = x1*y2 - x2*y1 is skew:
+    # B((x',y'),(x,y)) = <x',y> + <x,y'> = +B! Wait: to be SKEW, use <x,y'> - <y,x'> = <x,y'> + <x',y>?
+    # NO! <x,y'> is linear in x and y'; swapping (x,y)<->(x',y') gives <x',y> - <y',x>.
+    # Let M = [[0, 1], [-1, 0]] (skew). Then [[0, M], [-M^T, 0]] = [[0, M], [M, 0]] is SKEW iff M^T = -M!
+    # Wait: check ([[0, M], [M, 0]])^T = [[0, M^T], [M^T, 0]] = -[[0, M], [M, 0]]! YES!
+    # Now check N = diag(E12, E12) with J = [[0, M], [M, 0]]!
+    # Wait: on W_m, N_1 = [[0, 1], [0, 0]]. On W_m(-2) = W_m^v otimes L(-3), N_2 = -N_1^T!
+    # In basis (f2, -f1) for W_m(-2), f2 has weight q^3, f1 has weight q^2, so N(f2) = -f1!
+    # For J_IVb = [[0, M], [M, 0]] with M = [[0, 1], [-1, 0]], N = diag(N1, N2) satisfies
+    # N^T J + J N = 0 <=> N1^T M + M N2 = 0 <=> N1 = E12, N2 = +E12.
+    N_IVb = [
+        [Fraction(0), Fraction(1), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(1)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+    ]
+    J_IVb = [
+        [Fraction(0),  Fraction(0), Fraction(0),  Fraction(1)],
+        [Fraction(0),  Fraction(0), Fraction(-1), Fraction(0)],
+        [Fraction(0),  Fraction(1), Fraction(0),  Fraction(0)],
+        [Fraction(-1), Fraction(0), Fraction(0),  Fraction(0)],
+    ]
+    assert mat_T(J_IVb) == mat_scale(-1, J_IVb)
+    assert mat_rank_frac(J_IVb) == 4
+    assert mat_mul(mat_mul(mat_T(r_IVa), J_IVb), r_IVa) == mat_scale(q**3, J_IVb)
+    assert mat_add(mat_mul(mat_T(N_IVb), J_IVb), mat_mul(J_IVb, N_IVb)) == [[0]*4 for _ in range(4)]
+    assert mat_mul(r_IVa, N_IVb) == mat_scale(Fraction(1, q), mat_mul(N_IVb, r_IVa))
+    assert [mat_rank_frac(mat_pow(N_IVb, k)) for k in (1, 2)] == [2, 0]
+
+    # 4c. Type IVc: L + W_m(-1) + L(-3) on basis (e0, e1, e2, e3) with r = diag(1, q, q^2, q^3)
+    N_IVc = [
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(1), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+    ]
+    J_IVc = [
+        [Fraction(0),  Fraction(0),  Fraction(0), Fraction(1)],
+        [Fraction(0),  Fraction(0),  Fraction(1), Fraction(0)],
+        [Fraction(0),  Fraction(-1), Fraction(0), Fraction(0)],
+        [Fraction(-1), Fraction(0),  Fraction(0), Fraction(0)],
+    ]
+    assert mat_T(J_IVc) == mat_scale(-1, J_IVc)
+    assert mat_rank_frac(J_IVc) == 4
+    assert mat_mul(mat_mul(mat_T(r_IVa), J_IVc), r_IVa) == mat_scale(q**3, J_IVc)
+    assert mat_add(mat_mul(mat_T(N_IVc), J_IVc), mat_mul(J_IVc, N_IVc)) == [[0]*4 for _ in range(4)]
+    assert mat_mul(r_IVa, N_IVc) == mat_scale(Fraction(1, q), mat_mul(N_IVc, r_IVa))
+    assert [mat_rank_frac(mat_pow(N_IVc, k)) for k in (1, 2)] == [1, 0]
+
+    # 4d. Subcase B2 Schur-lemma obstruction: B = [[0, J2], [J2, 0]] (skew), N = [[0, c I2], [0, 0]]
+    J_B2 = [
+        [Fraction(0), Fraction(0), Fraction(0),  Fraction(1)],
+        [Fraction(0), Fraction(0), Fraction(-1), Fraction(0)],
+        [Fraction(0), Fraction(1), Fraction(0),  Fraction(0)],
+        [Fraction(-1), Fraction(0), Fraction(0), Fraction(0)],
+    ]
+    c = Fraction(1)
+    N_B2 = [
+        [Fraction(0), Fraction(0), c, Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), c],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+    ]
+    res_B2 = mat_add(mat_mul(mat_T(N_B2), J_B2), mat_mul(J_B2, N_B2))
+    expected_B2 = [
+        [Fraction(0), Fraction(0), Fraction(0),   Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0),   Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0),   Fraction(2)*c],
+        [Fraction(0), Fraction(0), Fraction(-2)*c, Fraction(0)],
+    ]
+    assert res_B2 == expected_B2 and mat_rank_frac(res_B2) == 2
+    print("[PASS] 4. Four symplectic nilpotent orbits, IVa/IVb/IVc Kummer cuts, & Subcase B2 obstruction.")
+
+
+# ---------- 5. Multi-weight real conjugation & Hodge-type invariance ----------
+
+def check_real_conjugation_and_hodge_invariance():
+    # Klingen multi-weight real place: U of weight w1 (I_a, a == w1 mod 2) and U otimes chi1 (weight w1+2p0, sign d0)
+    J_kl = [
+        [0, 0, 0, 1],
+        [0, 0, -1, 0],
+        [0, 1, 0, 0],
+        [-1, 0, 0, 0],
+    ]
+    for w1 in (0, 1, 2, 3):
+        for a in (w1 % 2 + 2, w1 % 2 + 4):  # a == w1 mod 2, a > 0
+            for p0 in (-1, 0, 1, 2):
+                for d0 in (-1, 1):
+                    w2 = w1 + 2 * p0
+                    # phi_U(j) = [[0, (-1)^a], [1, 0]]
+                    s = (-1) ** a
+                    phi_j = [
+                        [0, s, 0, 0],
+                        [1, 0, 0, 0],
+                        [0, 0, 0, d0 * s],
+                        [0, 0, d0, 0],
+                    ]
+                    D = [
+                        [1j ** (-w1), 0, 0, 0],
+                        [0, 1j ** (-w1), 0, 0],
+                        [0, 0, 1j ** (-w2), 0],
+                        [0, 0, 0, 1j ** (-w2)],
+                    ]
+                    M = mat_mul(phi_j, D)
+                    # M must be an involution (M^2 = I_4)
+                    assert mat_close(mat_mul(M, M), mat_eye(4, 1.0 + 0j))
+                    # Multiplier of M under J_kl must equal iota(mu_ell(c_tau)) = -(-1)^p0 * d0
+                    mu_c = -((-1) ** p0) * d0
+                    assert mat_close(mat_mul(mat_mul(mat_T(M), J_kl), M), mat_scale(mu_c, J_kl))
+
+    # Packet-wide Hodge-type multiset invariance:
+    # Real: P_inf = {(-1/2, -1/2), (1/2, 1/2)} vs I_1 = {(-1/2, 1/2), (1/2, -1/2)}
+    P_types = [(-0.5, -0.5), (0.5, 0.5)]
+    I1_types = [(-0.5, 0.5), (0.5, -0.5)]
+    assert sorted(p for p, _ in P_types) == sorted(p for p, _ in I1_types)
+    assert sorted(q for _, q in P_types) == sorted(q for _, q in I1_types)
+    # Complex: P_C = {(-1/2, -1/2), (1/2, 1/2)} vs u + u^{-1} = {(-1/2, 1/2), (1/2, -1/2)}
+    u_types = [(-0.5, 0.5), (0.5, -0.5)]
+    assert sorted(p for p, _ in P_types) == sorted(p for p, _ in u_types)
+    assert sorted(q for _, q in P_types) == sorted(q for _, q in u_types)
+    print("[PASS] 5. Multi-weight real conjugation (square & nonsquare) & Hodge-type invariance.")
+
+
+# ---------- 6. Diagnostic D2: empty discrete SK packet over Q(sqrt(-15)) ----------
+
+def check_diagnostic_d2_empty_sk():
+    # F = Q(sqrt(-15)), E = Q(sqrt(-3), sqrt(5)), p = 241, a_inf = 3
+    # 6a. Algebraic checks on alpha = (sqrt(5) + sqrt(-3)) / 2
+    a1 = (math.sqrt(5) + 1j * math.sqrt(3)) / 2
+    a2 = (-math.sqrt(5) - 1j * math.sqrt(3)) / 2  # c(alpha) = -alpha
+    assert abs(a1**4 - a1**2 + 4) < 1e-12
+    assert abs(a1**2 - (1 + 1j * math.sqrt(15)) / 2) < 1e-12
+    assert abs(a1 * a1.conjugate() - 2) < 1e-12
+    assert abs(a2 + a1) < 1e-12
+
+    # 6b. Analytic class number formula for h_E = 1:
+    # Check ratio: (L(1,chi_-3) L(1,chi_-15) L(1,chi_5)) / ((2pi)^2 R_E / (w_E sqrt(d_E))) = h_E
+    u0 = (1 + math.sqrt(5)) / 2
+    R_E = 2 * math.log(u0)
+    w_E = 6
+    sqrt_dE = 15
+    prod_L = (2 * math.pi * 1 / (6 * math.sqrt(3))) * (2 * math.pi * 2 / (2 * math.sqrt(15))) * (2 * 1 * math.log(u0) / math.sqrt(5))
+    res_factor = ((2 * math.pi) ** 2) * R_E / (w_E * sqrt_dE)
+    h_E = prod_L / res_factor
+    assert abs(h_E - 1.0) < 1e-12
+
+    # 6c. Exact mod-241 character verification
+    p = 241
+    M = p - 1  # 240
+    assert all(p % d != 0 for d in range(2, int(p**0.5) + 1))
+    g = 7
+    assert all(pow(g, M // q, p) != 1 for q in (2, 3, 5))  # 7 is primitive root mod 241
+    dlog = {pow(g, e, p): e for e in range(M)}
+
+    s5, sm3 = 103, 31
+    assert (s5 * s5) % p == 5 and (sm3 * sm3) % p == (-3) % p
+    inv2 = pow(2, -1, p)
+
+    z6_p1, z6_p2 = ((1 + sm3) * inv2) % p, ((1 - sm3) * inv2) % p
+    u0_p1, u0_p2 = ((1 + s5) * inv2) % p, ((1 - s5) * inv2) % p
+    r_z6 = (z6_p1 * pow(z6_p2, -1, p)) % p
+    r_u0 = (u0_p1 * pow(u0_p2, -1, p)) % p
+    assert r_u0 == 188 and dlog[r_u0] == 14
+    assert dlog[r_z6] == 80 and dlog[p - 1] == 120
+
+    # Quartic character chi_{w0}(g^e) = i^e (i.e. k = 60 mod 240)
+    def chi(x):
+        return (1j) ** (dlog[x % p] % 4)
+
+    def theta_inf(z1, z2):
+        return ((z1 / abs(z1)) ** 3) * ((z2.conjugate() / abs(z2)) ** 3)
+
+    z6_1 = (1 + 1j * math.sqrt(3)) / 2
+    z6_2 = (1 - 1j * math.sqrt(3)) / 2
+    u0_1 = (1 + math.sqrt(5)) / 2
+    u0_2 = (1 - math.sqrt(5)) / 2
+
+    # Trivial on O_E^* = <zeta_6, u0>
+    assert abs(theta_inf(z6_1, z6_2) * chi(r_z6) - 1) < 1e-12
+    assert abs(theta_inf(u0_1, u0_2) * chi(r_u0) - 1) < 1e-12
+    # Even at v0 => eps_{v0}(1/2, tau_0) = chi(-1) = +1
+    assert abs(chi(p - 1) - 1) < 1e-12
+    # Class-group restriction on p_2 O_E = (alpha): theta(p_2 O_E) = -1 = xi_{E/F}(p_2)
+    theta_p2 = (theta_inf(a1, a2) * chi(p - 1)) ** (-1)
+    assert abs(theta_p2 + 1) < 1e-12
+    # Global root number: eps_inf = (-1)^3 = -1, eps_{v0} = +1 => eps = -1
+    eps_global = ((-1) ** 3) * int(round(chi(p - 1).real))
+    assert eps_global == -1
+    # D(tau_0) = empty => sole subset T = empty has m_disc = (1 + eps * (-1)^0)/2 = 0
+    m_disc_empty = (1 + eps_global * ((-1) ** 0)) // 2
+    assert m_disc_empty == 0
+    # 6d. Diagnostic D6: unitary L-algebraic principal rep over Q(i), v_0 = (2+i) | 5
+    # i == 3 mod (2+i) since 2 + 3 = 5 == 0 mod (2+i)
+    assert (2 + 3) % 5 == 0 and (3 * 3 + 1) % 5 == 0
+    # Quartic character chi_{v0} on F_5^*: 1->1, 3->-i, 4->-1, 2->i
+    chi_v0 = {1: 1, 3: -1j, 4: -1, 2: 1j}
+    # Verify homomorphism and triviality on O_{Q(i)}^* = {1, i, -1, -i}
+    for a in (1, 2, 3, 4):
+        for b in (1, 2, 3, 4):
+            assert chi_v0[(a * b) % 5] == chi_v0[a] * chi_v0[b]
+    for k_pow, z_unit in enumerate([1, 1j, -1, -1j]):
+        # i^k mod (2+i) is 3^k mod 5
+        assert abs(z_unit * chi_v0[pow(3, k_pow, 5)] - 1) < 1e-12
+    # Complex Hodge types of eta * (nu^{3/2} + nu^{1/2} + nu^{-1/2} + nu^{-3/2}) with eta(z) = z^{1/2} zbar^{-1/2}:
+    # z^{1/2 + s} zbar^{-1/2 + s} = z^{-p} zbar^{-q} => p = -1/2 - s, q = 1/2 - s for s in {3/2, 1/2, -1/2, -3/2}
+    hodge_d6 = [(Fraction(-1, 2) - s, Fraction(1, 2) - s) for s in (Fraction(-3, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(3, 2))]
+    assert hodge_d6 == [(1, 2), (0, 1), (-1, 0), (-2, -1)]
+    assert all(p.denominator == 1 and q.denominator == 1 for p, q in hodge_d6)
+    print("[PASS] 6. Diagnostic D2 (empty SK over Q(sqrt(-15))) & D6 (unitary L-alg principal over Q(i)).")
+
+
+# ---------- 7. Polynomial square-root isometry correction (non-diagonalizable) ----------
+
+def check_poly_sqrt_isometry():
+    # Take B = J_std and B' = B(A ., .) with A self-adjoint for B and NON-DIAGONALIZABLE:
+    # A = I_4 + U where U is nilpotent (U^2 = 0) and self-adjoint for J_std!
+    # Check: J_std = [[0, I2], [-I2, 0]]; A = [[M, 0], [0, M^T]] is self-adjoint for J_std!
+    # Take M = [[1, 1], [0, 1]] (Jordan block of size 2!).
+    J = [
+        [Fraction(0),  Fraction(0), Fraction(1), Fraction(0)],
+        [Fraction(0),  Fraction(0), Fraction(0), Fraction(1)],
+        [Fraction(-1), Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0),  Fraction(-1), Fraction(0), Fraction(0)],
+    ]
+    A = [
+        [Fraction(1), Fraction(1), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(1), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(1), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(1), Fraction(1)],
+    ]
+    # Verify A is self-adjoint for J: J A = A^T J (so B' = J A is skew!)
+    B_prime = mat_mul(J, A)
+    assert mat_T(B_prime) == mat_scale(-1, B_prime)
+    # Truncated binomial series for sqrt(I + U) with U = A - I, U^2 = 0: S = I + (1/2) U
+    I4 = mat_eye(4)
+    U = mat_add(A, mat_scale(-1, I4))
+    assert mat_mul(U, U) == [[0]*4 for _ in range(4)]
+    S = mat_add(I4, mat_scale(Fraction(1, 2), U))
+    assert mat_mul(S, S) == A
+    assert mat_mul(mat_mul(mat_T(S), J), S) == B_prime
+    # Check commutativity with an operator N commuting with A and skew-adjoint for both J and B'
+    N = [
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(1), Fraction(0), Fraction(0)],
+        [Fraction(1), Fraction(0), Fraction(0), Fraction(0)],
+    ]
+    assert mat_add(mat_mul(mat_T(N), J), mat_mul(J, N)) == [[0]*4 for _ in range(4)]
+    assert mat_mul(A, N) == mat_mul(N, A)
+    assert mat_mul(S, N) == mat_mul(N, S)
+    print("[PASS] 7. Polynomial square-root isometry correction on non-diagonalizable A.")
+
+
+def main():
+    check_root_datum_and_cgroup()
+    check_arthur_injectivity()
+    check_unitary_reducibility_and_hps_cone()
+    check_nilpotent_orbits_and_kummer_cuts()
+    check_real_conjugation_and_hodge_invariance()
+    check_diagnostic_d2_empty_sk()
+    check_poly_sqrt_isometry()
+    print("\nALL 7 VERIFICATION SUITES PASSED.")
+
+
+if __name__ == "__main__":
+    main()

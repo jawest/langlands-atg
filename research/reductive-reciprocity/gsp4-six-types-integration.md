@@ -34,4 +34,4 @@ Use Gan–Takeda strong transfer and LLC, the real correspondence, Gee–Taïbi 
 Unrestricted arithmetic reciprocity would still require the missing classical comparisons, broader fields and inputs for SK/HPS, resolution of outstanding Selmer images, arithmetic data for changes at infinity and enhancements, and treatment beyond the elliptic discrete scope. A bijection on arbitrary extension classes from ordinary local parameters alone is already ruled out.
 
 
-Further supplements: [regular CM Soudry extension fibres](gsp4-soudry-extension-fibre.md), [fibre addendum](SOUDRY-EXTENSION-FIBRE-ADDENDUM.md), [cyclotomic coefficient primes](SOUDRY-CYCLOTOMIC-ADDENDUM.md).
+Further supplements: [regular CM Soudry extension fibres](gsp4-soudry-extension-fibre.md), [fibre addendum](SOUDRY-EXTENSION-FIBRE-ADDENDUM.md), [cyclotomic coefficient primes](SOUDRY-CYCLOTOMIC-ADDENDUM.md), and the [full split GSp₄ closure dossier and remaining-gates audit](GSP4-FULL-CLOSURE.md).
