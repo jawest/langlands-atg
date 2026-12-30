@@ -44,6 +44,11 @@
   - cyclic Sylow of order 4: lattice translation, independent verification of Dot's rank-4 torus, a structural lemma (the obstruction is inflated from C₄/C₂), and a check that local tests, Ш² and the central-character constraint are all **silent** on it.
 
   The controls are in [`checks/even_sylow_controls.py`](checks/even_sylow_controls.py).
+- **Ninth pass:** §15 referees `THREE-CM-PATCHING.md` at `b5cc4da`.
+  - Verdict: **sound** relative to its stated inputs. Two wording repairs (§15.2, §15.4).
+  - One understated corollary: the glued parameter restricts to the *unmodified* φ_E, so both individual descent obstructions vanish for every admissible E. This resolves the open target of §14.4.
+
+  The controls are in [`checks/three_cm_gluing.py`](checks/three_cm_gluing.py).
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -1451,3 +1456,166 @@ Neither has been carried out. A concrete next experiment: realize Dot's lattice 
 | Lemma 14.3.1 (obstruction inflated from C₄/C₂) | **proved** |
 | local tests, Ш², CC exclude Dot's obstruction | **no**: all silent |
 | arithmetic constraint excluding it | **open**: must use the Ĥ_ad side / matching rigidity |
+
+*Superseded by §15.5:* the constraint is cross-field matching on pairwise intersections of three CM fields. Given the inputs of `THREE-CM-PATCHING.md`, the obstruction z₀ is trivial for every actual φ_E.
+
+## 15. `THREE-CM-PATCHING.md` at `b5cc4da`
+
+**Reviewed.** [`THREE-CM-PATCHING.md` at `b5cc4da`](https://github.com/jawest/langlands-atg/blob/b5cc4da95ced3c2ad399f5ffadeb6df9895cf83a/research/reductive-reciprocity/THREE-CM-PATCHING.md), checked against Neon's pinned construction ([`REVERSE-MIXED-PARITY-DESCENT.md` at `1a24cb3`](https://github.com/jawest/langlands-atg/blob/1a24cb3d56e7eab92efff940bd35536386a2d2fd/research/reductive-reciprocity/REVERSE-MIXED-PARITY-DESCENT.md): Prop. 1.2, Lemmas 2.1, 2.2, 4.4.0 and the nonsplit Step 1 of §4.2). Exact controls are in [`checks/three_cm_gluing.py`](checks/three_cm_gluing.py) (pure Python, about 3 minutes).
+
+**Verdict.** The argument is **sound relative to its stated inputs**. I tried to break each review gate and none failed.
+- The pairwise factorization and cyclic triviality are correct.
+- The normalization of the common projective parameter is harmless.
+- The gluing lemma is correct, and it holds for arbitrary (non-central) extensions and nontrivial K.
+- Geometry and both matching tiers go through.
+
+Two places need rewording, neither a gap:
+- §15.2: the "Chebotarev in the finite compositum" step.
+- §15.4: the joint-disjointness hypothesis.
+
+One consequence is **understated**: the glued parameter restricts to the *unmodified* φ_{E₁}. So the individual quadratic-descent obstructions vanish for every admissible E. They are not merely bypassed (§15.5).
+
+Notation: Γ_i = Γ_{E_i}, Δ_ij = Γ_i ∩ Γ_j, N_ij = Γ_{F_H E_i E_j}, V = Gal(E₁E₂E₃/F) ≅ C₂³.
+
+### 15.1 Gate 1: inputs and the common projective parameter
+
+**No quadratic extension step is hidden.** Neon's Prop. 1.2 and the nonsplit Step 1 of §4.2 build φ_E from three ingredients:
+- the `gln` partners of BC_{E/F}(Π_i) ⊗ α_i over E;
+- the torus character φ′_{Q₁,E} over E;
+- conjugation by Q̂₁ = Z(Ĵ) to land in ^L H.
+
+The only F-level object is the projective parameter β. It comes from the split-sl-cyclic inverse theorem (§11) and is PGL-valued, so it carries no central lifting obstruction. Every step is either over E or projective. The `gln` partners are normalized so that q(r_{i,E}) = β_i|_{Γ_E}, which gives ad∘φ_E = β|_{Γ_E} literally.
+
+**Normalization.** The draft re-normalizes φ_{E_i} so that ad∘φ_{E_i} = β|_{Γ_i}. This is always possible because Ĥ → Ĥ_ad is surjective on points, and Ĥ-conjugation preserves Satake matching.
+- The normalization is unique up to C-conjugation. The centralizer of β|_{Γ_i} in Ĥ_ad is trivial: if g centralizes the connected irreducible monodromy projectively, then g h g⁻¹ = χ(h) h with χ algebraic, and det gives χⁿ = 1, so χ = 1 on a connected group.
+- Conjugating by c ∈ C changes φ_{E_i} by the coboundary g ↦ c·g(c)⁻¹. This coboundary is inflated from G, so d_ij changes by a G-coboundary and the glued φ changes by C-conjugation. **The normalization is harmless.**
+
+### 15.2 Gate 2: pairwise factorization and cyclic triviality
+
+1. **Cocycle.** Both φ_{E_i} and φ_{E_j} lift β on Δ_ij, so d_ij(g) = φ_{E_i}(g)φ_{E_j}(g)⁻¹ ∈ C. Writing ^g for conjugation by φ_{E_i}(g), we get d_ij(gh) = d_ij(g)·^g d_ij(h). On C this conjugation is the Galois action through G, because Ĥ acts trivially on its center. ✓
+2. **Trivial on N_ij.** N_ij acts trivially on Ĥ, so d_ij|_{N_ij} is a continuous homomorphism to C. Take degree-one primes w of F_H E_i E_j over F, which have density one in that field.
+   - Both parameters satisfy φ(Frob_w)^ss ∼ t(π_{H,v}) (f_w = 1).
+   - The closure of β(N_ij) has finite index in the connected monodromy, so it equals it. Every GL-coordinate trace is therefore nonzero on a density-one set (Neon's Step 2 argument, applied coordinatewise to the restriction-of-scalars conjugates).
+   - Lemma 2.1 then gives d_ij(Frob_w) = 1.
+
+   **Repair.** The draft's phrase "Chebotarev in the finite compositum and continuity" assumes d_ij|_{N_ij} has finite image, which is not known in advance: an ℓ-adic character can have infinite image. The correct citation is Neon's **Lemma 2.2**: a continuous diagonalizable character that is trivial on density-one Frobenii is trivial. Its proof passes through every finite quotient of the image. With that citation the step is rigorous. Hence d_ij is inflated from Δ_ij/N_ij ≅ G.
+3. **Cyclic triviality.** Fix θ ∈ G. Disjointness gives Gal(F_H E_i E_j/F) = G × C₂², so the Frobenius class (θ, 1, 1) has positive density.
+   - At such v, with w | v of degree one in E_iE_j, the two values φ_{E_i}(Frob_w) = d_ij(θ)·φ_{E_j}(Frob_w) match the same twisted Satake class.
+   - The cycle-trace lemma, in its all-components form (§13), gives the needed nonzero return traces on a density-one subset of that class.
+   - Twisted central cancellation (§12 local criterion) gives [d_ij|_⟨θ⟩] = 0 in H¹(⟨θ⟩, Q̂₁). Lemma 4.4.0 pulls this back to C.
+   - Hence [d_ij] ∈ Ш¹_ω(G, C). ✓
+
+   I checked that the step never needs either parameter on Γ, and it does not: only Δ_ij-elements are used.
+4. **Triple identity.** d₁₂d₂₃ = d₁₃ holds literally on Δ₁₂₃ (the middle factors cancel). Both sides are inflated, so equality on Δ₁₂₃ → G gives equality on G. This needs Δ₁₂₃ to surject onto G, i.e. the compositum E₁E₂E₃ (degree 8) must be **linearly disjoint from F_H as a whole**. Pairwise disjointness of each E_i from F_H is not enough: it allows F_H ∩ E₁E₂E₃ to be a non-coordinate quadratic field. The draft does impose the right condition ("compositum linearly disjoint from F_H"). §4 should restate it for every triple (E₁, E₂, E_j). **Wording repair.**
+
+**Attempts to break this gate, all of which failed:**
+- C-conjugation ambiguity in the normalization: absorbed into coboundaries.
+- A d_ij with infinite image: covered by Lemma 2.2.
+- Primes of E_iE_j of degree > 1 over F: they have density zero and are never used.
+- A Frobenius θ whose return traces vanish identically: excluded by the cycle-trace lemma on every component.
+- A disconnected center: no step uses connectedness of C or the parity of π₀(C).
+
+### 15.3 Gate 3: group-theoretic gluing
+
+**The lemma is correct.** The draft's argument is right: S = s_i(K) is independent of i and normal in J. Each Γ_i/K embeds in J/S, the three coordinate images commute pairwise and square to 1, so J/S ≅ V and p|_J is bijective. Equivalent formulation: V = ⟨e₁, e₂, e₃ | e_i², [e_i, e_j]⟩ and every relator involves at most two generators, so V is the colimit of its coordinate planes amalgamated along the coordinate lines. For C₂² the corresponding colimit is C₂ ∗ C₂, which is infinite. This explains why two auxiliary fields can never suffice.
+- **Topology.** A homomorphism that is continuous on an open subgroup is continuous. ✓
+- **Non-central extensions.** No property of 𝓔 beyond being a group is used. ✓
+
+The exact controls in [`checks/three_cm_gluing.py`](checks/three_cm_gluing.py) give:
+
+| check | result |
+|---|---|
+| [1] all 64 central ℤ/2-extensions of C₂³ | exactly 1 has sections over all three planes; a single commutator bit gives plane-section counts (0, 4, 4). This reproduces the draft's regression. |
+| [2] D₄ → C₂² | compatible sections over both lines (2 × 2), no global section |
+| [3] non-central kernels ℤ/3, ℤ/4, (ℤ/2)² with every admissible C₂³-action; 1244 consistent extensions, sampled up to 600 parameter sets per action | in **every** case, compatible triples ↔ global sections bijectively |
+| [3] (ℤ/2)² kernel | 9 extensions have sections over each plane separately but **no compatible triple**. Plane-wise existence is not enough; the arithmetic pairwise comparison is what makes compatibility hold. |
+| [4] nontrivial K: Γ = C₂⁴, K = ⟨e₄⟩, kernels ℤ/2 and ℤ/4 with all actions | bijection again in every case |
+| [5] all 2520 independent triples in C₂⁴ | ker χ₁ ∩ ker χ_j and ker χ₂ ∩ ker χ_j generate ker χ_j (the fourth-field step of §4) |
+
+### 15.4 Gate 4: field choices, geometry and the two tiers
+
+- **Field choices.** Take E_i = FK_i with K_i = ℚ(√−d_i) imaginary quadratic. For connected β_i every such E is admissible (Neon, Prop. 1.2(2)).
+  - Choosing d_i prime to disc(F_H) and pairwise independent makes F K₁K₂K₃ of degree 8 and disjoint from F_H.
+  - Splitting at a prescribed finite set of places is a congruence condition on d_i.
+  - Infinitely many d remain at every stage, so all the conditions can be imposed together. ✓
+- **Geometry.**
+  - ψ_i = d_{1i}φ_{E_i} agrees with φ_{E_i} on Γ_{F_H E_i}, so it is geometric.
+  - The glued φ satisfies φ|_{Γ₁} = φ_{E₁}.
+  - It is unramified at every v unramified in E₁ and outside S(E₁) (inertia lies in Γ₁).
+  - It is de Rham at v | ℓ because de Rham descends from the open subgroup Γ_{E₁,w} (Fontaine). This is a correct use of "detected after a finite extension", unlike the "detected on a power" claim corrected in §3.2. ✓
+- **Weak tier.**
+  - For j ≥ 4, φ|_{Γ_j} = ψ_j follows from ψ_j = ψ₁ on Γ₁ ∩ Γ_j, ψ_j = ψ₂ on Γ₂ ∩ Γ_j, and control [5].
+  - These equalities use d_{1j} = d₁₂d_{2j} on G, which needs (E₁, E₂, E_j) jointly disjoint from F_H.
+  - At v split in E_j and good for E_j, the class of d_{1j}|_⟨θ⟩ is trivial, so φ(Frob_v) is twisted-conjugate to φ_{E_j}(Frob_w).
+  - Primes split in none of the first m fields have density 2^{−m}. Fix the bad set of φ; it lies inside that set plus finitely many density-zero sets for every m, so it has density zero. ✓
+- **Strong tier (finite places).**
+  - At v ∈ S_nc with E₁ split at v: D_v ⊂ Γ₁ and φ|_{D_v} = φ_{E₁}|_{D_v} literally.
+  - At other finite v, take E_j split at v and independent of the others. d_{1j}|_{W_{F_v}} is inflated from a cyclic subgroup of G on which its class is trivial, so φ|_{W_{F_v}} is C-conjugate to φ_{E_j}|_{W_{F_v}}, together with N.
+  - This uses only the assumed full WD comparison of φ_E at split places, which is restriction-defined (§11.3). ✓
+- **Archimedean places.** A CM field never splits at a real place, so the method gives nothing at infinity. The draft says so.
+- **Ambiguity.**
+  - Twists by Ш¹_ω(G, C) preserve all matching at cyclic places.
+  - Two parameters lifting β with density-one matching differ by a class in Ш¹_ω (the §15.2 argument applied on Γ).
+  - Distinct classes are not Ĥ-conjugate, because the conjugator would centralize β, hence lie in C (§15.1).
+
+  So the weak kernel is exactly Ш¹_ω(G, C) on the fixed projective locus. ✓
+
+### 15.5 What disappears
+
+**Understated corollary.** Fix any admissible E and take it as E₁. Then φ|_{Γ_E} = φ_E, where φ_E is the unmodified pre-descent parameter. So obstructions (I) [c] ∈ H¹(G, C) and (II) [z₀] ∈ C^G/(C^G)² **vanish for every admissible E**, given the inputs.
+
+This is stronger than the draft's novelty sentence, and it has two consequences:
+- The pairwise ratios d_ij are exactly the restrictions of the global Ш¹_ω ambiguity.
+- It resolves the open target of §14.4. The "additional arithmetic constraint" that excludes Dot's C₄ torus obstruction, the (ℤ/4)² boundary and the Q₈ obstruction is **cross-field Satake matching on Γ_{E_i} ∩ Γ_{E_j}**. Each of those obstructions was a correct statement about the single-field method, and none can occur as an actual z₀ or [c].
+
+**No longer needed:**
+- any hypothesis on G: odd |G|, v₂(|G|) ≤ 1, cyclic or quaternion Sylow;
+- any hypothesis on C: μ_H odd, H_der simply connected, odd π₀(C), (Sq₂), connected C;
+- induced H^ab, i.e. A(H^ab) = 0, and weak approximation;
+- inert-Frobenius squaring, real-place duality, the norm-square lemma, the transfer argument;
+- the 2[c] = 0 and restriction–corestriction arguments;
+- the H¹(G×V, C) splitting patch.
+
+The old (CT) hypothesis was already removed by the cycle-trace lemma (§§12–13).
+
+**Still used:**
+- Prop. 1.2 (pre-descent φ_E over each CM E);
+- Lemmas 2.1, 2.2 and 4.4.0;
+- twisted central cancellation;
+- the cycle-trace lemma on every component;
+- the split-sl-cyclic inverse theorem supplying β.
+
+### 15.6 Strongest remaining scope limits (most restrictive first)
+
+1. **Connected, absolutely projectively irreducible projective monodromy for every β_i.** This is used four times:
+   - admissibility of all CM E (no quadratic self-twists);
+   - triviality of the projective centralizer;
+   - density-one trace nonvanishing for central cancellation;
+   - the cycle-trace lemma, where disconnected return elements can act by outer automorphisms (§13 boundary).
+
+   Dihedral, induced and other disconnected-monodromy π_H are excluded.
+2. **Conditional inputs.**
+   - The classical weak and strong `gln` reciprocity statements, used here as hypotheses.
+   - Labesse–Schwermer ambient lifting, Badulescu–Henniart cuspidality of base change, the Chevalley archimedean lemma, and algebraic torus reciprocity.
+3. **Strong tier.** Finite places only, with restriction-defined packets. There is no archimedean strong comparison and no conventional LLC beyond §11.3.
+4. **Non-uniqueness.** The answer is unique only up to Ш¹_ω(G, C), which can be nonzero: Neon §6, item 8 gives a C₃² rank-one class. The strong kernel is the subgroup satisfying the local WD self-twist comparisons.
+5. **Setting.**
+   - F is totally real.
+   - H_ad is a product of Res PGL_n over totally real fields.
+   - π_H is cuspidal, L-algebraic and tempered on H_der at ∞.
+   - Uniqueness is asserted only on the fixed projective locus (parameters lifting a conjugate of β).
+6. **No further claims.** The result is for a single ℓ and ι. There are no compatible systems, no enhanced-packet classification and no forward automorphic existence. The draft says all of this.
+
+### 15.7 Status
+
+| item | status |
+|---|---|
+| Gate 1: pre-descent φ_E uses no quadratic descent; normalization to β | **verified** |
+| Gate 2: d_ij inflated from G | **proved**; replace the finite-Chebotarev wording by Lemma 2.2 |
+| Gate 2: [d_ij] ∈ Ш¹_ω(G, C) | **proved** (cycle-trace on all components + Lemma 4.4.0) |
+| Gate 2: triple identity on G | **proved**, given E₁E₂E₃ jointly disjoint from F_H; restate this in §4 for each (E₁, E₂, E_j) |
+| Gate 3: three-hyperplane gluing, any group extension, nontrivial K, continuity | **proved**; exact controls [1]–[5] |
+| Gate 4: field choices, geometricity, weak density one, strong all finite places | **verified** |
+| Reverse existence, arbitrary finite G and arbitrary C, inside the stated scope | **sound relative to inputs** |
+| Corollary: obstructions (I), (II) vanish for every admissible unmodified φ_E | **proved** (understated in draft) |
+| Archimedean strong comparison; uniqueness beyond Ш¹_ω; disconnected monodromy | **out of scope** |
