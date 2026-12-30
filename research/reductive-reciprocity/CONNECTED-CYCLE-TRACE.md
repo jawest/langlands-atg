@@ -28,7 +28,32 @@ Neither independence of the conjugate representations nor the absence of outer a
 
 ## Boundaries and next use
 
-* The connectedness assumption on the individual projective monodromy is essential in step 4: a return element outside H_i may act by an outer automorphism on H_i. Absolute projective irreducibility is essential in step 2; a disconnected dihedral parameter has the familiar vanishing cycle trace.
+* The connectedness assumption on the individual projective monodromy is used in step 4: a return element outside H_i may act by an outer automorphism on H_i. Absolute projective irreducibility is essential in step 2; a disconnected dihedral parameter has the familiar vanishing cycle trace.
 * The lemma handles outer-linked conjugate factors without identifying a single cycle norm with an ordinary power map. A pinned automorphism may act nontrivially on the full joint group, but its power as seen on a returning coordinate is inner and pinned, which is enough.
 * Test the lemma against the strongest nonsplit type-A reverse theorem and the forward mixed-parity cycle-trace hypothesis (M2′). The latter may involve products at larger composita or powers of cycle products; whenever the relevant product is the return element of an induced representation with connected projectively irreducible monodromy, the identity constructed here also makes all positive powers have nonzero trace. Do not infer statements about a different product without checking the match.
 * No assertion is made about vanishing of Sha¹_ω(G,C), weak approximation, ramified WD centralizers, or reconstruction of enhanced packets. Those remain separate tasks.
+
+
+## Strengthening: disconnected monodromy with irreducible identity component
+
+**Independently reviewed, 30 December.** In the preceding setting, instead suppose that the inverse image of $H_i^0$ in GL(V_i) acts absolutely irreducibly. The full $H_i$ need not be connected. For any finite set of positive integers $E$, the simultaneous conditions
+
+$$
+\mathrm{tr}(\widetilde Y_t^{\,e})\ne 0 \qquad (\text{all cycles }t,\ e\in E)
+$$
+
+hold on a nonempty open subset of **every component** of the joint coset. The notation means trace of the matrix power, not the power of its trace. Here $\widetilde Y_t$ is any linear representative of the projective return product.
+
+**Proof.** Shrink the finite-index normal subgroup inside the inverse images of every conjugate of $H_i^0$; treating the finitely many resulting components separately suffices. The coordinate images of $L^0$ are now $H_i^0$, and the same irreducibility and pinning arguments apply. Choose $y=\gamma x$ with pinned conjugation. Put $\lambda=2\rho^\vee$, the sum of positive coroots of $L^0$. Pinned automorphisms preserve this sum, so $y$ commutes with $\lambda(z)$. For a returning coordinate of length $f$, the return product of $y\lambda(z)$ is
+
+$$
+Y_t\lambda_t(z)^f,\qquad \lambda_t=p_t\lambda.
+$$
+
+The coordinate projection is a quotient of adjoint semisimple groups by a product of simple factors, so $\lambda_t$ is precisely the sum of positive coroots of $H_i^0$. It lifts to an honest cocharacter of the linear preimage via the corresponding coroots. $Y_t$ commutes projectively with $\lambda_t$; any linear representative commutes with its lift, since the scalar discrepancy would be a character $z^m$ and multiplication by it cannot preserve the finite multiset of weights unless $m=0$.
+
+The top $2\rho^\vee$-weight in the irreducible representation is attained on a unique highest-weight line. Thus the Laurent polynomial $\mathrm{tr}((\widetilde Y_t\widetilde\lambda_t(z)^f)^e)$ has nonzero leading coefficient: the scalar of $\widetilde Y_t^e$ on that line. There are only finitely many conditions, so their product is nonzero. This gives a point of simultaneous nonvanishing, and the component argument from step 5 completes the proof.
+
+The result removes (CT) and (M2′) on the enlarged locus when the traces involved are genuine return-product traces. It does not assert that the return products are projectively the identity, or remove other connectedness hypotheses needed for arithmetic descent. A dihedral parameter whose torus identity component is reducible gives a genuine negative control.
+
+For independent verification, including the outer adjoint SL3, factor-swap and dihedral controls, see [the referee report, §13.1](https://github.com/jawest/langlands-atg/blob/636b69ee41d58794ec550fe8285a3de9c80ea1ad/research/reductive-reciprocity/CENTRAL-ISOGENY-REFEREE-REPORT.md#131-sharper-cycle-trace-theorem-p). An independent exact Laurent-monomial calculation checked the tensor-factor-swap example for each $1\le f,e\le4$. This remains an algebraic paper proof, not a Lean verification.
