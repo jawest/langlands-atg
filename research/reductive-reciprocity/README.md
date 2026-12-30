@@ -119,3 +119,5 @@ Next milestones:
 [Regular level-one split E₈ realization](split-e8-endoscopic-existence.md): a conditional construction through half-spin endoscopy, with exact finite classes supplied by eight elliptic forms.
 
 [Square-multiplier GSpin₆ and GSpin₈](even-gspin-square.md): a conditional two-way correspondence modulo one rational outer involution, with an exact transported finite comparison under strong GL inputs.
+
+- **[SLₙ Levi passage](SLN-LEVI-PASSAGE.md):** from the reviewed arbitrary-center cusp correspondence on determinant-one block Levis, obtain conditional weak two-way existence for every completely reducible projective parameter and every actual algebraic automorphic constituent, over arbitrary number fields. A local induction/restriction argument selects a constituent with full direct-sum WD in the forward direction; the reverse gives the Weil shadow and actual local refinements. Enhanced packets, infinity comparison and exact multiplicities are not claimed.
