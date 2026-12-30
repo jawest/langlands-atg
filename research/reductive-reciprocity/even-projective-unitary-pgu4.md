@@ -58,3 +58,6 @@ The same argument gives the weaker statement of *actual hyperbolic even PGU occu
 ## 5. Boundaries
 
 This result assumes the stated GL and unitary inputs, not a proof of them. It does not cover reducible standard or exterior-square restrictions, nonhyperbolic inner forms, general enhanced packets, or all-finite WD for \(H\). In particular, Asgari–Shahidi's weak transfer is not an assertion about arbitrary ramified local GSpin parameters. A next step is to obtain a parameter-compatible local transfer at the ramified places (including nontrivial monodromy), then determine exactly which central-cocycle and packet ambiguities survive matching both companions. That is a different problem from producing the actual weak global cusp occurrences above.
+
+
+**Continuation:** [Exact generic multiplicity and full companion shadows](even-projective-unitary-multiplicity.md) strengthens this weak-fibre theorem to individual globally generic isomorphism classes of multiplicity one on the same locus. It also gives a local counterexample to recovering connected conjugacy from any collection of ordinary linear companions.

@@ -1,0 +1,40 @@
+// Exact monomial-matrix check, over Gaussian integers, for the local PGU4 collision.
+// Matrices act on e_j by i^exp[j] e_perm[j]. Exponents are taken mod 4.
+const mod=n=>(n%4+4)%4;
+const mat=(p,e)=>({p,e:e.map(mod)});
+const id=n=>mat(Array.from({length:n},(_,i)=>i),Array(n).fill(0));
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const mul=(a,b)=>mat(b.p.map(j=>a.p[j]),b.p.map((j,k)=>a.e[j]+b.e[k]));
+const inv=a=>{let p=[],e=[];a.p.forEach((j,k)=>{p[j]=k;e[j]=-a.e[k]});return mat(p,e)};
+const tr=a=>{let t=[0,0];for(let j=0;j<a.p.length;j++)if(a.p[j]===j){let e=a.e[j];t[e%2]+=e<2?1:-1}return t};
+const parity=p=>p.reduce((s,x,i)=>s+p.slice(i+1).filter(y=>y<x).length,0)%2;
+const det=a=>mod(a.e.reduce((x,y)=>x+y,0)+2*parity(a.p));
+const transpose=a=>{let p=[],e=[];a.p.forEach((j,k)=>{p[j]=k;e[j]=a.e[k]});return mat(p,e)};
+const J=mat([3,2,1,0],[2,0,2,0]);
+const M=mat([1,0,3,2],[3,1,0,0]);
+const A=mat([0,1,2,3],[2,0,2,0]);
+const D=mat([0,1,2,3],[0,0,2,2]);
+const B=mul(M,inv(J));
+const b=mat([0,1,2,3],[0,2,0,2]);
+const theta=g=>mul(mul(J,transpose(inv(g))),inv(J));
+const prod=(x,y)=>({g:mul(x.g,x.c?theta(y.g):y.g),c:x.c^y.c});
+const E={g:id(4),c:0}, aa={g:A,c:0}, bb={g:b,c:0}, dd={g:D,c:0}, ss={g:B,c:1};
+const power=(x,n)=>{let y=E;while(n--)y=prod(y,x);return y};
+const assert=(x,msg)=>{if(!x)throw Error(msg)};
+assert(det(B)===0&&det(A)===0&&det(b)===0&&det(D)===0,"SL4 determinant");
+assert(eq(power(ss,2),dd),"s^2=d");
+assert(eq(prod(ss,aa),prod(bb,ss)),"s swaps a,b");
+assert(eq(prod(ss,bb),prod(aa,ss)),"s swaps b,a");
+assert(eq(power(ss,4),E),"s^4=1");
+for(const x of [aa,bb,dd])assert(eq(power(x,2),E),"H exponent2");
+const pair=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)pair.push([i,j]);
+const ext=g=>mat(pair.map(I=>{let p=I.map(i=>g.p[i]).sort((a,b)=>a-b);return pair.findIndex(J=>eq(J,p))}),pair.map(I=>g.e[I[0]]+g.e[I[1]]+(g.p[I[0]]>g.p[I[1]]?2:0)));
+const C=mat(pair.map(I=>{const K=[0,1,2,3].filter(x=>!I.includes(x));return pair.findIndex(J=>eq(J,K))}),pair.map(I=>2*parity([...I,...[0,1,2,3].filter(x=>!I.includes(x))])));
+const T=mul(ext(J),C);
+assert(eq(mul(T,T),id(6)),"T^2=1");
+const W=x=>mul(ext(x.g),x.c?T:id(6));
+const G=[];for(let u=0;u<2;u++)for(let v=0;v<2;v++)for(let k=0;k<4;k++)G.push(prod(prod(power(aa,u),power(bb,v)),power(ss,k)));
+assert(new Set(G.map(x=>JSON.stringify(x))).size===16,"16 elements");
+for(const x of G)for(const y of G)assert(eq(W(prod(x,y)),mul(W(x),W(y))),"W homomorphism");
+for(const x of G)if(x.c){assert(eq(tr(W(x)),[0,0]),"vanishing exterior trace");const S=prod(x,x).g;assert(eq(S,D)||eq(S,mul(D,mat([0,1,2,3],[2,2,2,2]))),"S square is plus/minus D");}
+console.log("16 distinct elements; 256 representation products; 8 outer squares and zero traces checked.");

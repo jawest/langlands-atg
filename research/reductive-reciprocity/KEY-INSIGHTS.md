@@ -134,6 +134,13 @@ Source: [Even projective unitary orientation](even-projective-unitary-orientatio
 
 Source: [PGU₄ weak oriented theorem](even-projective-unitary-pgu4.md).
 
+
+### C11. Count global extensions by the rational component, but do not confuse companion shadows with a full local parameter
+
+**Status:** on the hyperbolic PGU₄ irreducible locus the two oriented weak parameters each correspond to exactly one globally generic cuspidal isomorphism class, with full multiplicity one. In the identity-component cusp space the N-orbit of the unique multiplicity-one unitary generic member forms one irreducible N-module. The distinct quadratic GL₆ twist rules out self-twisted index-two induction. The two extensions of that module are precisely the two orientations, and Frobenius reciprocity counts one embedded copy each. At finite places use the scalar-trivial SO₆ pullback and ordinary Arthur localization instead of assuming an all-ramified GSpin₆ LLC. Full U₄ and SO₆ WD comparisons are available under strong GL input. However an explicit \(C_2^2\rtimes C_4\) quotient of the Weil group of \(\mathbf Q_2\) supplies two nonconjugate SL₄ L-sections that are connected-conjugate on every element separately; **every ordinary linear companion agrees**. This is a local recognition obstruction, not a global multiplicity counterexample.
+
+Source: [Multiplicity, full shadows and local nonacceptability](even-projective-unitary-multiplicity.md).
+
 ## D. Why individual parameters cannot simply be reconstructed from every local class
 
 ### D1. Elementwise conjugacy and simultaneous conjugacy are different equivalence relations
