@@ -49,6 +49,14 @@
   - One understated corollary: the glued parameter restricts to the *unmodified* φ_E, so both individual descent obstructions vanish for every admissible E. This resolves the open target of §14.4.
 
   The controls are in [`checks/three_cm_gluing.py`](checks/three_cm_gluing.py).
+- **Tenth pass:** §16 referees §§6–8 of `THREE-CM-PATCHING.md` at `8758eef`:
+  - the finite-menu existence proof and the triangular normalization are **correct**;
+  - one ordering repair is needed on the disconnected locus;
+  - Badulescu–Renard Thm 8.2 is verified against the source, and the archimedean temperedness argument is **correct**;
+  - Buzzard–Gee proves only the weak torus statement, so torus WD at ℓ remains a **genuine missing input** for the strong tier at v | ℓ;
+  - the defensible locus widens from connected monodromy to **Lie-irreducible** Galois partners.
+
+  The controls are in [`checks/three_cm_extensions.py`](checks/three_cm_extensions.py).
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -1619,3 +1627,181 @@ The old (CT) hypothesis was already removed by the cycle-trace lemma (§§12–1
 | Reverse existence, arbitrary finite G and arbitrary C, inside the stated scope | **sound relative to inputs** |
 | Corollary: obstructions (I), (II) vanish for every admissible unmodified φ_E | **proved** (understated in draft) |
 | Archimedean strong comparison; uniqueness beyond Ш¹_ω; disconnected monodromy | **out of scope** |
+
+## 16. `THREE-CM-PATCHING.md` §§6–8 at `8758eef`
+
+**What was reviewed.** The new §§6–8 of [`THREE-CM-PATCHING.md` at `8758eef`](https://github.com/jawest/langlands-atg/blob/8758eef0b10821e9b8b543358cd2c1866bf69761/research/reductive-reciprocity/THREE-CM-PATCHING.md), checked against §15. The draft's §§1–5 are unchanged from `b5cc4da`, and the §15 gluing controls are not repeated.
+
+**Sources checked against the original texts:**
+- Badulescu–Renard, [arXiv:0905.4143](https://arxiv.org/abs/0905.4143) = Compositio 146 (2010), §8;
+- Labesse–Schwermer, [arXiv:1812.03033](https://arxiv.org/abs/1812.03033), §5.1–5.2;
+- Buzzard–Gee, [arXiv:1009.0785](https://arxiv.org/abs/1009.0785), §4.1.
+
+**New controls:** [`checks/three_cm_extensions.py`](checks/three_cm_extensions.py).
+
+**Verdict.**
+- §6 (finite menu) is **correct**, and it is strictly stronger than §15 for existence.
+- §7 (triangular normalization) is **correct**, with one **ordering repair** needed on the disconnected locus (§16.2).
+- §8 is **correct as an audit**:
+  - the Badulescu–Renard argument proves the archimedean temperedness;
+  - the CM twist and landing arguments are right;
+  - the draft is right to keep torus WD at ℓ as a named input.
+
+I found no counterexample. The strongest defensible theorem is in §16.6.
+
+### 16.1 §6: the finite-menu existence proof
+
+1. **Inflation through G_* using split primes only (§6.1).**
+   - Let N_* = Γ_{F_* E_i E_j}, where F_* contains F_H, the normal closures of the D_k, and the component field of the projective monodromy.
+   - On N_* the closure of each GL coordinate is a union of scalar translates λ·H̃⁰, and each contains λ·I, whose trace is nonzero. So trace vanishing is a proper closed condition on every component. Serre density and Lemma 2.1 then give d_ij(Frob) = 1 on a density-one set, and Neon's Lemma 2.2 gives d_ij|_{N_*} = 1.
+   - **This step needs no irreducibility of the identity component.** It works for any projective monodromy once F_* contains its component field. ✓
+2. **Gluing with arbitrary d_ij ∈ Z¹(G_*, C) (§6.2).** The group lemma never used cyclic triviality, so this is correct. φ₀|_{Γ_j} = d_{1j}φ_{E_j} uses the triple identity on G_*, so E₁, E₂, E_j must be jointly disjoint from F_*. Twisting by d_{1j}⁻¹ (still a cocycle, since C is abelian) extends the unmodified φ_{E_j}. This is the §15.5 corollary, now without (CT). ✓
+3. **Finiteness of H¹(G_*, C).**
+   - For T = C⁰ and n = |G_*|, the sequence H¹(T[n]) → H¹(T) →ⁿ H¹(T) shows H¹(T[n]) surjects onto H¹(T), because n kills H¹(T).
+   - Then H¹(T) → H¹(C) → H¹(π₀C), with both outer groups finite, makes H¹(C) finite. ✓
+   - Coboundaries give C-conjugate, hence identically matching, parameters. ✓
+4. **Weak tier by pigeonhole.** Some class occurs for infinitely many E_j. The corresponding member c·φ₀ is C-conjugate to the extension of each of those φ_{E_j}, so it matches at good primes split in any of them. The bad set has upper density at most 2^{−m} for every m. ✓
+5. **Strong tier by finite intersection.**
+   - The local target at v is well defined independently of E. Lemma 4.4.0 makes H¹(W_{F_v}, C) → H¹(W_{F_v}, Q̂₁) injective, so the restriction-defined H-class of ι̂₁(φ_{Π_v}, φ_{ω,v}) is unique (Lemma 4.4.1).
+   - So each M_v ⊆ M is well defined. For any finite S, the field E_S split on S gives a point of ∩_{v∈S} M_v.
+   - M has only finitely many subsets, so the whole intersection equals a finite one and is nonempty. ✓
+   - As the draft says, this is ineffective: the winning class is not identified.
+
+**What §6 removes from existence.** It no longer needs (CT), twisted central cancellation, cyclic triviality, the cycle-trace lemma or local self-twist computations. These matter only for the exact ambiguity statement (§16.5).
+
+### 16.2 §7: triangular normalization from pairwise GL comparisons
+
+1. **§7.1 algebraicity of α_{k,i}/α_{k,j} over L = D_k A_i A_j.**
+   - Fix an embedding τ of L. Both B ⊗ (α_{k,i}∘N) and B ⊗ (α_{k,j}∘N) are L-algebraic, where B = BC_{L/D_k}(Π_k).
+   - So for any one labelled exponent a of B at τ, both a + s_τ and a + s′_τ are integers, hence s_τ − s′_τ ∈ ℤ, and likewise for the z̄-labels.
+   - The draft's sentence "a translation between two finite subsets of ℤ is an integer" is right, and in fact one element suffices.
+   - Labels are compared per embedding of L, so there is no convention issue with relative norms.
+   - L is CM (a quadratic extension of D_k F(√(d_id_j))), so the ratio is an algebraic Hecke character with an ℓ-adic avatar ξ. ✓
+2. **Frobenius comparison and Brauer–Nesbitt.** Unramified base change gives r_{k,i}|_{Γ_L} and r_{k,j}|_{Γ_L} ⊗ ξ equal characteristic polynomials on a density-one set. Density one is enough even if weak `gln` gives only that. Restriction of an irreducible representation to a finite-index normal subgroup is semisimple (Clifford), so Brauer–Nesbitt applies and they are conjugate. Projectively, the twist ξ disappears. No base-change theorem over L is used. ✓
+3. **Shapiro transitivity.** This needs A_iA_j disjoint from the normal closure of D_k. That holds once that normal closure is inside F_*. ✓
+4. **§7.2 centralizer step.** Any finite-index image has Zariski closure containing G⁰_k. If the preimage of G⁰_k acts irreducibly, the projective centralizer is trivial: g h g⁻¹ = χ(h) h with χ algebraic, det gives χⁿ = 1, χ is trivial on the connected group, and Schur finishes. So conjugators on Δ_ij that fix the triple intersection are trivial. ✓ The hypothesis is exactly **Lie-irreducibility** (strong irreducibility) of r_{k,A}. It is a property of Π_k alone, because Lie-irreducibility survives restriction and twist, and r_{k,i}|_{Γ_L} ≅ r_{k,j}|_{Γ_L} ⊗ ξ.
+5. **Ordering repair (necessary on the disconnected locus).**
+   - §6.1 asks for F_* ⊇ the component field, chosen **before** the auxiliary fields, with every field jointly disjoint from F_*.
+   - Without a prior β, the component field of r_{k,i} contains D_kA_i ⊇ A_i. So "F_* containing the component fields of the three chosen fields" cannot be disjoint from those fields. Done in one pass, this is **circular**.
+   - The repair is to work in two stages.
+     - **Stage 1:** take any three fields, normalize triangularly, and glue only the adjoint projections. They agree literally on pairwise intersections, and the lemma applies with the pullback by Galois component. This gives a global β.
+     - **Stage 2:** let F_* be the normal closure of F_H, the D_k and the component field of β. Choose **new** auxiliary fields disjoint from F_*, normalize them literally to β|_{Γ_A}, and run §6.
+   - On the connected locus F_* = F_H·(closures of D_k) and one pass suffices, as the draft says.
+6. **Admissibility without a prior β.** BC_{D_kA/D_k}(Π_k) is cuspidal unless Π_k ≅ Π_k ⊗ η_A, and Π_k has only finitely many self-twists. So all but finitely many A are admissible, which is enough for every choice above. On the Lie-irreducible locus no A is excluded: an η_A self-twist would make r|_{Γ_{D_kA}} reducible. ✓
+
+### 16.3 §8: the upstairs construction
+
+1. **Labesse–Schwermer Thm 5.2.2 (p. 11): verified.** The paper's setting is f: H → G with H_der → G_der a central isogeny. The theorem says every cuspidal σ appears in the restriction of a cuspidal representation of G when f is injective. ι₁: J ↪ M × Q₁ is injective and is an isomorphism on derived groups (Res SL). ✓
+   - **Minor point.** "Cuspidal" there means occurring in L²_cusp with a **unitary** central character. An L-algebraic π_H may have a non-unitary central character. First twist by a positive real character of H(𝔸), built from X^*(H) ⊗ ℝ, and untwist at the end. Harmless, but it should be said.
+   - Pullback H → J is surjective on 𝔸- and F-points because ker = R is induced (Hilbert 90). ✓
+   - Remarks 5.3.5–5.4 are correctly read as irrelevant once one ambient cusp is fixed.
+2. **Automatic archimedean temperedness: verified.** Badulescu–Renard **Thm 8.2** (arXiv p. 17, Compositio p. 1131) states exactly what is needed: the generic irreducible unitary representations of G_n form a free commutative monoid on B_gen = {u(δ,1), π(δ,1;α) : δ ∈ D^u, α ∈ ]0,1/2[}, where π(δ,1;α) = ν^α δ × ν^{−α} δ.
+   - Π_{k,v} is generic, since cuspidal GL_n representations are globally generic. After a common real twist it is unitary.
+   - Langlands' archimedean restriction compatibility along ι₁ identifies its PGL-parameter with ad φ_{π_H,v}. L-algebraicity puts this in X_*(T̂_ad), which gives integral pairwise differences of both z- and z̄-labels.
+   - A block ν^{±α}δ shifts both labels by ±α, because |x|_ℝ^s ↦ (z z̄)^s. So corresponding exponents differ by 2α ∈ (0,1), a contradiction.
+   - So Π_{k,v} is essentially tempered, and p_j + q_j is constant at each place. That is the purity used in §8.3.
+   - Control [1] runs 125 configurations (GL₁ and GL₂ blocks, α ∈ {1/8, 1/4, 1/3, 3/8}). Integral differences hold **iff** there is no complementary block, and then p_j + q_j is constant. ✓
+   - This is Clozel's purity-lemma argument extended to non-regular L-algebraic weights. Speh representations are not generic, so they are not counterexamples, and Maass forms with λ < 1/4 are not L-algebraic. ✓
+   - **Remaining dependence.** The argument relies on the archimedean restriction compatibility input. That is standard functoriality of the real LLC for central morphisms, but the draft should cite a precise statement. Given that, the separate "tempered on H_der at ∞" hypothesis can be **dropped**.
+3. **CM twist (§8.3): correct.**
+   - The units of a CM field are, up to finite index, totally real, so a character z^{s_w} z̄^{t_w} is finite on units iff s_w + t_w is constant.
+   - The target determinant (z/z̄)^m is finite on units, and so is the original determinant, being a Hecke character. The n-th power of the needed local twist is their ratio, so the twist itself is finite on units, and Chevalley extends it. No global n-th root is needed. ✓
+   - Purity from 16.3.2 is what makes the target pairs (x_j − x₁, −(x_j − x₁)) attainable.
+4. **Torus parameter and landing (§8.4): correct.**
+   - Buzzard–Gee Lemmas 4.1.10–4.1.11 (pp. 26–27) construct ρ_π for an algebraic character of an arbitrary torus.
+   - The landing argument is right in the nonsplit form the draft now gives. Each Shapiro coordinate of k̂_q∘φ_E is a character that is trivial at good Frobenii, hence trivial (Lemma 2.2), so the class is a coboundary in H¹(Γ_E, R̂). Lift through Q̂₁ ↠ R̂ and conjugate.
+   - This corrects the "literal equality" in Neon's split-case wording. ✓
+5. **Weak torus reciprocity versus full WD at ℓ (§8.5).** Buzzard–Gee prove **Conjecture 3.2.2** for tori:
+   - matching at unramified v ∤ p;
+   - de Rham with the right Hodge–Tate cocharacter, and crystalline at unramified v | p;
+   - the right complex conjugation.
+
+   They do **not** state WD(ρ_π|_{G_{F_v}}) ≅ rec(π_v) at v | ℓ. Two separate cases:
+   - **Ramified v ∤ ℓ.** Compatibility does follow from the construction. (π_ℓ)_v = π_v there, and Langlands' Theorem 2(b) is compatible with the LLC at every place. Any two choices of global parameter differ by a locally trivial class. ✓
+   - **v | ℓ.** One needs WD(rec(π_v·λ_{ℓ,v})) = rec(π_v), i.e. that the avatar of the algebraic character λ_ℓ has trivial WD contribution. This is standard in rank one. For a general Q₁ it needs a reduction (embedding into an induced torus, plus functoriality of WD and the LLC) that is **not in the cited source**.
+
+   So the draft is right to keep it as a named input. It is needed only for the strong tier at places above ℓ. The weak tier and the strong tier at v ∤ ℓ do not use it.
+
+### 16.4 Counterexample hunt
+
+1. **Dihedral / CM-induced Π_k.**
+   - Here G⁰ is a torus and is reducible, so the projective centralizer of finite-index restrictions is nontrivial, and the §7.2 conjugators are not unique.
+   - The triangular normalization then leaves a nonabelian H¹ of the centralizer, and adjoint gluing may fail.
+   - This is a genuine **boundary of §7**. It is not a counterexample: such Π_k are outside the stated locus, and their parameters are classical anyway.
+2. **Disconnected but Lie-irreducible Π_k.** Example: an Asai-type GL₄ coordinate whose projective monodromy is (PGL₂ × PGL₂) ⋊ C₂, with irreducible identity component. Here §7.2 works. §6.1 works after the two-stage repair. The ambiguity statement works via the §13.1 cycle-trace theorem. So the locus **strictly enlarges** the connected one.
+3. **Field and label conventions in §7.1.** No failure: the comparison is per embedding of L.
+4. **Archimedean.**
+   - Non-generic (Speh) components cannot occur, and the endpoint α = 1/2 is excluded by Thm 8.2.
+   - The only failure would be in the restriction-compatibility input itself.
+5. **Menu.** A single class does not match at every place a priori. That is why the intersection argument is needed, and it is correct. Ineffectivity is not a gap.
+
+### 16.5 Ambiguity on the larger locus
+
+Two parameters lifting β with density-one matching differ by d ∈ H¹(G_*, C) (§16.1(1)). Cyclic triviality at Frobenius classes uses twisted cancellation together with the **§13.1 disconnected cycle-trace theorem**, which needs exactly Lie-irreducibility. That places the class in Ш¹_ω(G_*, C).
+
+**Lemma.** Inflation Ш¹_ω(G, C) → Ш¹_ω(G_*, C) is an isomorphism when Gal(F_*/F_H) acts trivially on C.
+
+*Proof.*
+- Restricted to K = Gal(F_*/F_H), a cyclically trivial class is a homomorphism killing every element, so it is 0. Inflation–restriction puts it in inf H¹(G, C).
+- Every cyclic subgroup of G is the image of a cyclic subgroup of G_*, so the preimage class is cyclically trivial. ∎
+
+Control [2] finds Ш¹_ω(C₃ × C₃, (ℤ/3)³) of order 3 by exhaustive search (consistent with Neon's C₃² class) and checks that its inflation to C₃ × C₉ has the same order.
+
+**Conclusion.** The weak ambiguity is exactly Ш¹_ω(G, C) on the whole Lie-irreducible locus.
+
+### 16.6 Strongest defensible theorem
+
+**Setting.**
+- F is totally real.
+- H is connected reductive with H_ad ≅ ∏_k Res_{D_k/F} PGL_{n_k}, each D_k totally real.
+- C = Z(Ĥ) and G = Gal(F_H/F) are arbitrary.
+- π_H is cuspidal and L-algebraic.
+
+**Inputs.**
+
+| input | used for | status |
+|---|---|---|
+| (W1) weak `gln`: L-algebraic cuspidal GL_n over CM fields D_kA has an absolutely irreducible ℓ-adic partner with density-one Frobenius matching | existence (all tiers) | **conjectural.** Known results cover regular algebraic (cohomological) cases. The twisted B′ need not be regular when π_H is not. |
+| (W2) Langlands' archimedean restriction compatibility along ι₁ | §8.2–8.3 | standard; needs a precise citation |
+| Labesse–Schwermer 5.2.2; Badulescu–Henniart; Badulescu–Renard 8.2; Chevalley; Buzzard–Gee §4.1 for tori; rank-one reciprocity | construction | theorems (with the unitary-central-character remark of 16.3.1) |
+| (S1) strong `gln`: full WD comparison, including N, for the B′ at every finite place | strong tier | **conjectural** in this generality |
+| (S2) torus WD compatibility at v \| ℓ for the twisted Q₁-character | strong tier at v \| ℓ only | **missing reference**; true in rank one, reduction unwritten |
+
+**Locus (L).** For each k, the Galois partner r_{k,A} of BC(Π_k) ⊗ α over some admissible CM field D_kA is **Lie-irreducible**: the identity component of its Zariski closure acts absolutely irreducibly. This is independent of A. It strictly contains the connected, absolutely projectively irreducible locus.
+
+**Conclusion.** Under (W1), (W2) and (L), with no hypothesis on G, C, μ_H, H^ab or weak approximation, and **without** the derived-tempered hypothesis at ∞:
+1. There is a geometric φ: Γ_F → ^L H(ℚ̄_ℓ) matching π_H at a set of finite places of density one. It restricts literally, up to C-conjugacy, to an extension of each upstairs φ_E.
+2. Under (S1) there is such a φ matching π_H at **every finite place v ∤ ℓ**, including N, in the restriction-defined sense. Under (S1) and (S2) the matching holds at **every finite place**.
+3. On the fixed projective locus the weak ambiguity is exactly Ш¹_ω(G, C). The strong ambiguity is its subgroup cut out by the local WD self-twist comparisons.
+4. Nothing is claimed at archimedean places beyond L-algebraicity: CM fields never split at real places.
+
+Outside (L), existence still follows from §6 **if** a common projective parameter β, compatible with all upstairs φ_E, is supplied externally. The §6.1 cancellation needs no irreducibility of G⁰. But §7 cannot produce β there, and the exact ambiguity statement fails as stated.
+
+### 16.7 Genuinely missing arithmetic inputs
+
+1. **(W1) for non-regular L-algebraic weights**, and absolute irreducibility of the partner. This is the main conjectural input. Note that it is applied to the α-twisted B′ over CM fields, not to π_H.
+2. **(S1) full finite WD compatibility including N.** Conjectural in general. It is the only input of the strong tier at v ∤ ℓ beyond (W1).
+3. **(S2) torus WD at v | ℓ.** Probably provable by reduction to rank one, but not in Buzzard–Gee. Needed only at the finitely many places above ℓ.
+4. **(W2) needs a precise citation.** Without it, the removal of the derived-tempered hypothesis is conditional.
+
+No further hidden input was found. In particular, the following were all checked and are not needed:
+- weak approximation, the Ш² vanishing of §14 and the induced H^ab condition;
+- the parity or order of G, and the component group of C;
+- the cycle-trace lemma, for existence.
+
+### 16.8 Status
+
+| item | status |
+|---|---|
+| §6.1 inflation through G_* via split primes, any projective monodromy | **proved** |
+| §6.2 gluing with arbitrary cocycles; extension of each unmodified φ_E | **proved** |
+| §6.2 finiteness of H¹(G_*, C) | **proved** |
+| §6.3 weak pigeonhole; strong finite-intersection | **proved** (ineffective) |
+| §7.1 algebraic ratio; Brauer–Nesbitt; Shapiro transitivity | **proved** |
+| §7.2 triangular normalization | **proved on Lie-irreducible locus**; requires the two-stage ordering (16.2.5) when disconnected |
+| §8.1 Labesse–Schwermer | **verified** (add the unitary-central-character twist) |
+| §8.2 archimedean temperedness via Badulescu–Renard Thm 8.2 | **verified**, given (W2) |
+| §8.3 CM twist via Chevalley | **verified** |
+| §8.4 torus parameter and landing | **verified** |
+| §8.5 torus WD at ℓ | **genuinely missing** (named input, correctly flagged) |
+| exact ambiguity Ш¹_ω(G, C) on the Lie-irreducible locus | **proved** (§13.1 + inflation lemma) |
