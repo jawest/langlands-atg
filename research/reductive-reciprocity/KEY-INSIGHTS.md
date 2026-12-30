@@ -127,6 +127,13 @@ On the dual side the local determinant central-character cocycle has inversion a
 
 Source: [Even projective unitary orientation](even-projective-unitary-orientation.md), §§1–4.
 
+
+### C10. Turn the PGU₄ orientation character into an actual GL₆ transfer
+
+**Status:** conditional weak oriented generic PGU₄ correspondence on the hyperbolic, absolutely irreducible standard and exterior-square locus, modulo weak companion fibres. Induce the trivial-centre U cusp space across the index-two rational norm-class quotient, preserving a nonzero Whittaker coefficient. Then use the exceptional \(A_3=D_3\) central morphism from quasi-split GSpin₆ to PGU₄, not a formal exterior-power L-function, to obtain an actual globally generic GSpin pullback and its defining Asgari–Shahidi GL₆ transfer. The two extensions of the irreducible exterior-square restriction are distinguished by Schur's lemma; the global quadratic multiplier character twists the degree-six companion by the quadratic character of \(E/F\) while fixing the U pullback. At inert good places the cosquare class and the Pfaffian trace determine the connected class, including singular cases. Thus the two orientations occur. Ramified parameters, higher even-rank companions and enhanced fibres remain separate.
+
+Source: [PGU₄ weak oriented theorem](even-projective-unitary-pgu4.md).
+
 ## D. Why individual parameters cannot simply be reconstructed from every local class
 
 ### D1. Elementwise conjugacy and simultaneous conjugacy are different equivalence relations

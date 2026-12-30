@@ -48,3 +48,6 @@ The hyperbolic hypothesis is used to realize every multiplier. Do not carry this
 ## 4. The rank-four target
 
 For \(m=2\) the companion has dimension six and preserves the wedge pairing, with orientation-reversing outer determinant. This is the exceptional root-datum coincidence \(A_3=D_3\). An actual automorphic/GL6 companion compatible with the central quotient at inert places could address the missing even-projective-unitary case. One must still prove the relevant exact transfer and occurrence statement, identify the rational conjugation action on the unitary cusp space, and retain the quadratic orientation rather than only split-place data. Proposition 1 and the index-two computation supply concrete tests of such a theorem, not that theorem itself.
+
+
+**Continuation:** [The rank-four weak oriented result](even-projective-unitary-pgu4.md) obtains the actual GL₆ companion by central pullback through GSpin₆ and its defining transfer. It establishes both orientations on the irreducible locus, leaving all-ramified and enhancement questions open.
