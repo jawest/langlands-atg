@@ -32,6 +32,12 @@
   - the scope of the restriction-defined packets;
   - an independent computation of H²(Q₈×C₂, C), in [`checks/q8_c2_cohomology.py`](checks/q8_c2_cohomology.py).
 - **Sixth pass:** §12 reviews `CONNECTED-CYCLE-TRACE.md` at `5535221` (branch `review/dot-cycle-trace`) and gives the strong-tier local twisted-conjugacy criterion. The tests are in [`checks/cycle_trace_tests.py`](checks/cycle_trace_tests.py).
+- **Seventh pass:** §13 covers three things:
+  - the disconnected-monodromy strengthening of the cycle-trace lemma;
+  - an audit of Neon's `1a24cb3` odd-degree strong patch and its uniqueness kernel;
+  - a **correction to §12.3, positive class 3**: a ramified self-twist can produce an unramified-type central class.
+
+  The controls are in [`checks/sharper_cycle_trace.py`](checks/sharper_cycle_trace.py).
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -1170,7 +1176,7 @@ I tried to falsify the lemma and failed. Each step is checked below.
    - a single Jordan block sp(n)⊗χ₀, since twisting changes Frobenius on ker N;
    - a primitive irreducible ρ;
    - an unramified principal series whose Frobenius eigenvalue ratios are not roots of unity.
-3. **Unramified c, with a Frobenius-coset trace test.** If c|_I = 1 and, for each i, σ ↦ tr φ_{M,i}(Frob·σ) is not identically zero on I, then no nontrivial unramified χ is a self-twist: χ(Frob)·tr = tr on the coset. So φ′ ∼ φ ⟺ [c] = 0.
+3. **Unramified c, with a Frobenius-coset trace test.** If c|_I = 1 and, for each i, σ ↦ tr φ_{M,i}(Frob·σ) is not identically zero on I, then no nontrivial unramified χ is a self-twist: χ(Frob)·tr = tr on the coset. So φ′ ∼ φ ⟺ [c] = 0. **[Corrected in §13.3: this needs two added hypotheses — I_v acts trivially on R̂ and Q̂₁, and p̂ is injective on R̂[n]. As stated it is false.]**
    - For unramified φ (ρ|_I = 1, N = 0) this is the single-element test. When tr ≠ 0, z·x ∼ x ⟺ z = 1 (central cancellation).
    - When tr = 0, z·x ∼ x may hold genuinely. Example: diag(i, −i) in SL₂ with z = −1. That is a self-twist, not an error.
 
@@ -1197,3 +1203,123 @@ Any future argument that compares two such parameters by Frobenius traces at a r
 | Deleting (CT) from Theorem 4.4(A), (B2), (C) and (M2′) from AMBIENT Theorem 3.4 on the connected locus | **Proved**, for return products only |
 | Extension to arbitrary products | **False** (control 4(b)) |
 | Local twisted WD conjugacy ⟺ [c_v] ∈ p̂_* X(φ_{M,v}) | **Proved**; positive classes 1–3 and minimal failing examples given |
+
+---
+
+## 13. Disconnected monodromy; Neon's `1a24cb3` odd-degree strong patch; ramified self-twists
+
+### 13.1 Sharper cycle-trace theorem [P]
+
+**Theorem.** Keep the setting of the cycle-trace lemma, now on `main` at `1f84a25`, but allow each projective monodromy H_i to be **disconnected**. Assume that the preimage of the identity component H_i⁰ acts absolutely irreducibly on V_i. Let g ∈ Γ and let E ⊂ ℤ_{>0} be finite. Then on every component of the Zariski closure of B(gN), the set where
+
+  tr(cycle product at t)^e ≠ 0  for all cycles t of all i and all e ∈ E
+
+is nonempty and open. Consequently the bad Frobenius set has density 0 in each finite Frobenius class.
+
+**Proof.**
+1. **Shrink N.** Take N inside β_i⁻¹(H_i⁰) for every conjugate. Then p_t(L) = H_i⁰ is connected and adjoint semisimple, by Schur applied to the irreducible connected preimage.
+2. **Pin as before.** As in the lemma, L⁰ is adjoint semisimple, γ = B(g) normalizes it, and some y = γx with x ∈ L⁰ has Ad(y) pinned.
+3. **The cocharacter.**
+   - Let λ = 2ρ^∨ be the sum of the positive coroots for the pinned Borel subgroup.
+   - A pinned automorphism permutes the simple coroots, so Ad(y)∘λ = λ. Hence y commutes with λ(z) for all z ∈ 𝔾_m, and yλ(z) ∈ γL⁰.
+4. **Return coordinates.**
+   - Since y commutes with λ(z), (yλ(z))^f = y^f λ(z)^f, and its t-coordinate is Y_t·λ_t(z)^f.
+   - The return element Y_t := (y^f)_t lies in H_i, but now possibly in H_i ∖ H_i⁰, so Ad(Y_t) may be an outer (pinned) automorphism of H_i⁰.
+   - **Descent of the cocharacter.** K_t = ker p_t is a product of simple factors of L⁰. The pinning, and λ = Σ_factors 2ρ^∨_factor, split along factors. So λ_t := p_t∘λ is the sum of positive coroots of H_i⁰ for the transported pinning.
+   - **Y_t commutes with λ_t.** Ad(y^f) fixes λ, and its t-coordinate is Ad(Y_t).
+5. **Lift to GL.**
+   - The coroots of the derived group of the preimage are honest cocharacters, so λ_t lifts to a cocharacter λ̃_t of GL(V_i).
+   - Any lift Ỹ_t of Y_t satisfies Ỹλ̃(z)Ỹ⁻¹ = z^m λ̃(z). Comparing weight multisets of conjugate cocharacters gives m = 0. So Ỹ preserves each λ̃-weight space V_k.
+   - Changing the lift of Y_t, or of the actual linear representation r_{i,E}, multiplies the trace by a nonzero scalar. So nonvanishing does not depend on the lift.
+6. **The leading coefficient.**
+   - The top λ̃-weight ⟨μ₀, 2ρ^∨⟩ of the irreducible V_i is attained **only** on the highest-weight line ℓ, because ⟨α, 2ρ^∨⟩ = 2 for every simple root α.
+   - Hence tr((Ỹλ̃(z)^f)^e) = Σ_k z^{fek}·tr(Ỹ^e | V_k), and its leading coefficient is (Ỹ|_ℓ)^e ≠ 0.
+7. **Conclusion.** A finite product of nonzero Laurent polynomials is nonzero, so some z works simultaneously for all t and all e ∈ E. The good set is open, and it meets the dense set γ(B(N) ∩ L⁰). For the other components, replace g by gh₀ exactly as in the lemma.
+
+**Controls (script §A).**
+- **Outer adjoint SL₃.** H = ⟨Ad PGL₃, θ⟩ ⊂ PGL(𝔰𝔩₃), with θ(X) = −JXᵀJ⁻¹ pinned and outer. For e odd, tr((θ·Ad λ(z)^f)^e) = ε(z^{4fe} + z^{−4fe}) with ε = ±1, the θ-scalar on the highest-root line. For e even it equals tr Ad λ(z)^{fe}. This was checked for f, e ∈ {1, 2, 3}, and the leading coefficient is never zero.
+- **O₄-type.** H⁰ = PGL₂² acting on k² ⊗ k², with the swap: the trace is z^{2f} + z^{−2f}.
+- **Dihedral negative control.** H⁰ = T is reducible, so the hypothesis fails, and indeed tr(n·t) ≡ 0. The λ-trick is empty here: T has no coroots.
+
+**Scope.** The theorem discharges (CT) and (M2′) for return products on the larger locus of **disconnected** projective monodromy whose identity component acts absolutely irreducibly. It does not cover arbitrary products (§12, control 4(b)). The rest of the descent still needs connectedness wherever it uses central cancellation or Serre density on scalar translates, so this only removes the trace hypothesis.
+
+### 13.2 Neon's `1a24cb3`: Theorem 4.4(B), odd-degree strong existence and uniqueness kernel
+
+**What is proved (given (CT), which the lemma now discharges on the connected locus).**
+- **(B1) Obstructions (I) and (II) vanish: correct.**
+  - (I): 2[c] = 0 and |G| is odd.
+  - (II): z₀ = u² with w = N_G(u). This gives w² = z₀^{|G|}, so z₀ = (w·z₀^{−k})² ∈ (C^G)². Equivalently, π₀(C^G) is killed by |G|.
+- **(B2) Weak tier: correct.**
+  - The splitting H¹(G×V₄, C) = H¹(G, C) ⊕ Hom(V₄, C^G[2]) holds: the inflation along G×V₄ → G is a section.
+  - Absorbing the odd part in Ш¹_ω, and the intersection argument for E_k, both hold.
+  - The key point: Ш¹_ω-classes are **locally trivial at every place with cyclic decomposition group**, which includes every place unramified in F_H. So density-one matching holds with **no** weak-approximation hypothesis.
+  - The weak uniqueness kernel is exactly Ш¹_ω(G, C). Distinct classes are non-conjugate because Z_{Ĥ_ad}(β) = 1.
+- **(B3) Strong existence: correct, for restriction-defined packets.**
+  - Choose E₁ and E₂ split at every v ∈ S_nc. Then φ_H|_{G_{F_v}} = φ_{E₁}|_{G_{F_v}} **literally** at S_nc.
+  - At v ∉ S_nc, the class φ_H/φ^{(3)} restricts trivially, using an E₃ split at v.
+  - Lemma 4.4.1 (Ĵ- versus Ĥ-conjugacy over nonsplit G) is correct. The Galois-twisted factor q_v is replaced by q_v⁰ ∈ Q̂₁^{D_v} using Lemma 4.4.0.
+- **Exact strong kernel: correct.**
+  - K_str = {η ∈ Ш¹_ω : res_{D_v} η ∈ p̂_* ST_v^{WD} for all v ∈ S_nc}.
+  - The identity im δ_v^{WD} = p̂_* ST_v^{WD} is our Criterion B of §12.3. The determinant argument gives p̂(χ) ∈ C, because ĵ₂∘p̂ = (·)^n and χ^n = 1.
+  - Archimedean places impose nothing, since |G| is odd and so every decomposition group at infinity is trivial.
+
+**What is incorrect: the "if and only if" in (Loc-ST).**
+- **The correct global criterion** is
+
+  K_str = Ш¹(F, C)  ⟺  {η ∈ Ш¹_ω(G, C) : res_v η ∈ U_v for all v ∈ S_nc} = Ш¹(F, C),
+
+  where U_v = p̂_* ST_v ∩ res_{D_v} Ш¹_ω.
+- **The sufficient condition.** U_v = 0 at every v ∈ S_nc implies K_str = Ш¹(F, C). This direction is fine.
+- **Necessity fails** once |S_nc| ≥ 2. An element of U_{v₁} need not extend to an η that also lands in U_{v₂}.
+- **Explicit configuration** (script §B). L = L₇·L₃₁, the compositum of the cubic subfields of ℚ(ζ₇) and ℚ(ζ₃₁):
+  - D₇ = D₃₁ = C₃², since 31 is not a cube mod 7 and 7 is not a cube mod 31. So S_nc = {7, 31}.
+  - Ш¹_ω(C₃², C) = ℤ/3, and res_v is injective at both places, so Ш¹(ℚ, C) = 0.
+  - Take a local datum at 7 with U₇ = ℤ/3, of Neon's GL₃ type, and one at 31 with ST₃₁ = 1, e.g. monodromy-breaking.
+  - Then K_str = {η : res₃₁ η = 0} = 0 = Ш¹, even though U₇ ≠ 0.
+- **Fix.** Replace the "iff U_v = 0 at every v" by the global intersection criterion. Keep "U_v = 0 for all v" and the sufficient conditions (i)–(iii) as sufficient conditions only. The equivalence holds as stated when |S_nc| = 1; this includes the (7, 13) example.
+
+**The GL₃ local counterexample at 7.**
+- **As a local computation it is correct.**
+  - ρ₇ = Ind_{W_{K₁}}θ, with K₁ the ramified cubic subfield of ℚ₇(ζ₇).
+  - χ₁ ∈ ST₇, via g₀ = diag(1, ζ₃, ζ₃²).
+  - p̂(χ₁) = ψ = χ₂∘χ₁, whose class generates Ш¹_ω(C₃², C) = H¹(C₃², C) = ℤ/3. Indeed H¹(G, C) ≅ H³(G, ℤ) = ℤ/3, and the cyclic restrictions vanish because H³(ℤ/3, ℤ) = 0.
+  - So U₇ = ℤ/3.
+- **As a global statement it is conditional.** The text's assertion that the three globally non-conjugate parameters φ_H, ψφ_H, ψ²φ_H are locally conjugate everywhere **presupposes a global L-algebraic cuspidal π_H** on (SL₃ × T₀)/μ₃ whose component at 7 has this supercuspidal type and whose monodromy is connected and irreducible. No such π_H is constructed.
+- **Fix.** State it as: "for any such π_H, K_str ⊇ ℤ/3".
+
+### 13.3 Correction to §12.3: a ramified self-twist can map to an unramified central twist [P]
+
+**Statement of the problem.** Criterion B (φ′ ∼ φ ⟺ [c] ∈ p̂_* X(φ_M)) is correct. But §12.3's positive class 3 tested only *unramified* self-twists. That test is not decisive: an unramified-type class [c] can equal p̂_*χ for a **ramified** χ ∈ X(φ_M). This happens because I_v can act nontrivially on C, so coboundaries need not vanish on inertia.
+
+**Explicit example (script §C).**
+- Take G = C₃² = ⟨σ, τ⟩ = D₇ in the (7, 13) field. Here σ generates the image of inertia (the L₁-direction, ramified) and τ is Frobenius (the L₂-direction).
+- Put ψ := p̂_*χ₁ = χ₂∘χ₁. Then ψ(σ) = χ₂ and ψ(τ) = 1.
+- **Its restriction to inertia is zero as a class.** c₀(x) = ζ₃^{−a(x)d(x)} satisfies σc₀/c₀ = χ₂. So ψ ∼ ψ′ with ψ′|_I = 1: ψ′ is an **unramified cocycle**.
+- **Its global class is nonzero.** A global coboundary b would have to be τ-invariant modulo constants, so b(a, d) = ζ^{kd}f(a). Then σb/b = f(a−1)/f(a) does not depend on d, but χ₂ = ζ^d does. Contradiction. The script also verifies this by exhaustive μ₃-valued search.
+- **Yet φ′ := ψ′φ is conjugate to φ.** This holds because χ₁ is a ramified self-twist of Ind_{K₁}θ.
+- **Meanwhile the Frobenius-coset trace test passes.** K₁/ℚ₇ is totally ramified, so Frob·I meets W_{K₁}, where the trace θ + θ^σ + θ^{σ²} is generically nonzero. So class 3 as stated would wrongly predict non-conjugacy.
+
+**Corrected positive class 3′.**
+- **Assume:**
+  - I_v acts trivially on R̂ and Q̂₁ (for example, v unramified in F_H);
+  - p̂ is injective on R̂[n], with n = lcm(n_i);
+  - c|_I = 1;
+  - the Frobenius-coset trace of each φ_{M,i} is not identically zero.
+- **Conclusion:** φ′ ∼ φ ⟺ [c] = 0.
+- **Proof.**
+  1. Suppose c ∼ p̂∘χ with χ ∈ X. Coboundaries vanish on I, because I acts trivially. So p̂(χ|_I) = 1.
+  2. χ^n = 1 and p̂ is injective on R̂[n], so χ|_I = 1, i.e. χ is unramified.
+  3. The trace test then forces χ = 1.
+- **Example where p̂ is not injective on R̂[n]:** SL_n × torus, where p̂(x) = x^n. There p̂_* X = 1 anyway, since self-twists satisfy χ^n = 1, so only [c] = 0 gives conjugacy.
+
+### 13.4 Table
+
+| Statement | Status |
+|---|---|
+| Cycle-trace nonvanishing for disconnected monodromy with absolutely irreducible identity component; simultaneous over all cycles and finitely many powers | **Proved** (λ = 2ρ^∨ fixed by the pinned automorphism; leading coefficient on the highest-weight line) |
+| Same without irreducibility of the identity component | **False** (dihedral control) |
+| Theorem 4.4(B1), (B2), weak kernel Ш¹_ω | **Proved** (no weak-approximation hypothesis) |
+| (B3) strong existence; exact K_str | **Proved** for restriction-defined packets |
+| (Loc-ST): K_str = Ш¹ ⟺ every U_v = 0 | **Incorrect** for \|S_nc\| ≥ 2; replace by the global intersection criterion; correct for \|S_nc\| = 1 |
+| GL₃ example at 7 | **Proved locally** (U₇ = ℤ/3); the global "three locally indistinguishable parameters" claim is **conditional** on existence of π_H |
+| §12.3 positive class 3 (unramified trace test decisive) | **Incorrect as stated**; replaced by 3′ |
