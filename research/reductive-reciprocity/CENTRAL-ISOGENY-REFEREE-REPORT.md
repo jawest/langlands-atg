@@ -62,6 +62,16 @@
   - **W2** is **exactly** Langlands' condition (iv) together with the disjointness (i) of *On the classification of irreducible representations of real algebraic groups* §3, with an independent infinitesimal-character proof of the consequence §8.2 uses;
   - the two-stage normalization is audited;
   - the remaining inputs are W1, S1 and (L) only.
+- **Twelfth pass:** §18 referees Dot's forward note `FORWARD-WEIL-MENU.md` (branch `review/dot-forward-weil-menu` at `d5ff90e`), using the published reverse closure at `b6284e3`. Findings:
+  - **sound** relative to classical GL reciprocity over the auxiliary CM fields;
+  - the §2 normalization, pairwise identity and self-twist elimination are **verified**;
+  - the Weil-torus kernel provably **vanishes on W_{BA}** (Langlands 1997, Thm 2(b));
+  - the §3 cocycle-gluing lemma is **proved** and exactly controlled;
+  - the finite menu **does** remove the residual central-character equation;
+  - the "geometric → automorphic" direction of torus reciprocity, and torus WD at ℓ, are **discharged** (Lemma 18.2, Thm 17.1);
+  - the norm-one and coupled-kernel examples do **not** falsify it.
+
+  The controls are in [`checks/forward_weil_menu_referee.py`](checks/forward_weil_menu_referee.py).
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -1993,3 +2003,217 @@ I searched specifically for failures in the new arguments.
 
 **Proved here, used by the menu argument:**
 - the finite-menu, gluing and inflation lemmas of §§15–16.
+
+## 18. Dot's `FORWARD-WEIL-MENU.md` at `d5ff90e` (forward direction)
+
+**Reviewed:**
+- [`FORWARD-WEIL-MENU.md`](https://github.com/jawest/langlands-atg/blob/d5ff90e8e72ae3bbfd6897deb8e4c9b99375e57b/research/reductive-reciprocity/FORWARD-WEIL-MENU.md) on `review/dot-forward-weil-menu` at `d5ff90e`;
+- the published reverse closure [`THREE-CM-PATCHING.md` at `b6284e3`](https://github.com/jawest/langlands-atg/blob/b6284e3/research/reductive-reciprocity/THREE-CM-PATCHING.md);
+- [`split-sl-cyclic.md` at `b6284e3`](https://github.com/jawest/langlands-atg/blob/b6284e3/research/reductive-reciprocity/split-sl-cyclic.md), §§1–4.
+
+**Primary sources re-read:**
+- Langlands, [*Representations of abelian algebraic groups*](https://publications.ias.edu/sites/default/files/representations-of-abelian-algebraic-groups.pdf) (Pacific J. Math. 1997): Theorems 1 and 2 and the proof of 2(b), pp. 1–14;
+- Buzzard–Gee §4.1 (p. 26: the topology-free transport);
+- Conrad App. B.
+
+**Exact controls:** [`checks/forward_weil_menu_referee.py`](checks/forward_weil_menu_referee.py). This is an independent Python reimplementation; the draft's JS regression was not reused.
+
+**Notation.** We follow the draft:
+- i: J ↪ M × Q, with cokernel ν(m, q) = det(m)·p(q)⁻¹ onto R′ = M/M_der;
+- B splits Q and contains the normal closures of the D_k, and G = Gal(B/F);
+- A runs over quadratic CM fields that are jointly independent over B.
+
+**Verdict.** The argument is **sound relative to its stated inputs**.
+- §2 is correct as written, given split-sl-cyclic §§3–4 (made explicit in 18.1.1).
+- The §3 lemma is correct for abelian T, with arbitrary nonabelian N and a nontrivial extension W/N.
+- The §4 kernel vanishing is a precise consequence of Langlands' Theorem 2(b).
+- The §5 menu argument is correct.
+
+Of the inputs listed in the draft's §1:
+- **Theorems or proved here:**
+  - the torus inputs: the direction, norm/base-change functoriality, the complex kernel, and WD at ℓ;
+  - cyclic base change;
+  - the restriction/Whittaker step.
+- **Remaining:** classical GL reciprocity over the auxiliary CM fields, plus its strong form for the strong tier, together with the locus hypotheses.
+
+### 18.1 §2: normalization, scalar ratios, self-twists, torus direction
+
+1. **Normalization of the common GL descents.**
+   - The fixed P_k comes from split-sl-cyclic, applied over D_k to the k-th Shapiro coordinate β_k of ad φ_H. This requires β_k ∈ 𝒫_cyc(D_k), i.e. cyclic potential liftability.
+   - Split-sl-cyclic §3.3 gives absolutely irreducible geometric lifts r_{k,A} over D_kA = D_kK for **all but finitely many** imaginary quadratic K, with prescribed splitting at any finite set. That is the supply the draft needs.
+   - Split-sl-cyclic §4.4 shows the twist class [P_k] is the same for every lifting field.
+   - Hence Π(r_{k,A}) ≅ BC_{D_kA/D_k}(P_k ⊗ λ_A) ⊗ μ′_A = BC(P_k) ⊗ μ_{k,A}, with μ_{k,A} = (λ_A∘N)·μ′_A. ✓
+   - μ_{k,A} is **unique**. Two choices differ by a self-twist of BC(P_k), which is trivial by the self-twist argument in item 3 below.
+   - So θ_A = ω_A·(μ_A∘p) depends only on (φ_H, P, A). Replacing r_A by ξ·r_A changes μ_A by ξ_ℂ and ω_A by (ξ_ℂ∘p)⁻¹. This invariance is the conceptual reason for the pairwise identity.
+2. **Geometric scalar ratios.**
+   - Normalize every r_A as an ^L M-valued parameter with ad r_A = ad φ_H|_{Γ_A} **literally**.
+   - On Γ_L, L = A_iA_j, the ratio ξ = r_{A_j}·r_{A_i}⁻¹ then takes values in Z(M̂) = R̂′. Since Z(M̂) is central, it is a cocycle. No Shapiro bookkeeping is needed.
+   - ξ is geometric: it is a subquotient of Hom(r_i, r_j), which is de Rham and finitely ramified.
+   - Its Shapiro coordinates are characters ξ_k of Γ_{D_kL}. Mackey has a single orbit because L is disjoint from the closures of the D_k.
+   - Rank-one reciprocity gives algebraic Hecke characters ξ_{k,ℂ}.
+3. **Self-twist elimination after base change.**
+   - Since r_{k,i}|_{Γ_{D_kL}} is irreducible (Lie-irreducible), Badulescu–Henniart Thm E(a) makes BC_{D_kL/D_kA_i}Π(r_{k,i}) cuspidal.
+   - The Frobenius-power rule and Jacquet–Shalika then identify that base change with Π(r_{k,i}|_{Γ_{D_kL}}).
+   - So κ = (μ_{k,j}∘N)/((μ_{k,i}∘N)·ξ_{k,ℂ}) is a self-twist of the cusp BC_{D_kL/D_k}(P_k). The central character gives κ^{n_k} = 1.
+   - κ is also a self-twist of Π(r_{k,i}|) = BC(P_k)⊗(μ_{k,i}∘N). Chebotarev and Brauer–Nesbitt give r ≅ r ⊗ κ_Gal, with an intertwiner g satisfying g r g⁻¹ = κ r.
+   - On ker κ, which has finite index, g centralizes an irreducible restriction, so g is scalar and κ = 1. ✓
+   - Lie-irreducibility is **essential** here. In a dihedral or induced case κ can survive, and then θ_{A_i}∘N/θ_{A_j}∘N is a nontrivial character and the gluing hypothesis fails. This is the correct boundary.
+4. **Cartesian square, with signs.**
+   - ker î = ν̂(R̂′) = {(t, p̂(t)⁻¹)}, where t ∈ R̂′ = Z(M̂).
+   - î(ξ r_i, a_j) = î(r_i, a_i) then gives **a_j = a_i·p̂(ξ)⁻¹ literally** on Γ_L. ✓
+   - The draft's existence and geometricity of a_A also check out:
+     - The Q̂-coordinate is unique because ker î ∩ (1 × Q̂) = 1.
+     - It exists because the M̂-coordinate of any preimage differs from r_A by a central t.
+     - It is geometric because (î, pr₁): M̂ × Q̂ → Ĵ × M̂ is a closed embedding, so every representation of M̂ × Q̂ is a subquotient of representations pulled back from Ĵ × M̂.
+5. **Direction and norm functoriality of torus reciprocity.**
+   - The map used is a **function** from parameters to characters: Langlands' Theorem 2(b) is a surjection H¹_c(W, T̂) ↠ {characters}. It is a homomorphism.
+   - It is natural in the lattice. Its compatibility with restriction W_{K′/F′} → W_{K/F} (the maps φ_w^\* of Theorem 1), which on the automorphic side is composition with the norm, is the commutative diagram computed in the proof of Theorem 2 (pp. 12–14). The global–global case F ⊂ F′ is covered by Theorem 1's hypotheses ("both global") and the identical computation.
+   - Hence ω(a_j|_{Γ_L}) = ω_j∘N, ω(a_i|_{Γ_L}) = ω_i∘N and ω(p̂ξ) = ξ_ℂ∘p. Together with μ_j∘N = μ_i∘N·ξ_ℂ from item 3, this gives θ_{A_i}∘N = θ_{A_j}∘N on all of Q(𝔸_L)/Q(L). ✓
+   - **No strong multiplicity one for nonsplit tori is used.** ✓
+
+**Lemma 18.2 (geometric → algebraic torus reciprocity; discharges the draft's torus-direction input).** Let a: Γ_E → ^L T(ℚ̄_ℓ) be geometric. Then there is an algebraic Hecke character ω(a) of T with these properties:
+- its BG avatar differs from a by an element of Langlands' kernel;
+- ω(a) is natural in T and compatible with restriction and norm;
+- rec(ω(a)_v) is the class of a|_{W_{E_v}} at every finite v ∤ ℓ;
+- WD(a|_{G_{E_v}}) = rec(ω(a)_v) at v | ℓ.
+
+*Proof.*
+1. **Transport.** Langlands' algebraic construction applies verbatim to continuous W_E → ^L T(ℚ̄_ℓ) (BG p. 26). It gives a continuous π_ℓ: T(E)\T(𝔸_E) → ℚ̄_ℓ^× with local components rec⁻¹(a|_{W_{E_v}}).
+2. **Local algebraicity at ℓ.**
+   - Choose a surjection f: R ↠ T with R induced.
+   - f̂∘a is de Rham. Its Shapiro coordinates are Hodge–Tate characters, which are locally algebraic (Tate–Serre; Conrad App. B, Def. B.1 and following). So π_ℓ∘f is locally algebraic.
+   - f(R(E_v)) is open in T(E_v) (finite H¹ of the kernel), so π_ℓ agrees with an algebraic λ ∈ X^*(Res_{E/ℚ}T)_{ℚ̄} near 1 on ∏_{v|ℓ}T(E_v).
+3. **The finite-adelic part is smooth.**
+   - Set π_alg = π_ℓ·λ_ℓ⁻¹. On T(E_∞)⁰ it is trivial (connected source, totally disconnected target).
+   - On T(Ô^ℓ) its image is a compact subgroup of some O_K^× with no pro-ℓ part coming from away from ℓ, hence finite. So π_alg is smooth.
+4. **Algebraic values.** On T(E) we have π_alg = λ⁻¹, which takes algebraic values.
+5. **The complex character.** ω(a) := ι(π_alg)·λ_∞ is a continuous complex character trivial on T(E), because λ_∞(t) = λ_ℓ(t) for rational t. It is algebraic, and BG's construction applied to it returns π_ℓ.
+6. **Kernel and local properties.**
+   - Elements of Langlands' kernel are locally trivial at every place (Thm 2(b)). Hence a|_{W_{E_v}} ∼ ρ_{ω(a)}|_{W_{E_v}} for all v.
+   - Theorem 17.1 gives WD at v | ℓ.
+   - Naturality and norm compatibility pass through every step: the algebraic parts transform by the same torus maps and norms. ∎
+
+### 18.2 §3: the torus gluing lemma (proved; controlled)
+
+The proof is correct. Each step:
+- **ψ on N.** It comes from the three-hyperplane lemma applied in N ≅ (sections into N × T), using N ↠ (ℤ/2)³ by joint independence.
+- **Three hyperplanes are needed even for abelian T.** In N = Q₈ with N₁ = ⟨i⟩ and N₂ = ⟨j⟩, the characters i ↦ ζ₄ and j ↦ ζ₄ agree on ⟨−1⟩, but no character of Q₈ extends them.
+- **Equivariance.** Write g = m·g_i with m ∈ N and g_i ∈ W_i. Then ψ(g n g⁻¹) = ψ(g_i n g_i⁻¹) = g_i·c_i(n) = g·ψ(n), using c_i(g_i) + g_i·c_i(g_i⁻¹) = 0 and the triviality of the N-action. The groups N ∩ W_i generate N.
+- **The extension C_i(nw) = ψ(n)c_i(w).**
+  - It is well defined: for k ∈ N ∩ W_i, ψ(k) = c_i(k) and c_i(k⁻¹w) = c_i(k)⁻¹c_i(w).
+  - It is a cocycle, because T is abelian and ψ is equivariant.
+  - W = N·W_i because W_i ↠ G.
+  - C_i/C_1 is trivial on N, hence constant on N-cosets, hence inflated from G.
+- **Finiteness.** H¹(G, T) is finite (§16.1(3)).
+
+The finite controls in [`checks/forward_weil_menu_referee.py`](checks/forward_weil_menu_referee.py) take W = E ⋊ C₂, N = E, T = ℤ/4 with C₂ acting by inversion or trivially, and W_i the preimages of the three coordinate hyperplanes of E ↠ (ℤ/2)³. They enumerate all cocycles:
+
+| model | cocycles on W / on W₁ | non-extendible on W₁ | compatible triples | each member extends, with extensions agreeing on N |
+|---|---|---|---|---|
+| (ℤ/4 × ℤ/2 × ℤ/2) ⋊ C₂ | 64 / 32 | 0 | 1024 | ✓ |
+| (Q₈ × ℤ/2) × C₂ | 32 / 16 | 0 | 512 | ✓ |
+| (Q₈ × ℤ/2) ⋊ C₂, inner-type σ | 32 / 32 | **16** | 512 | ✓ (none of the 16 occurs) |
+| (D₄ × ℤ/2) ⋊ C₂, σ: s ↦ r²s | 32 / 16 | 0 | 512 | ✓ |
+| same, T trivial | 16 / 8 | 0 | 64 | ✓ |
+
+The Q₈ ⋊ C₂ model is the finite analogue of the norm-one obstruction. An individual cocycle on an index-2 subgroup can fail to extend, but members of compatible triples never do.
+
+### 18.3 §4: does the finite Weil-torus localization kernel disappear on the split subgroup? Yes.
+
+- Langlands' Theorem 2(b) gives the kernel of H¹_c(W_{K/F}, T̂) ↠ {characters of T(𝔸_F)/T(F)}. It is finite and consists of the classes α with φ_w^\*(α) = 0 for **every** local completion.
+- For the split torus Q_{BA}:
+  - H¹(W_{BA}, Q̂) = Hom(C_{BA}, Q̂), because the action is trivial and W^ab = C_{BA}.
+  - A homomorphism trivial on every local W_{(BA)_w} is trivial on the dense subgroup they generate, hence trivial. So the kernel is **0** on W_{BA}.
+  - Coboundaries also vanish there, again because the action is trivial.
+- With base-change naturality (18.1.5), c_A|_{W_{BA}} is **literally** the homomorphism of θ_A∘N_{BA/A}, for **every** choice of representative c_A.
+- Hence §2 gives literal agreement on W_{BA_iA_j}.
+- After gluing, Ω_A := Langlands(C_A) satisfies Ω_A∘N_{A/F} = Langlands(C_A|_{W_A}) = Langlands(c_A) = θ_A. No global kernel statement is needed.
+- The identification H¹(W_F, T̂) = H¹(W_{K/F}, T̂) also holds: a cocycle restricted to W_K is a homomorphism to an abelian group, so it kills W_K^c and is constant on W_K^c-cosets.
+
+**Complex continuity.** The draft's caution is respected. The ℓ-adic objects enter only through the exact identity of complex Hecke characters in §2. No complex continuity of an ℓ-adic representation is used.
+
+### 18.4 §5: does the finite menu really remove the residual central-character equation? Yes.
+
+1. **η_Ω∘N_{A/F} = 1 on R(𝔸_A).**
+   - (BC P, θ_A) and (Π(r_A), ω_A) have the same J-restriction: μ(det m) = μ(p(q)) on J, and p∘j = det|_R = (·)^{n}.
+   - The R̂-coordinate of î(r_A, a_A) is det(r_A)·ĵ(a_A), because the dual of R ↪ M × Q, r ↦ (r, j(r)), is (m, q) ↦ det(m)·ĵ(q). This coordinate equals k̂_q∘φ_H|_{Γ_A} = 1.
+   - The map from parameters to characters is a homomorphism, and GL central characters match det. So the R-central character is trivial. ✓
+2. **η_Ω has only quadratic coordinates.** Each coordinate η_k is a Hecke character of D_k with η_k∘N_{D_kA/D_k} = 1. By class field theory, η_k ∈ {1, ε_{D_kA/D_k}}. ✓
+3. **A nontrivial η_Ω determines A.** For independent A ≠ A′ we have D_kA ≠ D_kA′: otherwise AA′ ⊂ D_kA, contradicting disjointness of AA′ from B ⊇ D_k.
+4. **Counting.** The menu is finite and every A in the family has some Ω_A. So all but at most |𝓜| fields use an Ω with η_Ω = 1, and such Ω exist.
+   - The draft's claim is right in the strong form: there is **no residual mod-two equation**.
+   - Odd-order parts of a coupled kernel cannot appear in η at all, because η∘N = 1.
+5. **Descent to H.**
+   - R is induced, so J(𝔸) ↠ H(𝔸) and J(F)/R(F) = H(F).
+   - Restricted cusp forms are nonzero after translation, and they stay cuspidal because the unipotent radicals agree.
+   - A generic constituent comes from the fixed Whittaker datum (Hiraga–Saito, Labesse–Schwermer).
+   - Every constituent has the same restriction-defined parameter.
+6. **Weak tier.**
+   - Pigeonhole gives an Ω serving infinitely many independent A.
+   - At v split in such an A: P_v = BC(P)_w and Ω_v = θ_{A,w}. These differ from (Π(r_A)_w, ω_{A,w}) by an element of ker î on Satake parameters.
+   - So î(Satake) = φ_H(Frob_v), and Lemma 1.1 makes this Ĥ-conjugacy. ✓
+7. **Strong tier.**
+   - Choose fresh A split on S, avoiding the finitely many η-bad fields. Then use the finite-intersection property. ✓
+   - At v | ℓ, the torus coordinate needs WD(a_A|_{G_v}) = rec(ω_{A,v}). This is Lemma 18.2 together with **Theorem 17.1**, so the draft's "still a separate gate" is now closed.
+   - The GL coordinate needs strong GL local–global compatibility (Galois→automorphic) at every finite place, including N.
+
+### 18.5 Falsification attempts
+
+1. **Norm-one V₄ and C₃² examples.**
+   - **Where the obstruction sits.** For T = R¹_{K/F}𝔾_m, a single Gal(A/F)-invariant θ_A gives a cocycle c_A whose restriction to W_{BA} is G-equivariant but need not extend equivariantly to W_B. Its transgression in H²(G, T̂) can be nonzero. This is the classical non-descent.
+   - **Why the construction avoids it.** It never descends a single θ_A. The compatible family supplies ψ on W_B, and C_{A₁} then witnesses that ψ's transgression vanishes.
+   - **The finite analogue.** In the Q₈ ⋊ C₂ model, 16 cocycles fail to extend individually and none of them is in a compatible triple.
+   - **The kernel.** Langlands' kernel may be nonzero for these tori. The construction only uses the map from parameters to characters, and the kernel vanishes on W_{BA}.
+   - **Verdict: not counterexamples.**
+2. **Coupled-kernel examples**, e.g. H = (SL₃ × T₀)/μ₃ (Neon §6.8) and the nonsplit even-degree induced-Q example.
+   - The old forward method needed η to be trivial modulo a residual equation. Here η_Ω ∈ {1, ε}^k automatically, and a nontrivial η pins down A.
+   - The counting in 18.4(4) excludes a menu consisting only of η-nontrivial members.
+   - The Ш¹_ω(C₃², C) ambiguity (§16.5) affects uniqueness, not existence. The strong tier picks a menu member matching at every finite place, including the noncyclic place v₀ = 7, through a field split at v₀.
+   - **No failure found.**
+3. **Non-Lie-irreducible β_k.**
+   - The self-twist κ of 18.1.3 can survive, so θ_{A_i}∘N ≠ θ_{A_j}∘N and the §3 hypothesis fails.
+   - This is a **genuine boundary**, correctly stated in the draft's gate 1.
+4. **Supply of fields.** Split-sl-cyclic §3.3 gives lifts over all but finitely many K. Taking K = ℚ(√−p) with distinct primes p in a suitable progression gives jointly independent fields with prescribed splitting. ✓
+
+### 18.6 Strongest defensible forward theorem
+
+**Setting.**
+- F is totally real.
+- H is connected reductive with H_ad ≅ ∏_k Res_{D_k/F}PGL_{n_k}, each D_k totally real.
+- Q = J/J_der, C, the central kernel and the splitting degree are **arbitrary**.
+- φ_H: Γ_F → ^L H(ℚ̄_ℓ) is geometric. Each Shapiro coordinate β_k: Γ_{D_k} → PGL_{n_k} of ad φ_H is:
+  - **(i)** Lie-irreducible;
+  - **(ii)** cyclically potentially liftable, i.e. β_k ∈ 𝒫_cyc(D_k).
+
+**Inputs.**
+- **(GL)** Classical GL reciprocity over the CM fields D_kA: absolutely irreducible geometric representations correspond to L-algebraic cusps, with a.e. Satake matching and uniqueness. This is split-sl-cyclic's arithmetic input 1–3, and it is needed only over these fields and the cyclic fields used by split-sl-cyclic.
+- **(GL-S)**, for the strong tier: full finite-place WD compatibility for those correspondences, including N and v | ℓ.
+
+**Conclusion.** Under (GL), there is a globally generic cuspidal automorphic representation π_H of H(𝔸_F) whose unramified Satake parameters match φ_H on a set of finite places of natural and Dirichlet density one. Under (GL-S), some such π_H matches φ_H at **every finite place**, including N, in the restriction-defined sense.
+
+**Not claimed:**
+- archimedean matching;
+- uniqueness or multiplicity;
+- an effective choice from the menu;
+- non-Lie-irreducible parameters, other forms of type A, exceptional groups.
+
+**What is no longer an input.** Each of the following is a theorem, or is proved in §§17–18:
+- torus reciprocity in both directions, with norm and torus functoriality, the complex kernel, and local WD at all places including ℓ (Langlands 1997 Thm 2; BG §4.1; Lemma 18.2; Thm 17.1);
+- cyclic base change (Arthur–Clozel, Badulescu–Henniart);
+- strong multiplicity one (Jacquet–Shalika);
+- ambient restriction and Whittaker selection (Labesse–Schwermer, Hiraga–Saito);
+- the GL descent over D_k (split-sl-cyclic, given (GL));
+- weak approximation and invariant-character descent for Q (bypassed);
+- the mod-two residual equation (removed by 18.4).
+
+**The genuine remaining arithmetic input is (GL)**, and (GL-S) for the strong tier. The Galois→automorphic direction (modularity of the lifts r_{k,A}) is the deep conjectural content. It is known only in special cases, e.g. potential automorphy, and generally requires regularity, which non-regular φ_H do not provide. The locus hypotheses (i)–(ii) are conditions on φ_H, not arithmetic inputs.
+
+### 18.7 Minor corrections to request in the draft
+
+1. **§2, normalization.** Cite split-sl-cyclic §3.3 (supply of irreducible lifts over all but finitely many K) and §4.4 (independence of the twist class). State that μ_{k,A} is unique by the self-twist argument. As written, "independent of A" is asserted rather than referenced.
+2. **§1 and §4, torus inputs.**
+   - Replace "must be verified" by Lemma 18.2 and Theorem 17.1.
+   - Cite Langlands 1997 Thm 2(b) for the kernel description. Its kernel consists of everywhere-locally-trivial classes, which is the fact used on W_{BA}.
+   - Note that the global base-change naturality is the Theorem 1 functoriality for global–global φ_w, proved by the computation in the proof of Theorem 2.
+3. **§5, η = 1.** Spell out the R̂-coordinate det(r_A)·ĵ(a_A). The phrase "by the induced-torus central-character argument" hides the one-line computation of 18.4(1).
+4. **§5, strong tier at v | ℓ.** The parenthetical "the latter is still a separate gate" is obsolete given `b6284e3` and §17.
