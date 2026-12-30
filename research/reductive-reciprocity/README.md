@@ -4,6 +4,8 @@
 
 ## 30 December: reviewed results and reader's guide
 
+- **[Principal residual Coxeter criterion, G₂/F₄/E₈](coxeter-principal-density.md):** rank-one modular residual input suffices for full connected exceptional monodromy once a characteristic-zero minimal GL companion with the specified tame inertia and polynomial comparison exists. The principal Δ seed has a predicted positive compact F₄ multiplicity but actual occurrence/interpolation are open.
+
 - **Exceptional level raising:** [compact F₄ Coxeter congruences](f4-coxeter-level-raising-reviewed.md) give integral away-Hecke algebra maps from each exceptional type to the four cuspidal unipotent leaf spaces, with full defect precision for the union; actual local Steinberg multiplicities admit the stated quantitative matching. Specific residual localization and characteristic-zero arithmetic interpolation remain open.
 
 - **First full conditional mathematical case: [split PGLₙ](PGL-FULL-CLOSURE.md).** All ranks and number fields, L- and C-algebraic normalization, complete semisimple–isobaric bijection with all finite WD and archimedean data, actual constituent fibres, the precise nonsemisimple `own` attachment, and the spectral/multiplicity rules. The pinned GL statements and established theorems are the inputs, not new downstream axioms. The full Lean case and the separate Selmer image classification remain open.
