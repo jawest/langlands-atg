@@ -68,3 +68,30 @@ This is a finite counterexample to the bare square-root inference, not an actual
 2. Confirm that the full central ratio really factors through G×V, and the splitting of H¹ works also for two-primary G-classes. In particular no use of an odd/even primary distinction survives in the patch.
 3. Check that a torus with odd component group satisfies the norm lemma exactly, and verify the finite boundary example. Investigate whether the structure of centers of the relevant type-A groups rules out the boundary example.
 4. Scope strong statements to restriction-defined local packets unless a conventional LLC comparison is independently available. No Lean verification of the global argument is claimed.
+
+
+## 6. New boundary for cyclic Sylow order four (connected center)
+
+The following exact counterexample rules out a tempting extension of §3 even for a connected torus: requiring the invariant defect to lie in the image of every two-term norm associated to a power of the generator does **not** imply it is a square in the fixed group.
+
+Let $C=(k^\times)^4$ over an algebraically closed field of characteristic zero, and let the generator $\theta$ of $P=C_4$ act by
+$$
+\theta(t,s,a,b)=(ta,s^{-1}a,b,a^{-1}).
+$$
+Then $\theta^2(t,s,a,b)=(tab,sb/a,a^{-1},b^{-1})$, and $\theta^4=1$ with $\theta^2\ne1$.
+
+Take $z=(-1,-1,1,1)$. It is fixed by $\theta$. For $u=(1,1,-1,-1)$, we have $\theta(u)=(-1,-1,-1,-1)$, so $u\theta(u)=z$. For $v=(i,i,1,1)$ with $i^2=-1$, $\theta^2(v)=v$, and $v\theta^2(v)=z$. Thus both relevant two-term norm tests pass, and $z$ is a square in $C$. (The remaining generator $\theta^3$ has the same norm image as $\theta$.)
+
+But a fixed point satisfies $ta=t$, hence $a=1$, and then $b=1$ and $s=s^{-1}$. Consequently
+$$
+C^P=\{(t,\pm1,1,1):t\in k^\times\},
+$$
+whose squares all have second coordinate $+1$. Hence $z\notin(C^P)^2$.
+
+The exponent matrix is the integral matrix
+$
+\begin{pmatrix}
+1&0&1&0\\0&-1&1&0\\0&0&0&1\\0&0&-1&0
+\end{pmatrix}.
+$
+Its fourth power, invariance of the displayed defect and both norm identities were checked independently by exact integer arithmetic. This is a **connected-torus proof-method obstruction** for $C_4$, not a counterexample to reciprocity or to the existence of a compatible global parameter. The actual arithmetic construction could force additional conditions beyond the two-term norm tests. Finding and using such conditions is now a concrete goal for the cyclic order-four case.
