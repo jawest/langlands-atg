@@ -4,6 +4,8 @@
 
 ## 30 December: reviewed results and reader's guide
 
+- **[Inner GL rank 6–12 non-scalar Speh realization](INNER-SPEH-EISENSTEIN-465.md):** unconditional full finite WD for one named weight-two newform and every degree 3–6 of division algebra with precisely the prescribed full-index places. The independently checked Sturm congruence and Stickelberger annihilator give the adjoint Selmer and obstruction vanishings; the actual crystalline extension tower is constructed. Level 1406's characteristic-zero dimensions and numerical cohomology tests are checked, but its seed existence is still separate.
+
 - **[Principal residual Coxeter criterion, G₂/F₄/E₈](coxeter-principal-density.md):** rank-one modular residual input suffices for full connected exceptional monodromy once a characteristic-zero minimal GL companion with the specified tame inertia and polynomial comparison exists. The principal Δ seed has a predicted positive compact F₄ multiplicity but actual occurrence/interpolation are open.
 
 - **Exceptional level raising:** [compact F₄ Coxeter congruences](f4-coxeter-level-raising-reviewed.md) give integral away-Hecke algebra maps from each exceptional type to the four cuspidal unipotent leaf spaces, with full defect precision for the union; actual local Steinberg multiplicities admit the stated quantitative matching. Specific residual localization and characteristic-zero arithmetic interpolation remain open.
