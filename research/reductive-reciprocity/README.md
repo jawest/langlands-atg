@@ -4,6 +4,8 @@
 
 ## 30 December: reviewed results and reader's guide
 
+**For the future exposition:** [Key mathematical insights](KEY-INSIGHTS.md) records the arguments that unlocked the proofs, the false shortcuts, and the exact distinction between established and still-open steps. Keep it current as substantive milestones land.
+
 The following notes distinguish the classical interpretation of the pinned GL inputs, named transfer and packet results, and independently checked finite Lean pieces. They are separate scoped results, not a completed general correspondence.
 
 - **GSp₄:** [six elliptic types](gsp4-six-types-integration.md), [discrete semisimple packets](split-gsp4-discrete-geometric-packets.md), [CAP Kummer comparison](split-gsp4-cap-kummer.md), [HPS fibre](hps-kummer-fibre.md), [Soudry and principal](gsp4-soudry-principal.md), [regular CM fibre](gsp4-soudry-extension-fibre.md), [cyclotomic extension](SOUDRY-CYCLOTOMIC-ADDENDUM.md).
