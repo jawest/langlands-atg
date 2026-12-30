@@ -10,6 +10,12 @@
 - Existence is not revisited. It is the arbitrary-signature theorem on main.
 - Enhanced packets and automorphic multiplicities are separate. They are not claimed except where cited.
 
+**Revision (same branch, after review comments).**
+- The rank-54 example M₂₇ × C₂ is withdrawn as an arithmetic realization. At complex conjugation det r(c) = −1, so there is no SL₅₄/μ₃ normalization. It is replaced by M₂₇ × C₂² (n = 108).
+- The CM powering now uses an even exponent.
+- E_v is now defined by commutator cocycles of the simultaneous projective WD centralizer with the actual local section and the actual given lift (Theorem 4.1).
+- The global closure, covering all ambient orbits and multiplicities, is in [`REVERSE-TYPE-A-CLOSURE.md`](REVERSE-TYPE-A-CLOSURE.md).
+
 ## 0. Summary
 
 1. **The equality A_w = Ш¹_ω(G,C) + δ(S_β) is false.** It fails in both directions of the counting.
@@ -33,7 +39,7 @@
    - **Semisimple H:** Ob_p = 0 for every prime p ∤ |ker j|.
    - **Regular CM-induced monodromy, for every n:** Ob_p = 0 whenever the Sylow p-subgroup of Γ₀ is cyclic. In general Ob is the cyclic-to-global defect of the b-th power map. If all decomposition groups are cyclic, the strong ambiguity equals the weak one.
 5. **New examples.**
-   - A **3-primary** example: Γ₀ = M₂₇ × C₂ on SL₅₄/μ₁₈, with exactly 3 weak classes.
+   - A **3-primary** example: Γ₀ = M₂₇ × C₂² on SL₁₀₈/μ₃₆, with exactly 3 weak classes. The earlier rank-54 version M₂₇ × C₂ is arithmetically **obstructed**: complex conjugation has det r(c) = −1, so no SL₅₄/μ₃-valued normalization exists (§6, control [7]). Its finite character count is still correct.
    - A **mixed 2- and 3-primary** example: Γ₀ = Q₈ × M₂₇ on SL₂₁₆/μ₃₆, with exactly 12 = 4·3 weak classes, whereas Ш¹_ω + δ(S_β) = 0. Its 2- and 3-parts never interact.
    - A **linked** example: two regular Q₈ coordinates with C = (μ₈×μ₈)/⟨(−1,−1)⟩ have Ob of order 4, although neither coordinate alone has any obstruction.
    - The arithmetic realizations need no gln input. They need the existence of a totally real M₂₇-field (Shafarevich) and classical solvable automorphic induction.
@@ -161,15 +167,22 @@ So the comparison is elementwise versus simultaneous within one cycle language. 
 
 ## 4. Local simultaneous conjugacy: the strong criterion
 
-**Theorem 4.1 (conditional on S1 for the existence of a strongly matching φ₀; the criterion itself is proved).** Fix a finite place v. Let E_v be the set of [ζ] ∈ H¹(W_{F_v}, Z(S)) for which ζ·φ₀^S|W_v is simultaneously conjugate to φ₀^S|W_v as a Frobenius-semisimple WD parameter, preserving N. Then:
-- By local Shapiro over the places w | v of each D_k, and local lifting of projective WD parameters to GL (Tate), E_v ≅ ∏_{k, w|v} X(ρ_{k,w}, N_{k,w}). These are the local scalar self-twists of local linear lifts.
+**Theorem 4.1 (conditional on S1 for the existence of a strongly matching φ₀; the criterion itself is proved).** Fix a finite place v. Write the given local parameter as (φ₀|W_v, N). Choose a decomposition φ₀(w) = s(w)c₀(w)·w with s(w) ∈ S. The S-part s is only a cochain: we do **not** assume a homomorphic lift of φ₀|W_v into S ⋊ W_v, which need not exist.
+- Let S_{β,v} ⊆ Ĥ_ad be the **simultaneous** projective WD centralizer: the y that centralize ad φ₀(W_v) and fix ad N.
+- For y ∈ S_{β,v} with lift ŷ ∈ S, put ζ_y(w) = ŷ s(w) w(ŷ)⁻¹ s(w)⁻¹. This lies in Z(S), because ad ŷ centralizes the projective image. By the computation of Theorem 3.1(iii), which uses only that φ₀ is a homomorphism, ζ_y is a cocycle.
+- Define E_v := {[ζ_y] : y ∈ S_{β,v}} ⊆ H¹(W_{F_v}, Z(S)). Changing the decomposition or the lift changes ζ_y by a coboundary.
+- Each projective coordinate β_{k,w} on W_{D_{k,w}} has a linear WD lift ρ_{k,w} (Tate's local lifting). Fix the **actual given** such lift, with its Deligne operator. Local Shapiro over the places w | v of each D_k then identifies E_v with ∏_{k, w|v} X(ρ_{k,w}, N_{k,w}). These are the scalar characters χ with ρ_{k,w} ⊗ χ ≅ ρ_{k,w} as WD representations; the commutator character of y with that lift gives the identification. The group is independent of the chosen lift, since lifts differ by a character twist.
 - The strong twists are
 
     A_s(β) = { c ∈ A_w(β) : res_v c ∈ j_*E_v for every finite v },
 
   and the strong ambiguity is A_s/j_*E.
 
-*Proof.* Theorem 2.2 applies with the conjugator required to be the same for all of W_v and to preserve N. The commutator of its S-part is a local cocycle in E_v, and its C-part contributes a coboundary. Lemma 4.4.1 of the reverse note identifies the Ĵ- and Ĥ-conjugacy of the restriction-defined targets. ∎
+*Proof.*
+- Suppose x φ₀|W_v x⁻¹ = c·φ₀|W_v with x N x⁻¹ = N. Then y = ad x ∈ S_{β,v}. Write x = ŷ·c′ with ŷ ∈ S and c′ ∈ C. The S-part gives c = j(ζ_y) modulo the coboundary contributed by c′.
+- Conversely, every j(ζ_y) is realized by conjugation by ŷ.
+- This is Theorem 2.2 with one conjugator for all of W_v and the Deligne factor preserved.
+- Lemma 4.4.1 of the reverse note identifies the Ĵ- and Ĥ-conjugacy of the restriction-defined targets. ∎
 
 The three levels are strictly different.
 - **Elementwise generic** is A_w.
@@ -239,7 +252,8 @@ Control [3] computes the following exactly, with m_g = o(g) verified for each mo
 | SL₂(𝔽₃) | 24 | 2 | 12 | 2: no, 3: yes | 1 (Q₈ inside, but no quadratic character) |
 | Dic₃ | 12 | 2 | 6 | yes | 1 |
 | C₄×C₂ | 8 | 2 | 4 | 2: no | 1 (abelian) |
-| M₂₇×C₂ | 54 | 3 | 18 | 3: no | 3 |
+| M₂₇×C₂ (finite count only; not realizable, §6) | 54 | 3 | 18 | 3: no | 3 |
+| M₂₇×C₂² | 108 | 3 | 36 | no, no | 3 |
 | Q₈×C₉ | 72 | 6 | 12 | 2: no, 3: yes | 4 (the 3-part dies) |
 | Q₈×M₂₇ | 216 | 6 | 36 | no, no | 12 = 4·3 |
 
@@ -259,20 +273,25 @@ The earlier GSO₄ searches could not see this. With PGL₂ coordinates, Z_g ⊆
 ## 6. New arithmetic examples (no gln input)
 
 **Proposition 6.1.** Let L/ℚ be a CM Galois extension with solvable group Γ₀, n = |Γ₀|, and complex conjugation c, which is automatically central.
-1. **The character and its parameter.** Let ψ be an algebraic Hecke character of L with a generic CM weight w (w_{cx} = −w_x). Power ψ as in main SLN-COMPONENT §2 so that ψ^c = ψ⁻¹ and the diagonal closure is connected. Put r = Ind ψ_ℓ and P = AI_{L/ℚ}(ψ), using successive cyclic prime-degree automorphic induction.
+0. **Sign hypothesis.** Assume every element of Γ₀ acts on Γ₀ by an even permutation, i.e. every regular permutation sign is +1. Otherwise there may be no normalization of r with values in SL_n/μ_b. For example, if c is a product of n/2 transpositions with n/2 odd, then det r(c) = −1. A lift z r(c) into SL_n with square in μ_b needs z^n = −1 and z^{2b} = 1, which is impossible when 2b | n. This kills Γ₀ = M₂₇ × C₂, where n = 54 and b = 3 (control [7]).
+1. **The character and its parameter.** Let ψ be an algebraic Hecke character of L with a generic CM weight w (w_{cx} = −w_x). Power ψ as in main SLN-COMPONENT §2 so that ψψ^c = 1 and the diagonal closure is connected, using an **even** common exponent. Put r = Ind ψ_ℓ and P = AI_{L/ℚ}(ψ), using successive cyclic prime-degree automorphic induction.
+   - Under the sign hypothesis, det r = ψ ∘ transfer, so a further power gives det r = 1.
+   - r is conjugate-self-dual, so a c-stable cycle product is ψ of the square of a lift of c, which is a priori ±1. The even exponent makes it exactly 1.
 2. **The identity component.** It is the torus {t_{cx} t_x = 1}, because the Γ₀-translates of w span the c-anti-invariant space (control [6]).
 3. **Cycle products.** In the regular representation every g-cycle has length o(g).
-   - A cycle is c-stable iff c ∈ ⟨g⟩. Its product is ψ of the square of a lift of c, which equals 1.
+   - A cycle is c-stable iff c ∈ ⟨g⟩. Its product equals 1 by step 1.
    - Other cycles pair as C, cC with products π, π⁻¹. These are distinct nontrivial characters of the torus.
    - So the coefficient −Σ_C π_C of T^{n−o(g)} is a nonzero Laurent polynomial, and **m_g = o(g)**.
 4. **The cusp.** For d | n, the restriction construction of SLN-COMPONENT §3, with (j, p) = (z^d, q^b), gives an L-algebraic cusp σ on SL_n/μ_d.
 5. **Conclusion.** On its fixed projective locus, the weak-matching parameters form exactly |A_w/δ| classes as in §5.4. No gln input is needed: φ₀ comes from r, matching comes from the local compatibility of automorphic induction, A_w comes from Theorem 2.3, and S_β ≅ Hom(Γ₀, ·) is computed directly.
 
 **Examples.**
-- **3-primary.** Let L₀ be a totally real M₂₇ = C₉ ⋊ C₃ field. Odd-order Galois groups force total reality, and existence follows from Shafarevich's theorem for solvable groups. Put L = L₀(i), so Γ₀ = M₂₇ × C₂.
-  - On SL₅₄/μ₁₈ there are **exactly 3 weak classes**, whereas Ш¹_ω + δ(S_β) = δ = C₂ predicts 1.
-  - Only the characters killing Ω = ⟨a³, b⟩ pass. Ω is the set of elements of order dividing 3.
-- **Mixed.** Put L = L₂·L₀, with L₂ the CM Q₈ field of main. The degrees are coprime, so Γ₀ = Q₈ × M₂₇.
+- **3-primary.** Let L₀ be a totally real M₂₇ = C₉ ⋊ C₃ field. Odd-order Galois groups force total reality, and existence follows from Shafarevich's theorem for solvable groups. Let K be a biquadratic CM field, e.g. ℚ(i, √2). Put L = L₀K, so Γ₀ = M₂₇ × C₂², with c one of the C₂ factors.
+  - Every regular permutation sign is +1: involutions act as 54 transpositions, and elements of order 6 and 18 act as even numbers of even-length cycles (control [7]).
+  - On SL₁₀₈/μ₃₆ there are **exactly 3 weak classes**. Here |A_w| = 12 and |δ(S_β)| = 4, the quadratic characters being cubes of themselves. The prediction Ш¹_ω + δ(S_β) = δ gives 1.
+  - Only the cubic characters killing Ω = ⟨a³, b⟩ pass. Ω is the set of elements of M₂₇ of order dividing 3.
+  - The rank-54 version with K = ℚ(i) is obstructed by the sign at c, as in step 0.
+- **Mixed.** Put L = L₂·L₀, with L₂ the CM Q₈ field of main. The degrees are coprime, so Γ₀ = Q₈ × M₂₇. Complex conjugation is −1 ∈ Q₈, acting as 108 transpositions, and every regular sign is +1.
   - On SL₂₁₆/μ₃₆ there are **exactly 12 = 4·3 weak classes**, while Ш¹_ω + δ(S_β) = 0.
 - **Strong tier.** If, in addition, every decomposition group of L₀ in M₂₇ is cyclic, Theorem 5.4(c) gives the same strong counts. A product of cyclic groups of coprime orders is cyclic, so the joint decomposition groups are then cyclic too. I have not exhibited such an L₀.
 - **Automorphic multiplicity.** Main's positive-real-center orthogonality argument (SLN-COMPONENT §3) would then give automorphic multiplicity at least the class count. That is not rechecked here.
@@ -307,18 +326,20 @@ The earlier GSO₄ searches could not see this. With PGL₂ coordinates, Z_g ⊆
 | §5.1 adjoint, §5.2 Lie-irreducible, §5.3 prime-to-K | proved |
 | §5.4 Sylow theorem and cyclic-decomposition strong equality | proved; exact tables, control [3] |
 | §5.5 linked example | exact, control [4] |
-| §6 3-primary and mixed examples | weak counts proved, given a totally real M₂₇ field (Shafarevich); strong counts need locally cyclic L₀ (not exhibited) |
+| §6 3-primary (M₂₇×C₂², n = 108) and mixed (Q₈×M₂₇, n = 216) examples | weak counts proved, given a totally real M₂₇ field (Shafarevich); strong counts need locally cyclic L₀ (not exhibited) |
+| rank-54 M₂₇×C₂ realization | **withdrawn**: obstructed by det r(c) = −1 (control [7]) |
 | A_w = Ш¹_ω + δ(S_β) in general | **false** (main; §5.4, §5.5) |
 | Ob_p = 0 for p ∤ \|K\| beyond semisimple H | **open**: the Ш¹ of C/j(Z(S)) can interfere; no counterexample known |
 | explicit A_w when m_D is not power-compatible (cyclic Γ_* with m_{g²} ∤ ...) | **open**: Theorem 2.3 still computes it, but §5.4(a) uses m_g = o(g) |
 
 ## 9. Checks
 
-`python3 checks/reverse_cycle_criterion.py` takes about 15 seconds. Sections can be run separately with arguments 1–6:
+`python3 checks/reverse_cycle_criterion.py` takes about 25 seconds. Sections can be run separately with arguments 1–7:
 
 1. **[1]** Exhaustive cycle elimination for SL₂(𝔽₃) and SL₂(𝔽₅), including non-transitive permutations.
 2. **[2]** Brute-force central symmetry in Ĥ = (SL₂(𝔽₃)² × C)/{(z, j(z)⁻¹)}, for five coupled, injective and non-injective j, with nontrivial Galois action on C.
 3. **[3]** Regular CM-induced models: m_g = o(g), A_w, δ, and the Sylow theorem (the table in §5.4).
 4. **[4]** Linked Q₈ coordinates, and main's SL₈/μ₄ recovered as K = μ₂ × 1.
 5. **[5]** Diagonal intertwiners on cyclic decomposition groups, and the obstruction at D = Q₈.
-6. **[6]** Rank of the translates of a generic CM weight (n/2 for Q₈, M₂₇×C₂, Q₈×C₉, Q₈×M₂₇).
+6. **[6]** Rank of the translates of a generic CM weight (n/2 for Q₈, M₂₇×C₂, M₂₇×C₂², Q₈×C₉, Q₈×M₂₇).
+7. **[7]** Regular permutation signs and the SL_n/μ_b lift test at complex conjugation: obstructed for M₂₇×C₂ (n = 54), fine for n = 108, 216, 72, 8.

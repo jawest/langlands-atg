@@ -14,7 +14,7 @@
     We then compute
       A_w = {alpha: alpha(g) in mu_{m_g}^b},  delta = {chi^b},
     and check the Sylow-cyclic vanishing theorem. Models:
-    Q8, Q16, 2T, Dic3, C4xC2 (with c), M27xC2, Q8xC9, Q8xM27.
+    Q8, Q16, 2T, Dic3, C4xC2 (with c), M27xC2, M27xC2xC2, Q8xC9, Q8xM27.
 [4] Linked coordinates (§5.5). Two regular Q8 coordinates with C = (mu8 x mu8)/<(-1,-1)> have Ob != 0,
     (of order 4), although each coordinate alone (C = mu8 x mu8) has Ob = 0. The rank-eight SL8/mu4 example of main
     is recovered as the case K = mu2 x 1.
@@ -23,6 +23,9 @@
 [6] Identity component of the CM-induced models (§6). The Gamma0-translates of a generic CM weight vector span the
     c-anti-invariant subspace (rank n/2 mod a large prime, hence over Q). So the identity component is the torus
     t_{cx} t_x = 1 used in [3].
+[7] Determinant obstruction (§6). For M27xC2 (n = 54, b = 3), complex conjugation is 27 transpositions, so
+    det r(c) = -1. No z has z^54 = -1 and z^6 = 1, so r admits no SL_54/mu_3-valued normalization: the rank-54
+    realization is obstructed. For M27xC2xC2 (n = 108) and Q8xM27 (n = 216) every regular permutation sign is +1.
 """
 import itertools, random
 from fractions import Fraction as Fr
@@ -235,6 +238,7 @@ def models():
     out.append(C4C2)
     M27 = Grp("M27", M27els, M27mul, [(1, 0), (0, 1)], None)
     out.append(prod(M27, cyc(2), "M27xC2", ((0, 0), 1)))
+    out.append(prod(M27, prod(cyc(2), cyc(2), "C2xC2", (1, 0)), "M27xC2xC2", ((0, 0), (1, 0))))
     out.append(prod(Q8(), cyc(9), "Q8xC9", ((0, -1), 0)))
     out.append(prod(Q8(), M27, "Q8xM27", ((0, -1), (0, 0))))
     return out
@@ -278,9 +282,9 @@ def split_ambiguity(G, n, b, d, mfun):
 def section3():
     print("[3] regular CM-induced monodromy, H = SL_n/mu_d: exact m_g, |A_w|, |delta|, Sylow test")
     rows = [("Q8", 2), ("Q16", 2), ("2T=SL2(F3)", 2), ("Dic3", 2), ("C4xC2", 2),
-            ("M27xC2", 3), ("Q8xC9", 6), ("Q8xM27", 6)]
+            ("M27xC2", 3), ("M27xC2xC2", 3), ("Q8xC9", 6), ("Q8xM27", 6)]
     mods = {G.name: G for G in models()}
-    expect = {"Q8": 4, "Q16": 4, "2T=SL2(F3)": 1, "Dic3": 1, "C4xC2": 1, "M27xC2": 3, "Q8xC9": 4, "Q8xM27": 12}
+    expect = {"Q8": 4, "Q16": 4, "2T=SL2(F3)": 1, "Dic3": 1, "C4xC2": 1, "M27xC2": 3, "M27xC2xC2": 3, "Q8xC9": 4, "Q8xM27": 12}
     for name, b in rows:
         G = mods[name]; n = len(G.els)
         mfun = {x: m_regular_cm(G, x) for x in G.els}
@@ -389,7 +393,7 @@ def section6():
         return rk
     mods = {G.name: G for G in models()}
     rnd = random.Random(2026)
-    for name in ("Q8", "M27xC2", "Q8xC9", "Q8xM27"):
+    for name in ("Q8", "M27xC2", "M27xC2xC2", "Q8xC9", "Q8xM27"):
         G = mods[name]; n = len(G.els); idx = G.idx
         w = [0] * n; done = set()
         for x in G.els:
@@ -403,9 +407,43 @@ def section6():
         print("    %-7s n=%3d: rank of the translates = %d = n/2, so G0 = {t : t_cx t_x = 1} and m_g = o(g) applies" % (name, n, rk))
     return True
 
+def section7():
+    print("[7] determinant obstruction at complex conjugation (regular representation into SL_n/mu_b)")
+    # r(c) is a regular-representation monomial matrix with r(c)^2 = 1, hence det r(c) = sign of the permutation of c.
+    # A lift z r(c) in SL_n with (z r(c))^2 = z^2 in mu_b needs z^n * sign = 1 and z^(2b) = 1.
+    mods = {G.name: G for G in models()}
+    rows = [("M27xC2", 3, False), ("M27xC2xC2", 3, True), ("Q8", 2, True), ("Q8xM27", 6, True), ("Q8xC9", 6, True)]
+    for name, b, expect in rows:
+        G = mods[name]; n = len(G.els)
+        # sign of left multiplication by c
+        seen = set(); sgn = 1
+        for x in G.els:
+            if x in seen: continue
+            l = 0; y = x
+            while y not in seen: seen.add(y); y = G.mul(G.c, y); l += 1
+            if l % 2 == 0: sgn = -sgn
+        # also every element: regular permutation signs (needed to make det r trivial after powering psi)
+        allplus = True
+        for g in G.els:
+            seen = set(); s_ = 1
+            for x in G.els:
+                if x in seen: continue
+                l = 0; y = x
+                while y not in seen: seen.add(y); y = G.mul(g, y); l += 1
+                if l % 2 == 0: s_ = -s_
+            allplus &= (s_ == 1)
+        # solvability: z in mu_{2b}: z^n = sgn
+        N = 2 * b
+        solv = any(((Fr(k, N) * n) % 1) == (Fr(0) if sgn == 1 else Fr(1, 2)) for k in range(N))
+        assert solv == expect and (allplus == expect), (name, sgn, solv, allplus)
+        print("    %-10s n=%3d b=%d: sign(c)=%+d, all regular signs +1: %-5s  lift of r(c) into SL_n/mu_b exists: %s"
+              % (name, n, b, sgn, allplus, solv))
+    return True
+
 if __name__ == "__main__":
     import sys
-    which = sys.argv[1:] or ["1", "2", "3", "4", "5", "6"]
-    table = {"1": section1, "2": section2, "3": section3, "4": section4, "5": section5, "6": section6}
+    which = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7"]
+    table = {"1": section1, "2": section2, "3": section3, "4": section4, "5": section5, "6": section6,
+             "7": section7}
     ok = all(table[k]() for k in which)
     print("all checks passed" if ok else "FAILED")
