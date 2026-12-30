@@ -1,12 +1,23 @@
-# Referee report: finite-order detection of Ш¹(F, K) for induced tori, and the six-factor V₄ example
+# Referee report: finite-order detection of Ш¹(F, K) for induced tori, the six-factor V₄ example, and a targeted check of the ambient-lift note
 
-**Scope.** Independent audit of one proposed local–global obstruction theorem and its application, written against the central-isogeny note [`GENERAL-REDUCTIVE-CENTRAL-ISOGENY.md`](GENERAL-REDUCTIVE-CENTRAL-ISOGENY.md) on `review/neon-general-reductive-central-isogeny` at `bed3f9e`. The six-factor example and its order-4 character appear only in the next commit on that branch (`8a9e537`, §§4–5). Where this report uses that material it re-verifies it independently. It does not audit the rest of `8a9e537` (notably its Theorem 6.2). It does not touch the Langlands programme beyond the stated statements. Exact checks: [`checks/central_isogeny_referee.py`](checks/central_isogeny_referee.py) (pure Python integers, about 0.2 s).
+**Scope.** Independent audit of one proposed local–global obstruction theorem and its application, written against the central-isogeny note [`GENERAL-REDUCTIVE-CENTRAL-ISOGENY.md`](GENERAL-REDUCTIVE-CENTRAL-ISOGENY.md) on `review/neon-general-reductive-central-isogeny` at `bed3f9e`. The six-factor example and its order-4 character appear only in the next commit on that branch (`8a9e537`, §§4–5). Where this report uses that material it re-verifies it independently. It does not audit the rest of `8a9e537` (notably its Theorem 6.2). It does not touch the Langlands programme beyond the stated statements. Exact checks: [`checks/central_isogeny_referee.py`](checks/central_isogeny_referee.py) (pure Python integers, under a second).
+
+**Second pass (this revision).** §7 adds a targeted check of Neon's [`AMBIENT-LIFT-RECIPROCITY.md`](https://github.com/jawest/langlands-atg/blob/9562faf8144920360feb37f310d1ad443d8ef1c4/research/reductive-reciprocity/AMBIENT-LIFT-RECIPROCITY.md) at branch head `9562faf`. That note is not copied here, and Neon's branch is untouched.
 
 **Verdict.** The proposed theorem is **true**. Its proof skeleton is **correct but incomplete**: seven gaps, all repairable. None of them is a false step. The claimed exponent n² can be sharpened to n. The application is **correct**: the twisted parameter is regular, discrete and geometric, it lifts to Ĥ at every place, and it has no global lift. Three further points:
 
 - The six-factor example admits a **quadratic** detecting character of conductor 28 coming from ℚ, namely χ = (1, 1, χ₂₈∘N_{E₃/ℚ}). This is simpler than the order-4 character of `8a9e537`.
 - On the automorphic side the obstruction is stronger than the embedded-restriction statement. The defect element is central, so no automorphic representation of H(𝔸) contains the twisted representation, even abstractly.
 - Two errata in the reviewed branch (§5) and one missing citation (Conrad).
+- **The exact finite-character sequence is now closed (Theorem 3, §1.5).** Finite-order characters of T trivial on K(𝔸), modulo pullbacks of finite-order characters of Q, are canonically Ш¹(F, K)^D via evaluation on adelic lifts. They are also Ш²(F, K̂) via the lifting obstruction. Whether the resulting isomorphism Ш²(F, K̂) ≅ Ш¹(F, K)^D is literally the Poitou–Tate one, up to sign, is **left unresolved**.
+- **Ambient-lift note (§7).** The dual fiber-product square, Lemma 2.3 and Theorem 3.3 are rigorous (Theorem 3.3 given its Hodge-symmetry hypothesis). Theorem 2.2(1)(b) has a **factor-of-two error** at real places; the fix is one line. In Theorem 3.4, (M3) is exactly the right condition, but it is stated on constructed data. The "automatic for SO₄" claim needs an archimedean weight-matching premise that weak `gln` does not supply.
+
+**Corrections to this report since `76edd7d`.**
+- The "no Weil-group lift" claim is now restricted to the finite torus cocycle (§2.4).
+- "Extends to" is now "occurs as a constituent of the restriction of" (§3.1).
+- |H¹(ℚ₂, K)| is now computed exactly as 2¹¹ (§5).
+- The geometricity premise for twisting by Q̂-cocycles is now stated (§3.2).
+- The kernel statement formerly marked [R] is now proved (Theorem 3).
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -155,6 +166,8 @@ Inflation–restriction for H¹ (with W_{F′} normal of finite index in W_F) gi
 0 → H¹(W_F/W_{F′}, T̂) → H¹(W_F, T̂) → H¹(W_{F′}, T̂),
 and φ restricts to zero. Locally the same argument applies; at real places W_ℂ = ℂ^× is connected, so a finite-order character of it is trivial. ∎
 
+*Source.* This is the finite-order form of the torus correspondence stated in [Kottwitz 1984](https://math.uchicago.edu/~drinfeld/langlands/Kottwitz.pdf), (3.3.2) locally and (3.4.5.2) globally, checked at the source. Globally, H¹(F, T̂) maps onto the finite-order characters of T(𝔸)/T(F), with kernel ker¹(F, T̂). Here H¹(F, T̂) = H¹(Γ_F, T̂(ℂ)) ≅ H¹(Γ_F, T̂_tors), because T̂/T̂_tors is uniquely divisible.
+
 *Proof of (B).*
 
 *Local lifts.* χ_v is trivial on K(F_v), so it extends to χ′_v by Lemma 1.6. By local functoriality of Langlands' Theorem 2(a), q̂_*φ_{χ′_v} = φ_{χ_v}. φ_{χ′_v} has finite image by Lemma 1.7, applied to Q split over some F₁ (the proof only needs a splitting field).
@@ -169,7 +182,7 @@ The same argument shows that a Weil-group lift with finite-image target is autom
 
 **Theorem 2 [C: Tate, Poitou–Tate].** Let T be induced and K ⊂ T finite. Write T̂_tors := X*(T) ⊗ ℚ/ℤ and Q̂_tors likewise; these are discrete torsion Γ_F-modules. Then every class x ∈ Ш²(F, K̂) equals δ(φ) for a finite-image parameter φ ∈ H¹(Γ_F, T̂_tors), where δ is the connecting map of 0 → K̂ → Q̂_tors → T̂_tors → 0. Consequently:
 - if x ≠ 0, φ lifts locally everywhere through q̂ but not globally;
-- the obstruction map from locally liftable finite-image T̂-parameters to Ш²(F, K̂) is surjective, and Ш²(F, K̂) ≅ Ш¹(F, K)^D by Poitou–Tate.
+- the obstruction map ob of Theorem 3(c) is surjective.
 
 *Proof.* Let ψ : Q → T satisfy ψ∘q = [n]. Dually, q̂∘ψ̂ = [n] on T̂, and ψ̂ maps T̂[n] onto K̂: for k ∈ K̂, write k = ψ̂(y); then y^n = q̂(k) = 1. Let N := ker ψ̂, which is finite. This gives an exact sequence 0 → N → T̂[n] → K̂ → 0.
 
@@ -178,11 +191,100 @@ The same argument shows that a Weil-group lift with finite-image target is autom
 3. **x is a coboundary.** By the long exact sequence of 0 → K̂ → Q̂_tors → T̂_tors → 0, which is exact on points, x ∈ δ(H¹(F, T̂_tors)).
 4. **Local behaviour.** Since res_v(x) = 0, local exactness gives the local lifts.
 
-The final count is Poitou–Tate. ∎
+∎
 
-*Relation to Theorem 1.* Theorem 2 needs neither Chevalley nor adeles, and it realizes every Ш² class. It does **not** show that a given c ∈ Ш¹(F, K) is detected by evaluation at t_c. That would require the compatibility ⟨ob(φ_χ), c⟩_{PT} = χ(t_c)^{±1} between the Poitou–Tate pairing and evaluation. **[R]** We expect this compatibility but have not proved it. Theorem 1(A) supplies the detection of a given c directly.
+*Relation to Theorem 1.* Theorem 2 needs neither Chevalley nor adeles. Theorem 3(d) identifies the obstruction map with evaluation on t_c. Literal agreement with the Poitou–Tate pairing is left open (Theorem 3(e)).
 
-### 1.5 Prior art and novelty (checked, no priority claim)
+### 1.5 The exact finite-character sequence [C]
+
+**Notation.**
+- C_T := T(𝔸)/T(F) and C_Q := Q(𝔸)/Q(F); f : C_T → C_Q is the map induced by q.
+- X_T^K is the group of finite-order continuous characters of C_T that are trivial on K(𝔸).
+- X_T^{K,∞} ⊂ X_T^K is the subgroup of those also trivial on T(F_∞).
+- X_Q is the group of finite-order characters of C_Q, and q*χ′ := χ′∘q.
+- ev : X_T^K → Ш¹(F, K)^D is ev(χ)(c) := χ(t_c). It is well defined by Lemma 1.2, since χ kills T(F)K(𝔸).
+
+**Theorem 3.** Let T be induced and K ⊂ T finite.
+- (a) ev is surjective, with kernel **exactly** q*X_Q. So X_T^K / q*X_Q ≅ Ш¹(F, K)^D canonically.
+- (b) **Triviality at infinity.** ev restricted to X_T^{K,∞} is still surjective, so X_T^{K,∞}/(X_T^{K,∞} ∩ q*X_Q) ≅ X_T^K/q*X_Q.
+  - A preimage χ′ with χ′∘q = χ can be chosen trivial on Q(F_∞)⁰.
+  - If χ_∞ = 1, then χ′_∞ factors through Q(F_∞)/q(T(F_∞)) ↪ ⊕_{v real} H¹(F_v, K). **It need not be trivial there.**
+  - Whether it can always be made trivial is left open **[R]**. Consequently X_T^{K,∞} ∩ q*X_Q may be larger than q*{χ′ ∈ X_Q : χ′_∞ = 1}.
+- (c) **The obstruction map.** Define ob(χ) := δ(φ_χ) ∈ H²(F, K̂), where:
+  - φ_χ ∈ H¹(F, T̂) is the class of χ (Kottwitz (3.4.5.2));
+  - δ is the connecting map of 0 → K̂ → Q̂ → T̂ → 0, taken as discrete Γ_F-modules.
+
+  Then ob lands in Ш²(F, K̂), is surjective, and has kernel exactly q*X_Q.
+- (d) Hence Θ := ev∘ob⁻¹ : Ш²(F, K̂) → Ш¹(F, K)^D is a canonical isomorphism. Explicitly,
+
+  Θ(ob χ)(c) = χ(t_c) = ∏_v χ′_v(u),
+
+  where u = q(t_c) and χ′_v is any local extension of χ_v to Q(F_v) (Lemma 1.6).
+- (e) **Unresolved:** whether Θ is the Poitou–Tate isomorphism, or its negative.
+
+**Lemma 3.1 [C: finiteness of class numbers of tori; compactness of R(𝔸)¹/R(F) (Ono; Borel 1963)].** Let R be any F-torus and C_R := R(𝔸)/R(F). Then:
+1. C_R⁰ is the closure of the image of R(F_∞)⁰;
+2. C_R/C_R⁰ is profinite;
+3. C_R⁰ is divisible.
+
+*Proof.* Let V be the image of R(F_∞)⁰, and put D_R := C_R/V̄ = R(𝔸)/closure(R(F)R(F_∞)⁰).
+
+- **D_R is compact.** The image of R(F_∞)R(Ô) has finite index (class number), and it is the image of the compact group π₀(R(F_∞)) × R(Ô).
+- **D_R is totally disconnected.** It is a quotient of the totally disconnected locally compact group π₀(R(F_∞)) × R(𝔸_f) by a closed subgroup.
+- **Parts 1 and 2.** V̄ is connected, and C_R⁰ maps to a connected, hence trivial, subgroup of the profinite group D_R. So C_R⁰ = V̄.
+- **Part 3.**
+  - Write R(F_∞)⁰ = A_R × R(F_∞)⁰¹. Here A_R ≅ ℝ_{>0}^d is the split component, and R(F_∞)⁰¹ := R(F_∞)⁰ ∩ R(𝔸)¹ is connected because A_R splits the norm map.
+  - C_R = C_R¹ × A_R topologically, with C_R¹ = R(𝔸)¹/R(F) compact. So C_R⁰ = A_R × B, where B is the closure in C_R¹ of the image V¹ of R(F_∞)⁰¹.
+  - V¹ is divisible, being a connected abelian Lie group.
+  - For each n, Bⁿ is compact, hence closed, and contains (V¹)ⁿ = V¹, which is dense in B. So Bⁿ = B.
+  - A_R is divisible. ∎
+
+  This makes explicit the general fact that connected LCA groups are divisible.
+
+**Lemma 3.2 [P].**
+1. ker f = {[t] : q(t) ∈ Q(F)}, and each such [t] equals [t_c]·[k], with c = δ(q(t)) ∈ Ш¹(F, K) and k ∈ K(𝔸).
+2. f(C_T⁰) = C_Q⁰.
+
+*Proof.*
+1. If q(t) = u ∈ Q(F), then u lifts locally everywhere, so δ(u) ∈ Ш¹. Two lifts of u differ by an element of K(𝔸) (Lemma 1.2).
+2. f(C_T⁰) ⊂ C_Q⁰ by connectedness. Conversely, let x ∈ C_Q⁰ and use Lemma 3.1(3) to write x = yⁿ with y ∈ C_Q⁰. Since q∘ψ = [n], we get x = f(ψ_* y), and ψ_* y ∈ C_T⁰. ∎
+
+*Proof of Theorem 3.*
+
+(a) Surjectivity is Corollary 1.8. q*X_Q lies in ker ev, because χ′(q(t_c)) = χ′(u) = 1. Conversely, let χ ∈ ker ev.
+- χ kills ker f (Lemma 3.2) and C_T⁰ (because χ has finite order).
+- f induces a continuous map f̄ : D_T → D_Q. Its kernel is the image of ker f: if f(x) ∈ C_Q⁰ = f(C_T⁰), then x ∈ C_T⁰·ker f.
+- D_T/ker f̄ → f̄(D_T) is a continuous bijection from a compact space to a Hausdorff space, hence a homeomorphism, and f̄(D_T) is closed in D_Q.
+- The character χ therefore induces a continuous character of the closed subgroup f̄(D_T) of the profinite group D_Q. It extends to D_Q by Pontryagin duality for compact abelian groups. Continuous characters of profinite groups have finite order, so pulling back gives χ′ ∈ X_Q with χ′∘f = χ.
+
+(b) Surjectivity on X_T^{K,∞} is Corollary 1.8 again. The χ′ constructed in (a) kills C_Q⁰, which contains the image of Q(F_∞)⁰.
+
+(c)
+- **Well defined.** By Kottwitz (3.4.5.2), with ker¹(F, T̂) = 0 for induced T (Shapiro), χ ↦ φ_χ is a bijection between finite-order characters of T and H¹(F, T̂).
+- **Lands in Ш².** χ_v extends to some χ′_v (Lemma 1.6). By local functoriality (Kottwitz (3.3.2)), q̂_*φ_{χ′_v} = φ_{χ,v}. So res_v ob(χ) = δ_v(φ_{χ,v}) = 0.
+- **Surjective.** Given x ∈ Ш², Theorem 2 gives φ with δφ = x, and χ := χ_φ has finite order. Since φ lifts locally, χ_v = χ′_v∘q is trivial on K(F_v). So χ ∈ X_T^K and ob(χ) = x.
+- **Kernel.** ob(χ) = 0 iff φ_χ = q̂_*φ′ for some φ′ ∈ H¹(F, Q̂), by exactness on ℂ-points. That holds iff χ = χ_{φ′}∘q, using:
+  - functoriality of the correspondence;
+  - surjectivity of (3.4.5.2) for Q;
+  - injectivity for T.
+
+  Here χ_{φ′} has finite order.
+
+(d) Combine (a) and (c). For the product formula, write t_c = (t_v)_v; then χ(t_c) = ∏_v χ_v(t_v) = ∏_v χ′_v(q(t_v)) = ∏_v χ′_v(u).
+
+(e) Literal agreement needs two cochain-level comparisons:
+- Langlands' local pairing (op. cit., Thm 1) against the Tate–Nakayama cup product, including the sign;
+- the product formula in (d) against the Poitou–Tate pairing computed through local lifts.
+
+Sign normalizations genuinely differ in the literature: Kottwitz 1984 §4.2 records that Sansuc's bijection is the *negative* of Tate–Nakayama's, and renormalizes. We prove only that Θ is a canonical isomorphism. When Ш¹(F, K) ≅ 𝔽₂, as in the six-factor example, there is only one isomorphism, so the question is vacuous there. ∎
+
+**Remark (two independent routes to detection).**
+- The kernel half of (a) does not use Chevalley.
+- Combining it with (c) and the Poitou–Tate equality of orders |Ш²(F, K̂)| = |Ш¹(F, K)| shows that ev is bijective. This reproves Theorem 1(A) without Chevalley, but without control of χ_∞.
+- The Chevalley route (Theorem 1) additionally gives χ_∞ = 1.
+- The two routes rest on different inputs (Chevalley versus Poitou–Tate) and agree.
+
+### 1.6 Prior art and novelty (checked, no priority claim)
 
 - **The case T = 𝔾ₘ, K = μ_n is in [Conrad, *Lifting global representations with local properties*](https://math.stanford.edu/~conrad/papers/locchar.pdf):**
   - Remark 1.1 gives the Ш²(k, ℤ/n) ↔ Ш¹(k, μ_n) duality, using Tate's H² vanishing. This is the argument of Theorem 2 when T = 𝔾ₘ.
@@ -190,7 +292,13 @@ The final count is Poitou–Tate. ∎
   - Theorem 1.7(2) shows that a *quadratic* detecting character can always be chosen in the Grunwald–Wang case.
   - **Neither `bed3f9e` nor `8a9e537` cites Conrad.** They should.
 - **Why Conrad's main lifting theorem does not contradict the six-factor example.** Conrad's Theorem 1.4(1) lifts through central extensions 1 → Z → H′ → H → 1 of linear algebraic groups over ℂ or ℚ_p, with ρ : Γ → H(F). Γ then acts on Z trivially, and the obstruction is governed by Grunwald–Wang for the exponent of Z/Z⁰. In the L-group setting, K̂ ⊂ ᴸH is *not* central, because Γ permutes it. This Galois twist is exactly what produces an exponent-2 obstruction over ℚ, which Conrad's setting rules out.
-- **General induced tori.** For general induced T and arbitrary finite K, we did not find Theorem 1, in the form "detection by finite-order characters trivial at ∞, via Chevalley", in the sources checked:
+- **Kottwitz 1984**, checked at the [source](https://math.uchicago.edu/~drinfeld/langlands/Kottwitz.pdf):
+  - (3.3.2) and (3.4.5.2) are the finite-order torus correspondence used in Lemma 1.7 and Theorem 3(c);
+  - (3.4.5.1) is the duality ker¹(F, T) ↔ ker¹(F, T̂);
+  - §4.2 contains the Sansuc/Tate–Nakayama sign renormalization quoted in Theorem 3(e).
+
+  `bed3f9e` cites (3.4.5.1) and (4.2.2) appropriately for its Theorem 1.3. Labesse 1985 (Compositio 55) is the published Weil-group treatment; we did not re-check the theorem numbers the note cites (6.4, 7.1, 8.1).
+- **General induced tori.** For general induced T and arbitrary finite K, we did not find Theorems 1 and 3, in the form "detection by finite-order characters trivial at ∞, via Chevalley", in the sources checked:
   - Langlands;
   - Kottwitz 1984 §§2–4;
   - Labesse–Schwermer;
@@ -239,6 +347,8 @@ In that case χ(w) = (−1)^{Σ_v a_v}.
 
 *Proof.* K(ℚ_v) = ker(ε_v | W(ℚ_v)), and W(ℚ_v) is an elementary abelian 2-group. On a split factor, ε_v is the product of the two coordinates; on a non-split factor it is trivial (x ↦ x² = 1). A character of W(ℚ_v) kills ker ε_v iff it equals ε_v^{a_v}. Finally ε_v(w_v) = −1 at every v. ∎
 
+This is the **simplest explicit control** we know for the six-factor example: it is quadratic, defined over ℚ, ramified only above 2 and 7, and trivial at infinity.
+
 **Proposition 2.2 [P].** Let ψ = χ₂₈ be the even quadratic Dirichlet character of ℚ(√7)/ℚ, so ψ_v(x) = (7, x)_v. Put χ₃ := ψ∘N_{E₃/ℚ}, the quadratic character of E₃(√7)/E₃. Then
 
   **χ := (1, 1, χ₃)**
@@ -285,7 +395,9 @@ Each step is a finite computation. Termination holds because, by Theorem 1, [t_f
 
 **Locally liftable.** At each v choose a finite-image local lift c_v ∈ Z¹(Γ_v, Q̂) of φ_χ|_v (Theorem 1(B)). Then c_v·φ₀|_{Γ_v} is a geometric lift of φ̃|_{Γ_v} to ᴸH.
 
-**Not globally liftable.** Suppose φ : G_ℚ → ᴸH(ℚ̄_ℓ) satisfies ᴸπ∘φ ~ φ̃. Conjugating by a preimage in Ĥ, we may assume equality. Then c(γ) := φ(γ)φ₀(γ)⁻¹ lies in ker(Ĥ → Ŝ) = Z(Ĥ) = Q̂. c is a cocycle because Q̂ is central, and q̂∘c = φ_χ. This contradicts Theorem 1(B). The same argument rules out Weil-group lifts into ᴸH(ℂ).
+**Not globally liftable.** Suppose φ : G_ℚ → ᴸH(ℚ̄_ℓ) satisfies ᴸπ∘φ ~ φ̃. Conjugating by a preimage in Ĥ, we may assume equality. Then c(γ) := φ(γ)φ₀(γ)⁻¹ lies in ker(Ĥ → Ŝ) = Z(Ĥ) = Q̂. c is a cocycle because Q̂ is central, and q̂∘c = φ_χ. This contradicts Theorem 1(B).
+
+*Scope of the "no Weil lift" claim.* φ̃ is an ℓ-adic representation. Its GL₂ components come from the non-CM curve 11a1, and they are not known to come from any continuous W_ℚ → ᴸ(S×T)(ℂ). No complex Weil-group version of φ̃ is claimed, and none should be inferred. The equivalence between Weil and Galois lifts is used only for the torus cocycle c = φφ₀⁻¹, which any hypothetical ℓ-adic lift produces and which is forced to have finite image (Theorem 1(B)).
 
 The proposal's sentence about the "central preimage of T̂" is therefore correct as written.
 
@@ -298,12 +410,15 @@ The proposal's sentence about the "central preimage of T̂" is therefore correct
 Let σ ⊂ ⊠ BC(π_{11a1})|_{S(𝔸)} be cuspidal, and put σ̃ := σ ⊠ χ on (S×T)(𝔸). This is the automorphic counterpart of φ̃, with the unitary normalization ω_Π = 1.
 
 **Proposition 3.1 [P].**
-- (a) σ̃ is trivial on K_diag(𝔸). For every v it extends to an irreducible admissible representation of H(ℚ_v), unramified at almost all v. So an **abstract** admissible representation ⊗′_v π_{H,v} of H(𝔸) containing σ̃ exists.
-- (b) No irreducible admissible representation π_H of H(𝔸) whose restriction to the image of (S×T)(𝔸) contains σ̃, even abstractly, is automorphic. This covers every irreducible subquotient of 𝒜(H), not only cuspidal ones.
+- (a) σ̃ is trivial on K_diag(𝔸).
+  - For every v, σ̃_v **occurs as a constituent of the restriction**, to the image of (S×T)(ℚ_v), of some irreducible admissible π_{H,v}. π_{H,v} can be taken unramified at almost all v.
+  - So an **abstract** admissible ⊗′_v π_{H,v} of H(𝔸) exists whose restriction contains σ̃ as a constituent.
+  - We do **not** claim a literal extension, i.e. restriction *equal* to σ̃_v. That holds iff σ̃_v is stable under H(ℚ_v)-conjugation, which fails in general for SL₂ L-packets of size > 1.
+- (b) No irreducible admissible representation π_H of H(𝔸) whose restriction to the image of (S×T)(𝔸) contains σ̃ as a constituent, even abstractly, is automorphic. This covers every irreducible subquotient of 𝒜(H), not only cuspidal ones.
 
 *Proof.* (a) On K_diag: ω_σ̃(k, k⁻¹) = ω_Π(k)·(ω_Π χ)(k)⁻¹ = χ(k)⁻¹ = 1.
 
-Locally, σ̃_v is a representation of the open normal subgroup π((S×T)(ℚ_v)) ⊂ H(ℚ_v). The quotient embeds in H¹(ℚ_v, K) and is finite abelian, so Clifford theory provides an extension.
+Locally, σ̃_v is a representation of the open normal subgroup π((S×T)(ℚ_v)) ⊂ H(ℚ_v). The quotient embeds in H¹(ℚ_v, K) and is finite abelian. Clifford theory gives an irreducible π_{H,v} whose restriction contains σ̃_v. That restriction is a finite sum of H(ℚ_v)-conjugates of σ̃_v, not σ̃_v itself in general.
 
 At almost all v, take the unramified extension, which exists because:
 - q(T(ℚ_v)) ∩ Q(ℤ_v) = q(T(ℤ_v)), since X_*(T)^{Frob} ↪ X_*(Q)^{Frob};
@@ -321,7 +436,12 @@ Proposition 4.3 below says exactly when the defect is central.
 
 - **Actual parameter of S×T.** φ̃ is an actual global parameter of S×T, attached to the actual automorphic representation σ̃.
 - **Only locally consistent for H.** As an H-object, φ̃ is only a compatible family of local Ĥ-parameters (c_v φ₀)_v. No global Ĥ-parameter has these localizations up to the twist ambiguity. The Ш² class ob(φ_χ) ∈ Ш²(ℚ, K̂) ≅ 𝔽₂ is the precise obstruction.
-- **Twisting by Q̂-cocycles.** Every *actual* Ĥ-parameter lifting (ρ̄, det ρ·λ) has the form c·φ₀ with c ∈ Z¹(G_ℚ, Q̂). The corresponding automorphic representation is π_{H′}∘(H → H′) ⊗ (χ_c∘ab), where ab : H → H/S = Q and χ_c is the Langlands character of c (op. cit., Thm 2(b)). At unramified places this matches because Z(Ĥ) = Q̂ = (H^{ab})^. **[P]** at almost all places; we do not claim all-place or packet statements.
+- **Twisting by Q̂-cocycles.** Every *actual* Ĥ-parameter lifting (ρ̄, det ρ·λ) has the form c·φ₀ with c ∈ Z¹(G_ℚ, Q̂). The corresponding automorphic representation is π_{H′}∘(H → H′) ⊗ (χ_c∘ab), where ab : H → H/S = Q and χ_c is defined as follows.
+   - c is a continuous ℓ-adic cocycle.
+   - If φ is geometric, so is c: q̂∘c = λ is geometric, and cⁿ = ψ̂(q̂∘c), while de Rham-ness of a character can be tested on a power.
+   - χ_c is then the algebraic Hecke character attached to c by the algebraic torus correspondence (as recalled in Buzzard–Gee §5; that section number was not re-checked).
+
+   With this premise, matching at unramified places holds because Z(Ĥ) = Q̂ = (H^{ab})^. **[C]** at almost all places; we make no all-place or packet statement.
 - **Both sides are obstructed together.** On this locus reciprocity for H holds where it should and fails exactly where it should. Both failures are detected by the same number χ(w) = −1.
 
 ### 3.3 Consequences for the general reduction
@@ -341,7 +461,8 @@ Proposition 4.3 below says exactly when the defect is central.
 ## 4. Further consequences and strengthenings proved in this pass
 
 1. **Sharper exponent [P].** t^n ∈ T(F), not just t^{n²}. So [t_f] has order dividing n in D.
-2. **Surjectivity onto Ш¹(F, K)^D with χ_∞ = 1 [P]** (Corollary 1.8). Every character of Ш¹(F, K) is realized by a finite-order Hecke character of T that is trivial at all archimedean places and trivial on K(𝔸). **[R]** We expect the kernel to be exactly q*{finite-order characters of Q(𝔸)/Q(F)}. A proof sketch exists via the open mapping theorem and compactness of coker(H¹(F, K) → P¹(F, K)), but it is not verified here.
+2. **Surjectivity onto Ш¹(F, K)^D with χ_∞ = 1 [P]** (Corollary 1.8). Every character of Ш¹(F, K) is realized by a finite-order Hecke character of T that is trivial at all archimedean places and trivial on K(𝔸). The kernel is **exactly** q*X_Q. This is now proved as Theorem 3(a); the extending character of Q need not be trivial at ∞ (Theorem 3(b)).
+5. **Canonical isomorphism Θ : Ш²(F, K̂) ≅ Ш¹(F, K)^D via evaluation on adelic lifts [C]** (Theorem 3(d)). Agreement with Poitou–Tate is unresolved; the question is vacuous for Ш¹ ≅ 𝔽₂.
 3. **Realization of all of Ш²(F, K̂) by finite-image T̂-parameters [C]** (Theorem 2). This holds for any induced T, uses only Tate's theorems, and needs no Chevalley.
 4. **Quadratic detection in the six-factor example [P]:** χ = (1, 1, χ₂₈∘N_{E₃/ℚ}), conductor 28, coming from ℚ.
 
@@ -378,7 +499,10 @@ In the six-factor example, Ш¹(ℚ, W) = 0, which recovers h₀.
 2. **`8a9e537` Theorem 5.3(1).** The bound "[Q(ℚ_v) : q(T(ℚ_v))] divides |H¹(ℚ_v, K)| ≤ 2⁵ = 32" is wrong. At v = 2:
    - E₁ and E₃ are inert and E₂ splits, so |H¹(ℚ₂, W)| = 2⁴·2⁶·2⁴ = 2¹⁴.
    - H¹(ℚ₂, K) injects into H¹(ℚ₂, W), because ε₂ is onto on H⁰. Its image is the kernel of a map to H¹(ℚ₂, μ₂), which has order 8.
-   - So |H¹(ℚ₂, K)| ≥ 2¹¹.
+   - Exactly, |H¹(ℚ₂, K)| = 2¹¹, by Tate's local Euler characteristic |H¹| = |H⁰|·|H²|·|K| for a 2-group over ℚ₂ (script §G):
+     - H⁰ = K^{σ₂} has order 8;
+     - H²(ℚ₂, K) ≅ H⁰(ℚ₂, K′)^D, with K′ = Hom(K, μ₂) = 𝔽₂⁶/⟨(1, …, 1)⟩, also has order 8;
+     - |K| = 32.
 
    Only finiteness is used, so the theorem is unaffected.
 3. **Missing citation.** Both commits omit Conrad (see §1.5). In particular, `bed3f9e`'s 113 character coincides in substance with Conrad's Example 1.2.
@@ -397,6 +521,120 @@ The script checks:
 - Hilbert symbols and the place-by-place verification that χ_v = ε_v^{a_v} on W(ℚ_v), with a_v = [v = 7], for all places up to 2000 and ∞. Larger primes are covered by the unramifiedness argument in §2.2;
 - the failing archimedean control;
 - the order-4 data for ω₃;
-- the 113 congruences.
+- the 113 congruences;
+- §G: the exact value |H¹(ℚ₂, K)| = 2¹¹, with the cross-check |H¹(ℚ₂, W)| = 2¹⁴;
+- §H: the real-place exponent counterexample for ambient-lift Theorem 2.2;
+- §I: the (M3) identity im(Jᵀ mod 2) = μ_H[2]^⊥ and the parity criterion (M3′) on its controls.
 
 It prints `ALL CHECKS PASSED`.
+
+---
+
+## 7. Targeted review of `AMBIENT-LIFT-RECIPROCITY.md` at `9562faf`
+
+The note was checked at branch head **`9562faf8144920360feb37f310d1ad443d8ef1c4`** of `review/neon-general-reductive-central-isogeny`, fetched for this pass. Only the four requested items are covered. Out of scope: Theorems 2.1 and 4.x, the WD/all-place tiers, and `split-sl-cyclic.md`.
+
+| Statement | Verdict | Correction or extra premise |
+|---|---|---|
+| Thm 1.1(4): dual fiber-product (Cartesian) square | **Rigorous, given a convention** | Fix Γ-stable pinnings compatibly along ι₁ and γ_sc, so the dual maps are literal Γ-equivariant homomorphisms. Replace "five-lemma" by the direct argument of §7.1. |
+| Thm 1.1(2) | Rigorous | Wording: the kernel is finite because it is central in the semisimple group (H₁)_der, not because it lies in Z(H)×1. |
+| Lemma 2.3: Chevalley archimedean extension | **Rigorous** | None. Chevalley is exactly the needed input. |
+| Thm 2.2(1)(a): CM factors | Rigorous given a premise | State that the archimedean parameter of the constituent π_{H₁,v} is ᴸι₁ of the ambient parameter. |
+| Thm 2.2(1)(b): totally real factors | **Incorrect as written (factor 2)** | α_{i,w}(x) = \|x\|^{c−ā_w}, and ω^targ_{i,w}(x) = \|x\|^{n_i c} sgn(x)^{ε_w}. |
+| Thm 2.2(2) | Rigorous given (1) and the algebraic torus correspondence | — |
+| Thm 3.3: odd-index coupling | **Rigorous under its hypotheses**, including non-simply-connected H_der | "Unconditionally" should read "given Patrikis Hyp. 3.2.4". Add two clarifying sentences (§7.3). |
+| Thm 3.4, (M3) | **Exactly necessary and sufficient for Step 3**, but stated on constructed data | Replace by the intrinsic (M3′). "Automatic for SO₄" needs archimedean weight matching, which is not in weak `gln`. |
+| Thm 3.4, (M2) wording | Harmless | Refer to the cone over the components of G_{φ̄_i} in GL_{n_i}; no linear lift exists over F in mixed parity. |
+
+### 7.1 The dual fiber-product isomorphism
+
+Let Φ := (pr₁, ι̂₁) : M̂ × Q̂₁ → M̂ ×_{Ŝ_sc} Ĥ₁.
+
+- **Φ lands in the fiber product.** γ̂_sc∘ι̂₁ = ad∘pr₁, being dual to ι₁∘γ_sc = (incl_{S_sc}, 1); this uses that γ_sc(S_sc) = (H₁)_der dies in Q₁.
+- **Injective.** Suppose Φ(x) = 1. Then x ∈ ker ι̂₁ = ν̂₁(D̂_M). Now pr₁∘ν̂₁ is the inclusion Z(M̂) ⊂ M̂: it is dual to ν₁|_{M×1} = ab_M, and Z(M̂) = D̂_M is connected because M_der is simply connected. So x = 1.
+- **Surjective.** Given (m, h) with ad m = γ̂_sc h, choose x with ι̂₁x = h. Then m = pr₁(x)·d with d ∈ D̂_M, and x·ν̂₁(d) ↦ (m, h).
+- **Isomorphism.** In characteristic 0, a bijective homomorphism of smooth groups is an isomorphism.
+
+**Premise.** The identity on D̂_M and literal commutativity need dual maps chosen compatibly with fixed Γ-stable pinnings. This is possible because ι₁ and γ_sc have normal image (Borel, *Automorphic L-functions*, §2.5). Otherwise the squares commute only up to conjugacy.
+
+With that convention, the parameter consequences hold:
+- lifts of φ_{H₁} correspond to lifts of φ_sc;
+- the ambient parameter is de Rham, or L-algebraic, iff both components are, via a closed embedding into ᴸM ×_Γ ᴸH₁.
+
+### 7.2 Lemma 2.3 and the real-place exponent in Theorem 2.2
+
+**Lemma 2.3 is correct.**
+- The character is trivial on E^× ∩ (E_∞^× K_f) = 𝒪_E^×.
+- (E^× E_∞^× K_f)/E^× has finite index in C_E.
+- The character extends by divisibility of ℂ^×, and continuity is automatic because the subgroup is open.
+- Chevalley is indispensable: the lemma is equivalent to every finite-order character of 𝒪_E^× being continuous for the congruence topology.
+
+**The real-place error.**
+- Local reciprocity W_ℝ^{ab} ≅ ℝ^× restricts on W_ℂ = ℂ^× to the norm z ↦ z z̄. So |x|^s on ℝ^× corresponds to (z z̄)^s = z^s z̄^s.
+- Neon's α_{i,w}(x) = |x|^{2(c−ā_w)} therefore shifts each exponent pair (a_j, b_j) by 2(c − ā_w), not by c − ā_w.
+- As a result Π_i ⊗ α_i∘det is **not L-algebraic** in general. Script §H gives exponents 7/6 and 1/6.
+
+**Correction.**
+- Set α_{i,w}(x) := |x|^{c−ā_w}. The shifted exponents are then (ã_j + c, −ã_j + c) ∈ ℤ², as intended.
+- Correspondingly ω^targ_{i,w}(x) = |x|^{n_i c} sgn(x)^{ε_w}, with parallel exponent n_i c ∈ {0, n_i/2} ⊂ ℤ.
+- The unit argument is unchanged: |N u| = 1, and ω_{Π_i,∞}(𝒪^×) is finite.
+
+So (1)(b) is correct after this one-line fix. The CM case (a) works with z and z̄ exponents directly and is unaffected.
+
+**Premise to state in (1).** The archimedean L-parameter of the H₁(F_v)-constituent of Π′_{amb,v} is ᴸι₁ of the ambient parameter, i.e. Langlands' real classification is compatible with restriction along the normal injection ι₁. This is used to deduce that ω′_{Q₁} is L-algebraic.
+
+### 7.3 Theorem 3.3: odd-index coupling and Hodge symmetry
+
+**Step 1.** X*(T_H) = {(λ_S, λ_T) : λ_S∘p_S = λ_T∘p_T on K}. This is correct with the K_diag inverse convention. θ_τ = λ_{S,τ}|_W is Patrikis' θ, namely the class of the projective Hodge–Tate cocharacter in X*(T_S)/ℤΦ = X*(W).
+
+**Step 2.** For φ_T, Patrikis [1306.1242, Lemma 5.3(1)], checked at the source, gives HT quasi-cocharacters independent of τ when F has a real embedding. So θ_τ − θ_{τ′} ∈ X*(W/K).
+- This is the **only** place where a non-simply-connected H_der enters. For k ∈ μ_H = ker p_T one gets λ_{S,τ}(k) = 0 for every τ. Correct.
+
+**Step 3.** 2θ_τ ≡ −w_i (mod n_i) is correct. Two points should be made explicit:
+- (i) V_top is the Cartan component of Sym^{n_i}(V₁) ⊗ det⁻¹. So for every Borel its highest weight is n_i·(highest weight of V₁) − det, and both extremal τ-HT weights are n_i h − Σ_j h_{τ,j} ≡ −θ_τ (mod n_i).
+- (ii) If F′_cm is totally real, then c = id, and the hypothesis still yields the congruence.
+
+Linear disjointness of F and F′_cm over E₀ holds because F′_cm/E₀ is Galois. E₀ is totally real, being a subfield of a CM field that has a real embedding.
+
+**Step 4.** Patrikis [1306.1242, Prop. 5.5], checked at the source, applies to: F with at least one real embedding, a central torus kernel, and arbitrary (possibly disconnected) monodromy. Its conclusion is that a geometric lift exists iff θ_{ρ,τ} is independent of τ.
+
+So conclusion (2) and both examples are correct:
+- [W : K] = 9 for (SL₆×SL₆×𝔾_m)/(μ₂×μ₂);
+- X*(W/K)[2] = ℤ/2 for SO₄.
+
+### 7.4 Theorem 3.4: the (M3) kernel condition
+
+**Setup.** Put β := (ω^{(K,0)}∘j₂)·ω_{Π^{(K)}} on T_W(𝔸_F) = C_F^r. Base change gives β∘N_{F′/F} = 1, so β = χ^b for some b ∈ 𝔽₂^r, where χ = χ_{F′/F}. The available adjustments are:
+- ω ↦ ω·χ^a with a ∈ 𝔽₂^d, which changes b by Jᵀa;
+- Π_i ↦ Π_i ⊗ χ, which changes b by n_i e_i. This is zero for even n_i, and μ_{n_i}[2] = 1 for odd n_i, so it never matters.
+
+**M3 is exactly right.**
+- ker(J mod 2) = μ_H[2], so im(Jᵀ mod 2) = μ_H[2]^⊥ (script §I).
+- Hence Step 3 succeeds **iff** ⟨b, c⟩ = 0 for all c ∈ μ_H[2].
+- Since F′ is CM, χ_v = sgn at each real place v. Evaluating at c placed at v gives (−1)^{⟨b,c⟩} = β_v(c) = ω_{Π,v}(c), because j₂(c) = 1.
+- So (M3) is necessary and sufficient for Step 3.
+- Moreover, ω_{Π,v}(c) for c ∈ μ_H[2] does not depend on K, on the descent choice, or on the λ-twists of Step 4. Each of these changes ω_{Π_i} by an n_i-th power, which is trivial at −1 for even n_i. So (M3) is an invariant, and the Step 4 patching is consistent with it.
+
+**Genuine gaps.**
+- (i) (M3) is stated in terms of the constructed Π, not φ_H.
+- (ii) "Automatic for SO₄" is not justified under weak `gln`. Computing ω_{Π_i,v}(−1) needs Π(r_i)_∞ to be of the regular discrete-series type dictated by the HT weights of r_i. That is the `MatchesWeights` clause of strong `IsCompatible`.
+
+**Under that premise:**
+- For a regular GL_n(ℝ) parameter with n even, det Ind_{W_ℂ}^{W_ℝ}ψ = ψ|_{ℝ^×}·sgn. So ω(−1) = ∏_{j≤n/2} (−1)^{h_j − h_{n+1−j} + 1} = (−1)^{θ_i + n_i/2}.
+- Ĥ-L-algebraicity gives θ_τ|_{μ_H} = 0, i.e. Σ_{i : c_i = −1} θ_{i,τ} ≡ 0 (mod 2).
+
+**Proposed replacement**, under the regular discrete-series premise:
+
+> **(M3′)** every c ∈ μ_H[2] has an even number of coordinates c_i = −1 lying in factors with n_i ≡ 2 (mod 4).
+
+Controls (script §I):
+- SO₄ satisfies (M3′): two coordinates, both with n_i = 2.
+- (SL₆×SL₆×𝔾_m)/(μ₂×μ₂) satisfies it.
+- **(SL₂×SL₄)/μ₂,diag fails it.** There the invariant is −1, no choice changes it, and Step 3 of Theorem 3.4 provably fails.
+- PGL₂ fails it, consistently. A weight-k discrete series with trivial central character needs k even, which is C-algebraic, not L-algebraic. Theorem 3.4 is not needed for PGL₂ anyway.
+
+**Effect on the tiers.**
+- Tier (b) for SO₄: correct once (M3′) is derived, since `MatchesWeights` is available there.
+- Tier (a) for SO₄: needs archimedean weight matching for Π(r_i), or regularity of Π(r_i)_∞, as an **additional premise**.
+
+**Not re-audited:** Steps 2 and 4 (which rely on `split-sl-cyclic.md`) and the tier (b) WD claims. The Serre zero-density step looks right: the Zariski closure over a finite extension has the same identity component, so its components are components of G_{φ̄_i}, and (M2) transfers.

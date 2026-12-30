@@ -24,6 +24,15 @@ Sections
      8a9e537 note: fundamental unit, class number h(Q(sqrt221)) = 2 (via
      cycles of reduced indefinite forms), and chi(alpha_5) = -1.
   F. Wang/Conrad 113 data used in bed3f9e Prop. 3.2.
+  G. Exact |H^1(Q_2, K)| = 2^11 (Tate's local Euler characteristic), with the
+     cross-check |H^1(Q_2, W)| = 2^14.
+  H. Neon AMBIENT-LIFT Thm 2.2, real places: |x|^s on R^x pulls back to (z zbar)^s,
+     so the integralizing twist must be |x|^(c - abar), not |x|^(2(c - abar)).
+  I. Neon AMBIENT-LIFT Thm 3.4 (M3): im(J^T mod 2) = (mu_H[2])^perp, and the
+     regular-discrete-series parity criterion
+        M3  <=>  every c in mu_H[2] has an even number of -1 entries in
+                 factors with n_i = 2 mod 4,
+     on SO_4, (SL6 x SL6)/mu2, PGL_2 and the failing control (SL2 x SL4)/mu2.
 """
 
 from itertools import product
@@ -481,4 +490,88 @@ assert is_prime(113) and 113 % 16 == 1 and (32 * 32 - 7) % 113 == 0
 assert 15 * 15 - 7 * 16 == 113                      # Conrad's (15 + 4 sqrt7)
 assert legendre(35, 113) == -1 and legendre(51, 113) == 1 and (51 * 51 - 2) % 113 == 0
 print("[F] bed3f9e Prop. 3.2 / Conrad Example 1.2 congruences at 113 confirmed")
+
+# ---------------------------------------------------------------- G. |H^1(Q_2, K)|
+
+# Decomposition group at 2 is <sigma_2> (unramified; E2 split, E1 and E3 inert).
+FROB2 = SIG[2]
+assert split_type(2, 2) == 1 and split_type(1, 2) == -1 and split_type(3, 2) == -1
+idx6 = {x: i for i, x in enumerate(Omega6)}
+def perm_vec(g, v):
+    out = [0] * 6
+    for x in Omega6:
+        out[idx6[act6(g, x)]] = v[idx6[x]]
+    return tuple(out)
+F2_6 = list(product([0, 1], repeat=6))
+Kvecs = [v for v in F2_6 if sum(v) % 2 == 0]
+H0_K = [v for v in Kvecs if perm_vec(FROB2, v) == v]
+# K' = Hom(K, mu_2) = F_2^6 / <(1,...,1)> with the (dual) permutation action
+ones = (1,) * 6
+def cls(v):
+    w = tuple((a + 1) % 2 for a in v)
+    return min(v, w)
+Kdual = sorted({cls(v) for v in F2_6})
+H0_Kdual = [v for v in Kdual if cls(perm_vec(FROB2, v)) == v]
+H0_W = [v for v in F2_6 if perm_vec(FROB2, v) == v]
+# Tate: |H^0| |H^2| / |H^1| = |M|_2 = 2^{-v_2(|M|)} over Q_2, and |H^2(M)| = |H^0(M')|
+h1K = len(H0_K) * len(H0_Kdual) * len(Kvecs)
+h1W = len(H0_W) * len(H0_W) * 64
+assert (len(H0_K), len(H0_Kdual), h1K) == (8, 8, 2 ** 11)
+assert h1W == 2 ** 14 == 16 * 64 * 16          # direct: Q4*/sq (16) x (Q2*/sq)^2 (64) x Q4*/sq (16)
+print(f"[G] |H^1(Q_2, K)| = {h1K} = 2^11 exactly (|H^0| = 8, |H^2| = 8, |K| = 32); |H^1(Q_2, W)| = 2^14")
+
+# ---------------------------------------------------------------- H. real-place exponent
+
+from fractions import Fraction as Fr
+# GL_2 factor at a real place: exponents a_j = (s + 1/2, s - 1/2), b_j = a_j reversed,
+# with non-integral central exponent s; tilde a = (+1/2, -1/2), so c = 1/2.
+s_ = Fr(1, 3)
+a = [s_ + Fr(1, 2), s_ - Fr(1, 2)]
+abar = sum(a) / 2
+c = Fr(1, 2)
+# |x|^t on R^x  <->  (z zbar)^t on C^x  (x = N(z) = z zbar), so it shifts every a_j by t.
+correct = [x + (c - abar) for x in a]
+neon = [x + 2 * (c - abar) for x in a]
+assert all(x.denominator == 1 for x in correct)
+assert not all(x.denominator == 1 for x in neon)
+print(f"[H] twist |x|^(c-abar) gives exponents {[str(x) for x in correct]} (integral); "
+      f"Neon's |x|^(2(c-abar)) gives {[str(x) for x in neon]} (not L-algebraic)")
+
+# ---------------------------------------------------------------- I. M3 criterion
+
+def kernel_mod2_of_J(J):
+    r = len(J[0])
+    return [v for v in product([0, 1], repeat=r)
+            if all(sum(J[k][i] * v[i] for i in range(r)) % 2 == 0 for k in range(len(J)))]
+
+def image_mod2_JT(J):
+    d, r = len(J), len(J[0])
+    return {tuple(sum(J[k][i] * a[k] for k in range(d)) % 2 for i in range(r))
+            for a in product([0, 1], repeat=d)}
+
+def perp(vs, r):
+    return {w for w in product([0, 1], repeat=r)
+            if all(sum(x * y for x, y in zip(v, w)) % 2 == 0 for v in vs)}
+
+def m3_regular(ns, muH2):
+    """Regular discrete-series parity value: omega_{Pi,v}(c) = (-1)^{#{i: c_i=-1, n_i=2 mod 4}}."""
+    return all(sum(1 for ci, n in zip(c, ns) if ci and n % 4 == 2) % 2 == 0 for c in muH2)
+
+# SO_4: T_W = G_m^2 -> Q_1 = G_m^2, j_2(z1,z2) = (z1 z2, z1/z2)
+J_SO4 = [[1, 1], [1, -1]]
+ker = kernel_mod2_of_J(J_SO4)
+assert set(ker) == {(0, 0), (1, 1)}                         # mu_H[2] = <(-1,-1)>
+assert image_mod2_JT(J_SO4) == perp(ker, 2)
+assert m3_regular([2, 2], [(1, 1)])
+# PGL_2: j_2(z) = z^2, mu_H = mu_2; M3 fails in the regular discrete-series case
+J_PGL2 = [[2]]
+assert set(kernel_mod2_of_J(J_PGL2)) == {(0,), (1,)} and image_mod2_JT(J_PGL2) == {(0,)}
+assert not m3_regular([2], [(1,)])
+# (SL6 x SL6)/mu_2,diag: c = (-1,-1), n = 6, 6 (both = 2 mod 4): holds
+assert m3_regular([6, 6], [(1, 1)])
+# (SL2 x SL4)/mu_2,diag: c = (-1,-1), n = 2 (=2 mod 4), 4 (=0 mod 4): FAILS
+assert not m3_regular([2, 4], [(1, 1)])
+print("[I] M3: im(J^T mod 2) = mu_H[2]^perp (SO_4, PGL_2); regular criterion holds for SO_4, "
+      "(SL6xSL6)/mu2; fails for PGL_2-type and (SL2xSL4)/mu2")
+
 print("ALL CHECKS PASSED")
