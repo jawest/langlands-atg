@@ -18,6 +18,10 @@
 - |H¹(ℚ₂, K)| is now computed exactly as 2¹¹ (§5).
 - The geometricity premise for twisting by Q̂-cocycles is now stated (§3.2).
 - The kernel statement formerly marked [R] is now proved (Theorem 3).
+- **Third pass:**
+  - §8 reviews Neon's new material at `1df4d08`: Theorem 3.3 (equivariant lattice criterion), Theorem 3.4 for induced Q₁, and Proposition 3.5.
+  - The §3.2 geometricity argument is replaced by a correct one: de Rham-ness cannot be tested on a power.
+  - (M3-reg) is now scoped to split Q₁.
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -438,7 +442,12 @@ Proposition 4.3 below says exactly when the defect is central.
 - **Only locally consistent for H.** As an H-object, φ̃ is only a compatible family of local Ĥ-parameters (c_v φ₀)_v. No global Ĥ-parameter has these localizations up to the twist ambiguity. The Ш² class ob(φ_χ) ∈ Ш²(ℚ, K̂) ≅ 𝔽₂ is the precise obstruction.
 - **Twisting by Q̂-cocycles.** Every *actual* Ĥ-parameter lifting (ρ̄, det ρ·λ) has the form c·φ₀ with c ∈ Z¹(G_ℚ, Q̂). The corresponding automorphic representation is π_{H′}∘(H → H′) ⊗ (χ_c∘ab), where ab : H → H/S = Q and χ_c is defined as follows.
    - c is a continuous ℓ-adic cocycle.
-   - If φ is geometric, so is c: q̂∘c = λ is geometric, and cⁿ = ψ̂(q̂∘c), while de Rham-ness of a character can be tested on a power.
+   - **c is geometric whenever φ and φ₀ are**, by the following argument. (An earlier version argued "de Rham-ness can be tested on a power". That is false: if ψ = ⟨χ_cyc⟩^{1/2} on G_{ℚ_p}, then ψ² = χ_cyc·ω⁻¹ is de Rham, but ψ has Sen weight 1/2 and is not Hodge–Tate.)
+     1. Conjugate φ so that φ and φ₀ have literally the same Ŝ-projection ρ̄.
+     2. Then Φ := (φ, φ₀) takes values in the closed subgroup X ⋊ Γ, where X := {(h, h′) ∈ Ĥ × Ĥ : ad h = ad h′}.
+     3. The map m : X ⋊ Γ → Z(Ĥ) ⋊ Γ, ((h, h′), γ) ↦ (h h′⁻¹, γ), is an algebraic homomorphism, because h h′⁻¹ is central. Explicitly, h₁γ(h₂)γ(h₂′)⁻¹h₁′⁻¹ = (h₁h₁′⁻¹)·γ(h₂h₂′⁻¹).
+     4. c ⋊ id = m∘Φ. Φ is de Rham and finitely ramified because both components are (use the direct sum of faithful representations of the two factors).
+     5. A de Rham representation stays de Rham after composing with an algebraic homomorphism, since de Rham representations form a Tannakian subcategory closed under ⊗, duals and subquotients. Hence c is geometric.
    - χ_c is then the algebraic Hecke character attached to c by the algebraic torus correspondence (as recalled in Buzzard–Gee §5; that section number was not re-checked).
 
    With this premise, matching at unramified places holds because Z(Ĥ) = Q̂ = (H^{ab})^. **[C]** at almost all places; we make no all-place or packet statement.
@@ -633,6 +642,8 @@ Controls (script §I):
 - **(SL₂×SL₄)/μ₂,diag fails it.** There the invariant is −1, no choice changes it, and Step 3 of Theorem 3.4 provably fails.
 - PGL₂ fails it, consistently. A weight-k discrete series with trivial central character needs k even, which is C-algebraic, not L-algebraic. Theorem 3.4 is not needed for PGL₂ anyway.
 
+**Scope of (M3-reg).** It is stated for **split** Q₁, where ker(J mod 2) = μ_H[2]. For induced Q₁, replace μ_H[2] by C(H) := {c ∈ 𝔽₂^r : M(j₂)c ≡ 0, c_i = 0 for odd n_i} (§8.2). C(H) can be nonzero even when μ_H = 1.
+
 **Effect on the tiers.**
 - Tier (b) for SO₄: correct once (M3-reg) is derived, since `MatchesWeights` is available there.
 - Tier (a) for SO₄: needs archimedean weight matching for Π(r_i), or regularity of Π(r_i)_∞, as an **additional premise**.
@@ -650,3 +661,135 @@ After §§7.1–7.4 were written against `9562faf`, Neon's branch advanced to **
   - Our (M3-reg) gives the general form of the forced sign under that premise, with the failing control (SL₂×SL₄)/μ₂.
 - **Not reviewed:** the new Theorem 3.3 ("equivariant lattice criterion"), including its claim 𝒟(H) = 0 for the six-factor V₄ group over ℚ; Proposition 3.5 (odd-degree nonsplit Q₁); and the induced-Q₁ extension of Theorem 3.4.
 - **Possible tension with §2.4, flagged but not resolved.** The new Theorem 3.3 claims every Hodge-symmetric geometric Ĥ-parameter of the six-factor V₄ group lifts geometrically to ∏ Res GL₂ over ℚ. There is no contradiction: our twisted φ̃ is not an Ĥ-parameter at all (§2.4), and the baseline φ₀ comes from ∏ Res GL₂ by construction.
+
+---
+
+## 8. Neon's new results at `1df4d08`: Theorem 3.3 (lattice criterion), Theorem 3.4 (induced Q₁), Proposition 3.5
+
+Checked at branch head **`1df4d08e7a13e07496f2eae67319d059fb794fb8`**. Only material not covered in §7.5 is treated here. Neon's reverse mixed-parity work and Astra's exceptional descent are out of scope.
+
+### 8.1 Theorem 3.3: the equivariant lattice criterion
+
+**What is correct [C: Patrikis 1306.1242, Lemma 5.3(1) and Prop. 5.5; Hodge symmetry where stated].**
+- Steps 1–4 hold: the coupling λ_{S,τ̃}|_K = λ_{T,τ̃}|_K, the parallel-weight argument for T induced from fields with a real embedding, and the 2-torsion from Hodge symmetry.
+- Eq. A and Eq. B hold. Eq. B is in fact a consequence of Eq. A together with the equivariance θ_{τ̃∘g} = g⁻¹θ_{τ̃}.
+- Conclusion (2)(i) and conclusion (2)(ii) are correct as **sufficient** criteria.
+
+**Six-factor V₄ control: correct, and Hodge symmetry is not needed [P].**
+- Neon's computation 𝒟(H) = 0 is right (script §J).
+- More directly: the coupling forces θ_{τ̃} ∈ λ_T|_W + X*(W/K). Here λ_T|_W = (w₁, w₁, w₂, w₂, w₃, w₃) mod 2 and X*(W/K) = ⟨(1, …, 1)⟩, and both lie in X*(W)^Γ.
+- So θ_{τ̃} is Γ-invariant for **every** geometric Ĥ-parameter, with no Hodge-symmetry hypothesis. Over ℚ this makes θ_{φ̄_i,ν} constant in ν, and Patrikis Prop. 5.5 gives the geometric lift to ∏ Res GL₂.
+
+**Single-real-quadratic contrast: incorrect as stated.**
+- Neon's 𝒟 ignores the affine coupling constraint θ|_K ∈ p_T*(X*(T)^Γ).
+- For H′ = (Res_{E/ℚ}SL₂ × Res_{E/ℚ}𝔾_m)/μ₂ (rational μ₂, diagonal p_T): X*(T)^Γ = {(w, w)}, which restricts to 0 on K. So θ₁ + θ₂ ≡ 0 (mod 2), i.e. θ₁ = θ₂.
+- **Every** geometric ᴸH′-parameter therefore has constant parity and lifts (Patrikis Prop. 5.5). 𝒟(H′) = 𝔽₂ is a non-sharp artefact, and **no** obstructed parameter exists for H′.
+
+**Proposed sharp invariant.**
+- Put C := res_K⁻¹(p_T*(X*(T)^Γ)) ⊂ X*(W), a subgroup.
+- Put 𝒟♯(H) := C/(C ∩ X*(W)^Γ), and with Hodge symmetry 𝒟♯_HS(H) := (C ∩ B′)/(C ∩ X*(W)^Γ), where B′ = {θ : (g−1)θ ∈ X*(W)[2] ∀g}.
+- Over ℚ, either 𝒟♯ = 0 or (under Hodge symmetry) 𝒟♯_HS = 0 suffices for the conclusion. Each refines 𝒟(H) = 0.
+- Values: 𝒟♯(H′) = 0, 𝒟♯(Dot) = 0, 𝒟♯(Res_{E/ℚ}SL₂) = 𝔽₂ (script §J).
+
+**A genuinely obstructed single-quadratic example [C, sketch], for H = Res_{E/ℚ}SL₂ with E real quadratic and M/E CM quadratic.**
+1. Lemma 2.3 (Chevalley) gives a Hecke character β of M with infinity types z¹z̄⁻¹ and z²z̄⁻² at the two complex places; these have finite image on 𝒪_M^×.
+2. β|_{𝔸_E^×} has finite order. Multiplying β by a finite-order extension κ of its inverse from C_E to C_M (C_E ↪ C_M is a closed embedding) arranges β|_{𝔸_E^×} = 1, hence ββ^c = 1.
+3. The projective dihedral representation φ̄ : G_E → PGL₂ with φ̄|_{G_M} = [diag(β_ℓ, 1)] is geometric. Its θ-invariants are 1 and 0 (mod 2) at the two real embeddings, so it is mixed parity.
+4. By Patrikis Prop. 5.5 (E has a real embedding), φ̄ has no geometric GL₂-lift. So Ind_{G_E}^{G_ℚ}φ̄ is a geometric ᴸH-parameter with no geometric lift to ᴸRes_{E/ℚ}GL₂.
+
+This is consistent with Patrikis Cor. 5.10, checked at the source.
+
+### 8.2 Theorem 3.4 for induced Q₁ and restriction-of-scalars factors
+
+**Correct [P/C].**
+- **Norm matrix.** Hom_F(Res_E𝔾_m, Res_D𝔾_m) = ℤ[Γ_D\Γ/Γ_E], i.e. one factor λ of E ⊗_F D for each double coset. χ_D∘φ_{j,i} = χ_E^{M(j₂)_{j,i}} follows from N_{L_λ/E}(x) = x^{[L_λ:E]} for x ∈ E.
+- **Step 2.** The "if and only if" is correct. The descents of B_i are exactly Π_i ⊗ χ_{K,E_i}^{c_i}, those of ω_{D_j} are exactly ω_{D_j}·χ_{K,D_j}^{b_j}, and the class of a in 𝔽₂^r / im(M(j₂)ᵀ, diag n_i) does not depend on choices.
+- **Twisted Satake step.**
+  - Lifting along ν̂₁ gives the twisted equations.
+  - Each cycle product satisfies Z_{i,u} M_{i,u} ∼ M_{i,u}, so Z_{i,u} = 1 when tr M_{i,u} ≠ 0.
+  - The "cyclic Hilbert 90" is the elementwise statement: on an orbit of length f, where Frob^f acts trivially on coordinates, (z_k) is t·Frob(t)⁻¹ iff ∏ z_k = 1. It is **not** a group-cohomology vanishing Ĥ⁻¹(⟨Frob⟩, Ind ℂ^×), which can be nonzero.
+  - The conclusion α_{D_j,w}(ϖ_w) = 1 is then correct.
+- **Componentwise comparison.** This is correct and uses only rank-one reciprocity over D_jL. A Hecke character with |ψ(𝔭)| = 1 on a density-one set is unitary, and then trivial if ψ(𝔭) = 1 there. No strong multiplicity one for tori is used.
+- **(M2′).** (M2′) is adequate as stated: N₀ contains the component fields, so each coset of the identity component is irreducible, and Serre's zero-density theorem applies.
+
+**(M3′) versus (M3-reg), tested on an even-degree induced torus.**
+- **Duality.** im(M(j₂)ᵀ, diag n_i) mod 2 = C(H)^⊥ with C(H) := {c : M(j₂)c ≡ 0, c_i = 0 for n_i odd}. So the correct generalization of (M3-reg) pairs a against C(H), not against μ_H[2]. For split Q₁, C(H) = μ_H[2].
+- **The test group: H = (SL₂ × Res_{D/F}𝔾_m)/μ₂, [D:F] = 2 (Neon's Remark 3.4.1, Case 2).**
+  - **Q₁ is misidentified in the note.** dim H₁ = 6, so dim Q₁ = 3, and Q₁ = (Res_{D/F}𝔾_m × 𝔾_m)/μ₂ ≅ Res_{D/F}𝔾_m × 𝔾_m, with j₂(z) = (z⁻¹, z²). So M(j₂) = (−2, 2)ᵀ ≡ 0 and C(H) = 𝔽₂ although μ_H = 1. Neon's conclusion "image 0" survives (script §K).
+  - **The sign argument is wrong.** "N(D_w^×) = ℝ_{>0} forces ω_{Q₁,v}(−1) = +1" does not hold. The relevant value is ψ_w(−1), where ψ is the Res_{D/F}𝔾_m-component, a character of D_w^× = ℂ^× when D is CM at v. For infinity type z^p z̄^q it equals (−1)^{p+q}.
+  - **The example is vacuous for mixed parity [P].** Ĥ = {(g, x₁, x₂) : det g = x₁x₂} ⋊ Γ, so every Ĥ-parameter is a pair (ρ, ψ) with det ρ = ψ∘Ver. Thus ρ is **already a GL₂-lift**, and Theorem 3.4 is never needed. At a real v where D is CM, det ρ(c_v) = ψ(c_v²) = 1, so ρ is even there.
+  - Under the regular discrete-series premise the (M3′) value is −1. This is consistent with the non-existence of odd regular such ρ, not a new obstruction.
+- **Intrinsic value.**
+  - For c ∈ C(H), ⟨a, c⟩ is the sign of ω_Π·(ω_{Q₁}∘j₂) at an element e_c built from −1's at real places.
+  - The ω_Π factor is computable from φ_H under the premise below.
+  - The ω_{Q₁}∘j₂ factor is computable from upstairs data when j₂(e_c) is a norm from F′_v. That holds when the relevant D_j are CM at v, or j₂(e_c) = 1 as in the split case.
+  - Otherwise, e.g. a D_j with real places over v, it is a genuine real-sign datum not forced by φ_H. Neon's Remark 3.4.1 says the same, correctly.
+
+**Strong-tier archimedean parity: an additional premise is needed.**
+- In the pinned `gln` [`WeilDeligne/Statement.lean`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/WeilDeligne/Statement.lean), checked at the source, `IsCompatible` has two archimedean clauses:
+  - `hodgeTate`, which gives Hodge bases matching HT weights at every τ;
+  - `sign`, which concerns ρ(c) at **real** τ of the base field of the pair (ρ, ψ).
+- In Theorem 3.4 the pairs (r_i, Π(r_i)) live over the **CM** fields E′_i, so `sign` is vacuous.
+- The real-place signs of the descended Π_i come only from three ingredients:
+  - `hodgeTate` over E′_i;
+  - archimedean compatibility of cyclic base change;
+  - **the premise p_k ≠ q_k for every Hodge-basis index** (no self-conjugate characters of W_ℂ), which makes the W_ℝ-descent unique.
+- That premise is not a `gln` statement. Without it, 1-dimensional W_ℝ-pieces carry an undetermined sign.
+- So both tiers need it, or an explicit real-sign hypothesis, wherever (M3′) is not automatic.
+
+### 8.3 Proposition 3.5: odd-degree splitting fields
+
+**Part 1: correct [C: Tate–Nakayama].**
+- **Restriction–corestriction.** Along E′_Q/F′ the two maps are Γ(F′/F)-equivariant: E′_Q/F is Galois with group Gal(E_Q/F) × C₂, and K is disjoint from E_Q. Their composite is multiplication by d_Q, which is invertible on the 2-torsion group Ĥ⁻¹.
+- **Vanishing upstairs.** Q₁ splits over E_Q, so C_{Q₁}(E′_Q) ≅ C_{E′_Q}^{dim Q₁} with coordinatewise σ-action, and Ĥ⁻¹(C₂, C_{E′_Q}) ≅ H₂(C₂, ℤ) = 0. Hence Ĥ⁻¹(C₂, C_{Q₁}(F′)) = 0.
+- **Norm-image topology.**
+  - Locally the norm is open: the trace on Lie algebras is surjective. At almost all places N(Q₁(𝒪_w)) = Q₁(𝒪_v) by Lang.
+  - So N(C_{Q₁}(F′)) is an open subgroup, of finite index by Tate–Nakayama.
+  - The induced map is open by the open mapping theorem for σ-compact groups. So a σ-invariant character descends continuously and extends.
+- **Descent ambiguity.** Ĥ⁰ ↪ (X_*(Q₁)/2)^{Gal(E_Q/F)}. For odd order, invariants equal coinvariants, so the ambiguity group is Hom_Γ(X_*(Q₁), 𝔽₂), as claimed.
+
+**Part 2: correct [C: Langlands Thm 2; Voskresenskiĭ; Sansuc; Kottwitz (3.4.4.1)].** Precise form:
+- The continuous characters of C_T(L) trivial on a density-one set of places are exactly those trivial at every place with **cyclic** decomposition group in E_QL/L. This group is the image of Ш¹_ω(G, T̂(ℂ)) ≅ Ш²_ω(G, X*(T)) ≅ H¹(L, Pic X̄) under Langlands' map.
+- The kernel of that map is ker¹(W_L, T̂) ≅ Ш²(L, X*(T)) ≅ Ш¹(L, T)^D, so the quotient is A(T_L)^D.
+- How the density condition reaches the cyclic subgroups:
+  - restriction to the splitting field kills φ, by rank-one density;
+  - inflation–restriction then lands φ in H¹(G, ·);
+  - Chebotarev realizes every cyclic subgroup of G as some D_v with v in the density-one set.
+- So "strong multiplicity one for T_L ⇔ A(T_L) = 0" is correct, with SMO meaning "trivial on a density-one set ⇒ trivial". No general-torus SMO is assumed.
+
+**Part 3: correct in outline [C].**
+- A(Q_{1,L}) = 0 whenever all decomposition groups of E_Q/F are cyclic, because then Ш²_ω ⊆ Ш².
+- For nonsplit unramified Q₁ the twisted Satake step still gives α_v = 1: unramified characters correspond to Frob-coinvariants of Q̂₁, and a coboundary has trivial class.
+- "Verbatim" also needs the decomposition C_{Q₁}(F)/N_{L/F} ≅ ((X_*/2)^{Gal(E_Q/F)})^{⊕2}, indexed by Gal(L/F) = C₂ × C₂, together with its functoriality under j₂. This should be written out; it does hold by odd-degree restriction–corestriction.
+
+**Part 4: examples correct [P, script §L].**
+- **Q(ζ₈) benchmark.** D₂ = V₄ is the only non-cyclic decomposition group. A = ℤ/2.
+- **C₃² example: verified.**
+  - 13 is a cube mod 7 (6 = 3³), so 13 splits in L₁ and D₁₃ = C₃.
+  - 7 is not a cube mod 13 (7⁴ ≡ 9), so 7 is inert in L₂ and totally ramified in L₁. Hence D₇ = C₃², the unique non-cyclic decomposition group.
+  - Tate's criterion gives Ш¹(R¹) = 0, because restriction H³(G, ℤ) → H³(D₇, ℤ) is the identity. So A(R¹_{L₃/ℚ}𝔾_m) ≅ H³(G, ℤ)^D ≅ H₂(C₃², ℤ) = ℤ/3.
+  - η = ζ₃^{inv₇(·)} is well defined on the rational points by the reciprocity sum: H₂ of a cyclic group is 0.
+- **Behaviour over auxiliary fields: verified.** Over L = K_aK_b:
+  - [L_w : ℚ₇] divides 4, which is coprime to 9, so D_w(L₃L/L) = C₃² persists.
+  - Hence A(Q_{1,L}) = ℤ/3.
+  - Norm∘restriction is multiplication by [L_w : ℚ₇], a unit mod 3, so η∘N_{L/ℚ} remains nontrivial of order 3.
+
+**Missing Lemma.** Neon's framing of the residual problem as A(Q_{1,L})^D-ambiguity is correct. The parenthetical "holds whenever Π_{v₀} has trivial local self-twist group" is unproved **[R]**.
+
+### 8.4 Summary table for `1df4d08`
+
+| Statement | Status | Exact repair or premise |
+|---|---|---|
+| Thm 3.3 Eq. A/B and criterion (2)(i)/(ii) | **Proved** (given Hodge symmetry, Patrikis 5.3/5.5) | — |
+| Thm 3.3, six-factor V₄ control | **Proved**; Hodge symmetry superfluous | θ_{τ̃} ∈ λ_T\|_W + X*(W/K) ⊂ X*(W)^Γ |
+| Thm 3.3, single-quadratic contrast H′ | **Incorrect** | Coupling forces θ₁ = θ₂, so no obstructed parameter. Use 𝒟♯. The genuine example is Res_{E/ℚ}SL₂ (§8.1). |
+| Thm 3.4 norm matrix, Step 2 "if and only if", twisted Satake, componentwise comparison | **Proved** | Rephrase "cyclic Hilbert 90" as the elementwise statement |
+| Thm 3.4 (M3′) | **Correct as an exact condition** | Its dual group is C(H), not μ_H[2] |
+| Remark 3.4.1 Case 2 | **Incorrect** in Q₁ and in the sign argument; conclusion "image 0" survives | Q₁ ≅ Res_{D/F}𝔾_m × 𝔾_m, M = (−2, 2)ᵀ. The example is vacuous: Ĥ-parameters already lift to GL₂. |
+| Strong-tier real parity | **Requires a premise** | p_k ≠ q_k at real places, or an explicit sign hypothesis. The `gln` `sign` clause is vacuous over CM E′_i. |
+| Prop 3.5(1) | **Proved** | — |
+| Prop 3.5(2) | **Proved** (Voskresenskiĭ/Sansuc/Kottwitz) | — |
+| Prop 3.5(3) | **Conditional on the write-up** | Spell out the C₂×C₂ decomposition and its j₂-functoriality |
+| Prop 3.5(4), both examples | **Proved** (script §L) | — |
+| Missing Lemma, self-twist clause | **Unproved** | — |
+| This report §3.2 (old) | **Incorrect argument**, true conclusion | Replaced by the fiber-product argument above |

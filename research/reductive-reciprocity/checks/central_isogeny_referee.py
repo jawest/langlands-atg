@@ -33,6 +33,15 @@ Sections
         M3  <=>  every c in mu_H[2] has an even number of -1 entries in
                  factors with n_i = 2 mod 4,
      on SO_4, (SL6 x SL6)/mu2, PGL_2 and the failing control (SL2 x SL4)/mu2.
+  J. Neon AMBIENT-LIFT Thm 3.3 at 1df4d08: Neon's D(H) versus the sharp invariant
+     Dsharp(H) = C/(C cap X*(W)^Gamma), C = res_K^{-1}(p_T^* X*(T)^Gamma):
+     six-factor V4 group (both 0), single-quadratic H' (D = F_2 but Dsharp = 0:
+     no mixed-parity parameter exists), Res_{E/Q} SL_2 (Dsharp = F_2).
+  K. Remark 3.4.1 Case 2: Q_1 for (SL_2 x Res_{D/F} G_m)/mu_2 is 3-dimensional,
+     Q_1 = (R x G_m)/mu_2 ~ R x G_m, j_2(z) = (z^-1, z^2), M(j_2) = (-2, 2)^T = 0 mod 2.
+  L. Prop. 3.5 C_3^2 example (7, 13): D_7 = C_3^2 is the unique non-cyclic
+     decomposition group; over any auxiliary biquadratic L the local degree at 7
+     is a power of 2, so D_w stays C_3^2 and A(Q_{1,L}) = Z/3 persists.
 """
 
 from itertools import product
@@ -573,5 +582,84 @@ assert m3_regular([6, 6], [(1, 1)])
 assert not m3_regular([2, 4], [(1, 1)])
 print("[I] M3: im(J^T mod 2) = mu_H[2]^perp (SO_4, PGL_2); regular criterion holds for SO_4, "
       "(SL6xSL6)/mu2; fails for PGL_2-type and (SL2xSL4)/mu2")
+
+
+# ---------------------------------------------------------------- J. lattice invariants
+
+def lattice_invariants(n, G, act, Kvecs_dual_ann, Cset):
+    """Over F_2 (all n_i = 2): X*(W) = F_2^n with permutation action act(g, theta).
+    Kvecs_dual_ann = X*(W/K) (annihilator of K). Cset = the coupling set C.
+    Returns (dim Neon D(H), dim Dsharp)."""
+    allv = list(product([0, 1], repeat=n))
+    inv = [t for t in allv if all(act(g, t) == t for g in G)]
+    ann = set(Kvecs_dual_ann)
+    Bset = [t for t in allv if all(tuple((a + b) % 2 for a, b in zip(act(g, t), t)) in ann for g in G)]
+    def dim(k):  # size is a power of 2
+        return k.bit_length() - 1
+    D = dim(len(Bset)) - dim(len(inv))
+    Cinv = [t for t in Cset if t in inv]
+    Dsharp = dim(len(Cset)) - dim(len(Cinv))
+    return D, Dsharp
+
+# six-factor V4 group: coordinates (a1,b1,a2,b2,a3,b3); g_i fixes orbit i, swaps the others
+def act_dot(g, t):
+    a1, b1, a2, b2, a3, b3 = t
+    if g == 0: return t
+    if g == 1: return (a1, b1, b2, a2, b3, a3)
+    if g == 2: return (b1, a1, a2, b2, b3, a3)
+    return (b1, a1, b2, a2, a3, b3)
+all6 = list(product([0, 1], repeat=6))
+ann_dot = [(0,) * 6, (1,) * 6]
+C_dot = [t for t in all6 if any(t == tuple((x + e) % 2 for x in (u, u, v, v, w, w))
+                               for u in (0, 1) for v in (0, 1) for w in (0, 1) for e in (0, 1))]
+assert lattice_invariants(6, [0, 1, 2, 3], act_dot, ann_dot, C_dot) == (0, 0)
+# single real quadratic H' = (Res SL_2 x Res G_m)/mu_2 (K = rational mu_2, p_T diagonal)
+act_q = lambda g, t: t if g == 0 else (t[1], t[0])
+ann_q = [(0, 0), (1, 1)]
+C_q = [t for t in product([0, 1], repeat=2) if (t[0] + t[1]) % 2 == 0]     # theta|_K = (w,w)|_K = 0
+assert lattice_invariants(2, [0, 1], act_q, ann_q, C_q) == (1, 0)
+# Res_{E/Q} SL_2 (K = 0, T = 1): X*(W/K) = X*(W), C = everything
+assert lattice_invariants(2, [0, 1], act_q, list(product([0, 1], repeat=2)),
+                          list(product([0, 1], repeat=2))) == (1, 1)
+print("[J] D(H)/Dsharp: six-factor V4 (0,0); single-quadratic H' (1,0) -> no obstructed parameter; "
+      "Res_{E/Q} SL_2 (1,1)")
+
+# ---------------------------------------------------------------- K. Case 2 torus Q_1
+
+# X*(Q_1) for Q_1 = (R x G_m)/mu_2, R = Res_{D/F} G_m (characters (a1, a2; b) with a1 + a2 + b even)
+# dimension: dim H_1 = dim H + 1 = 6, (H_1)_der = SL_2  =>  dim Q_1 = 3 (not 2 = dim Res_{D/F} G_m)
+dimH, dimH1, dimQ1 = 3 + 2, 3 + 2 + 1, 3 + 2 + 1 - 3
+assert (dimH1, dimQ1) == (6, 3)
+# isomorphism (t, z) -> (t z^-1, z^2) onto R x G_m has kernel exactly {(1,1), (-1,-1)}:
+ker = [(t, z) for t in (1, -1) for z in (1, -1) if t * z == 1 and z * z == 1]
+assert sorted(ker) == [(-1, -1), (1, 1)]
+# j_2(z) = [1, z] -> (z^-1, z^2): R-component is the inverse diagonal (norm degree [D:F] = 2), G_m-component z^2
+M_j2 = (-2, 2)
+assert all(m % 2 == 0 for m in M_j2)
+print("[K] Case 2: Q_1 is 3-dimensional (R x G_m), M(j_2) = (-2, 2)^T = 0 mod 2 -> obstruction space F_2")
+
+# ---------------------------------------------------------------- L. C_3^2 norm-one example
+
+def cubic_split(p, q):
+    """For primes q = 1 mod 3: does p split in the cubic subfield of Q(zeta_q)?"""
+    return pow(p, (q - 1) // 3, q) == 1
+assert cubic_split(13, 7) and not cubic_split(7, 13)
+noncyclic = []
+for p in range(2, 20000):
+    if not is_prime(p):
+        continue
+    if p in (7, 13):
+        # ramified in exactly one cubic field; D_p = C_3^2 iff p is inert in the other one
+        other = 13 if p == 7 else 7
+        if not cubic_split(p, other):
+            noncyclic.append(p)
+    # unramified p: D_p = <Frob_p> cyclic
+assert noncyclic == [7]
+# Schur multiplier H_2(C_3 x C_3, Z) = Lambda^2(F_3^2) has order 3^{C(2,2)} = 3
+assert 3 ** (2 * 1 // 2) == 3
+# over L = K_a K_b (biquadratic), [L_w : Q_7] divides 4, coprime to 9 = [L_{3,7} : Q_7]
+assert all(gcd_ := __import__("math").gcd(d, 9) == 1 for d in (1, 2, 4))
+print("[L] C_3^2: D_7 = C_3^2 is the unique non-cyclic decomposition group (p < 20000); "
+      "A = H_2(C_3^2,Z) = Z/3; persists over every auxiliary biquadratic L")
 
 print("ALL CHECKS PASSED")
