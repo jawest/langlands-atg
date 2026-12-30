@@ -1,19 +1,10 @@
-# Langlands and arithmetic tensor geometry
+# Arithmetic Langlands for reductive groups
 
-## Arithmetic Langlands for reductive groups
+This repo provides formalized **conditional deductions** from the classical interpretation of the arithmetic GL statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the stated transfer and packet theorems. 
 
-The reciprocity notes make **conditional deductions** from the classical interpretation of the arithmetic GL statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the stated transfer and packet theorems. Separate existence and recognition notes specify their own inputs. The result is a collection of scoped theorems, not the full correspondence for general reductive groups.
+Separate existence and recognition notes specify their own inputs. The result is a collection of scoped theorems, intended to become a full correspondence for general reductive groups soon. 
 
-### Roadmap
-
-1. **Full proof conditional on `gln` and existing results.** Prove number-field Langlands reciprocity for connected reductive groups assuming the relevant `gln` results and established theorems. Formalize the whole deduction in Lean, name the imported inputs, and verify the pinned build and axiom audit.
-2. **Full self-contained proof.** Replace those arithmetic inputs as black boxes with their formal proofs and verify the integrated Lean development end to end. This is a separate milestone from a checked conditional deduction.
-3. **Human-friendly companion exposition.** Explain the main ideas, proof structure and genuinely difficult steps in the self-contained proof at several lengths: a short overview, a guided proof map, and a detailed companion.
-4. **Further arithmetic tensor geometry applications.** Develop and test new applications of ATG to the Langlands program. Keep proposals, exploratory arguments and counterexamples in [`ideas/`](ideas/), clearly separated from established results.
-
-These are goals in priority order, not claims of completion. The table below records what is currently proved and what Lean checks.
-
-### Recent milestones
+## Results
 
 - **30 December:** [six-type GSp₄ guide](research/reductive-reciprocity/gsp4-six-types-integration.md), [22 explicit G₂ CAP cusps](research/reductive-reciprocity/g2-short-root/g2-short-root-overview.md), [finite prime-power SLₙ lifting theorem](lean/reductive-reciprocity/SHARP_MINIMUM.md), [scoped enhanced unitary reciprocity](research/reductive-reciprocity/unitary-arthur-strings.md), [nonsplit SO₄](research/reductive-reciprocity/SO4-NONSPLIT-MULTIPLICITY.md), and [nonsplit even-rank GSpin families](research/reductive-reciprocity/quadratic-even-gspin-monomial.md). The global arithmetic arguments retain their stated hypotheses; checked Lean fragments do not constitute full reductive reciprocity.
 
@@ -27,7 +18,6 @@ These are goals in priority order, not claims of completion. The table below rec
 - **General reconstruction:** the [split SL₄ example](research/reductive-reciprocity/split-sl4-projective-ambiguity.md) has 28 distinct global parameters with identical local classes and individual GL transfers. The finite certificate checks that six fixed commutator-sign tests are necessary and sufficient in this family; Lean does not check the global arithmetic argument.
 
 The [research index](research/reductive-reciprocity/README.md) links the proofs and examples. The largest remaining gaps are automorphic existence beyond the established loci and recovery of global parameters from joint arithmetic data.
-
 
 ### Research in review (30 December)
 
@@ -56,7 +46,6 @@ The next mathematical milestones are to finish the review and extend split type-
 - **Basic GL reciprocity** means the correspondence, matching and uniqueness in the required ranks, including the sum and character clauses where used. The cleanest published deductions are split G₂ on the stated generic locus, the irreducible forward case for split Sp₂ₙ, inner GL with cuspidal split transfer, and split PGLₙ on the determinant-one locus.
 - **Full GL package** additionally uses the pinned [algebraic lifts and norm-twist laws](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/Lifts/Statement.lean#L33-L40), [subquotient, square-sign and Asai clauses](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/Transfers/Statement.lean#L43-L69), or [Weil–Deligne comparison](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/WeilDeligne/Statement.lean#L93-L101) as indicated. These are stronger inputs than almost-everywhere reciprocity alone.
 
-
 **Roadmap coverage**
 
 ```text
@@ -78,7 +67,7 @@ Read left to right in table order, skipping the upstream GLₙ row. The last col
 
 **Lean track:** `█` = the downstream theorem on the stated scope is formalized end to end and has passed a pinned build, regression checks, and an axiom audit. `▒` = linked pieces passed those checks, but not the whole downstream theorem. `.` = no published group-specific Lean check linked here. The upstream `gln` verification and imported mathematical theorems are separate; an abstract adapter or a worker-only test does not fill a block.
 
-| Group or family | Math / Lean | Strongest result on `main` | Dependency / remaining gap | Outside `gln`: published inputs and open gaps |
+| Group | Math / Lean | Strongest result on `main` | Dependencies & gaps | Outside `gln`: published inputs and open gaps |
 |---|:---:|---|---|---|
 | [Split GSp₄](research/reductive-reciprocity/README.md) | `#` / [`▒`](lean/reductive-reciprocity/PERIOD_TRANSPORT.md) | [Six elliptic Arthur types](research/reductive-reciprocity/gsp4-six-types-integration.md): stable and Yoshida give a conditional discrete semisimple all-place correspondence with exact tempered packet labels. SK/HPS give specified finite Kummer realizations; Soudry gives a Selmer criterion and reviewed CM families; principal gives the residual Tate string. | **Full GL package** for stable/Yoshida, plus named packet and local comparison results; CAP arithmetic extensions have their own field and Selmer hypotheses. No unrestricted correspondence or full enhancement recovery. | Gan–Takeda, Gee–Taïbi (including stabilization conditions), Schmidt, Kummer theory and Bloch–Kato/Poitou–Tate; see the six-type guide. Lean verifies abstract transport, not instantiation of the global comparison. |
 | [Split G₂](research/reductive-reciprocity/split-g2-all-places.md) | `#` / [`▒`](lean/reductive-reciprocity/G2_CUBIC.md) | **Two-way conditional reciprocity with one globally generic cuspidal partner** on the irreducible standard, integral and cuspidal GL₇-transfer locus over number fields of arbitrary signature. A [separate ordered SO₄ endoscopic result](research/reductive-reciprocity/split-g2-so4-endoscopy.md) also covers a reducible 3+4 standard transfer on its stated locus. The [long-root A₂ family](research/reductive-reciprocity/split-g2-long-root-a2.md) gives a separate generic result for standard support 1+3+3∨. The [repeated-adjoint family](research/reductive-reciprocity/split-g2-repeated-adjoint.md) gives full finite localization for direct theta lifts on the 1+3+3 locus. Standard parameters match at every place on the stated strong scopes; finite matching retains monodromy and the infinite comparison includes singular weights. The [generic discrete support table](research/reductive-reciprocity/split-g2-quadratic-lines.md) adds row-specific all-place results. Separately, [22 short-root CAP cusps](research/reductive-reciprocity/g2-short-root/g2-short-root-overview.md) have geometric nonsemisimple ordinary finite WD realizations at every coefficient prime; [PDF](research/reductive-reciprocity/g2-short-root/g2-short-root-overview.pdf). | **Strong GL₇ input** for full finite matching; the note separately specifies the global minimal kernel and symplectic classification/localization. Not full G₂ packet reciprocity or an end-to-end Lean proof. | [Hundley–Liu descent](https://ems.press/content/serial-article-files/32966?nt=1#page=5), [Harris–Khare–Thorne and Savin’s theta kernel](https://arxiv.org/abs/1909.05933), [Gan–Savin local correspondence](https://arxiv.org/abs/2209.07346), and the stated Arthur localization. |
@@ -110,14 +99,13 @@ Read left to right in table order, skipping the upstream GLₙ row. The last col
 
 **Related-work item:** Add a section comparing [Christian Johansson’s work on classicality and Galois representations](https://spiral.imperial.ac.uk/entities/publication/c200a475-0fec-4572-b2ce-7dd89d4f4660) with the hypotheses and conclusions of the conditional GSp₄ descent argument.
 
-## Arithmetic tensor geometry
+## Roadmap
+1. **Full proof conditional on `gln` and existing results.** Prove number-field Langlands reciprocity for connected reductive groups assuming the relevant `gln` results and established theorems. Formalize the whole deduction in Lean, name the imported inputs, and verify the pinned build and axiom audit.
+2. **Full self-contained proof.** Replace those arithmetic inputs as black boxes with their formal proofs and verify the integrated Lean development end to end. This is a separate milestone from a checked conditional deduction.
+3. **Human-friendly companion exposition.** Explain the main ideas, proof structure and genuinely difficult steps in the self-contained proof at several lengths: a short overview, a guided proof map, and a detailed companion.
+4. **Further arithmetic tensor geometry applications.** Develop and test new applications of ATG to the Langlands program. Keep proposals, exploratory arguments and counterexamples in [`ideas/`](ideas/), clearly separated from established results.
 
-**How much more can the sum of two equivariant maps cost than either summand?** The first open case here is the irreducible symmetric square of the standard representation of $\mathrm{SL}_2$. The notes bound the optimal loss between **0.473416 and 1.287105 nats**. The exact value is open.
-
-The connection to Langlands comes through [integral geometric Satake](https://arxiv.org/abs/math/0401222) for $\mathrm{PGL}_2$, whose dual group is $\mathrm{SL}_2$. We study the representation side with four tensor legs placed at specified points in the plane. An intrinsic construction compatible with Hecke convolution remains a longer-term goal.
-
-## Reading order
-
+## Further arithmetic tensor geometry applications
 | Note | What to read it for |
 |---|---|
 | [Research synthesis](Langlands-ATG-synthesis.md) | Six starting points and 70 projects drawn from five distinct texts. Each project links to its sources in the [archive of all six uploads](ideas/). |
@@ -125,8 +113,7 @@ The connection to Langlands comes through [integral geometric Satake](https://ar
 | [Langlands with ATG](Langlands-with-ATG.md) | The original square experiment, the reducible tensor-power calculation and six proposed research directions. |
 | [One hundred problems and constructions](Langlands-100.md) | Broader research agenda. Ideas [5](Langlands-100.md#idea5) and [34](Langlands-100.md#idea34) led to this problem. Ideas [33](Langlands-100.md#idea33) and [99](Langlands-100.md#idea99) concern contraction and Hecke compatibility. |
 
-## Monodromy and modular centralizers
-
+### Monodromy and modular centralizers
 These notes compare fixed vectors for a single regular unipotent operator with invariants under its full algebraic centralizer.
 
 | Note | Main result |
@@ -165,24 +152,3 @@ The [split GLₙ Weil comparison](paper/split-gln-weil-thresholds.md) identifies
 | [Sharp ambient depth](paper/gl2-depth-factorial.md) and [permutation-norm obstruction](paper/gl2-cube-norm.md) | The ambient-depth factorial is sharp for integral eigenmap-generated modifications. Canonical permutation norm lattices give no added distinction at any depth when the base cardinality is one modulo the coefficient prime. |
 
 These are statements about specified observations. The arithmetic Frobenius lift and its affine offset are not assumed to be canonical.
-
-## Results in the notes
-
-Fix a flat $F$ in the sense of [Eto, Definition 3.1](https://arxiv.org/pdf/2612.39031). It assigns a cost to a tensor with specified positions for its legs. Use a square with diagonals of length 2, opposite inputs and opposite outputs. All logs are natural. For a representation $W$, define
-
-$$
-C(W,F)=\sup_{A,B}\left(F(A+B)-\max\{F(A),F(B)\}\right),
-$$
-
-where $A,B$ are equivariant endomorphisms of $W^{\otimes 2}$ and $A,B,A+B$ are nonzero. We write the representation explicitly because the two notes use different subscripts. Put $V=\mathbb Q^2$ and $w=2\sqrt2$.
-
-| Representation on each leg | Optimal loss or proved bounds |
-|---|---|
-| Standard $V$ | Exactly $(4-w)\log 2$ |
-| Full tensor power $V^{\otimes n}$, $n\ge2$ | Exactly $w\log 2$, the largest loss the sum axiom allows |
-| Irreducible $\mathrm{Sym}^2 V$ | From $4\log 3-w\log 4$ to $(4-w)\log 3$ |
-| Irreducible $\mathrm{Sym}^m V$, $m\ge1$, $d=m+1$ | From $(4-\sqrt6-\sqrt2)\log 2$ to $\min\{(4-w)\log d,w\log 2\}$ |
-
-For the irreducible family the minimum and maximum **individual** costs are exactly $w\log d$ and $4\log d$. To attain their difference as the optimal loss, two input costs must approach the minimum while their sum approaches the maximum. In dimension three the two edge pairings alone no longer span the diagonal pairing.
-
-These are research arguments awaiting independent scrutiny. The symmetric-powers note includes numerical checks and code in §5. Its proofs use no recent claims about the Riemann hypothesis.
