@@ -20,7 +20,7 @@ Even replacing the one-third penalty by **one twenty-third** in this score would
 
 ## 1. What has to improve
 
-Use the placement and axioms in [Symmetric-powers-ATG.md, §§1–3](https://github.com/jawest/langlands-atg/blob/main/Symmetric-powers-ATG.md) (blob d3d460370710a05e6ed14d4ef864369122fbd8a0), following [Eto, §§3 and 7](https://arxiv.org/pdf/2612.39031). Sites 12 and 34 are the two opposite pairs. Put \(w=2\sqrt2,\ L=w\log3,\ M=4\log3\) and \(R(T)=\exp(F(T)/w)\) with \(R(0)=0\). We use product multiplicativity, monotonicity under local restriction, additivity on four-leg direct sums, and subadditivity on ordinary sums.
+Use the placement and axioms in [Symmetric-powers-ATG.md, §§1–3](https://github.com/jawest/langlands-atg/blob/main/paper/Symmetric-powers-ATG.md) (blob d3d460370710a05e6ed14d4ef864369122fbd8a0), following [Eto, §§3 and 7](https://arxiv.org/pdf/2612.39031). Sites 12 and 34 are the two opposite pairs. Put \(w=2\sqrt2,\ L=w\log3,\ M=4\log3\) and \(R(T)=\exp(F(T)/w)\) with \(R(0)=0\). We use product multiplicativity, monotonicity under local restriction, additivity on four-leg direct sums, and subadditivity on ordinary sums.
 
 Up to consistent identifications the edge pairings \(H,J\) are \(I,s\). The opposite pairing \(D\) and side product \(Q\) obey
 \[

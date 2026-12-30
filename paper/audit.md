@@ -5,6 +5,8 @@
 **Files read:** `README.md`, `Symmetric-powers-ATG.md` (mathematical source of record), `Langlands-with-ATG.md`, `Langlands-100.md`.  
 **External sources checked directly:** T. Eto, *The Integers We Thought We Knew* (`arXiv:2612.39031`, full TeX source and PDF); I. Mirković and K. Vilonen, *Geometric Langlands duality and representations of algebraic groups over commutative rings* (`arXiv:math/0401222`, TeX source); `jawest/tor-lifting` (`paper/tor-lifting.tex` and `paper/tor-lifting.pdf`).
 
+Current locations: [symmetric-powers note](Symmetric-powers-ATG.md), [Langlands with ATG](../ideas/Langlands-with-ATG%281%29.md), and [one hundred problems](../ideas/Langlands-100%281%29.md). The pinned historical paths above are unchanged.
+
 ---
 
 ## 1. What Was Verified

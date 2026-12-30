@@ -108,10 +108,10 @@ The next mathematical milestones are to finish the review and extend split type-
 ## Further arithmetic tensor geometry applications
 | Note | What to read it for |
 |---|---|
-| [Research synthesis](Langlands-ATG-synthesis.md) | Six starting points and 70 projects drawn from five distinct texts. Each project links to its sources in the [archive of all six uploads](ideas/). |
-| [Symmetric powers](Symmetric-powers-ATG.md) | Current proofs, reproducible bounds and Conjectures A–C. Start with §§1–2 and §6. |
-| [Langlands with ATG](Langlands-with-ATG.md) | The original square experiment, the reducible tensor-power calculation and six proposed research directions. |
-| [One hundred problems and constructions](Langlands-100.md) | Broader research agenda. Ideas [5](Langlands-100.md#idea5) and [34](Langlands-100.md#idea34) led to this problem. Ideas [33](Langlands-100.md#idea33) and [99](Langlands-100.md#idea99) concern contraction and Hecke compatibility. |
+| [Research synthesis](ideas/Langlands-ATG-synthesis.md) | Six starting points and 70 projects drawn from five distinct texts. Each project links to its sources in the [archive of all six uploads](ideas/). |
+| [Symmetric powers](paper/Symmetric-powers-ATG.md) | Current proofs, reproducible bounds and Conjectures A–C. Start with §§1–2 and §6. |
+| [Langlands with ATG](ideas/Langlands-with-ATG%281%29.md) | The original square experiment, the reducible tensor-power calculation and six proposed research directions. |
+| [One hundred problems and constructions](ideas/Langlands-100%281%29.md) | Broader research agenda. Ideas [5](ideas/Langlands-100%281%29.md#idea5) and [34](ideas/Langlands-100%281%29.md#idea34) led to this problem. Ideas [33](ideas/Langlands-100%281%29.md#idea33) and [99](ideas/Langlands-100%281%29.md#idea99) concern contraction and Hecke compatibility. |
 
 ### Monodromy and modular centralizers
 These notes compare fixed vectors for a single regular unipotent operator with invariants under its full algebraic centralizer.

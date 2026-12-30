@@ -4,7 +4,7 @@ All logs are natural. The bounds hold for every ATG flat on the indicated square
 
 ## Numerical result
 
-Use the conventions of [Symmetric-powers-ATG.md](https://github.com/jawest/langlands-atg/blob/main/Symmetric-powers-ATG.md), read at blob d3d460370710a05e6ed14d4ef864369122fbd8a0. The input legs 1,2 occupy \((-1,0),(1,0)\) and output legs 3,4 occupy \((0,-1),(0,1)\). Put \(W_m=\operatorname{Sym}^m\mathbb Q^2\), \(d=m+1\), \(w=2\sqrt2\). Let \(C_m(F)\) denote the largest binary addition loss as a supremum on \(\operatorname{End}_{\mathrm{SL}_2}(W_m^{\otimes 2})\). Set \(s\) equal to swap, \(U_d=I-s\), and
+Use the conventions of [Symmetric-powers-ATG.md](https://github.com/jawest/langlands-atg/blob/main/paper/Symmetric-powers-ATG.md), read at blob d3d460370710a05e6ed14d4ef864369122fbd8a0. The input legs 1,2 occupy \((-1,0),(1,0)\) and output legs 3,4 occupy \((0,-1),(0,1)\). Put \(W_m=\operatorname{Sym}^m\mathbb Q^2\), \(d=m+1\), \(w=2\sqrt2\). Let \(C_m(F)\) denote the largest binary addition loss as a supremum on \(\operatorname{End}_{\mathrm{SL}_2}(W_m^{\otimes 2})\). Set \(s\) equal to swap, \(U_d=I-s\), and
 \[
  K=2^{\sqrt2-1},\qquad \kappa=\log K,\qquad
  g_d=\frac{F(U_d)}w-\log d.

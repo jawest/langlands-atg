@@ -25,7 +25,7 @@ The [repository README](https://github.com/jawest/langlands-atg/blob/main/README
 
 ### A. The same representation, two different questions
 
-Let $V=\mathbb Q^2$, $W=\operatorname{Sym}^2V$ and $w=2\sqrt2$. Fix an ATG flat $F$ on a square of diagonal length 2 with opposite inputs and opposite outputs. For equivariant endomorphisms $A,B$ of $W^{\otimes2}$, consider the supremum of $F(A+B)-\max\{F(A),F(B)\}$ over nonzero terms. The [symmetric-powers note](https://github.com/jawest/langlands-atg/blob/main/Symmetric-powers-ATG.md) gives
+Let $V=\mathbb Q^2$, $W=\operatorname{Sym}^2V$ and $w=2\sqrt2$. Fix an ATG flat $F$ on a square of diagonal length 2 with opposite inputs and opposite outputs. For equivariant endomorphisms $A,B$ of $W^{\otimes2}$, consider the supremum of $F(A+B)-\max\{F(A),F(B)\}$ over nonzero terms. The [symmetric-powers note](https://github.com/jawest/langlands-atg/blob/main/paper/Symmetric-powers-ATG.md) gives
 
 $$
 4\log 3-w\log 4\ \le C(W,F)\le (4-w)\log3.

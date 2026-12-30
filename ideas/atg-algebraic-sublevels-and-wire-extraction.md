@@ -1,6 +1,6 @@
 # ATG frontier: algebraic sublevels and diagonal-wire extraction
 
-Exploratory notes, 27 December 2026. The arguments below are at paper level and need independent review. No priority or Lean-verification claim. They do not change the published Sym² interval. See the [public symmetric-powers note](../Symmetric-powers-ATG.md) and the [consolidated review manuscript](https://github.com/jawest/langlands-atg/blob/e4c6ed2cdd55b894f0e6ccd8dc120ae7cac9c78f/paper/addition-equivariant-atg.pdf). We work with the flat axioms of [Eto, Definition 3.1 and Theorem 3.5](https://arxiv.org/abs/2612.39031), not just modular flats.
+Exploratory notes, 27 December 2026. The arguments below are at paper level and need independent review. No priority or Lean-verification claim. They do not change the published Sym² interval. See the [public symmetric-powers note](../paper/Symmetric-powers-ATG.md) and the [consolidated review manuscript](https://github.com/jawest/langlands-atg/blob/e4c6ed2cdd55b894f0e6ccd8dc120ae7cac9c78f/paper/addition-equivariant-atg.pdf). We work with the flat axioms of [Eto, Definition 3.1 and Theorem 3.5](https://arxiv.org/abs/2612.39031), not just modular flats.
 
 ## 1. Full addition optimization is governed by algebraic sublevel sets
 
