@@ -75,3 +75,5 @@ Let \(L_1/k\) be the unramified quartic extension. Its intersection with \(L_0\)
 The generator of the outer \(C_4\) acts by the exchange, its square is \(d\), and the index-two quotient is the prescribed \(e/k\). The local Weil group surjects onto this finite Galois group. Inflating the two sections now proves the arithmetic local assertion.
 
 No finite-image global parameter satisfying the absolute irreducibility assumptions of §1 is needed for this local obstruction. At good unramified primes of a global section the square-and-Pfaffian criterion of the weak theorem still works: there is only one relevant outer generator and connected conjugacy of that generator is the correct good Satake notion. The collision concerns simultaneous full local parameter conjugacy.
+
+For a positive joint recognition criterion on the toral restriction locus, see the [joint Pfaffian theorem](even-projective-unitary-joint-pfaffian.md), which separates these two sections with the test `A=I+R(a)`.

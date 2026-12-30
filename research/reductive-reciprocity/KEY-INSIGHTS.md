@@ -141,6 +141,12 @@ Source: [PGU₄ weak oriented theorem](even-projective-unitary-pgu4.md).
 
 Source: [Multiplicity, full shadows and local nonacceptability](even-projective-unitary-multiplicity.md).
 
+
+### C12. Recover orientation with a joint Pfaffian rather than another companion
+
+**Status:** elementary parameter-side theorem for every even rank on the toral index-two restriction locus (with zero monodromy in the WD case). Once the underlying simultaneous linear section is fixed, a determinant-minus-one stabilizer exists exactly when a self-paired character carries a symmetric block. If there is no such block, the restricted group algebra supplies projectors, and an alternating difference \(AM-M^tA^t\) can be made nondegenerate by assigning scalars to paired isotypic blocks. Its Pfaffian transforms by the determinant of a *simultaneous* conjugator. In the dyadic PGU₄ collision the single choice \(A=I+R(a)\) gives ±4i, even though each ordinary companion has identical characters. This shows what additional local data would be enough on this locus, not that an actual local packet provides it. [Joint Pfaffian theorem](even-projective-unitary-joint-pfaffian.md).
+
+
 ## D. Why individual parameters cannot simply be reconstructed from every local class
 
 ### D1. Elementwise conjugacy and simultaneous conjugacy are different equivalence relations
