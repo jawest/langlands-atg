@@ -57,6 +57,11 @@
   - the defensible locus widens from connected monodromy to **Lie-irreducible** Galois partners.
 
   The controls are in [`checks/three_cm_extensions.py`](checks/three_cm_extensions.py).
+- **Eleventh pass:** §17 discharges the two outstanding local inputs of `THREE-CM-PATCHING.md` (main at `ac10476`):
+  - **S2** (torus WD at v | ℓ) is **proved**: rank-one D_cris (Conrad, Prop. B.4), a finite-order twist that tracks inertia on all of W_L, and an embedding into an induced torus on the surjective dual side;
+  - **W2** is **exactly** Langlands' condition (iv) together with the disjointness (i) of *On the classification of irreducible representations of real algebraic groups* §3, with an independent infinitesimal-character proof of the consequence §8.2 uses;
+  - the two-stage normalization is audited;
+  - the remaining inputs are W1, S1 and (L) only.
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -1805,3 +1810,186 @@ No further hidden input was found. In particular, the following were all checked
 | §8.4 torus parameter and landing | **verified** |
 | §8.5 torus WD at ℓ | **genuinely missing** (named input, correctly flagged) |
 | exact ambiguity Ш¹_ω(G, C) on the Lie-irreducible locus | **proved** (§13.1 + inflation lemma) |
+
+## 17. Discharging S2 and W2; auditing the two-stage normalization (main at `ac10476`)
+
+**Scope.** This pass works from [`THREE-CM-PATCHING.md` at `ac10476`](https://github.com/jawest/langlands-atg/blob/ac10476f3d3889204c1bf1ac2af941e6e0b825b0/research/reductive-reciprocity/THREE-CM-PATCHING.md), §§6–8 and the strengthened theorem. §16 left two local inputs open: S2 (WD compatibility of torus avatars at places above ℓ) and W2 (real LLC compatibility with restriction along ι₁). Both are now **proved from primary sources**.
+
+**Sources read for this pass:**
+- B. Conrad, [*Lifting global representations with local properties*](https://math.stanford.edu/~conrad/papers/locchar.pdf), Appendix B, Prop. B.4 and Example B.5.
+- R. P. Langlands, [*On the classification of irreducible representations of real algebraic groups*](https://publications.ias.edu/sites/default/files/classification-rpl.pdf) (IAS preprint 1973; Math. Surveys Monogr. 31 (1989), 101–170). I read the [UBC archive copy](https://www.sunsite.ubc.ca/DigitalMathArchive/Langlands/pdf/irred-ps.pdf): Lemma 2.8, §2 (end), §3 conditions (i)–(vi), and pp. 39–40 and 58 of the preprint.
+- Buzzard–Gee, [arXiv:1009.0785](https://arxiv.org/abs/1009.0785): §2.3 and §4.1, including the quoted form of Langlands' abelian Theorem 2(b).
+
+This pass is proof-based; there are no new computational controls.
+
+### 17.1 S2: WD compatibility of algebraic torus avatars at v | ℓ (proved)
+
+**Conventions.**
+- L/ℚ_ℓ is finite with residue degree a, and r_L: L^× → W_L^ab is the Artin map with the **arithmetic** normalization (uniformizers go to arithmetic Frobenius), as in Conrad, App. B.
+- For de Rham V, WD(V) is Fontaine's construction from D_pst(V) (Fontaine, *Représentations ℓ-adiques potentiellement semi-stables*, Astérisque 223 (1994)). If w ∈ W_L acts on the residue field as Frob_arith^{d(w)}, then WD(V)(w) is the linearization of (semilinear action of w) ∘ φ^{−a·d(w)}.
+- For ^L T-valued de Rham ρ, WD(ρ) is defined by the Tannakian formalism: D_pst is an exact ⊗-functor on de Rham representations.
+- Only three properties of WD are used:
+  - **(F1)** functoriality in algebraic homomorphisms of the target group;
+  - **(F2)** WD(ρ|_{G_{L′}}) = WD(ρ)|_{W_{L′}} for finite L′/L;
+  - **(F3)** multiplicativity on characters (⊗-compatibility).
+
+  For a torus, N = 0: a Frobenius element of an open subgroup acting trivially on T̂ would force N = q^{±1}N.
+
+**Lemma A (crystalline rank one).** Let ψ: G_L → K^× be crystalline, K/ℚ_ℓ finite. Let χ: Res_{L/ℚ_ℓ}𝔾_m → Res_{K/ℚ_ℓ}𝔾_m be the algebraic character with ψ∘r_L = χ on O_L^×; it exists by Conrad B.4(i). Then
+
+  WD(ψ)∘r_L = (ψ∘r_L)·χ⁻¹  on all of L^×.
+
+*Proof.*
+- Conrad B.4(ii): D_cris(ψ) is free of rank 1 over K ⊗ L₀, and φ^a acts by ψ(r_L(π_L))⁻¹·χ(π_L). (The printed "χ(π_F)" is a typo for χ(π_L).)
+- With the convention above, r_L(π_L) (arithmetic Frobenius, d = 1) acts on D_cris ⊂ D_pst by φ^{−a}. So WD(ψ)(r_L(π_L)) = ψ(r_L(π_L))·χ(π_L)⁻¹.
+- Both sides of the claim are unramified. On the left, ψ is crystalline. On the right, ψ∘r_L = χ on O_L^×.
+- They agree at π_L, hence everywhere. ∎
+
+*Consistency check.* Take ψ = χ_cyc⁻¹ on G_{ℚ_ℓ}. Then ψ∘r(u) = u for units u and ψ(r(ℓ)) = 1, so χ(x) = x. The formula gives WD(ψ)∘r = |·|_ℓ. This is the expected local component of the adelic norm character, whose avatar this is under these normalizations.
+
+**Lemma C (finite image).** If η: G_L → K^× has finite image, then WD(η) = η|_{W_L}.
+
+*Proof.*
+- If η is trivial on G_{L′}, then (B_st ⊗ V)^{G_{L′}} = L′₀ ⊗ V. So D_pst = ℚ_ℓ^{nr} ⊗ V, with g ∈ G_L acting by g ⊗ η(g), φ = σ ⊗ 1 and N = 0.
+- For w ∈ W_L, the semilinear action is σ^{a d(w)} ⊗ η(w). Composing with φ^{−a d(w)} = σ^{−a d(w)} ⊗ 1 gives the linear map 1 ⊗ η(w). ∎
+
+**Lemma B (de Rham rank one, including finite descent).** Let ψ: G_L → K^× be de Rham, and let χ be the algebraic character with ψ∘r_L = χ on an open subgroup U ⊆ O_L^×. Such a χ exists because Hodge–Tate abelian characters are locally algebraic (Tate–Serre; Conrad App. B, Def. B.1 and the cited [S6, III, A6]). Then
+
+  WD(ψ)∘r_L = ω := (ψ∘r_L)·χ⁻¹,
+
+a smooth character of L^×.
+
+*Proof.* The point is to avoid restricting to a finite extension, because restriction can erase finite characters.
+- ω is trivial on U, so ω|_{O_L^×} has finite order.
+- Let η be the finite-order character of G_L with η∘r_L = ω on O_L^× and η(r_L(π_L)) = 1.
+- Then (ψη⁻¹)∘r_L = χ on O_L^×, so ψη⁻¹ is **crystalline** by Conrad B.4(i).
+- Lemma A gives WD(ψη⁻¹)∘r_L = ω·(η∘r_L)⁻¹.
+- (F3) and Lemma C give WD(ψ)∘r_L = ω·(η∘r_L)⁻¹·(η∘r_L) = ω. ∎
+
+The finite-order part η is tracked on **all** of W_L, not only after restriction.
+
+**Theorem 17.1 (S2).** Let T be a torus over a number field E, and let π be an algebraic Hecke character of T with Buzzard–Gee avatar ρ_π: Γ_E → ^L T(ℚ̄_ℓ) (BG Lemmas 4.1.10–11). Then for every place v | ℓ:
+
+  WD(ρ_π|_{G_{E_v}}) = rec_{T_v}(π_v)  in H¹(W_{E_v}, T̂(ℚ̄_ℓ)), with N = 0.
+
+*Proof.*
+1. **Local reduction.**
+   - In BG's construction, π_ℓ = π_alg·λ_ℓ, and (π_ℓ)_v = π_v·λ_{ℓ,v}. Here λ_{ℓ,v} = ∏_{σ ↦ v} λ_σ∘σ is a ℚ̄_ℓ-algebraic character of Res_{E_v/ℚ_ℓ}T, because λ_∞ is trivial at finite places.
+   - ρ_π is Langlands' abelian correspondence (Langlands 1997, Thm 2(b)) applied to π_ℓ. As BG note, the construction is topology-free and "compatible with the local Langlands correspondence at every place". So ρ_π|_{W_{E_v}} = rec_T((π_ℓ)_v), where rec_T is Langlands' local correspondence, natural in the torus.
+   - Set L = E_v. It suffices to prove: **if** rec_T(π_vλ_v) extends continuously to G_L, then WD(rec_T(π_vλ_v)) = rec_T(π_v).
+2. **Embed into an induced torus, so that the dual map is surjective.**
+   - Let M split T. Choose a surjection of Gal(M/L)-lattices ℤ[Gal(M/L)]^r ↠ X^*(T). This is an embedding T ↪ R = (Res_{M/L}𝔾_m)^r.
+   - The dual p̂: ^L R → ^L T is surjective, with kernel the torus dual to R/T.
+3. **Extend the character.**
+   - Lift λ_v to an algebraic Λ of Res_{L/ℚ_ℓ}R, possible because X^*(R) ↠ X^*(T).
+   - Extend π_v to a smooth Π on R(L). Choose an open compact U_R with U_R ∩ T(L) ⊆ ker π_v, extend by 1 on U_R, then extend abstractly to R(L); ℚ̄_ℓ^× is divisible.
+   - Adjust Π on R(L)/(T(L)·R(L)^c), which is finitely generated, so that ΠΛ is **bounded**. The torsion part is forced to take roots of units; on the free part use the value 1.
+   - Then Π is still smooth: it is unchanged on the open subgroup T(L)·U_R.
+   - ΠΛ is continuous and bounded, so via Shapiro and LCFT for M it is the composite of a continuous Galois parameter ρ_R with r. By naturality of rec, p̂∘ρ_R = rec_T(ΠΛ|_{T(L)}) = rec_T(π_vλ_v).
+4. **Induced torus.** Shapiro, ρ ↦ (pr_i ∘ ρ|_{W_M})_i, is an isomorphism H¹(W_L, R̂) ≅ ∏_i Hom(W_M, ℚ̄_ℓ^×). It commutes with WD by (F1) and (F2). Each coordinate ψ_i has ψ_i∘r_M = Π_iΛ_i with Λ_i algebraic, so Lemma B gives WD(ψ_i)∘r_M = Π_i. Hence WD(ρ_R) = rec_R(Π).
+5. **Push down.** By (F1) and naturality,
+
+   WD(rec_T(π_vλ_v)) = WD(p̂∘ρ_R) = p̂∘WD(ρ_R) = p̂∘rec_R(Π) = rec_T(Π|_{T(L)}) = rec_T(π_v). ∎
+
+**Why this handles finite descent.** The direction of the embedding matters.
+- **Restriction loses information.** If WD and rec only agree after restricting to the splitting field M, they may still differ by a character of W_L/W_M. Example: twist by the quadratic character of the unramified quadratic extension.
+- **The injective dual direction fails.** Using T̂ ↪ R̂ (a quotient R ↠ T) has kernel coker(R̂^{W} → (R̂/T̂)^{W}) on H¹, which can be nonzero.
+- **The surjective dual direction needs no injectivity.** The proof uses p̂ surjective (T ↪ R), together with a local extension of the character. No global extension of Hecke characters, which Weil's infinity-type constraints could obstruct, is needed. Inertia and finite twists inside W_L are handled by Lemma B.
+
+**Consequence for the strong tier.** At v | ℓ, the GL coordinates are covered by S1, and the Q₁-coordinate by Theorem 17.1 applied to the twisted Q₁-character over A. The H-valued comparison follows by (F1) applied to ι̂₁ and the central conjugation, plus Lemma 4.4.1. **S2 is no longer an input.**
+
+### 17.2 W2: real LLC compatibility with restriction along ι₁ (located and verified)
+
+**Exact source.** Langlands, *Classification*, §3. To each φ ∈ Φ(G) he attaches a finite set Π_φ satisfying (i)–(vi). The two used here are:
+- **(i)** if φ ≠ φ′, then Π_φ and Π_{φ′} are disjoint;
+- **(iv)** "If η: H → G has abelian kernel and cokernel, if φ ∈ Φ(G) and φ′ = η^∧(φ), then the pullback of any π ∈ Π_φ to H(F) is the direct sum of finitely many irreducible, quasi-simple representations, all of which lie in Π_{φ′}." Here η^∧: G^∧ → H^∧ is the map attached at the end of §2.
+
+(iv) is verified for essentially square-integrable φ on preprint pp. 39–40, and for general φ on p. 58 ("the other conditions … are built into their definition"). Π(G) consists of infinitesimal classes of irreducible quasi-simple representations, with **no unitarity** assumed, so non-unitary central characters are covered.
+
+**Application.**
+- η = ι₁: J ↪ M × Q₁ has trivial kernel and cokernel R, both abelian. So the restriction of Π_∞ ∈ Π_{φ_Π} to J(ℝ) has all its constituents in Π_{ι̂₁∘φ_Π}.
+- η = q: J ↠ H has kernel R and trivial cokernel. π_J = π_H∘q is irreducible, so it lies in Π_{q̂∘φ_{π_H}}.
+- π_{J,∞} is a constituent of Π_∞|_{J(ℝ)}: Labesse–Schwermer 5.2.2, read at the archimedean place.
+- Disjointness (i) gives **ι̂₁∘φ_{Π_∞} = q̂∘φ_{π_H,∞} in Φ(J)**, i.e. up to Ĵ-conjugacy. This is W2.
+- Projecting to Ĵ_ad = Ĥ_ad gives ad φ_{Π_∞} ∼ ad φ_{π_H,∞}.
+
+**Exponent conventions (Langlands, Lemma 2.8).**
+- Over ℂ, the character z ↦ z^a z̄^b of ℂ^× corresponds to φ(z) = z^a z̄^b.
+- Over ℝ for split 𝔾_m, with φ(z) = z^μ z̄^ν, we have ν = σμ = μ. The corresponding character is t ↦ t^μ on ℝ_{>0}. So |x|_ℝ^s ↔ (z z̄)^s, the convention of §16.3.2 and control [1] there.
+- For GL_n(ℝ) the z̄-exponents are a permutation of the z-exponents: λ_τ = Ad(φ(j))⁻¹λ_σ, with no L-action for a split group (BG Lemma 2.3.2). So integrality of z-differences gives integrality of z̄-differences.
+- A non-unitary central character |·|^s shifts all exponents by s. The Badulescu–Renard step is applied after the global twist by |det|^{−s/n}, which makes Π_k cuspidal with unitary central character, hence locally unitary.
+
+**Independent check of the consequence used in §8.2–8.3.** Integrality of exponent differences needs only infinitesimal characters:
+- j_der = m_der and dq: j ↠ h with j_der ≅ h_der.
+- Hence Z(U(j_der)) = Z(U(m_der)) ⊂ Z(U(m ⊕ q₁)), and it maps onto Z(U(h_der)).
+- Z(U) acts by scalars on any subquotient of a quasi-simple representation, so Π_∞, π_{J,∞} and π_{H,∞} have the **same derived infinitesimal character** in t̂_ad ⊗ ℂ / W.
+- By Harish-Chandra and Langlands' construction (inducing data have infinitesimal character λ_σ; BG §2.3 citing Vogan 1993, Prop. 7.4), L-algebraicity of π_H puts it in X_*(T̂_ad).
+- So p_j − p_k ∈ ℤ on each GL coordinate.
+
+**W2 is no longer an input.**
+
+### 17.3 Audit of the two-stage normalization in `ac10476` §7.2
+
+1. **Stage 1 (adjoint gluing).**
+   - Take three fields A₁, A₂, A₃, jointly independent and disjoint from F_H and the normal closures of the D_k.
+   - For each pair, §7.1 gives projective conjugacy on Γ_{A_iA_j}: Brauer–Nesbitt applies because restrictions are semisimple by Clifford, and Shapiro is transitive because A_iA_j is disjoint from the closures of the D_k.
+   - Triangular normalization against A₁ works because the centralizer of the image of any finite-index subgroup is trivial under (L) (§16.2.4).
+   - The adjoint projections then agree literally on pairwise intersections, and the gluing lemma, with the pullback by Galois component, gives a continuous β. ✓
+2. **Stage 2 (fixing F_\*).**
+   - Let F_\* be the normal closure of F_H, the D_k, the component field of β and A₁A₂A₃.
+   - Then the closure of β(Γ_{F_\*}) is a finite-index closed subgroup of G⁰ inside G⁰, so it **equals** G⁰.
+   - Including A₁A₂A₃ in F_\* forces every new field to be independent of the first triple. ✓
+3. **Normalizing a new field A′.**
+   - Align ad φ_{A′} with β on Γ_{A′A₁}, using §7.1 and β|_{Γ_{A₁}} = ad φ_{A₁}.
+   - On Γ_{A′A₂}, ad φ_{A′} is conjugate to β by some y. On Γ_{A′A₁A₂} both equal β, so y centralizes β(Γ_{A′A₁A₂}), hence y = 1 by (L).
+   - Γ_{A′A₁} and Γ_{A′A₂} generate Γ_{A′}: they are distinct index-2 subgroups over Γ_{A′A₁A₂} (§15, control [5]). So ad φ_{A′} = β|_{Γ_{A′}} **literally**. ✓
+4. **§6.1 on Γ_{F_\* A_iA_j}.** The GL closures are scalar translates of the identity component, so trace vanishing is proper on each component, and Lemma 2.1 with Lemma 2.2 gives inflation through G_\*. ✓
+5. **Supply of admissible fields.** All but finitely many A are admissible, because each Π_k has only finitely many self-twists. Under (L) none is excluded. Congruence conditions on d leave infinitely many choices at every stage. ✓
+
+**Verdict:** the two-stage construction is correct as written in `ac10476`. No further gate fails.
+
+### 17.4 Failed or open gates
+
+I searched specifically for failures in the new arguments.
+
+- **The naive descent for S2 really fails.** "Compare after restriction to the splitting field" cannot prove S2: unramified quadratic twists survive. This is why 17.1 uses Lemma B and the T ↪ R direction. Both are needed and both are proved.
+- **The global-extension route for S2 really fails.** Extending π to an algebraic Hecke character of an induced torus can be impossible, because infinity types of Res_{K/F}𝔾_m-characters satisfy Weil's constraint. 17.1 uses only a **local** extension.
+- **Langlands (iv), general φ: terse in the source.** The general case is asserted on p. 58 as "built into their definition", via Langlands quotients. The consequence actually used in §8.2–8.3 is re-proved independently by infinitesimal characters in 17.2, so nothing depends on that terseness.
+- **No gate failed in §17.3.**
+
+### 17.5 Strongest theorem and the remaining inputs
+
+**Theorem.**
+- **Setting.**
+  - F is totally real.
+  - H is connected reductive with H_ad ≅ ∏_k Res_{D_k/F}PGL_{n_k}, each D_k totally real.
+  - C = Z(Ĥ) and G = Gal(F_H/F) are arbitrary.
+  - π_H is cuspidal and L-algebraic, with **no** derived-tempered hypothesis.
+- **Inputs.** Assume W1, S1 and (L), as stated below.
+- **Conclusions.**
+  1. **Weak existence.** There is a geometric φ: Γ_F → ^L H(ℚ̄_ℓ) matching π_H on a set of finite places of density one, and each upstairs φ_A extends to Γ_F up to C-conjugacy.
+  2. **Strong existence.** Under S1 there is such a φ matching π_H at **every finite place, including v | ℓ, with N**, in the restriction-defined sense.
+  3. **Ambiguity.** On the fixed projective locus the weak ambiguity is exactly Ш¹_ω(G, C). The strong ambiguity is its subgroup cut out by the local WD self-twist comparisons.
+  4. **Archimedean places.** Nothing beyond L-algebraicity is claimed at ∞. However, 17.2 shows ad φ_{π_H,∞} = ad φ_{Π_∞} up to conjugacy.
+
+**Genuinely remaining inputs (complete list):**
+
+| input | content | status |
+|---|---|---|
+| **W1** | each L-algebraic cuspidal α-twist B′ of BC_{D_kA/D_k}(Π_k) over a CM field has an absolutely irreducible geometric ℓ-adic partner with density-one Frobenius matching | conjectural in general. Known results cover regular algebraic cases. B′ is regular when π_H is regular; it is not otherwise, and for even n_k a half-integral twist may be needed. |
+| **S1** | full WD compatibility (including N, including v \| ℓ) for those partners at every finite place | conjectural in general |
+| **(L)** | Lie-irreducibility of the partners | a hypothesis on the locus, not an input; independent of A |
+
+**Theorems used, no longer inputs:**
+- Labesse–Schwermer 5.2.2 (with the unitary-central-character twist);
+- Badulescu–Henniart;
+- Badulescu–Renard 8.2;
+- the Chevalley extension;
+- Buzzard–Gee §4.1 plus **Theorem 17.1** (S2);
+- **Langlands (i), (iv)** (W2);
+- rank-one reciprocity;
+- Lemmas 2.1, 2.2, 4.4.0 and 4.4.1;
+- the §13.1 cycle-trace theorem (ambiguity only).
+
+**Proved here, used by the menu argument:**
+- the finite-menu, gluing and inflation lemmas of §§15–16.
