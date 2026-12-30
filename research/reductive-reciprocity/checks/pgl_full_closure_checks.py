@@ -13,8 +13,12 @@ part of the proof.
    and the scalars mu_n surject onto it. This is checked on finite-order
    points of the torus of block determinants.
 3. Local reducibility arithmetic used in diagnostics D1 and D3.
-4. C-algebraic shift (Corollary D): delta_PGL_n + (n-1)/2 is integral, with
+4. C-algebraic shift (Theorem D): delta_PGL_n + (n-1)/2 is integral, with
    sum n(n-1)/2.
+5. C-group (Theorem D(iii)): on scalar points, the map
+   (SL_n x G_m)/<((-1)^(n-1), -1)> -> GL_n x G_m, [g, mu] -> (mu^(n-1) g, mu^2),
+   has kernel exactly <((-1)^(n-1), -1)>. Its image satisfies
+   det = s^(n(n-1)/2). This is checked on roots of unity.
 
 Run: python3 pgl_full_closure_checks.py
 """
@@ -154,9 +158,33 @@ def check_c_algebraic(max_n=24):
     return True
 
 
+# 5. C-group ------------------------------------------------------------------
+def check_c_group(max_n=10, N=None):
+    """Points are (zeta, mu) with zeta a scalar in SL_n (zeta^n = 1) and mu in
+    mu_N, written additively in Z/N. The map is (zeta, mu) -> (mu^(n-1) zeta,
+    mu^2). Its kernel must be {(1, 1), ((-1)^(n-1), -1)}."""
+    for n in range(1, max_n + 1):
+        NN = 4 * n if N is None else N
+        half = NN // 2  # -1 in additive notation
+        e = (half * (n - 1)) % NN  # (-1)^(n-1)
+        ker = set()
+        for z in range(NN):
+            if (n * z) % NN:
+                continue  # zeta^n != 1: not in SL_n
+            for m in range(NN):
+                if ((n - 1) * m + z) % NN == 0 and (2 * m) % NN == 0:
+                    ker.add((z, m))
+        assert ker == {(0, 0), (e, half)}, (n, ker)
+        # image condition: det(mu^(n-1) g) = mu^(n(n-1)) = (mu^2)^(n(n-1)/2)
+        for m in range(NN):
+            assert (n * (n - 1) * m) % NN == (2 * m * (n * (n - 1) // 2)) % NN
+    return True
+
+
 if __name__ == "__main__":
     print("centered-string decompositions checked:", check_centered_strings())
     print("component-group shapes checked:", check_component_groups())
     print("local reducibility checks:", check_local())
     print("C-algebraic shift checks:", check_c_algebraic())
+    print("C-group kernel checks:", check_c_group())
     print("all checks passed")
