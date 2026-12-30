@@ -2,7 +2,26 @@
 
 This repo provides formalized **conditional deductions** from the classical interpretation of the arithmetic GL statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the stated transfer and packet theorems. 
 
-Separate existence and recognition notes specify their own inputs. The result is a collection of scoped theorems, intended to become a full correspondence for general reductive groups soon. 
+Separate existence and recognition notes specify their own inputs. The result is a collection of scoped theorems, intended to become a full correspondence for general reductive groups. 
+
+```text
+ /\_/\
+( o.o )  Math [####++##.####:.++:]  10 complete | 6 partial | 0 in review | 2 not started
+ > ^ <   Lean [▒▒.▒▒▒▒▒..▒.▒▒.▒▒▒]  0 complete | 13 with checked pieces
+```
+
+[General reductive groups: finite GL test for cuspidality](research/reductive-reciprocity/finite-gl-cuspidality.md). Under finite companion hypotheses, this rules out proper constant terms for an automorphic eigenfunction with the prescribed Satake parameters on the stated locus. It does not produce the eigenfunction and is not a general reciprocity theorem.
+
+Read left to right in table order, skipping the upstream GLₙ row. The last column separates published work used outside `gln` from inputs still missing.
+
+- `#` **Complete on the stated scope:** the published correspondence, or the stated existence-and-uniqueness result, follows from `gln` and published theorems. This does not mean full reciprocity for the group or a Lean proof of the deduction.
+- `+` **Partial, automorphic side:** a transfer or existence result is published, but a two-way correspondence or the required uniqueness or orientation is still missing.
+- `:` **Partial, recognition only:** there is a published Galois-side recognition result or obstruction, but no automorphic descent for the target group.
+- `~` **In review:** a group-specific draft exists, but no result for that target is on `main`.
+- `.` **Not started here:** no group-specific result or draft is tracked in this table. Results elsewhere are not counted.
+- `-` **Upstream input:** shown in the table, not counted by the meter.
+
+**Lean track:** `█` = the downstream theorem on the stated scope is formalized end to end and has passed a pinned build, regression checks, and an axiom audit. `▒` = linked pieces passed those checks, but not the whole downstream theorem. `.` = no published group-specific Lean check linked here. The upstream `gln` verification and imported mathematical theorems are separate; an abstract adapter or a worker-only test does not fill a block.
 
 ## Results
 
@@ -47,25 +66,6 @@ The next mathematical milestones are to finish the review and extend split type-
 - **Full GL package** additionally uses the pinned [algebraic lifts and norm-twist laws](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/Lifts/Statement.lean#L33-L40), [subquotient, square-sign and Asai clauses](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/Transfers/Statement.lean#L43-L69), or [Weil–Deligne comparison](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/WeilDeligne/Statement.lean#L93-L101) as indicated. These are stronger inputs than almost-everywhere reciprocity alone.
 
 **Roadmap coverage**
-
-```text
- /\_/\
-( o.o )  Math [####++##.####:.++:]  10 complete | 6 partial | 0 in review | 2 not started
- > ^ <   Lean [▒▒.▒▒▒▒▒..▒.▒▒.▒▒▒]  0 complete | 13 with checked pieces
-```
-
-[General reductive groups: finite GL test for cuspidality](research/reductive-reciprocity/finite-gl-cuspidality.md). Under finite companion hypotheses, this rules out proper constant terms for an automorphic eigenfunction with the prescribed Satake parameters on the stated locus. It does not produce the eigenfunction and is not a general reciprocity theorem.
-
-Read left to right in table order, skipping the upstream GLₙ row. The last column separates published work used outside `gln` from inputs still missing.
-
-- `#` **Complete on the stated scope:** the published correspondence, or the stated existence-and-uniqueness result, follows from `gln` and published theorems. This does not mean full reciprocity for the group or a Lean proof of the deduction.
-- `+` **Partial, automorphic side:** a transfer or existence result is published, but a two-way correspondence or the required uniqueness or orientation is still missing.
-- `:` **Partial, recognition only:** there is a published Galois-side recognition result or obstruction, but no automorphic descent for the target group.
-- `~` **In review:** a group-specific draft exists, but no result for that target is on `main`.
-- `.` **Not started here:** no group-specific result or draft is tracked in this table. Results elsewhere are not counted.
-- `-` **Upstream input:** shown in the table, not counted by the meter.
-
-**Lean track:** `█` = the downstream theorem on the stated scope is formalized end to end and has passed a pinned build, regression checks, and an axiom audit. `▒` = linked pieces passed those checks, but not the whole downstream theorem. `.` = no published group-specific Lean check linked here. The upstream `gln` verification and imported mathematical theorems are separate; an abstract adapter or a worker-only test does not fill a block.
 
 | Group | Math / Lean | Strongest result on `main` | Dependencies & gaps | Outside `gln`: published inputs and open gaps |
 |---|:---:|---|---|---|
