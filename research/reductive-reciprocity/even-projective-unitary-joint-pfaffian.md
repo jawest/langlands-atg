@@ -1,6 +1,6 @@
-# Joint Pfaffians recover the even projective-unitary orientation on the toral restriction locus
+# Joint Pfaffians recover the even projective-unitary orientation
 
-*An elementary parameter-side recognition theorem, independent of gln. It supplies a joint invariant, not an automorphic construction or an enhanced local Langlands correspondence.*
+*An elementary parameter-side recognition theorem, independent of gln. It supplies a joint invariant, not an automorphic construction or an enhanced local Langlands correspondence. Sections 1–3 explain the toral case; §4 removes that restriction and includes semisimple Weil–Deligne parameters.*
 
 ## 1. Exact criterion
 
@@ -41,4 +41,44 @@ Each of the separate terms \(M-M^t\) and \(R(a)M-M^tR(a)^t\) is singular. The de
 
 ## 3. What this does and does not buy
 
-This is an exact recognition criterion for the determinant orientation in every even rank when the index-two restriction is toral. It suggests a concrete output for a local correspondence beyond linear companions: an oriented simultaneous tensor comparison or a specified joint Pfaffian. It does **not** prove that such a value is supplied by an actual local automorphic representation or its enhancement. Nor does it extend automatically to arbitrary semisimple nonabelian restriction or nonzero monodromy. In the general case one must understand the determinant character of the simultaneous centralizer, the appropriate joint invariant, and its relation to the local packet and central quotient. The prior counterexample still rules out substituting any collection of ordinary linear companions for this step.
+This is an exact recognition criterion for the determinant orientation in every even rank when the index-two restriction is toral. It suggests a concrete output for a local correspondence beyond linear companions: an oriented simultaneous tensor comparison or a specified joint Pfaffian. It does **not** prove that such a value is supplied by an actual local automorphic representation or its enhancement. The next section extends the algebraic argument to arbitrary semisimple restriction, including nonzero monodromy; the relation to the local packet and central quotient remains open. The prior counterexample still rules out substituting any collection of ordinary linear companions for this step.
+
+## 4. Arbitrary semisimple restriction: the exact criterion, including Deligne monodromy
+
+The toral hypothesis in §1 can be removed. The joint Pfaffian construction works for **any semisimple index-two restriction**, retaining nonzero Deligne monodromy when applied to semisimple Weil-times-SL₂ representations. The proof generalizes the projector argument to matrix blocks.
+
+**Theorem (semisimple restriction).** In the setup of §1, now assume \(R\) is semisimple, decomposing as
+\[
+ V=\bigoplus_i W_i\otimes L_i,
+\]
+with distinct irreducible \(K\)-modules \(W_i\) of dimensions \(d_i\), and multiplicity spaces \(L_i\). The pairing involution on the indices sends a constituent to its dual twisted by conjugation by \(s\), up to isomorphism. For each fixed index the block of \(M\) is a tensor \(T_i\otimes Q_i\) of two invertible matrices, where \(Q_i^t=\epsilon_iQ_i\) with \(\epsilon_i\in\{+1,-1\}\). The sign is independent of the scalar choice of \(T_i\). Then the following conditions are equivalent:
+
+1. The underlying simultaneous linear section has two distinct connected-conjugacy classes of determinant-one sections.
+2. No fixed index has both \(\epsilon_i=+1\) and \(d_i\) odd.
+3. There is a finite linear combination \(A=\sum_j t_j R(h_j)\) such that \(\operatorname{Pf}(AM-M^tA^t)\ne0\).
+
+Thus a joint Pfaffian is a *complete orientation discriminator* for any two parameters in the same semisimple simultaneous linear section class; if all joint Pfaffians vanish, there is only one connected class. The invariants used may depend on that known section class. This statement need not supply a single fixed test working uniformly for all local parameters.
+
+**Proof.** The relation with conjugation by \(s\) forces \(M\) to pair only the twisted-dual isotypic blocks. For a two-element orbit the two irreducibles have equal dimension and the two multiplicities agree. On a fixed index Schur's lemma identifies the space of intertwiners between its two irreducible models with one line; hence \(M_i=T_i\otimes Q_i\), with \(T_i,Q_i\) both invertible. In this decomposition \(S_i=R_i(s^2)\otimes I\). The identity \(SM^t=-M\) on the block gives
+\[
+ (R_i(s^2)T_i^t)\otimes Q_i^t=-T_i\otimes Q_i.
+\]
+Equality of nonzero pure tensors gives \(Q_i^t=\epsilon_iQ_i\); transposing twice gives \(\epsilon_i^2=1\). Choice of a different intertwining line generator only rescales \(Q_i\), not its sign.
+
+Any simultaneous centralizer of the \(K\)-representation acts on each isotypic block by \(I_{d_i}\otimes g_i\). To centralize the full section the matrices additionally preserve \(M\). On a two-element orbit the determinants of the full blocks cancel because of the nondegenerate off-diagonal pairing. On a fixed index \(g_iQ_ig_i^t=Q_i\) and the full determinant is \((\det g_i)^{d_i}\). This can be minus one exactly for a symmetric \(Q_i\) with odd \(d_i\): a reflection realizes it. Alternating \(Q_i\) forces determinant one, and even \(d_i\) kills either sign. This proves (1) iff (2).
+
+The group algebra image \(\mathcal A\) on the semisimple module is
+\[
+  \mathcal A=\bigoplus_i\operatorname{End}(W_i)\otimes I_{L_i}.
+\]
+Indeed \(\mathcal A\) is a finite-dimensional unital algebra of matrices; its radical annihilates all simple summands and hence its faithful module \(V\), so it is zero. By the semisimple algebra decomposition over the algebraically closed coefficient field, its distinct simple modules are precisely the defining modules of its distinct matrix factors. Here these are the irreducible \(K\)-modules appearing in \(V\), since \(K\) spans \(\mathcal A\). Faithfulness ensures every factor appears. This proves the displayed equality, making the possible group-algebra coefficients independent on the isotypic blocks.
+
+For a two-element orbit choose \(A=I\) on the first block and \(0\) on the other, obtaining a nondegenerate alternating off-diagonal pair exactly as in §1. On a fixed block choose \(A=A_i\otimes I\), put \(U=A_iT_i\), and compute
+\[
+  AM-M^tA^t=(U-\epsilon_iU^t)\otimes Q_i .
+\]
+As \(A_i\) varies, \(U\) is an arbitrary \(d_i\)-square matrix. If \(\epsilon_i=-1\), take \(U=I\); if \(\epsilon_i=+1\) with \(d_i\) even, take a nondegenerate alternating \(U\). If \(\epsilon_i=+1\) with \(d_i\) odd, the alternating factor is necessarily singular for every choice. These choices can be made independently using \(\mathcal A\). Invertibility of the full alternating difference is therefore equivalent to (2). By the determinant transformation of the Pfaffian this proves the assertion, including separation of the two classes. \(\square\)
+
+**Control for the even-dimensional symmetric-multiplicity case.** Let \(K=D_8\), with its two-dimensional irreducible orthogonal square representation \(W\); the central involution \(z\) acts by \(-I\). Adjoin a central \(s\) with \(s^2=z\) (the central product with \(C_4\)). For \(R=W\oplus W\) in dimension four, use \(M=I_4\). The relation \(S=-I_4=-MM^{-t}\) and invariance under transpose-duality give an outer section. Its fixed irreducible has \(d=2\), \(Q=I_2\); although the multiplicity form is symmetric, every simultaneous stabilizer has determinant one. Choose the quarter-turn rotation \(r\in K\), so \(A=R(r)\) is the direct sum of two real alternating invertible matrices. Then \(AM-M^tA^t=2R(r)\) has nonzero Pfaffian. Unlike the toral symmetric case, an orthogonal reflection in the multiplicity space cannot remove orientation.
+
+**Local WD version.** Apply the theorem with \(\Gamma=W_k\times SL_2\) and \(K=W_e\times SL_2\) for a quadratic extension \(e/k\), on the Frobenius-semisimple locus where the restriction is semisimple in this notation. Take \(s\) in \(W_k\). Joint tests now use elements of \(W_e\times SL_2\); the matrices retain the action of the Deligne factor rather than replacing it by its Weil trace or killing \(N\). The same proof distinguishes any two connected PGU orientations of a *known simultaneous unitary representation class* even at ramified places, including parameters with nonzero \(N\). This is parameter recognition only. It neither identifies which of these classes a particular local automorphic representation receives nor proves that a packet enhancement supplies the joint invariant. The PGU₄ U₄ and SO₆ shadow comparison remains as before; in the local collision the ordinary companions cannot identify the sign of this invariant. That comparison is the genuine next step.
