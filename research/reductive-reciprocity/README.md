@@ -59,7 +59,7 @@ Next milestones:
 
 [Compact-at-infinity F₄: geometric parameters for Shan’s theta lifts](compact-f4-theta-parameter.md). This related example realizes a reducible, proper-image family, separate from split generic F₄ and its open automorphic descent.
 
-[Split E₇ minuscule recognition](split-e7-recognition.md): a rank-seven Galois-side result, its prior-work dependencies and an explicit disconnected counterexample. No automorphic descent is claimed.
+[Split E₇ minuscule recognition](split-e7-recognition.md): a rank-seven Galois-side result, its prior-work dependencies and an explicit disconnected counterexample. Separately, [seven elliptic forms](split-e7-seven-forms.md) gives a reviewed conditional level-one endoscopic occurrence family, with exact finite Satake classes and a Whittaker-generic discrete series at infinity under the prescribed normalization. This is not dense E₇ descent.
 
 [Finite GL companion criterion for cuspidality](finite-gl-cuspidality.md): a proper constant term forces a signed cancellation among global Hecke twists of finitely many GL companions. This gives an obstruction in split and nonsplit settings, not an existence theorem.
 
