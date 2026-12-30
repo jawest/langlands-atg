@@ -22,6 +22,10 @@
   - §8 reviews Neon's new material at `1df4d08`: Theorem 3.3 (equivariant lattice criterion), Theorem 3.4 for induced Q₁, and Proposition 3.5.
   - The §3.2 geometricity argument is replaced by a correct one: de Rham-ness cannot be tested on a power.
   - (M3-reg) is now scoped to split Q₁.
+- **Fourth pass:**
+  - §9 reviews Neon's `REVERSE-MIXED-PARITY-DESCENT.md` at `2cec89c`.
+  - §10 reviews Astra's `split-e7-seven-forms.md` at `9312695`, with an independent exact check in [`checks/e7_seven_forms_referee.py`](checks/e7_seven_forms_referee.py).
+  - Terminology fix for (M3-reg): read "regular discrete-series type" as "regular W_ℝ-type", meaning every W_ℂ-character is non-self-conjugate. GL_n(ℝ) has no discrete series for n ≥ 3, and SL₄(ℝ) has none at all.
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -793,3 +797,150 @@ This is consistent with Patrikis Cor. 5.10, checked at the source.
 | Prop 3.5(4), both examples | **Proved** (script §L) | — |
 | Missing Lemma, self-twist clause | **Unproved** | — |
 | This report §3.2 (old) | **Incorrect argument**, true conclusion | Replaced by the fiber-product argument above |
+
+---
+
+## 9. Neon's `REVERSE-MIXED-PARITY-DESCENT.md` at `2cec89c`
+
+Scope: the priority items only. The note depends on `split-sl-cyclic.md`, which is not audited here; that file supplies the fixed projective β_i and their matching.
+
+### 9.1 Steps 1–2 (Prop. 1.2, Lemmas 1.1, 2.1, 2.2, Prop. 2.3): correct [C]
+- **Lemma 1.1.** Ĵ = Ĥ·Z(Ĵ), because Ĵ_der ⊂ ker k̂_q = Ĥ.
+- **Powered Satake, Prop. 1.2(3).** The twists ν̂₁(α_w(ϖ_w)) lie in ker ι̂₁. Unramified base change gives t(B′_{i,w}) = α_{i,w}(ϖ_w)·t(Π_{i,v})^{f_w}. So φ_E(Frob_w)^{ss} ∼ t(π_{H,v})^{f_w} in Ĥ, using Lemma 1.1.
+- **Lemma 2.1 (central cancellation).** Lift the conjugator to M̂ × Q̂₁ (Q̂₁ is central there) and compare traces. Correct.
+- **Serre density step.** Each Zariski component of the closure of r_{i,E}(G_E) is λ·G̃⁰ with λI in it, because the projective monodromy is connected. So the trace is not identically zero on any component, and Serre's theorem applies.
+- **Prop. 2.3.**
+  - (1) c is a homomorphism because C is central.
+  - (2) The centralizer equals C: a twist character trivial where tr ≠ 0 is trivial, then apply Schur.
+  - (3) The C/C² class is the standard obstruction to extending from an index-2 subgroup. It is independent of choices, as checked.
+  - (4) C/C² = π₀(C)/2, which vanishes iff |μ_H| is odd.
+
+### 9.2 Lemma 4.2 (inert-Frobenius squaring): correct [C]
+- **Setup.** v is inert in E and split in E′₂, so s := Frob_v ∉ G_E and s² = Frob_w.
+- **Projective matching** β(Frob_v)^{ss} ∼ ad t(π_{H,v}) comes from Prop. 1.2(3) for E′₂, at a degree-1 place, together with β|_{G_{E′₂}} = ad∘φ_{E′₂} literally.
+- **Jordan parts.** T² = z₀φ_E(s²) with z₀ central semisimple, so (T^{ss})² = z₀φ_E(s²)^{ss}. Lifting the Ĥ_ad-conjugator gives gT^{ss}g⁻¹ = u·t(π_{H,v}) with u ∈ C.
+- **Squaring.** Squaring and using powered Satake gives (z₀u⁻²)·x ∼ x, where x = φ_E(Frob_w)^{ss}.
+- **Conclusion.** Lemma 2.1 applies because the M̂-components α_{i,w}(ϖ_w)·t(Π_{i,v})² have nonzero trace. So z₀ = u² ∈ C².
+- **Density.** The trace condition fails only on a density-0 set: Z_i = {tr(g̃²) = 0} misses 1, and β(coset) is Zariski-dense in the connected G_{β_i}. So the admissible v have density 1/4.
+- **Consistency with Neon's warning control** (the weight-3 form with nebentypus χ₋₇): that form has no ambient lift on PGL₂, so hypothesis (3) of the lemma fails for it. There is no contradiction.
+
+### 9.3 §3 patching and the passage from adjoint to H: correct [C]
+- **Fields.** γ_{a,b} = φ^{(a)}/φ^{(b)} is a C-valued homomorphism. It vanishes on G_L, L = E_aE_b, by central cancellation at degree-1 primes of L and Lemma 2.2. So γ_{a,b} ∈ Hom(Gal(L/F), C[2]).
+- **Patching.** The splitting γ₁γ₂ is unique. The triple intersection Hom(E₁E₃) ∩ Hom(E₂E₃) = Hom(E₃) holds because the quadratic characters are independent.
+- **Independence of the choices.** φ_E does not depend on the Chevalley twist α: changing α by κ changes (r, φ′_Q) by ν̂₁(κ) ∈ ker ι̂₁. φ_E does depend on split-sl-cyclic's normalization q(r_{i,E}) = β_i|_{G_E}, which is not audited here.
+- **Adjoint to H.** The descent from the geometric adjoint β to Ĥ is exactly the C/C² obstruction killed by Lemma 4.2. Since H is split, no H¹-obstruction arises in §§1–4.1.
+
+### 9.4 Strong all-place tier: conditional on definitions [C]
+- At a finite v, choose K split below v and disjoint from E₁E₂. Then φ_H|_{G_{F_v}} = φ_E|_{G_{E_w}}, and B′_{i,w} = Π_{i,v} ⊗ α_{i,w}.
+- So the WD statement follows from three things:
+  - the strong `gln` `IsCompatible` clause on r_{i,E} at w;
+  - rank-one local compatibility for φ′_Q;
+  - the **definition** of L-packets of J(F_v) and H(F_v) by restriction from M × Q₁ and the z-extension.
+- The cited results cover narrower ground than that definition:
+  - Solleveld Thm 3(c) covers inner forms of GL_n, SL_n and PGL_n;
+  - ABPS2 covers inner forms of SL_n;
+  - for general split type-A H with arbitrary H_der, "π_{H,v} lies in the packet of q̂(WD(φ_H|_{G_{F_v}}))" is true **for the restriction-defined packets**, essentially by construction.
+- What the tier needs, as a stated premise: those packets are independent of the ambient lift, and they are the intended LLC for H. This is not an extra arithmetic input, but it is not a theorem of the cited papers either.
+- The sphericity claim at good v uses `places`, valid because r_{i,E} is irreducible and hence semisimple. It also uses the twist-to-unramified property of Π_{i,v}.
+
+### 9.5 §4.2: the H¹ error and exactly what survives
+- **The error.** Theorem 4.4(1) asserts "H¹(G, C) = 0 and H¹(G, Q̂₁) = 0 (Shapiro + Hilbert 90)". This is false. With trivial action on coefficients, H¹(G, Ind_L^G ℚ̄_ℓ^×) = Hom(L, ℚ̄_ℓ^×) by Shapiro; Hilbert 90 concerns L^×, not ℂ^× or ℚ̄_ℓ^×.
+  - Example: for split C = ℚ̄_ℓ^× and F_H ≠ F, H¹ = Hom(Gal(F_H/F), ℚ̄_ℓ^×) ≠ 0.
+  - Affected: Obstruction (I), and the Step-3 class [γ_{a,b}|_{G_L}] ∈ H¹(Gal(F_HL/L), C). Both are argued from this vanishing.
+  - Theorem 4.4(2) is also affected when C has induced or split factors, even though H¹ of the cyclic norm-one factors is M(G_k) = 0 there.
+- **Salvage (i): local comparison [C].**
+  - Suppose twisted central cancellation holds at a density-one set of primes in each Frobenius class θ ∈ Gal(F_H/F). This needs an (M2′)-type cycle-trace hypothesis at primes **not** split in F_H.
+  - Then each value c(Frob) lies in (θ−1)C, so [c] ∈ Ш¹_ω(Gal(F_H/F), C), the classes trivial on every cyclic subgroup. The same holds for γ_{a,b}|_{G_L}.
+  - For induced C, Ш¹_ω(G, Ind_L^G ℂ^×) = Ш¹_ω(L, ℂ^×) = 0, by Mackey and because a homomorphism trivial on all cyclic subgroups is trivial. For cyclic G, Ш¹_ω = 0 for any C.
+  - **So Theorem 4.4(1) and (2) survive under that added trace hypothesis.** The note's statement "requires neither (M2′) …" is unjustified: F_H-split primes alone only kill c on G_{F_HE}.
+- **Salvage (ii): odd-order transfer [P].**
+  - **[c] is 2-torsion.** Take s ∈ G_{F_H} ∖ G_E. Then sgs⁻¹ ≡ g modulo G_{F_HE}, because Gal(F_HE/F) = Gal(F_H/F) × C₂. Expanding φ_E(s²gs⁻²) in two ways gives c(g)²·z₀γ_g(z₀)⁻¹ = 1, so 2[c] = 0.
+  - **Hence for odd |Gal(F_H/F)|, Obstruction (I) vanishes.** H¹ is killed by |G|.
+  - **Obstruction (II) also vanishes.** π₀(C^G) embeds in H¹(G, X) and is killed by |G|, so C^G/(C^G)² = 1.
+  - **Odd order does not settle Step 3.** The odd part of [γ_{a,b}|_{G_L}] ∈ H¹(Gal(F_H/F), C) is not shown to vanish: it is not 2-torsion by the same argument. It still needs (i), or a global-uniqueness argument (gln uniqueness over L plus rank-one uniqueness for Q₁). Global uniqueness reduces [c] to the image of ker¹(E, Q̂₁) plus δ(R̂^Γ). We do not pursue this, since Neon is working on it.
+- **Q₈ example (Prop. 4.5): not verified, flagged.** The computation H²(Q₈×C₂, C) ≅ M(Q₈×C₂) treats X*(H^{ab}) as ℤ[G]/ℤ for G = Q₈×C₂. But C₂ acts trivially, so X = ℤ[Q₈]/ℤ = (Ind_{C₂}^G ℤ)/ℤ, and Shapiro introduces H*(C₂, ℤ) terms. H²(G, C) ≅ ker(H⁴(G, ℤ) → H⁴(C₂, ℤ)) needs recomputing before the "V₄" claim can stand.
+
+### 9.6 Table
+
+| Item | Status |
+|---|---|
+| Props 1.2, 2.3; Lemmas 1.1, 2.1, 2.2 | **Proved**, modulo `split-sl-cyclic` (β, normalization), Labesse–Schwermer, Chevalley, weak `gln` |
+| Lemma 4.2 inert-Frobenius squaring (split H) | **Proved** |
+| Theorem 3.1 / 4.1 weak tier (split type A, connected monodromy) | **Proved**, same dependencies |
+| Strong tier (all finite places) | **Conditional** on restriction-defined LLC for J and H; the cited theorems cover only GL/SL/PGL inner forms |
+| Prop. 4.3 (real-place identity) | (T*)² = 1 correct; (Sign_v) for n_i = 2 is plausible, not re-checked; superseded by Lemma 4.2 |
+| Thm 4.4(1)/(2) as stated ("no (M2′)") | **Incorrect proof**: the H¹ = 0 claim is false |
+| Thm 4.4 with an added twisted-trace hypothesis | **Conditional**, via Ш¹_ω = 0 |
+| Obstructions (I)/(II) for odd \|Gal(F_H/F)\| | **Proved** (2-torsion argument); Step 3 still **open** without (i) |
+| Prop. 4.5 (Q₈) | **Unverified**: the cohomology identification needs redoing |
+
+---
+
+## 10. Astra's `split-e7-seven-forms.md` at `9312695`
+
+**Verdict.** The argument is **correct as a conditional occurrence theorem on its stated locus**, provided its inputs are named precisely:
+- **(A)** the stabilized discrete identities (2), with Whittaker-normalized transfer and the fundamental lemma at all p, for E₇^{ad}, H, H_ℬ and J_ℬ;
+- **(B)** Taïbi's Prop. 3.4.7 and the classification it rests on;
+- **(C)** Dalal's regular discrete spectral formula, together with Shelstad/Adams–Kaletha real transfer.
+
+I found no mathematical error in the lattice, transfer, positivity or Galois steps. "Established" should mean "conditional on (A)–(C)". (A) is the genuinely exceptional input.
+
+### 10.1 Independent checks [P], in [`checks/e7_seven_forms_referee.py`](checks/e7_seven_forms_referee.py)
+
+The script uses fresh code. The Weyl elements are found by BFS over simple reflections, not by Astra's reflection path. Astra's own script was also re-run and passes.
+- **Lattices.** |Φ| = 126, det Q = 2, det R = 8, so [Q:R] = 2.
+- **Center.** z = 2(1,0,0,0,0,0;½) ∈ 2P ∖ 2Q, q(z) = 1, and its polar form kills Q.
+- **Centralizer.** Z(β(−1)) has root system D₆+A₁ (62 roots).
+- **Lines.** Q/2P ↔ the 63 root lines, and |W(E₇)|/|W(D₆×A₁)| = 63.
+- **Half sums.** r and r_H are as stated, (r, α) = 1, r − r_H = 8β, Λ − r_H ∈ R, and min⟨Λ, a⟩ ≥ 2.
+- **Transfer lines.** 32 lines have (α, a) odd: 20 compatible and 12 incompatible.
+- **Compatible lines.** Every compatible line is integral, has gaps ≥ 2 and |d₆| ≥ 1, and has b odd. The oriented d₆ list agrees with Astra's as a multiset.
+- **Central sign.** Λ ∈ P ∖ Q. The element (−1)⁷ ∈ SL₂⁷ maps to σ(−1) with σ/2 = (1,0,1,0,1,0;½) ∈ P ∖ Q and σ/2 ≡ Λ mod Q. So it is z in E₇^{sc} and trivial in E₇^{ad}: the t ↦ −t ambiguity dies exactly in the adjoint group.
+- **H is not a quotient of SO₁₂×SL₂.** α has half-integral D₆ coordinates. This is why Taïbi cannot be applied to H directly, and why the note's detour through J is necessary.
+
+### 10.2 Point-by-point
+
+- **Dual lattices and central sign.** Correct, as above.
+- **Admissibility of the D₆+A₁ endoscope.**
+  - Everywhere unramified data over ℚ are split with trivial outer action.
+  - For a discrete-series pseudocoefficient the endoscopic s must commute with φ_∞(j), which acts on T̂ by −1. So s² = 1 exactly, and s corresponds to x ∈ Q/2P.
+  - Every nonzero class is a root line, conjugate to β(−1). Elements with s² = z (e.g. A₇) are correctly excluded.
+  - Out(e) = 1, because the line stabilizer is W(D₆+A₁). Hence ι = τ(G)/τ(H) = 2/4 = ½ (Kottwitz 8.3.1). Correct.
+- **Real transfer and Whittaker label.**
+  - The relative pairing ⟨s_a, δ₁⟩/⟨s_a, δ₀⟩ = (−1)^{(α,a)} is correct: inv(δ₀, δ₁) = α^∨(−1) ∈ H¹(ℝ, T) = P/2P under the Tate–Nakayama pairing with Q/2Q.
+  - φ_{δ₀} − φ_{δ₁} kills the stable term.
+  - **Caveat on the overall sign.** Dalal's Cor. 5.1.4 (Kottwitz normalization, checked at the source) carries extra factors κ(ω₁ω₀⁻¹)ε(ω₁). Only the *relative* factor (−1)^{(α,a)} is normalization-free.
+  - The identification of the **generic** member as the one occurring requires (2) to hold with Whittaker-normalized transfer factors, for which ⟨s, δ_gen⟩ = +1. With a different global sign normalization, (4) would give m₁ ≥ 1 instead.
+  - **Occurrence of some discrete series in the packet is robust. The generic label is conditional on the stated normalization.** State this explicitly.
+- **Stable versus ordinary trace (§2).**
+  - The incompatible-weight vanishing is correct: −1 ∈ μ₂(ℚ) lies in every hyperspecial subgroup and acts by the nontrivial discrete-series central character. The ordinary trace is then 0, and the stable trace is 0 by the leaf-up induction on (2).
+  - For the compatible case, Chenevier–Renard Prop. 4.7/4.9 (checked at the source) applies: it needs only a central isogeny of semisimple Chevalley ℤ-groups. Taïbi Prop. 3.4.1 (checked) handles the real restriction.
+  - The matching of the ι-coefficients between H_ℬ and J_ℬ is correct: the ratio of dual-center orders is the constant [Q:R] = 2, and the Out groups correspond (compare Taïbi Lemma 3.4.6). (3) is therefore correct given (A).
+- **Positivity of all competing terms.**
+  - Taïbi Prop. 3.4.7(2), checked: it applies to central quotients of products of split Sp_{2n} and SO_{4n}. J_ℬ = ∏ PSO_{|B|-type} × PGL₂ uses only even blocks, i.e. SO₄, SO₈ and SO₁₂.
+  - Gaps ≥ 2 exclude Arthur strings, so s_ψ = 1, q = 0, and the coefficient 1/|S_ψ| > 0.
+  - |S_ψ| = 4 for the β-term, by Lemma 3.1.8 (C_ψ = 𝔽₂³ modulo Z(SO₁₂)). The block classes come from Prop. 3.5.2, checked: w₁ > w₂ in ½ℤ ∖ ℤ, giving ordered SL₂ × SL₂ lifted classes.
+  - Hence m₀(c) − m₁(c) ≥ ¼, so m₀(c) ≥ 1. Correct.
+- **Galois construction.** The map from {(g_i, d) : det g_i = d^{m_i}} to E₇^{ad} is algebraic: the sign ambiguity is z, which dies in E₇^{ad}. Geometricity then follows by composing geometric representations with an algebraic homomorphism (cf. §3.2). Correct, and the note claims only the adjoint group, as it should.
+- **Cited results versus assumptions.**
+  - **Unconditional:** Chenevier–Renard 4.7/4.9; Taïbi 3.4.1; Kottwitz 8.3.1; Wallach.
+  - **Conditional:** Taïbi 3.4.7 and 3.5.2 depend on Arthur's classification [Art13]. Taïbi §1.6, checked at the source, says the only remaining input is the weighted fundamental lemma for Lie algebras over positive-characteristic local fields. The paper is a preprint (v2, Jan 2026).
+  - **Assumed in (2):** stabilization for E₇ and for the intermediate non-classical isogeny types H, H_ℬ, together with the fundamental lemma for the full Hecke algebra at **all** p, including p = 2, 3. This is expected from Arthur and Mœglin–Waldspurger, modulo the same weighted-fundamental-lemma caveat, but it is correctly kept as a hypothesis. It is the exceptional stabilization assumption, and it is distinct from Taïbi's hypotheses.
+
+### 10.3 Necessary corrections (wording only)
+1. Add one sentence: the generic-member conclusion requires (2) to hold with Whittaker-normalized transfer factors. Without that normalization, the theorem gives occurrence of δ₀ or δ₁.
+2. In the Inputs paragraph, list the fundamental lemma for the full Hecke algebra at all primes, including p = 2, 3, as part of (2). It is already implicit in "transfer of the finite tests by Satake pullback at all primes".
+3. Record that Taïbi Prop. 3.5.2 uses the c_{p,sc} of Prop. 3.4.7 (Remark 3.4.8), so it inherits the [Art13] dependency.
+
+### 10.4 Table
+
+| Statement | Status |
+|---|---|
+| Dual lattices, center, central sign, Galois sign cancellation | **Proved** (independent script) |
+| D₆+A₁ is the unique relevant proper datum; ι = ½ | **Proved** |
+| Relative real pairing (−1)^{(α,a)}; stable term killed | **Proved** |
+| Generic label (sign +1) | **Conditional** on Whittaker-normalized (2) |
+| (3): vanishing for incompatible lines, matching for compatible lines | **Conditional** on (2) for H_ℬ, J_ℬ; uses CR 4.7/4.9 and Taïbi 3.4.1, both unconditional |
+| Positivity of all competing terms; β-term ≥ ¼ | **Conditional** on Taïbi 3.4.7 and 3.5.2 ([Art13] / weighted FL) |
+| Occurrence of a level-one cuspidal π with the stated Satake classes at every p | **Conditional** on (A)–(C); no error found |
+| Adjoint geometric Galois realization | **Proved** (Deligne + algebraic map) |
