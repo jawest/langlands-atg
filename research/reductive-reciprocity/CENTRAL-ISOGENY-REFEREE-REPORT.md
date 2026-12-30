@@ -31,6 +31,7 @@
   - Neon's `3655dea` Theorem 3.4B and Lemma 4.4.0, against the exact pinned `gln` clauses;
   - the scope of the restriction-defined packets;
   - an independent computation of H²(Q₈×C₂, C), in [`checks/q8_c2_cohomology.py`](checks/q8_c2_cohomology.py).
+- **Sixth pass:** §12 reviews `CONNECTED-CYCLE-TRACE.md` at `5535221` (branch `review/dot-cycle-trace`) and gives the strong-tier local twisted-conjugacy criterion. The tests are in [`checks/cycle_trace_tests.py`](checks/cycle_trace_tests.py).
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -1083,3 +1084,116 @@ The second row is source-backed. For the third row, AMBIENT Theorems 2.1(2), 3.4
 | Thm 4.4(A) under (CT); (B1) | **Proved** | — |
 | All-place packet claims for general split type A | **Restriction-defined only** | State the scope in §11.4; restrict the Solleveld 3(c) citation |
 | H²(Q₈×C₂, C) ≅ V₄ | **Incorrect** (order 32) | Replace by "inflation V₄ ↪ H²(G, C)", which suffices |
+
+---
+
+## 12. `CONNECTED-CYCLE-TRACE.md` at `5535221`, and the strong-tier local conjugacy criterion
+
+### 12.1 Verdict on the lemma: correct [P]
+
+I tried to falsify the lemma and failed. Each step is checked below.
+
+1. **Coordinate surjectivity.** The block of n ∈ N at coset t is β_i(t⁻¹nt). Since t⁻¹Nt = N has finite index in Γ_i and H_i is connected, the closure of β_i(N) is H_i. Hence p_t(L⁰) = H_i.
+2. **Adjoint quotient.**
+   - The preimage H̃_i ⊂ GL(V_i) is connected (the fibers are 𝔾_m) and irreducible, hence reductive. Its center is the scalars, by Schur. So H_i is semisimple adjoint.
+   - L⁰ ⊂ ∏_t H_i surjects onto each factor. Its radical and its center map to a connected solvable normal subgroup, respectively into the trivial center, of each H_i. They are therefore trivial, because the coordinates are jointly faithful.
+3. **Pinning.**
+   - γ = B(g) normalizes B(N), hence L and L⁰.
+   - Aut(L⁰) = L⁰(k) ⋊ Aut(pinning) because L⁰ is adjoint. So some x ∈ L⁰(k) makes Ad(γx) pinned.
+4. **Quotient pinning and return element.**
+   - L⁰ is a direct product of simple adjoint groups. A closed normal subgroup K of such a product is a product of factors: if K meets a factor trivially, it commutes with that factor, and then it is central, hence trivial. So K_t = ker p_t is a product of factors.
+   - Ad(y^f) preserves K_t, because the block permutation returns to t. It also preserves the pinning setwise. So the descended automorphism preserves the transported pinning of H_i.
+   - In the wreath product, the descended automorphism is Ad(Y_t), with Y_t = (y^f)_t.
+   - Y_t ∈ H_i, because (γx)^f = γ^f·∏(conjugates of x) and (γ^f)_t = β_i(t⁻¹g^ft) ∈ β_i(Γ_i) ⊂ H_i. The last inclusion uses connectedness, since H_i is the closure of β_i(Γ_i).
+   - An automorphism that is both inner and pinned is trivial, and Z(H_i) = 1. So Y_t = 1 for **all** cycles of all i simultaneously, because the pinning of L⁰ is a single global choice.
+5. **Density.**
+   - The simultaneous nonvanishing locus is a nonempty Zariski-open subset of the irreducible coset γL⁰. It meets γ(B(N) ∩ L⁰), which is dense.
+   - Every component of the closure of γB(N) is γB(h₀)L⁰ with h₀ ∈ N. Then γB(h₀) normalizes L⁰, has the same permutation, and still has its return elements in Γ_i. So every component has a good point, and Serre's zero-measure theorem gives density 0 for the bad Frobenius elements in each class.
+
+**Conceptual content.** The lemma is the classical fact that a coset QH, where Q normalizes a connected adjoint H and Q^f ∈ H, contains an element of order dividing f (the pinned representative), applied to the joint group L⁰. Each cycle product is then trivial because its automorphism of H_i is inner and pinned.
+
+**Falsification tests** (script, exact integers):
+- **SL₃ contragredient, linking by a non-pinned θ_A(h) = A h^{−T} A^{−1}.** Every coset element is (m, θ_A(m))·swap. Its cycle product m·θ_A(m) has nonzero trace generically and is 1 at m = 1.
+- **Order-three diagram linking.** H = PGL₂³ on (k²)^{⊗3}, which is irreducible and connected adjoint. The linking is Ad(Pc), with P the cyclic factor permutation (outer for H) and c ∈ H. The coset (Pc)H contains (Pc)c⁻¹, which has order dividing 3, and random cycle traces are nonzero.
+- **Order-three D₄ (triality).** The same proof applies verbatim. L⁰ is the twisted graph {(h, τ₁h, τ₂h)}, and τ₂τ₁ restricted to the return element is inner. The pinned y acts by pinned triality, and Y = (y³)_t = 1. No numerical check was run.
+- **Repeated cycles with a common simple factor.** Cosets {1} ∪ {2, 3}, coordinates (h, h, θh). The fixed-point return element and the 2-cycle return element are simultaneously trivial at h = 1, and generically both have nonzero trace.
+- **Controls that must fail, and do.**
+  - Dihedral (disconnected) monodromy: tr(n·t) ≡ 0 on the coset n·T.
+  - A non-return product mixing outer-linked coordinates: x·S·xᵀ, with S invertible antisymmetric (n = 2, 4) and the contragredient linking x ↦ x^{−T}. Its trace is 0 identically.
+
+### 12.2 How it discharges (CT) and (M2′); return product versus arbitrary product
+
+- **What the lemma covers.** It concerns **return products**: for g ∈ Γ and a coset t in a g-cycle of length f, the return product is β_i(t⁻¹g^f t), the value of β_i at a group element of Γ_i. It says nothing about arbitrary products of coordinate values, such as β(a)·S·β^s(a)^{−1} or products over different cycles. Control 4(b) shows such products can vanish identically.
+- **(CT) in Theorem 4.4.**
+  - Take Γ = G_E, Γ_i = G_{E_iE} and N = G_{F_HE}. Here β_i is the projectivization of r_{i,E}. It is connected because G_{β_i} is connected over E_i and restriction to an open subgroup preserves the connected closure.
+  - (CT)'s function h ↦ tr r_{i,E}(τ⁻¹(g₀h)^{f_u}τ) is exactly a return-product trace.
+  - **A gap the lemma closes.** As written, (CT) asks only that each function, for each (i, u) separately, not vanish identically. The proof of Theorem 4.4(A), however, needs **simultaneous** nonvanishing for all i and u at primes in a given Frobenius class. Individual nonvanishing does not imply this when the joint closure is disconnected: the functions could vanish on different components.
+  - The lemma provides the simultaneous statement on **every** component. So on the connected, absolutely projectively irreducible locus, (CT) can be **deleted** from Theorem 4.4(A), (B2) and (C), and the density step goes through for every θ.
+- **(M2′) in the forward descent (AMBIENT Theorem 3.4).** There the relevant traces are tr r_i(τ⁻¹(g₀h)^{f_u}τ), for Frob_{w̃} ∈ G_{D_jL}, which are again return products of the induced representation from G_{E_i}. Hence (M2′) is discharged on the same locus. Powers of return products are covered too, since a point where Y_t = 1 makes every power trivial. Any step that uses a different product must be re-checked.
+- **What remains.** The lemma removes only the trace hypothesis. It leaves untouched Ш¹_ω, the weak-approximation issue (Neon's ongoing work), and the local comparison of §12.3.
+
+### 12.3 Strong tier: the central-cocycle criterion for twisted WD conjugacy [P]
+
+**Setup.**
+- Let v be finite and W = W_{F_v}. Take Frobenius-semisimple WD parameters φ = (ρ, N) and φ′ = (ρ′, N′) into ᴸH, with H split or not; the Galois action on Ĥ factors through a finite quotient.
+- Suppose ad∘φ = ad∘φ′ literally, as WD parameters into ᴸH_ad. Then ρ′ = c·ρ with c ∈ Z¹(W, C), C = Z(Ĥ) with its W-action.
+- **N′ = N automatically**: N′ − N ∈ Lie(C), and a nilpotent central element is 0.
+
+**Criterion A (in Ĥ).**
+
+  φ′ ∼_Ĥ φ  ⟺  [c] ∈ δ_φ(S̄_φ) ⊂ H¹(W, C).
+
+- Here S̄_φ := Z_{Ĥ_ad}(ad ρ(W), ad N) is the centralizer of the **whole** projective WD parameter: inertia, Frobenius and N together.
+- δ_φ(s̄) = [w ↦ sρ(w)s⁻¹ρ(w)⁻¹], for any lift s of s̄.
+- Proof:
+  - A conjugator h has ad(h) ∈ S̄_φ, so c is cohomologous to δ_φ(ad h).
+  - Conversely, if [c] = δ_φ(s̄) + ∂b, then h = b⁻¹s conjugates ρ to ρ′. It fixes N because Ad(s)N − N ∈ Lie(C) is nilpotent and central, hence 0.
+
+  This is the exact sequence 1 → C^W → S_φ → S̄_φ → H¹(W, C) of the bed3f9e note, §2.5.
+
+**Criterion B (in the ambient dual fiber product Ĵ = (M̂ × Q̂₁)/ν̂₁(R̂), with ι̂₁(tm, q) = ι̂₁(m, p̂(t)q)).**
+- Write q̂φ = ι̂₁(φ_M, φ_Q). Then
+
+  φ′ ∼_Ĥ φ  ⟺  [c] ∈ p̂_* X(φ_M) ⊂ H¹(W, Q̂₁),
+
+  where X(φ_M) := {[χ] ∈ H¹(W, R̂) : φ_M ⊗ χ ≅ φ_M as WD representations}.
+- For M = ∏ Res_{E_i/F} GL_{n_i}, Shapiro rewrites X(φ_M) as tuples of characters χ_{i,w} of W_{E_{i,w}}, for w | v, with (ρ_{i,w}, N_{i,w}) ⊗ χ_{i,w} ≅ (ρ_{i,w}, N_{i,w}). The isomorphism must be simultaneous on inertia, Frobenius and N.
+- Proof:
+  - A conjugator ι̂₁(g, b) acts by (gφ_Mg⁻¹, (∂b)φ_Q). The condition gφ_Mg⁻¹ = χφ_M defines χ ∈ X(φ_M).
+  - Lemma 2.1's computation gives c = p̂(χ)·∂b.
+  - By Lemma 1.1, Ĥ-conjugacy agrees with Ĵ-conjugacy.
+  - Injectivity of H¹(W, C) → H¹(W, Q̂₁) is the local form of Lemma 4.4.0: W acts through a finite group D, and Q̂₁^D ↠ R̂^D. So the criterion can be read directly in H¹(W, C).
+
+**Positive classes.**
+1. **[c] = 0 locally always suffices.** This covers the Ш¹-ambiguity of Theorem 4.4(B2): locally trivial classes give local C-conjugacy at every place.
+2. **Trivial self-twist group.** If X(φ_{M,i}) = 1 for each i, then φ′ ∼ φ ⟺ [c] = 0 in H¹(W, C). Examples:
+   - a single Jordan block sp(n)⊗χ₀, since twisting changes Frobenius on ker N;
+   - a primitive irreducible ρ;
+   - an unramified principal series whose Frobenius eigenvalue ratios are not roots of unity.
+3. **Unramified c, with a Frobenius-coset trace test.** If c|_I = 1 and, for each i, σ ↦ tr φ_{M,i}(Frob·σ) is not identically zero on I, then no nontrivial unramified χ is a self-twist: χ(Frob)·tr = tr on the coset. So φ′ ∼ φ ⟺ [c] = 0.
+   - For unramified φ (ρ|_I = 1, N = 0) this is the single-element test. When tr ≠ 0, z·x ∼ x ⟺ z = 1 (central cancellation).
+   - When tr = 0, z·x ∼ x may hold genuinely. Example: diag(i, −i) in SL₂ with z = −1. That is a self-twist, not an error.
+
+**Minimal failing examples (where trace equality at one element is not conjugacy).**
+- **Ramified twist, equal Frobenius values.**
+  - H = PGL₂ (Ĥ = SL₂, C = μ₂, J = GL₂), F_v = ℚ_p with p odd.
+  - φ is unramified with φ(Frob) = diag(α, α⁻¹).
+  - c is the ramified quadratic character normalized by c(p) = 1, and φ′ = c·φ.
+  - Then ad φ′ = ad φ and φ′(Frob) = φ(Frob), so **every trace at Frobenius agrees**.
+  - But φ′ is ramified and φ is not, so they are not conjugate. Criterion B confirms this: a ramified χ is not a self-twist of an unramified principal series.
+- **With monodromy.** φ = sp(2)⊗χ₀ and the same ramified c with c(p) = 1. The Frobenius traces on ker N agree, but φ′ ≇ φ.
+- **Self-twist (conjugacy despite [c] ≠ 0).** φ = Ind_{W_K}^{W_F} θ with K/F unramified quadratic and c = η_{K/F}. Then [c] ≠ 0, yet φ′ = ηφ ≅ φ: the Frobenius-coset trace vanishes identically, and η ∈ X(φ_M).
+
+**Consequence for the strong tier.** The all-finite-place claims are proved by choosing an auxiliary K split at v, so that φ_H|_{G_{F_v}} = φ_E|_{G_{E_w}}. They therefore never rely on single-element traces at ramified places, and they are fine **as long as the two compared parameters are literally equal or differ by a locally trivial class**.
+
+Any future argument that compares two such parameters by Frobenius traces at a ramified or monodromic place must instead verify [c_v] ∈ p̂_* X(φ_{M,v}). The ramified example above shows the trace test can pass while conjugacy fails.
+
+### 12.4 Table
+
+| Statement | Status |
+|---|---|
+| CONNECTED-CYCLE-TRACE lemma (return products, connected absolutely projectively irreducible β_i, any linking, any diagram automorphism, disconnected joint closure) | **Proved** |
+| (CT) as written (individual nonvanishing) suffices for Theorem 4.4 | **Gap** when the joint closure is disconnected; **closed by the lemma's simultaneous form** |
+| Deleting (CT) from Theorem 4.4(A), (B2), (C) and (M2′) from AMBIENT Theorem 3.4 on the connected locus | **Proved**, for return products only |
+| Extension to arbitrary products | **False** (control 4(b)) |
+| Local twisted WD conjugacy ⟺ [c_v] ∈ p̂_* X(φ_{M,v}) | **Proved**; positive classes 1–3 and minimal failing examples given |
