@@ -2,6 +2,8 @@
 
 **Independently reviewed conditional theorem, 30 December.** Rather than killing the individual quadratic-descent obstructions for $C=Z(\widehat H)$, patch the already constructed parameters over three distinct quadratic CM extensions directly. This extends [reverse mixed-parity descent, §4.2](https://github.com/jawest/langlands-atg/blob/1a24cb3d56e7eab92efff940bd35536386a2d2fd/research/reductive-reciprocity/REVERSE-MIXED-PARITY-DESCENT.md). [Independent referee report, §15](https://github.com/jawest/langlands-atg/blob/e0244f770284e2fe172a60765dcb8317b349165c/research/reductive-reciprocity/CENTRAL-ISOGENY-REFEREE-REPORT.md#15-three-cm-patchingmd-at-b5cc4da) verifies the stated inputs, pairwise comparison, gluing and matching steps, with the clarifications incorporated below. This is a paper proof under the stated inputs, not a Lean verification.
 
+**Further extension:** [the reviewed arbitrary-signature argument](./REVERSE-ARBITRARY-SIGNATURE.md) removes the totally-real and Lie-irreducibility restrictions and extends to inner adjoint type A on the cuspidal JL-transfer locus under the full classical GL package. The theorem below retains its original hypotheses and supplies the finite-menu patching and local torus comparison.
+
 ## Strengthened theorem (reviewed 30 December)
 
 Let $F$ be totally real, and let $H$ be connected reductive with adjoint group a product of restrictions of scalars of split PGL groups over totally real fields $D_k$. Let $\pi_H$ be cuspidal and L-algebraic. Fix an ambient cuspidal representation as in §8. Assume:
