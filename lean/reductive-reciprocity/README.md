@@ -24,6 +24,17 @@ This directory accompanies the [conditional arithmetic reciprocity note](../../r
 
 **Orthogonal blocks** — [Orientation on distinct irreducible orthogonal blocks](BLOCK_ORIENTATION.md) detects an orientation-reversing commuting isometry exactly when some block has odd dimension. Both Weil/action and block-preserving monodromy comparisons are retained. This is not an automorphic orientation theorem.
 
+## 30 December: additional checked pieces
+
+- [Period transport](PERIOD_TRANSPORT.md): 73 new named declarations and 74 additional audit reports, conditional on the supplied period equations, keeping monodromy and multiplier. No arithmetic instantiation is formalized.
+- [Split SL prime-power](SHARP_MINIMUM.md): eight modules, 239 audited declarations, 33 tests on Lean 4.19 / Mathlib c44e0c8. Sharp finite common lifting minimum, not the global number-field realization. The note gives replay commands.
+- [G₂ short-root rank certificates](../../research/reductive-reciprocity/g2-short-root/lean/README.md): independent kernel checks of three rank profiles in the supplementary directory, not global comparison.
+- [Mixed unitary](ReductiveReciprocity/MixedUnitary.lean), [all-length arithmetic](unitary-all-lengths-scope.md), [three-row partitions](UnitaryThreeRow.lean) and [Weil exponents](UnitaryThreeRowWeights.lean): checked finite parameter arithmetic with packet formulas as inputs. None verifies the local representation-theoretic packet theorem or global multiplicity.
+- [Nonsplit SO₄](ReductiveReciprocity/SO4Nonsplit.lean), [subgroup census](ReductiveReciprocity/SO4SubgroupCensus.lean) and [order-16 parity](SO4Order16.lean): check the finite group model and obstructions; the arithmetic proof is separate.
+- [Odd GSpin](ReductiveReciprocity/OddGSpin.lean), [adjacent-pair stabilizer](GSpinAdjacent.lean), [HPS matrix calculation](HPSKummer.lean), [Soudry residue identity](SoudryResidue.lean): small checked pieces with their arithmetic and automorphic deductions outside Lean.
+
+These milestone files were individually checked against the pinned toolchain by their authors or reviewers. No integrated end-to-end Lean build of all newly added files is claimed.
+
 | Milestone | Target |
 |---|---|
 | Symplectic linear algebra | Fixed-multiplier alternating forms; comparison with the spin representation, including a commuting monodromy operator. |

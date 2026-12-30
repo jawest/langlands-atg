@@ -2,6 +2,17 @@
 
 **Research draft, 29 December 2026.** Working notes for split reductive groups over number fields, separate from this repository's geometric Satake and tensor-geometry projects. This note gives conditional deductions from the arithmetic GL(n) interfaces in [constantterm/gln at 9924a35](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), assuming their identification with conventional automorphic and Galois objects. It is not a Lean formalization of these deductions or a proof of general Langlands. [The independent MIT check](https://math.mit.edu/~drew/gln/) concerns the exact upstream Lean challenge, not this note.
 
+## 30 December: reviewed results and reader's guide
+
+The following notes distinguish the classical interpretation of the pinned GL inputs, named transfer and packet results, and independently checked finite Lean pieces. They are separate scoped results, not a completed general correspondence.
+
+- **GSp₄:** [six elliptic types](gsp4-six-types-integration.md), [discrete semisimple packets](split-gsp4-discrete-geometric-packets.md), [CAP Kummer comparison](split-gsp4-cap-kummer.md), [HPS fibre](hps-kummer-fibre.md), [Soudry and principal](gsp4-soudry-principal.md), [regular CM fibre](gsp4-soudry-extension-fibre.md), [cyclotomic extension](SOUDRY-CYCLOTOMIC-ADDENDUM.md).
+- **G₂:** [generic support table](split-g2-quadratic-lines.md), [22 short-root CAP cusps](g2-short-root/g2-short-root-overview.md) ([three-page PDF](g2-short-root/g2-short-root-overview.pdf)).
+- **SLₙ:** [prime-power projective families](split-sl-prime-power.md), [checked sharp finite lifting theorem](../../lean/reductive-reciprocity/SHARP_MINIMUM.md).
+- **SO₄ and SO₆:** [nonsplit SO₄ multiplicity](SO4-NONSPLIT-MULTIPLICITY.md), [minimum joint image](SO4-NONSPLIT-MINIMUM.md), [split SO₆ collision](SO6-ALL-PLACE-COLLISION.md).
+- **GSpin:** [odd generic arithmetic comparison](odd-gspin-arithmetic.md), [quadratic rank-eight example](quadratic-gspin8-six-plus-two.md), [all even dimensions ≥8](quadratic-even-gspin-monomial.md), [supplement](quadratic-even-gspin-addendum.md).
+- **Unitary:** [anti-tempered enhanced locus](unitary-arthur-strings.md), [mixed Arthur examples](unitary-mixed-arthur.md), [three- and four-length blocks](unitary-lengths.md), [arbitrary lengths](unitary-arbitrary-length-refereed.md), [compact global fibres](COMPACT-UNITARY-ALL-LENGTHS.md), [three-row local calculation](unitary-three-row-reviewed.md).
+
 ## 1. First target: split GSp4, absolutely irreducible spin parameter
 
 **Conditional theorem.** Let F be a number field, fix an isomorphism of coefficient fields, and let r be a continuous, finitely ramified, de Rham, absolutely irreducible four-dimensional ℓ-adic representation of its absolute Galois group. Suppose r admits a nondegenerate alternating pairing valued in a specified geometric character μ. Assume classical GL(1), GL(4) and GL(6) reciprocity in geometric-Frobenius normalization as well as the conventional exterior-square transfer and its common-central-exponent behavior. Then there is a unique globally generic cuspidal representation of split GSp4 whose spin transfer realizes r and whose central character corresponds to μ. The statement permits a common norm twist to unitarize and then untwist. This conclusion is about the generic member, not all members of a packet.
