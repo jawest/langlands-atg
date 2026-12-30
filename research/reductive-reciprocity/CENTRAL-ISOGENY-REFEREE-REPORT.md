@@ -38,6 +38,12 @@
   - a **correction to §12.3, positive class 3**: a ramified self-twist can produce an unramified-type central class.
 
   The controls are in [`checks/sharper_cycle_trace.py`](checks/sharper_cycle_trace.py).
+- **Eighth pass:** §14 reviews `EVEN-SYLOW-REVERSE-DESCENT.md` at `58011cc` and its §6 update at `77f22e0`:
+  - the v₂(|G|) = 1 theorem is verified step by step, with an exact algebraic replacement for the odd-π₀ hypothesis;
+  - type-A falsification attempts: Res PGL₂ is killed by the square test; a (ℤ/4)² component group survives every test;
+  - cyclic Sylow of order 4: lattice translation, independent verification of Dot's rank-4 torus, a structural lemma (the obstruction is inflated from C₄/C₂), and a check that local tests, Ш² and the central-character constraint are all **silent** on it.
+
+  The controls are in [`checks/even_sylow_controls.py`](checks/even_sylow_controls.py).
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -1323,3 +1329,125 @@ is nonempty and open. Consequently the bad Frobenius set has density 0 in each f
 | (Loc-ST): K_str = Ш¹ ⟺ every U_v = 0 | **Incorrect** for \|S_nc\| ≥ 2; replace by the global intersection criterion; correct for \|S_nc\| = 1 |
 | GL₃ example at 7 | **Proved locally** (U₇ = ℤ/3); the global "three locally indistinguishable parameters" claim is **conditional** on existence of π_H |
 | §12.3 positive class 3 (unramified trace test decisive) | **Incorrect as stated**; replaced by 3′ |
+
+## 14. `EVEN-SYLOW-REVERSE-DESCENT.md` at `58011cc` (and its §6 at `77f22e0`)
+
+The draft extends Neon's reverse construction ([`1a24cb3`, §4.2](https://github.com/jawest/langlands-atg/blob/1a24cb3d56e7eab92efff940bd35536386a2d2fd/research/reductive-reciprocity/REVERSE-MIXED-PARITY-DESCENT.md)) from odd |G| to v₂(|G|) = 1, under the hypothesis that π₀(C) is odd, C = Z(Ĥ). The update at `77f22e0` adds Dot's rank-four C₄ torus (§6). All exact claims below are reproduced by [`checks/even_sylow_controls.py`](checks/even_sylow_controls.py), which uses pure-Python integers and Smith normal form and runs in about a minute.
+
+Throughout, P is a Sylow 2-subgroup of G, s ∈ Γ_F \ Γ_E, T is the chosen lift and z₀ = T²φ_E(s²)⁻¹ ∈ C^G is the second defect.
+
+### 14.1 Verdict on the v₂(|G|) = 1 theorem
+
+**The theorem is correct as stated.** Strong statements are restricted to restriction-defined packets, which the draft does, matching §11.3. Step by step:
+
+1. **§1 (first obstruction).** Correct, and correct for any cyclic Sylow 2-subgroup and any C.
+   - 2[c] = 0 holds because conjugation by T twice is conjugation by T², which agrees with φ_E(s²) up to C.
+   - res_P[c] = 0 holds because [c] is cyclically trivial. This uses the reviewed cycle-trace lemma (§12, §13) and Lemma 4.4.0 (§11).
+   - cor∘res = [G:P] then gives [c] = 0.
+2. **§2 (twisted inert square).** Correct. With φ̃(sh) = Tφ_E(h), we get φ̃(g)² = z₀φ_E(g²) for g ∉ Γ_E. The point is that T implements φ_E(s⁻¹·s) and z₀ is central and G-invariant.
+   - At a good v inert in E with Frob_v ↦ θ (θ² = 1), write φ̃(Frob_v) = u·t with u ∈ C. Squaring gives (uθ(u))t².
+   - Here t² has **trivial** Frobenius component, so ordinary (untwisted) central cancellation applies. Its hypothesis is a nonzero trace for every GL coordinate of t². The connected cycle-trace lemma supplies exactly this: positive powers of return products have nonzero traces on a density-one subset of the class.
+   - The Jordan-part remark is right. z₀ is semisimple, and (x_ss)² = (x²)_ss, so the comparison can be made on semisimple parts in the finite-action L-group.
+   - The class is nonempty. E is disjoint from F_H, so "inert in E" and "Frob ↦ θ in G" are independent Chebotarev conditions.
+
+   Conclusion: z₀ ∈ C^G ∩ (1+θ)C. The same argument at a v inert in E whose Frobenius is trivial in G gives z₀ ∈ C². The draft does not state this, and it matters in 14.2.
+3. **§3 (square-root lemma and transfer).** Correct.
+   - The odd-π₀ step: N(A)/N(A⁰) is a quotient of A/A⁰, so it has odd exponent. Its image in the exponent-2 group A^θ/(A^θ)² therefore vanishes.
+   - The transfer w = ∏_{G/P} g(v) needs v ∈ C^P, as stated. Then w² = z₀^{[G:P]} (control [4] checks this on C₃×C₂). The odd-index root (w z₀^{−k})² = z₀ is right.
+4. **§4 (patching without an odd-order assumption).** Correct.
+   - Commutation in G×V gives g·c(v) = c(v), and c(v²) = 2c(v) = 0. Coboundaries vanish on V because V acts trivially.
+   - So H¹(G×V, C) = H¹(G, C) ⊕ Hom(V, C^G[2]) canonically, with no primary decomposition needed. The draft's terminology warning is correct.
+   - The all-finite-place step uses only existence of the auxiliary E's split at a prescribed finite set. It asserts no uniqueness beyond Ш¹_ω.
+
+**The exact algebraic input, replacing "π₀(C) odd".** The method succeeds if and only if
+
+  (Sq₂) C^G ∩ C² ∩ (1+θ)C ⊆ (C^P)², for the involution θ generating P.
+
+Odd π₀ is a sufficient condition for (Sq₂), and so is connected C. Once (Sq₂) holds, the transfer is formal.
+
+### 14.2 Falsification with type-A centers
+
+- **Res_{E'/F} PGL₂.** π₀(C) = (ℤ/2)² with θ = swap.
+  - z = (1,0)+(0,1) = (1,1) is an invariant involution norm but not in 2A^θ = 0. So the bare norm test does **not** suffice.
+  - However (1,1) ∉ 2A = 0, so the θ = 1 square test of 14.1(2) kills it.
+  - Control [3] checks that the norm-only test fails and the norm-plus-square test passes. This is why the extra square test should be added to the draft.
+- **The draft's (ℤ/4)² boundary example.** θ(a,b) = (a+2b, b) and z = (0,2).
+  - Control [3] verifies that it passes norm and square, and fails 2A^θ.
+  - It is a θ-stable quotient of ℤ/4 ⊕ ℤ/4[C₂]. So it occurs as the center of the dual of a semisimple restriction-of-scalars type-A group, e.g. (SL₄ × Res_{E'/F}SL₄)/μ for a suitable μ.
+  - So "the structure of type-A centers" does **not** exclude it. That answers checklist item 3 in the negative. The hypothesis on π₀ is needed for the method. Whether such a z can actually arise as an arithmetic z₀ is not decided here.
+
+### 14.3 Cyclic Sylow of order ≥ 4: algebra
+
+Let C be a torus, X = X_*(C), and let θ act by A ∈ GL_r(ℤ) with A^{2^n} = 1. Write z = e(x) with x ∈ X_ℚ/X. Then:
+
+| condition | lattice form |
+|---|---|
+| z ∈ C^P | (A−1)x ∈ X |
+| z ∈ (1+θ^{2^j})C | x ∈ (1+A^{2^j})X_ℚ + X |
+| z ∈ C² | always (C divisible) |
+| z ∈ (C^P)² | (A−1)x ∈ 2X + (A−1)X |
+
+The obstruction group O(X) is (invariants passing every norm test) / (C^P)². For n = 2, the θ-test and θ³-test coincide with N1: x ∈ (1+A)X_ℚ + X, because (1−A²)X_ℚ ⊂ (1+A)X_ℚ. The θ²-test is N2: x ∈ (1+A²)X_ℚ + X.
+
+**Dot's torus (§6 of `77f22e0`): verified.** Control [1] gives:
+- A⁴ = 1 ≠ A²;
+- z = e(½,½,0,0) is invariant and passes N1 and N2;
+- (A−1)x = (0,−1,0,0) ∉ 2X + (A−1)X, so z ∉ (C^P)².
+
+The grid (¼X/X) contains four bad points. So **the order-four torus lemma is false**, as the update says. I do not try to prove it.
+
+**Minimality (computational).** Control [2] searched all A ∈ GL_r(ℤ) with r ≤ 3, entries in {−1,0,1} and A⁴ = 1 ≠ A². That is 2 matrices in rank 2 and 348 in rank 3. O(X) = 0 for every one of them. This is evidence that rank 4 is minimal, not a proof. A proof would go through the finite list of indecomposable ℤ[C₄]-lattices, which I have not done.
+
+**Lemma 14.3.1 (the obstruction is inflated from C₄/C₂).** Let C be a torus and P = ⟨θ⟩ cyclic of order 2^n ≥ 4. Define δ: C^P/(C^P)² ↪ H¹(P, C[2]) by z = v² ↦ [θ ↦ θ(v)/v]. Then δ(O(X)) lies in the image of inflation H¹(P/⟨θ^{2^{n−1}}⟩, C[2]^{θ^{2^{n−1}}}) → H¹(P, C[2]).
+
+*Proof.*
+- δ is injective. C is divisible, and z ∈ (C^P)² iff v can be corrected by an element of C[2] to a P-fixed root.
+- δ commutes with restriction to τ = θ^{2^{n−1}}.
+- For a connected torus with an involution τ, C^τ ∩ (1+τ)C ⊆ (C^τ)². Check this on the three indecomposable ℤ[C₂]-lattices: trivial, sign, regular. This is §3 of the draft with π₀ = 1.
+- z passes the τ-norm test, so res_⟨τ⟩ δ(z) = 0.
+- Conclude by inflation–restriction. ∎
+
+So the C₄ obstruction is a class of the quotient C₂ acting on the τ-fixed 2-torsion. Dot's example is of this kind: its defect is fixed by θ², and the obstruction comes from the sign on the second coordinate.
+
+### 14.4 Cyclic Sylow of order ≥ 4: arithmetic
+
+The update asks for the extra arithmetic constraint that excludes Dot's obstruction. I have **not** found one. I have shown that none of the standard candidates supplies it. These negative results narrow where the constraint can live.
+
+1. **Local Frobenius tests give only N1 ∩ N2.**
+   - Inert places with Frobenius θ or θ³: g² lies over θ², whose action is nontrivial, so twisted cancellation gives the N1 condition and nothing more.
+   - Frobenius θ²: the involution argument of 14.1(2) gives N2.
+   - Frobenius trivial in P: gives C², which is vacuous for a torus.
+   - Odd-order parts of G: harmless after transfer.
+   - Real places: complex conjugation has order ≤ 2 in G, so it lies in ⟨θ²⟩ up to odd order. It gives N2 again.
+   - Control [1] confirms that Dot's z passes every one of these tests.
+2. **Places with noncyclic decomposition groups give no lifting constraint.** For connected C, H²(F_v, C_tors) = 0 at p-adic places.
+3. **No global cohomological constraint.** Ш²(F, C_tors) ≅ Ш³-type groups of X vanish (Kottwitz 1984, 3.4.1). So the projective parameter β lifts to Ĥ over F.
+   - Hence obs_E ∈ ker(inf) = d₂(H¹(Γ_E, C)^σ).
+   - For cyclic G, φ_E is pinned by matching. So obs_E is a genuine invariant: it is the transgression of the σ-invariant central character needed to move φ_E to the restriction of an F-lift.
+   - The obstruction is therefore a **matching** problem, not an existence problem.
+4. **The central-character constraint (CC) is silent on Dot's torus.**
+   - The T̂_Z-coordinate, with T_Z = H/H_der, is a torus parameter and is known. So f(z₀) must be a square in (T̂_Z)^P, where f: C → T̂_Z is the dual isogeny.
+   - **Direct factors.** If H = T × H′ and the defect lies in the T̂-factor, CC kills it outright. So arithmetic realizations of Dot's obstruction must **couple** C to H_der through a nontrivial μ, with ker f ≠ 1.
+   - Control [5] runs over every θ-stable μ₂-coupling X′ = X + ℤy₀ (y₀ ∈ ½X/X), of which there are three. In each case f(z) is already a square in (T̂_Z)^P, so **CC excludes nothing**.
+   - This corrects the informal expectation from my working notes that CC would exclude z whenever f is injective on ⟨z⟩. It does not.
+   - Hence the residual obstruction lies in f⁻¹((T̂_Z^P)²)/(C^P)². It can be excluded only by information about the Ĥ_ad side of the parameter.
+
+**Precise target.** Under 14.3.1 and point 4, Dot's obstruction can be excluded only by a test that sees the action of θ (order 4) on the coupled μ-part of C through the projective parameter. Candidate sources:
+- a twisted cancellation at elements of order 4 that uses traces of **fourth** powers of return products together with the cycle structure of θ on the GL-coordinates;
+- the base-change relation pinning T, not just φ_E.
+
+Neither has been carried out. A concrete next experiment: realize Dot's lattice as C = Z(Ĥ) for H = (T × Res_{K/F}SL₂)/μ₂ with K/F cyclic quartic, and compute whether the transgression d₂ of the twisting character can be nonzero.
+
+### 14.5 Status
+
+| statement | status |
+|---|---|
+| §1 first obstruction, any cyclic Sylow, any C | **proved** |
+| §2 z₀ ∈ (1+θ)C at an involution; also z₀ ∈ C² (θ = 1) | **proved** (given cycle-trace, Lemma 4.4.0) |
+| (Sq₂) ⇒ v₂ = 1 theorem; odd π₀ ⇒ (Sq₂) | **proved** |
+| §4 patch, any 2-part | **proved** |
+| (ℤ/4)² boundary realizable as a type-A dual center | **verified algebraically**; arithmetic realizability as z₀ **open** |
+| order-4 torus lemma (N1 ∩ N2 ⇒ (C^P)²) | **false** (Dot, rank 4); rank ≤ 3 small-entry search finds nothing |
+| Lemma 14.3.1 (obstruction inflated from C₄/C₂) | **proved** |
+| local tests, Ш², CC exclude Dot's obstruction | **no**: all silent |
+| arithmetic constraint excluding it | **open**: must use the Ĥ_ad side / matching rigidity |
