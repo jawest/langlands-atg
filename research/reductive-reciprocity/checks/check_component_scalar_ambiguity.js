@@ -15,3 +15,11 @@ const good=chars.filter(k=>E.every(g=>!((k>>g)&1)||(m[g]/gcd(m[g],2))%2===0));
 assert.equal(good.length,4);
 assert.ok(good.every(k=>!(k>>8&1)));
 console.log('8 sign characters; 4 allowed by the cycle-length test; global squares trivial.');
+
+// Rank-eight restriction to Q8.
+const E8=E.slice(0,8);
+const lens8=E8.map(g=>{const seen=new Set();let ls=[];for(const x of E8)if(!seen.has(x)){let y=x,l=0;do{seen.add(y);y=qm(g,y);l++;}while(y!==x);ls.push(l)}return ls.reduce(gcd)});
+const chars8=chars.filter(k=>!(k>>8&1)).map(k=>k&255);
+assert.equal(new Set(chars8).size,4);
+assert.ok(chars8.every(k=>E8.every(g=>!((k>>g)&1)||(lens8[g]/gcd(lens8[g],2))%2===0)));
+console.log('Q8 rank 8: all 4 characters allowed; every nontrivial sign is supported on order-four elements.');
