@@ -81,6 +81,12 @@ Source: [Even GSpin nonsquare weak image](even-gspin-nonsquare-weak.md), Theorem
 
 Source: [Corrected nonzero-monodromy criterion](even-gspin-nonsquare-monodromy.md).
 
+
+### B10. Odd orthogonal inner forms: odd-weight GL normalization and actual packet selection
+
+The regular real symplectic constituent \(I(\tau)\) must have half-odd-integer \(\tau\), so the GL seed has an odd Tate multiplier; the unitarizing half-integral norm is used on the automorphic/complex WD side only. Ishimoto’s tempered packet and generic multiplicity theorem then gives actual packets for every odd SO inner form, even at nonsplit finite places. There the central label \(-1\) is available iff a symplectic WD constituent has odd multiplicity. Real labels are determined by signature, and the finite global blockwise product rule decides occurrence. The compact SO₇ example accepts the degree-four block across first and third weights but rejects one occupying second and third, despite nonempty local packets. [Inner odd SO theorem](inner-odd-orthogonal.md). This is conditional paper-level generic regular reciprocity, not general inner symplectic reciprocity; the latter’s refined endoscopic sign issue is under review.
+
+
 ## C. Central isogenies and the type-A generalization (30 December)
 
 This is the clearest sequence of compounding proof ideas in the current project. Each insight discharged a different obstruction.
