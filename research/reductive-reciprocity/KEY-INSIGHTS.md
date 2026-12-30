@@ -108,6 +108,12 @@ For an odd-dimensional Hermitian unitary similitude g, N(det g)=m(g)^n. The norm
 
 On the dual side the local determinant central-character cocycle has inversion action. Triviality over the quadratic field implies a coboundary on the order-two quotient because every coefficient is a square. Normalize the determinant of the single outer-coset matrix by conjugation. If two determinant-one L-parameters are GL-conjugate by A, det(A)^2=1; when n is odd the central outer-fixed matrix −I has determinant −1, so it corrects a negative determinant without changing conjugacy. This is genuinely different from naively rescaling an intertwiner by an arbitrary nth root across an outer action. For even rank, a local hyperbolic similitude can have non-norm multiplier, and −I has determinant +1, exposing the second ambiguity. These facts give conditional packet reciprocity for odd projective unitary groups on the generic discrete Hermitian locus, with the full stable-base-change WD comparison under strong GL. They do not cover even outer forms or general central extensions there. [Odd projective unitary proof](odd-projective-unitary.md).
 
+### C9. Even unitary rank turns the lost orientation into an exterior-power character
+
+**Status:** proved algebraic identity and hyperbolic adelic reduction; occurrence remains open. For the outer coset write \(M=BJ\), with skew pinned \(J\). Twisted conjugation acts on \(M\) by congruence, so \(\operatorname{Pf}(M-M^t)\) changes sign under a determinant-minus-one conjugator. More usefully, it is up to a sign the outer character of the middle exterior power extended by the signed-complement involution. At CM complex conjugation the square of the outer element is one, forcing the character to be nonzero; Chebotarev then detects the opposite orientations at a positive-density set of inert finite places. On the hyperbolic automorphic side the multiplier quotient has exactly two adelic components by the norm theorem, reducing the remaining issue to a rational conjugation action and index-two representation theory. Neither observation proves automorphic occurrence. The six-dimensional companion in rank four is a concrete test for a new bridge.
+
+Source: [Even projective unitary orientation](even-projective-unitary-orientation.md), §§1–4.
+
 ## D. Why individual parameters cannot simply be reconstructed from every local class
 
 ### D1. Elementwise conjugacy and simultaneous conjugacy are different equivalence relations
