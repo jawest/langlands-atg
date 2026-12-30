@@ -74,6 +74,13 @@ The GSp4 CAP and certain G2 CAP examples require nonsemisimple geometric realiza
 
 Source: [Even GSpin nonsquare weak image](even-gspin-nonsquare-weak.md), Theorem 1 and Proposition 2.
 
+
+### B9. Recover monodromy by regrouping exact slots, not by counting characters
+
+**Status:** a scoped nonsquare even GSpin two-class result with nonzero finite monodromy. Character-test divisors recover the exact **cuspidal support**, not \(N\). On the tempered toral-support locus the largest exponent successively recovers the Deligne strings. At an inert unramified place the determinant forces an odd multiplicity of each of the two self-paired singleton strings; remove one of each for the terminal torus. At the ramified nonsquare places keep the irreducible terminal plane apart from the character strings. Then pair entire strings, induce their Steinberg factors together with the terminal character, and use fixed-datum generic uniqueness. This recovers the full defining WD parameter, while the rational volume-element product formula synchronizes the only two moving places. A six-dimensional adjoint-elliptic-curve-times-plane block supplies two length-three strings at 3 and 7. This does not solve general nonsquare synchronization or select a global Galois orientation by the centre.
+
+Source: [Corrected nonzero-monodromy criterion](even-gspin-nonsquare-monodromy.md).
+
 ## C. Central isogenies and the type-A generalization (30 December)
 
 This is the clearest sequence of compounding proof ideas in the current project. Each insight discharged a different obstruction.
