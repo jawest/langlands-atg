@@ -524,7 +524,7 @@ The script checks:
 - the 113 congruences;
 - §G: the exact value |H¹(ℚ₂, K)| = 2¹¹, with the cross-check |H¹(ℚ₂, W)| = 2¹⁴;
 - §H: the real-place exponent counterexample for ambient-lift Theorem 2.2;
-- §I: the (M3) identity im(Jᵀ mod 2) = μ_H[2]^⊥ and the parity criterion (M3′) on its controls.
+- §I: the (M3) identity im(Jᵀ mod 2) = μ_H[2]^⊥ and the parity criterion (M3-reg) on its controls.
 
 It prints `ALL CHECKS PASSED`.
 
@@ -543,7 +543,7 @@ The note was checked at branch head **`9562faf8144920360feb37f310d1ad443d8ef1c4`
 | Thm 2.2(1)(b): totally real factors | **Incorrect as written (factor 2)** | α_{i,w}(x) = \|x\|^{c−ā_w}, and ω^targ_{i,w}(x) = \|x\|^{n_i c} sgn(x)^{ε_w}. |
 | Thm 2.2(2) | Rigorous given (1) and the algebraic torus correspondence | — |
 | Thm 3.3: odd-index coupling | **Rigorous under its hypotheses**, including non-simply-connected H_der | "Unconditionally" should read "given Patrikis Hyp. 3.2.4". Add two clarifying sentences (§7.3). |
-| Thm 3.4, (M3) | **Exactly necessary and sufficient for Step 3**, but stated on constructed data | Replace by the intrinsic (M3′). "Automatic for SO₄" needs archimedean weight matching, which is not in weak `gln`. |
+| Thm 3.4, (M3) | **Exactly necessary and sufficient for Step 3**, but stated on constructed data | Replace by the intrinsic (M3-reg). "Automatic for SO₄" needs archimedean weight matching, which is not in weak `gln`. |
 | Thm 3.4, (M2) wording | Harmless | Refer to the cone over the components of G_{φ̄_i} in GL_{n_i}; no linear lift exists over F in mixed parity. |
 
 ### 7.1 The dual fiber-product isomorphism
@@ -625,16 +625,28 @@ So conclusion (2) and both examples are correct:
 
 **Proposed replacement**, under the regular discrete-series premise:
 
-> **(M3′)** every c ∈ μ_H[2] has an even number of coordinates c_i = −1 lying in factors with n_i ≡ 2 (mod 4).
+> **(M3-reg)** every c ∈ μ_H[2] has an even number of coordinates c_i = −1 lying in factors with n_i ≡ 2 (mod 4).
 
 Controls (script §I):
-- SO₄ satisfies (M3′): two coordinates, both with n_i = 2.
+- SO₄ satisfies (M3-reg): two coordinates, both with n_i = 2.
 - (SL₆×SL₆×𝔾_m)/(μ₂×μ₂) satisfies it.
 - **(SL₂×SL₄)/μ₂,diag fails it.** There the invariant is −1, no choice changes it, and Step 3 of Theorem 3.4 provably fails.
 - PGL₂ fails it, consistently. A weight-k discrete series with trivial central character needs k even, which is C-algebraic, not L-algebraic. Theorem 3.4 is not needed for PGL₂ anyway.
 
 **Effect on the tiers.**
-- Tier (b) for SO₄: correct once (M3′) is derived, since `MatchesWeights` is available there.
+- Tier (b) for SO₄: correct once (M3-reg) is derived, since `MatchesWeights` is available there.
 - Tier (a) for SO₄: needs archimedean weight matching for Π(r_i), or regularity of Π(r_i)_∞, as an **additional premise**.
 
 **Not re-audited:** Steps 2 and 4 (which rely on `split-sl-cyclic.md`) and the tier (b) WD claims. The Serre zero-density step looks right: the Zariski closure over a finite extension has the same identity component, so its components are components of G_{φ̄_i}, and (M2) transfers.
+
+### 7.5 Addendum: branch head `1df4d08` (appeared during this pass)
+
+After §§7.1–7.4 were written against `9562faf`, Neon's branch advanced to **`1df4d08e7a13e07496f2eae67319d059fb794fb8`** ("fix real normalization, induced Q1 patching, equivariant lattice criterion, …"). A targeted reading of the same items there gives the following.
+
+- **Theorem 2.2 real places: fixed as proposed.** The note now uses α_{i,w}(x) = |x|^{c−ā_w} and ω^targ = |x|^{n_i c} sgn^ε.
+- **(M3) has been replaced by Neon's (M3′),** the mod-2 system M(j₂)ᵀb + diag(n_i)c ≡ a. For split Q₁ this is the same criterion as §7.4: im(Jᵀ mod 2) = μ_H[2]^⊥, and the odd-n_i twists are inert.
+  - Neon's Remark 3.4.1, Case 1, now states that the SO₄ sign condition is forced only for discrete-series Π_i. This is the premise identified in §7.4.
+  - That premise is still not supplied by weak `gln` (no `MatchesWeights`), so the weak-tier SO₄ claim still needs it as an explicit hypothesis.
+  - Our (M3-reg) gives the general form of the forced sign under that premise, with the failing control (SL₂×SL₄)/μ₂.
+- **Not reviewed:** the new Theorem 3.3 ("equivariant lattice criterion"), including its claim 𝒟(H) = 0 for the six-factor V₄ group over ℚ; Proposition 3.5 (odd-degree nonsplit Q₁); and the induced-Q₁ extension of Theorem 3.4.
+- **Possible tension with §2.4, flagged but not resolved.** The new Theorem 3.3 claims every Hodge-symmetric geometric Ĥ-parameter of the six-factor V₄ group lifts geometrically to ∏ Res GL₂ over ℚ. There is no contradiction: our twisted φ̃ is not an Ĥ-parameter at all (§2.4), and the baseline φ₀ comes from ∏ Res GL₂ by construction.

@@ -29,7 +29,7 @@ Sections
   H. Neon AMBIENT-LIFT Thm 2.2, real places: |x|^s on R^x pulls back to (z zbar)^s,
      so the integralizing twist must be |x|^(c - abar), not |x|^(2(c - abar)).
   I. Neon AMBIENT-LIFT Thm 3.4 (M3): im(J^T mod 2) = (mu_H[2])^perp, and the
-     regular-discrete-series parity criterion
+     regular-discrete-series parity criterion (M3-reg)
         M3  <=>  every c in mu_H[2] has an even number of -1 entries in
                  factors with n_i = 2 mod 4,
      on SO_4, (SL6 x SL6)/mu2, PGL_2 and the failing control (SL2 x SL4)/mu2.
