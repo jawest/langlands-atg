@@ -65,3 +65,37 @@ The crucial review gates are:
 
 ### Exact finite regression
 Enumerated all 64 central extensions of the three-dimensional binary vector space by a binary central group using normal-form bilinear cocycles (three generator-square bits and three commutator bits). Exactly one allows sections over all three coordinate hyperplanes. Its eight compatible triples of plane sections each glued uniquely, with all 64 multiplication relations checked for every glued section. With a single nonzero cross-commutator bit, two coordinate planes each had four sections but the third had none. This is an exact finite check of the presentation mechanism, not a substitute for the general proof or its arithmetic inputs.
+
+
+## 6. Stronger existence proof: finite menu of central twists, no twisted trace comparison
+
+**Priority for referee review.** The cyclic-triviality conclusion in §1 and its use in §4 are unnecessary for existence. Keep them only for the exact ambiguity statement of §5. The following replacement separates the existence proof even further from the arithmetic comparison at nonsplit primes.
+
+### 6.1 One finite quotient for all pairwise comparisons
+
+Use any fixed finite Galois field $F_*$ containing $F_H$ and the normal closures of the component fields of the fixed projective coordinate monodromies. Write $G_*=\mathrm{Gal}(F_*/F)$. Maintain joint linear independence of each chosen collection of auxiliary CM fields over $F_*$. This is harmless on the stated connected locus: one can take $F_*=F_H$.
+
+At completely split primes of $F_* E_i E_j$, all coordinate Galois actions are trivial and projective Frobenius values belong to the identity components. The projective trace-zero condition is a proper closed set on each identity component, since the identity has nonzero trace. The simultaneous nonvanishing needed for ordinary central cancellation follows by algebraic Chebotarev there. It follows exactly as in §1 that the literal pairwise cocycle $d_{ij}$ factors through this same $G_*$ for every pair. In this argument **no comparison at nonsplit Frobenius elements is used**, and no cyclic-local vanishing is required.
+
+This observation about trace nonvanishing alone does not furnish the common literal projective parameter or genuine pre-descent parameters on any larger monodromy locus. All corresponding arithmetic hypotheses of the construction are retained.
+
+### 6.2 Glue the original three, then retain a finite menu
+
+Use §§2–3 with $G_*$ and arbitrary $d_{ij}\in Z^1(G_*,C)$. The identities on pairwise and triple intersections still hold literally. The glued parameter $\phi_0$ is geometric. For every further independent admissible $E_j$, the comparison from §4 proves
+$$
+\phi_0|_{\Gamma_j}=d_{1j}\phi_{E_j}.
+$$
+Consequently the global central twist $d_{1j}^{-1}\phi_0$ agrees literally with $\phi_{E_j}$, and in particular matches its degree-one local input whenever $E_j$ splits at the place. This even gives an individual extension of each original auxiliary parameter **after** the global patch, without any assumption of vanishing of its two individual descent obstructions.
+
+Only finitely many global twists up to $C$-conjugacy occur. Indeed $H^1(G_*,C)$ is finite. For $T=C^0$, the $n$-power map on $T$ is onto, with finite kernel $T[n]$, where $n=|G_*|$. The long exact sequence and the fact that positive finite-group cohomology is annihilated by $n$ give a surjection $H^1(G_*,T[n])\twoheadrightarrow H^1(G_*,T)$. The domain is finite. The exact sequence $1\to T\to C\to\pi_0(C)\to1$ gives finiteness of $H^1(G_*,C)$, because $\pi_0(C)$ is finite. Coboundaries give $C$-conjugate parameters and therefore identical matching properties. Let $\mathcal M$ be the finite menu of globally conjugacy classes represented by these twists (one may take all of $H^1(G_*,C)$, not necessarily only twists already encountered). All menu members are geometric.
+
+### 6.3 Weak tier by pigeonhole; strong finite tier by finite intersection
+
+* **Weak existence:** take an infinite sequence of independent admissible auxiliary CM fields, each independent of the fixed first three and $F_*$. Some fixed cohomology class of $d_{1j}^{-1}$ occurs infinitely often. The one corresponding global parameter matches at good primes split in any of $m$ fields in this subsequence, except for their finite bad sets. Common inert primes have density $2^{-m}$. As $m$ is arbitrary, this gives natural and Dirichlet density-one matching.
+* **Strong finite-place existence:** for each finite set $S$ of finite places choose an additional admissible CM field split at every place of $S$ and independent of the first three and $F_*$. This is the same finite splitting and disjointness choice used in the prior literature-based construction, now made for arbitrary finite $S$. Some member of $\mathcal M$ agrees simultaneously at all places of $S$ with the degree-one strong local input, including the nilpotent operator. For each finite $v$ let $\mathcal M_v\subseteq\mathcal M$ be the classes satisfying its full local WD comparison. Every finite intersection of these sets is nonempty, hence $\bigcap_v\mathcal M_v\ne\varnothing$ by finiteness. Any member of this intersection has all-finite-place matching. No uniform bound on the finite bad sets or effective procedure to identify the winning class is claimed.
+
+Thus the existence-only theorem under the pre-descent arithmetic inputs does not require (CT), twisted central cancellation, the cyclic triviality of the pairwise cocycles, local self-twist computations, restrictions on the splitting degree, or a weak-approximation condition. The exact ambiguity theorem in §5 still uses the cyclic comparison on the connected irreducible locus; removing it from existence does not identify the ambiguity with the original smaller cohomology group on other loci. Strong matching is restricted to the stipulated full **finite-place** WD inputs and the restriction-defined packets.
+
+### 6.4 Updated critical gate
+
+Referee the finite-menu existence proof first. Its main exposure is now the genuine upstairs pre-descent construction with a common literal global adjoint parameter and uniform split-place matching, not the cyclic-Frobenius trace lemma or an individual norm computation. Distinguish the abstract finite-menu argument, the arithmetic assumptions, and the separate exact uniqueness/ambiguity problem.
