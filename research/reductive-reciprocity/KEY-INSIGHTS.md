@@ -68,6 +68,12 @@ In tempered Yoshida packets, the equal-determinant rank-two pair supplies the sy
 
 The GSp4 CAP and certain G2 CAP examples require nonsemisimple geometric realizations for the full local ordinary parameter. Kummer classes whose valuations are chosen at specified bad places create precisely the desired rank-one monodromy jumps, while the coefficient-place unit condition makes the relevant extension crystalline. The Soudry case reduces to an actual Selmer existence condition, not a universal assertion. Distinguish this from the semisimple trace correspondence and from Arthur's additional SL2. [Six elliptic GSp4 types](gsp4-six-types-integration.md), [Soudry extension fibre](gsp4-soudry-extension-fibre.md), [22 short-root G2 examples](g2-short-root/g2-short-root-overview.md).
 
+### B8. Use the arbitrary-character square sign, not a Tate or square-root reduction
+
+**Status:** the generic weak even GSpin image is now proved in both directions at the classical GL interface level, for nonsquare as well as square multipliers. The pinned \(\mathrm{Signs.squares}\) clause compares an arbitrary rank-one constituent of the symmetric/exterior lift with an invariant pairing of precisely that multiplier. This removes a spurious extra sign conjecture for nonsquare \(\omega\). Common norm unitarization preserves the degree-two scaling, and Hundley–Sayag plus Asgari–Shahidi supply existence and the reverse image. For individual nonsquare partners the volume element records every local reflection sign at nonsquare places. If those are the only moving places and local outer classes are already known, the full centre is injective on the fibre and the product formula leaves at most \(2^{|S_\omega|-1}\) possibilities. This is not a general packet theorem or a multiplicity formula.
+
+Source: [Even GSpin nonsquare weak image](even-gspin-nonsquare-weak.md), Theorem 1 and Proposition 2.
+
 ## C. Central isogenies and the type-A generalization (30 December)
 
 This is the clearest sequence of compounding proof ideas in the current project. Each insight discharged a different obstruction.
