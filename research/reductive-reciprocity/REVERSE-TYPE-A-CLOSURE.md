@@ -13,6 +13,8 @@
   - **[O]** open.
 - No Lean verification.
 
+> **Follow-up on this branch.** The reviewed version of Theorems A and B is on `main` (`1d5b35f`). The arithmetic identification of the fibres, which was left open there, is in [`REVERSE-TYPE-A-FIBRE-ARITHMETIC.md`](REVERSE-TYPE-A-FIBRE-ARITHMETIC.md). It covers the Ш¹ localization kernel, the canonical enhancement, the pairing at every place, the archimedean condition, and ghost vanishing and nonvanishing.
+
 ## 0. Answer
 
 For split-adjoint type A one can prove a complete fibre-and-multiplicity parametrization. This covers an arbitrary coupled center, arbitrary restriction-of-scalars factors, arbitrary F and signature, and arbitrary (possibly disconnected) projective monodromy. It is organized in three layers.
