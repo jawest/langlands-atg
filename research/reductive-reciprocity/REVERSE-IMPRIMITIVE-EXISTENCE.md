@@ -1,5 +1,7 @@
 # Reverse type-A existence without Lie-irreducibility
 
+> **Update (same branch).** The question left open in §§5 and 7, whether A_w = Ш¹_ω + δ(S_β), has a negative answer. The locally cyclic CM Q₈ example on SL₈/μ₄ in main's `SLN-COMPONENT-AMBIGUITY.md` §§1–3 already refutes it. The exact cycle criterion, the three conjugacy levels, the rank-uniform results and new 3-primary and mixed examples are in [`REVERSE-AMBIGUITY-CYCLE-CRITERION.md`](REVERSE-AMBIGUITY-CYCLE-CRITERION.md).
+
 **Status: proposal, not independently reviewed (30 December).** Branch `review/claude-reverse-imprimitive`, based on `main` at [`b6284e3`](https://github.com/jawest/langlands-atg/tree/b6284e364a3c3067959a567b6fa3c52f98d836cb). The note works from [`THREE-CM-PATCHING.md` §§6–9](https://github.com/jawest/langlands-atg/blob/b6284e364a3c3067959a567b6fa3c52f98d836cb/research/reductive-reciprocity/THREE-CM-PATCHING.md#6-stronger-existence-proof-finite-menu-of-central-twists-no-twisted-trace-comparison) and [`split-sl-cyclic.md` §§2.4, 4.4](https://github.com/jawest/langlands-atg/blob/b6284e364a3c3067959a567b6fa3c52f98d836cb/research/reductive-reciprocity/split-sl-cyclic.md#24-the-inverse-construction). It is a paper argument under the stated inputs. [Exact finite controls](checks/reverse_imprimitive.py) test its algebra; they are not Lean verification. The forward direction ([`FORWARD-WEIL-MENU.md`](https://github.com/jawest/langlands-atg/blob/d5ff90e/research/reductive-reciprocity/FORWARD-WEIL-MENU.md) and referee §18) is not touched.
 
 ## 0. Answers
@@ -292,9 +294,10 @@ Control [1] checks finite models of every row: D₅, D₆, Q₈, 2T, 2O, μ₇³
 
 1. **Exact weak ambiguity.**
    - Theorem 5.1 is exact but not explicit.
-   - Equality A_w(β) = Ш¹_ω(G,C) + δ(S_β) is not proved in general. No counterexample was found in either search:
+   - Equality A_w(β) = Ш¹_ω(G,C) + δ(S_β) is **false** in general (see the update at the top). Two searches found no counterexample:
      - control [5], with argument `5full`: all 470 fibre-product configurations of pairs among C_n, D_n (n ≤ 6), A₄, S₄, A₅ in GSO₄;
      - the 126 nonsplit torus configurations of §5.
+   - Neither search reaches the mechanism behind the known counterexamples ([the cycle-criterion note](REVERSE-AMBIGUITY-CYCLE-CRITERION.md) §§5.4–5.5). In the GSO₄ search every coordinate is PGL₂, so the cycle symmetries lie in μ₂ and the i-level synchronization of Q₈ cannot occur. In the torus search ker j = 1.
    - Even with equality, the count is |Ш¹_ω + δ(S_β)|/|δ(S_β)|, not |Ш¹_ω|. §6.2 shows the difference is real.
 2. **Strong ambiguity.** The strong ambiguity is A_s(β)/δ(S_β). The local criterion of the reverse note (Loc-ST) would have to be redone with S_β-orbits.
 3. **Fixed projective locus.** Off (L), β is not determined by Satake data alone. Finite-image parameters can be element-conjugate without being conjugate (Blasius, *On multiplicities for SL(n)*, Israel J. Math. 88 (1994)). All uniqueness statements must be made, as here, for the β determined by the fixed ambient cusp. Dependence on the ambient choice is not studied.
