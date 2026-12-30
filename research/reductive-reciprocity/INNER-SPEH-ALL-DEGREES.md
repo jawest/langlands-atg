@@ -1,5 +1,7 @@
 # One mod-3 seed for inner Speh realizations in every degree
 
+**Independent audit:** [D₄ mod-3 seed and every-degree tower](INNER-SPEH-ALL-DEGREES-AUDIT.md) confirms the unconditional theorem and supplies a separate exact replay through degree 200. Wording corrections incorporated; no theorem change.
+
 **Status:** reviewed mathematical theorem on a fixed explicit arithmetic family, using established two-dimensional prescribed-lift and modularity theorems, not gln. No end-to-end Lean verification. This completes the unbounded-degree direction of the [review-branch manuscript](https://github.com/jawest/langlands-atg/blob/e5e2398ed57df1b623279bddf164eb832c92d792/research/reductive-reciprocity/INNER-SPEH-MONODROMY-REALIZATION.md). We give a simpler existence proof for the seed directly from an explicit residual Artin extension: there is no need to identify a CM form by a finite list of traces or to assume a particular characteristic-zero local deformation ring is formally smooth.
 
 ## 1. The result
@@ -72,3 +74,5 @@ Use Kummer \(5\cdot17=85\) and the rank-two even determinant-one polynomial corr
 The automorphic existence and precise centers follow exactly from the extended Jacquet–Langlands compatibility test and least compatible Speh length in [Badulescu–Renard](https://arxiv.org/pdf/0905.4143#page=44) and [formula (6)](inner-gl-speh.md#31-finite-places). Each \(k\) has an actual global representation with the stated local properties. No inverse limit or uniform bound on coefficient fields was assumed. \(\square\)
 
 The finite replay `node checks/check_inner_speh_d4.js` checks the quadratic splitting patterns, adjoint characters, class-number forms and elementary local cube tests. It supplements the analytic and cohomological proof; it is not a formalization of Snowden's or the modularity theorems.
+
+An independent audit of the seed, every-twist vanishing and all-degree tower, with a stronger replay, is [INNER-SPEH-ALL-DEGREES-AUDIT.md](INNER-SPEH-ALL-DEGREES-AUDIT.md) (verdict: valid; minor wording corrections in its §5).
