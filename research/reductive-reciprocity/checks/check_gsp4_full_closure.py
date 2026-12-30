@@ -9,8 +9,12 @@ Uses only the Python 3 standard library. Checks:
      and the Subcase B2 Schur-lemma vanishing obstruction.
   5. Multi-weight real conjugation GSp_4-compatibility (square & nonsquare multipliers)
      and packet-wide Hodge-type multiset invariance.
-  6. Exact arithmetic of Diagnostic D2 (empty discrete SK packet over Q(sqrt(-15))).
+  6. Exact arithmetic of Diagnostic D2 (empty discrete SK packet over Q(sqrt(-15))) & D6.
   7. Polynomial square-root isometry correction on non-diagonalizable matrices.
+  8. Original-Levi Lemma 3.9 matrix proofs & negative controls (Siegel/Klingen IV,
+     Klingen IIIa (3,1)-killing + explicit Sp_4-conjugator, Group VI / Aubert duality)
+     and wrong-parity SK/HPS negative controls (real SK U(2)-type bound, HPS Borel
+     similitude check, real HPS type A M_B cap U(2) character orthogonality).
 """
 
 from fractions import Fraction
@@ -616,6 +620,13 @@ def check_diagnostic_d2_empty_sk():
     # D(tau_0) = empty => sole subset T = empty has m_disc = (1 + eps * (-1)^0)/2 = 0
     m_disc_empty = (1 + eps_global * ((-1) ** 0)) // 2
     assert m_disc_empty == 0
+    # Complex Hodge exponents of Theta = theta * nu_E^{-1/2}:
+    # Place 1: (z/|z|)^3 (z zbar)^{-1/2} = z^{1} zbar^{-2} => (p1, q1) = (-1, 2) or (1, -2) in Z^2
+    # Place 2: (zbar/|z|)^3 (z zbar)^{-1/2} = z^{-2} zbar^{1} => (p2, q2) = (2, -1) or (-2, 1) in Z^2
+    e1 = (Fraction(3, 2) - Fraction(1, 2), Fraction(-3, 2) - Fraction(1, 2))
+    e2 = (Fraction(-3, 2) - Fraction(1, 2), Fraction(3, 2) - Fraction(1, 2))
+    assert e1 == (1, -2) and e2 == (-2, 1)
+    assert all(x.denominator == 1 for x in e1 + e2)
     # 6d. Diagnostic D6: unitary L-algebraic principal rep over Q(i), v_0 = (2+i) | 5
     # i == 3 mod (2+i) since 2 + 3 = 5 == 0 mod (2+i)
     assert (2 + 3) % 5 == 0 and (3 * 3 + 1) % 5 == 0
@@ -678,6 +689,217 @@ def check_poly_sqrt_isometry():
     print("[PASS] 7. Polynomial square-root isometry correction on non-diagonalizable A.")
 
 
+# ---------- 8. Original-Levi Lemma 3.9 & Wrong-Parity SK/HPS Negative Controls ----------
+
+def nilpotent_partition_4x4(N):
+    """Return Jordan partition (descending tuple) of a 4x4 nilpotent matrix N."""
+    assert mat_pow(N, 4) == [[0] * 4 for _ in range(4)]
+    r0 = 4
+    r1 = mat_rank_frac(N)
+    r2 = mat_rank_frac(mat_pow(N, 2))
+    r3 = mat_rank_frac(mat_pow(N, 3))
+    r4 = 0
+    # Number of blocks of size >= k is r_{k-1} - r_k
+    c = [r0 - r1, r1 - r2, r2 - r3, r3 - r4]
+    parts = []
+    for size in (4, 3, 2, 1):
+        cnt = c[size - 1] - (c[size] if size < 4 else 0)
+        parts.extend([size] * cnt)
+    assert sum(parts) == 4
+    return tuple(parts)
+
+
+def check_original_levi_and_wrong_parity_controls():
+    q = Fraction(7)
+
+    # 8a. Group IV (Siegel vs Klingen original-Levi constraints)
+    # Basis e1(nu^{-3/2}), e2(nu^{-1/2}), e3(nu^{1/2}), e4(nu^{3/2})
+    # r(Phi) = diag(q^{3/2}, q^{1/2}, q^{-1/2}, q^{-3/2}); scale by q^{3/2} => diag(q^3, q^2, q, 1)
+    r_IV = [
+        [q**3, Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0), q**2, Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), q, Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(1)],
+    ]
+    J_IV = [
+        [Fraction(0),  Fraction(0),  Fraction(0), Fraction(1)],
+        [Fraction(0),  Fraction(0),  Fraction(1), Fraction(0)],
+        [Fraction(0),  Fraction(-1), Fraction(0), Fraction(0)],
+        [Fraction(-1), Fraction(0),  Fraction(0), Fraction(0)],
+    ]
+    assert mat_T(J_IV) == mat_scale(-1, J_IV)
+    assert mat_mul(mat_mul(mat_T(r_IV), J_IV), r_IV) == mat_scale(q**3, J_IV)
+
+    # General compatible N(e1)=a e2, N(e2)=b e3, N(e3)=c e4, N(e4)=0 (column convention)
+    def make_N_IV(a, b, c):
+        return [
+            [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+            [a,           Fraction(0), Fraction(0), Fraction(0)],
+            [Fraction(0), b,           Fraction(0), Fraction(0)],
+            [Fraction(0), Fraction(0), c,           Fraction(0)],
+        ]
+
+    # Check skew-adjointness forces c = -a (since alpha=1, beta=1)
+    for a in (Fraction(0), Fraction(1)):
+        for b in (Fraction(0), Fraction(1)):
+            for c in (Fraction(-1), Fraction(0), Fraction(1)):
+                N = make_N_IV(a, b, c)
+                # r_IV N r_IV^{-1} = q^{-1} N <=> r_IV N = q^{-1} N r_IV
+                assert mat_mul(r_IV, N) == mat_scale(Fraction(1, q), mat_mul(N, r_IV))
+                is_skew = mat_add(mat_mul(mat_T(N), J_IV), mat_mul(J_IV, N)) == [[0] * 4 for _ in range(4)]
+                assert is_skew == (c == -a)
+
+    # Siegel Group IV: b != 0 forced => ONLY orbits (2,1,1) [IVc] and (4) [IVa], NEVER (2,2) [IVb] or (1,1,1,1) [IVd]
+    siegel_IV_orbits = {
+        nilpotent_partition_4x4(make_N_IV(a, Fraction(1), -a))
+        for a in (Fraction(0), Fraction(1), Fraction(2))
+    }
+    assert siegel_IV_orbits == {(2, 1, 1), (4,)}
+    # Negative control: IVb requires b = 0, a != 0
+    assert nilpotent_partition_4x4(make_N_IV(Fraction(1), Fraction(0), Fraction(-1))) == (2, 2)
+
+    # Klingen Group IV: a != 0 and c = -a != 0 forced => ONLY orbits (2,2) [IVb] and (4) [IVa], NEVER (2,1,1) or (1,1,1,1)
+    klingen_IV_orbits = {
+        nilpotent_partition_4x4(make_N_IV(Fraction(1), b, Fraction(-1)))
+        for b in (Fraction(0), Fraction(1), Fraction(2))
+    }
+    assert klingen_IV_orbits == {(2, 2), (4,)}
+
+    # 8b. Klingen chi_1 = nu (Group IIIa): skew-adjointness kills (3,1) identically + explicit Sp_4 conjugator
+    # Basis e1(nu^{-1/2}), e2(nu^{1/2}), e3(nu^{1/2}), e4(nu^{3/2})
+    # Scaled r(Phi) = diag(q^2, q, q, 1), multiplier q^2
+    r_IIIa = [
+        [q**2,        Fraction(0), Fraction(0), Fraction(0)],
+        [Fraction(0), q,           Fraction(0), Fraction(0)],
+        [Fraction(0), Fraction(0), q,           Fraction(0)],
+        [Fraction(0), Fraction(0), Fraction(0), Fraction(1)],
+    ]
+    J_IIIa = [
+        [Fraction(0),  Fraction(0), Fraction(0),  Fraction(1)],
+        [Fraction(0),  Fraction(0), Fraction(-1), Fraction(0)],
+        [Fraction(0),  Fraction(1), Fraction(0),  Fraction(0)],
+        [Fraction(-1), Fraction(0), Fraction(0),  Fraction(0)],
+    ]
+    assert mat_T(J_IIIa) == mat_scale(-1, J_IIIa)
+    assert mat_mul(mat_mul(mat_T(r_IIIa), J_IIIa), r_IIIa) == mat_scale(q**2, J_IIIa)
+
+    # General compatible N(e1) = a e2 + x e3, N(e2) = y e4, N(e3) = c e4, N(e4) = 0
+    def make_N_IIIa(a, x, y, c):
+        return [
+            [Fraction(0), Fraction(0), Fraction(0), Fraction(0)],
+            [a,           Fraction(0), Fraction(0), Fraction(0)],
+            [x,           Fraction(0), Fraction(0), Fraction(0)],
+            [Fraction(0), y,           c,           Fraction(0)],
+        ]
+
+    for a in (Fraction(1), Fraction(2)):
+        for x in (Fraction(-3), Fraction(0), Fraction(5)):
+            for y in (Fraction(-5), Fraction(0), Fraction(3)):
+                for c in (Fraction(1), Fraction(2)):
+                    N = make_N_IIIa(a, x, y, c)
+                    assert mat_mul(r_IIIa, N) == mat_scale(Fraction(1, q), mat_mul(N, r_IIIa))
+                    is_skew = mat_add(mat_mul(mat_T(N), J_IIIa), mat_mul(J_IIIa, N)) == [[0] * 4 for _ in range(4)]
+                    assert is_skew == (c == a and y == -x)
+                    if is_skew:
+                        # N^2 = 0 identically (non-symplectic (3,1) orbit killed!)
+                        assert mat_pow(N, 2) == [[0] * 4 for _ in range(4)]
+                        assert nilpotent_partition_4x4(N) == (2, 2)
+                        # Explicit Sp_4-conjugator P sending e2 -> e2 + (x/a) e3
+                        lam = x / a
+                        P = [
+                            [Fraction(1), Fraction(0), Fraction(0), Fraction(0)],
+                            [Fraction(0), Fraction(1), Fraction(0), Fraction(0)],
+                            [Fraction(0), lam,         Fraction(1), Fraction(0)],
+                            [Fraction(0), Fraction(0), Fraction(0), Fraction(1)],
+                        ]
+                        P_inv = [
+                            [Fraction(1), Fraction(0), Fraction(0), Fraction(0)],
+                            [Fraction(0), Fraction(1), Fraction(0), Fraction(0)],
+                            [Fraction(0), -lam,        Fraction(1), Fraction(0)],
+                            [Fraction(0), Fraction(0), Fraction(0), Fraction(1)],
+                        ]
+                        assert mat_mul(P, P_inv) == mat_eye(4)
+                        assert mat_mul(mat_mul(mat_T(P), J_IIIa), P) == J_IIIa
+                        assert mat_mul(P, r_IIIa) == mat_mul(r_IIIa, P)
+                        N_conj = mat_mul(mat_mul(P_inv, N), P)
+                        assert N_conj == make_N_IIIa(a, Fraction(0), Fraction(0), a)
+
+    # 8c. Group VI 2x2 composition table & Aubert duality (VIa<->VId, VIb<->VIc)
+    aubert = {"VIa": "VId", "VId": "VIa", "VIb": "VIc", "VIc": "VIb"}
+    siegel_St = {"VIa", "VIc"}
+    siegel_1 = {"VIb", "VId"}
+    klingen_St = {"VIa", "VIb"}
+    klingen_1 = {"VIc", "VId"}
+    assert {aubert[x] for x in siegel_St} == siegel_1
+    assert {aubert[x] for x in klingen_St} == klingen_1
+    assert siegel_St | siegel_1 == klingen_St | klingen_1 == {"VIa", "VIb", "VIc", "VId"}
+    assert siegel_St.isdisjoint(siegel_1) and klingen_St.isdisjoint(klingen_1)
+    # Wrong-parity SK negative control at finite untwisted Steinberg: VIb NOT in Siegel(St)!
+    assert "VIb" not in siegel_St
+    # Wrong-parity HPS positive control at xi_v = 1: VIc IS in Klingen(1) subset Borel!
+    assert "VIc" in klingen_1
+
+    # 8d. Real SK wrong-parity negative control: U(2)-type Frobenius reciprocity bound
+    # Every U(2)-type V_{(m1,m2)} containing O(2)-type theta_{2m} (m >= k-1) has
+    # m1 + m2 even and m1 - m2 >= 2m >= 2k - 2 > 0, so D^hol(k,k) minimal U(2)-type (k,k) has mult 0!
+    for k in (2, 3, 4, 5):
+        m_min = k - 1
+        # Check minimal U(2)-type (k, k) of D^hol(k, k) against O(2) branching rule:
+        # V_{(m1, m2)}|_{O(2)} contains theta_{2m} (m >= 0) iff (m1+m2) even and m1 - m2 >= 2m and (m1-m2-2m) even
+        m1, m2 = k, k
+        mult_in_ind = sum(
+            1 for m in range(m_min, m_min + 20)
+            if (m1 + m2) % 2 == 0 and (m1 - m2) >= 2 * m and (m1 - m2 - 2 * m) % 2 == 0
+        )
+        assert mult_in_ind == 0
+        # Sanity: D^gen / SK+ minimal type (2k-1, 1) (m1-m2 = 2k-2) DOES occur!
+        m1g, m2g = 2 * k - 1, 1
+        mult_gen = sum(
+            1 for m in range(m_min, m_min + 20)
+            if (m1g + m2g) % 2 == 0 and (m1g - m2g) >= 2 * m and (m1g - m2g - 2 * m) % 2 == 0
+        )
+        assert mult_gen == 1
+
+    # 8e. HPS Borel datum similitude check & real HPS type A negative control
+    # Represent character as (xi_power mod 2, nu_exponent)
+    def char_mul(c1, c2):
+        return ((c1[0] + c2[0]) % 2, c1[1] + c2[1])
+
+    def borel_spin_and_sim(c1, c2, c0):
+        spin = sorted([
+            c0,
+            char_mul(c0, c2),
+            char_mul(c0, c1),
+            char_mul(c0, char_mul(c1, c2)),
+        ])
+        sim = char_mul(char_mul(c0, c0), char_mul(c1, c2))
+        return spin, sim
+
+    target_hps_spin = sorted([
+        (0, Fraction(-1, 2)), (0, Fraction(1, 2)),
+        (1, Fraction(-1, 2)), (1, Fraction(1, 2)),
+    ])
+    # Corrected datum: xi*nu x xi rtimes nu^{-1/2} (and dual xi*nu^{-1} x xi rtimes nu^{1/2})
+    sp_ok, sim_ok = borel_spin_and_sim((1, Fraction(1)), (1, Fraction(0)), (0, Fraction(-1, 2)))
+    assert sp_ok == target_hps_spin and sim_ok == (0, Fraction(0))
+    sp_dual, sim_dual = borel_spin_and_sim((1, Fraction(-1)), (1, Fraction(0)), (0, Fraction(1, 2)))
+    assert sp_dual == target_hps_spin and sim_dual == (0, Fraction(0))
+    # Negative control: old typo nu x xi rtimes nu^{-1/2} had WRONG similitude xi != 1!
+    _, sim_bad = borel_spin_and_sim((0, Fraction(1)), (1, Fraction(0)), (0, Fraction(-1, 2)))
+    assert sim_bad == (1, Fraction(0))
+
+    # Real HPS type A = D^hol(2,2) negative control: Hom_{M_B cap U(2)}(V_{(2,2)}, sgn x sgn) = 0
+    # M_B cap U(2) = {(e1, e2) : e1, e2 in {+1, -1}}
+    mb_cap_u2 = [(e1, e2) for e1 in (1, -1) for e2 in (1, -1)]
+    inner_A = sum(((e1 * e2) ** 2) * (e1 * e2) for e1, e2 in mb_cap_u2)  # chi_{V_(2,2)} = det^2 = 1 vs sgn x sgn = e1*e2
+    assert inner_A == 0
+    # Contrast with xi_v = 1 (trivial x trivial): det^2 DOES match trivial x trivial (mult 1)
+    inner_C = sum(((e1 * e2) ** 2) * 1 for e1, e2 in mb_cap_u2) // len(mb_cap_u2)
+    assert inner_C == 1
+
+    print("[PASS] 8. Original-Levi Lemma 3.9 matrix controls & wrong-parity SK/HPS exclusions.")
+
+
 def main():
     check_root_datum_and_cgroup()
     check_arthur_injectivity()
@@ -686,7 +908,8 @@ def main():
     check_real_conjugation_and_hodge_invariance()
     check_diagnostic_d2_empty_sk()
     check_poly_sqrt_isometry()
-    print("\nALL 7 VERIFICATION SUITES PASSED.")
+    check_original_levi_and_wrong_parity_controls()
+    print("\nALL 8 VERIFICATION SUITES PASSED.")
 
 
 if __name__ == "__main__":
