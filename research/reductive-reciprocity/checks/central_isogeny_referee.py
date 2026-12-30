@@ -1,0 +1,484 @@
+#!/usr/bin/env python3
+"""Exact-arithmetic checks for CENTRAL-ISOGENY-REFEREE-REPORT.md.
+
+Pure Python integers only (no floating point, no external packages).
+Run:  python3 central_isogeny_referee.py
+
+Sections
+  A. L = Q(sqrt13, sqrt17): splitting of the three quadratic subfields,
+     decomposition groups of L/Q, and "some E_i splits at every place".
+  B. Group cohomology over F_p by linear algebra:
+     H^1(V4, K) and Sha^1_cyc(V4, K) for the total-parity kernel K of
+     W = F_2[V4/<s1>] + F_2[V4/<s2>] + F_2[V4/<s3>], plus the odd-order
+     control (C3 x C3, four orbits of size 3), which refutes the
+     "odd order => Sha^1 = 0" clause of bed3f9e Theorem 1.4(1).
+  C. The explicit QUADRATIC detecting character
+        chi = (1, 1, chi_28 o N_{E3/Q}),   chi_28 = character of Q(sqrt7)/Q,
+     checked place by place on W(Q_v) = prod_i (Res_{E_i/Q} mu_2)(Q_v):
+     chi_v = eps_v^{a_v} with a_v = [v = 7], hence chi|K(A) = 1 and
+     chi(w) = -1 for the adelic defect element w of every admissible shape.
+  D. Ideal-theoretic description of chi_3 = chi_28 o N (Frobenius table) and
+     the local reason chi_3 is not a square (7 is not a sum of two squares
+     in E3 because (7,-1) = -1 at the primes above 7).
+  E. Independent re-verification of the order-4 character omega_3 of the
+     8a9e537 note: fundamental unit, class number h(Q(sqrt221)) = 2 (via
+     cycles of reduced indefinite forms), and chi(alpha_5) = -1.
+  F. Wang/Conrad 113 data used in bed3f9e Prop. 3.2.
+"""
+
+from itertools import product
+
+# ---------------------------------------------------------------- utilities
+
+def is_prime(n):
+    if n < 2:
+        return False
+    if n % 2 == 0:
+        return n == 2
+    d = 3
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 2
+    return True
+
+
+def isqrt(n):
+    if n < 0:
+        raise ValueError
+    x = int(n ** 0.5) if n < 1 << 50 else 1 << ((n.bit_length() + 1) // 2)
+    # integer Newton correction (the float seed is only a seed)
+    while x * x > n:
+        x = (x + n // x) // 2
+    while (x + 1) * (x + 1) <= n:
+        x += 1
+    return x
+
+
+def legendre(a, p):
+    a %= p
+    if a == 0:
+        return 0
+    return 1 if pow(a, (p - 1) // 2, p) == 1 else -1
+
+
+def kronecker_disc(D, p):
+    """Splitting symbol of the quadratic field of discriminant D at prime p:
+    +1 split, -1 inert, 0 ramified."""
+    if D % p == 0:
+        return 0
+    if p == 2:
+        # D = 1 mod 4 here (odd fundamental discriminant)
+        return 1 if D % 8 == 1 else -1
+    return legendre(D, p)
+
+
+def val(a, p):
+    v = 0
+    while a % p == 0:
+        a //= p
+        v += 1
+    return v, a
+
+
+def hilbert(a, b, p):
+    """Hilbert symbol (a,b)_p over Q_p for nonzero integers a, b; p='inf' allowed."""
+    if p == 'inf':
+        return -1 if (a < 0 and b < 0) else 1
+    al, u = val(a, p)
+    be, v = val(b, p)
+    if p == 2:
+        eps = lambda x: ((x - 1) // 2) % 2
+        om = lambda x: ((x * x - 1) // 8) % 2
+        e = (eps(u) * eps(v) + al * om(v) + be * om(u)) % 2
+        return -1 if e else 1
+    s = (-1) ** ((al * be * ((p - 1) // 2)) % 2)
+    return s * (legendre(u, p) ** be) * (legendre(v, p) ** al)
+
+
+# ---------------------------------------------------------------- A. fields
+
+DISC = {1: 13, 2: 17, 3: 221}          # E1 = Q(sqrt13), E2 = Q(sqrt17), E3 = Q(sqrt221)
+
+def split_type(i, p):
+    return kronecker_disc(DISC[i], p)
+
+
+def decomposition_group_is_cyclic(p):
+    """D_p(L/Q) is V4 iff no quadratic subfield splits at p."""
+    return any(split_type(i, p) == 1 for i in (1, 2, 3))
+
+
+assert all(d % 4 == 1 for d in DISC.values())        # L/Q unramified at 2
+assert legendre(17, 13) == 1 and legendre(13, 17) == 1
+assert split_type(2, 13) == 1 and split_type(1, 17) == 1
+assert split_type(1, 2) == -1 and split_type(2, 2) == 1 and split_type(3, 2) == -1
+assert [split_type(i, 7) for i in (1, 2, 3)] == [-1, -1, 1]   # only E3 splits at 7
+PRIME_BOUND = 20000
+for p in range(2, PRIME_BOUND):
+    if is_prime(p):
+        assert decomposition_group_is_cyclic(p), p
+# infinity: L totally real, every E_i split at infinity.
+# Unramified p: D_p = <Frob_p> cyclic by construction; ramified p in {13, 17}
+# checked above; the loop is a redundant sanity check of the symbol logic.
+
+# ---------------------------------------------------------------- B. cohomology
+
+def solve_mod_p(rows, ncols, p):
+    """Row-reduce; return (rank, pivots, reduced rows)."""
+    rows = [list(r) for r in rows]
+    piv = []
+    r = 0
+    for c in range(ncols):
+        pr = next((i for i in range(r, len(rows)) if rows[i][c] % p), None)
+        if pr is None:
+            continue
+        rows[r], rows[pr] = rows[pr], rows[r]
+        inv = pow(rows[r][c], -1, p)
+        rows[r] = [(x * inv) % p for x in rows[r]]
+        for i in range(len(rows)):
+            if i != r and rows[i][c] % p:
+                f = rows[i][c]
+                rows[i] = [(x - f * y) % p for x, y in zip(rows[i], rows[r])]
+        piv.append(c)
+        r += 1
+    return r, piv, rows[:r]
+
+
+def nullspace_mod_p(rows, ncols, p):
+    rank, piv, red = solve_mod_p(rows, ncols, p)
+    free = [c for c in range(ncols) if c not in piv]
+    basis = []
+    for f in free:
+        v = [0] * ncols
+        v[f] = 1
+        for i, c in enumerate(piv):
+            v[c] = (-red[i][f]) % p
+        basis.append(v)
+    return basis
+
+
+def rank_mod_p(vecs, ncols, p):
+    return solve_mod_p(vecs, ncols, p)[0] if vecs else 0
+
+
+class FpModule:
+    """Submodule K = ker(sum) of the permutation module F_p[Omega] for a group G
+    acting on Omega.  Elements of G are hashable; mul(g,h); act(g, x) on Omega."""
+
+    def __init__(self, G, mul, Omega, act, p):
+        self.G, self.mul, self.Om, self.act, self.p = G, mul, Omega, act, p
+        n = len(Omega)
+        idx = {x: i for i, x in enumerate(Omega)}
+        # basis of K: e_0 - e_j
+        self.basis = []
+        for j in range(1, n):
+            v = [0] * n
+            v[0] = 1
+            v[j] = p - 1
+            self.basis.append(v)
+        self.n, self.idx = n, idx
+
+    def perm_matrix(self, g):
+        n = self.n
+        M = [[0] * n for _ in range(n)]
+        for x in self.Om:
+            M[self.idx[self.act(g, x)]][self.idx[x]] = 1
+        return M
+
+
+def coords_in_K(vec, p):
+    # vec in F_p^n with sum 0; coordinates w.r.t. e_0 - e_j: c_j = -vec[j]
+    return [(-vec[j]) % p for j in range(1, len(vec))]
+
+
+def from_K(c, p):
+    n = len(c) + 1
+    v = [0] * n
+    v[0] = sum(c) % p
+    for j in range(1, n):
+        v[j] = (-c[j - 1]) % p
+    return v
+
+
+def H1_and_sha_cyc(G, mul, Omega, act, p, subgroups):
+    """Return (dim H^1(G,K), dim of classes vanishing on every subgroup in `subgroups`,
+    the coboundary class delta(1) is in that kernel?)."""
+    Mod = FpModule(G, mul, Omega, act, p)
+    d = Mod.n - 1
+    Gl = list(G)
+    gi = {g: i for i, g in enumerate(Gl)}
+    mats = {g: Mod.perm_matrix(g) for g in Gl}
+
+    def apply(g, c):            # g acting on K-coordinates
+        v = from_K(c, p)
+        M = mats[g]
+        w = [sum(M[i][j] * v[j] for j in range(len(v))) % p for i in range(len(v))]
+        return coords_in_K(w, p)
+
+    N = len(Gl) * d             # unknowns f(g)_k
+    # cocycle equations f(gh) - f(g) - g f(h) = 0
+    rows = []
+    unit = lambda k: [1 if t == k else 0 for t in range(d)]
+    gact = {g: [apply(g, unit(k)) for k in range(d)] for g in Gl}   # columns
+    for g in Gl:
+        for h in Gl:
+            gh = mul(g, h)
+            for k in range(d):
+                row = [0] * N
+                row[gi[gh] * d + k] += 1
+                row[gi[g] * d + k] -= 1
+                for m in range(d):
+                    row[gi[h] * d + m] -= gact[g][m][k]
+                rows.append([x % p for x in row])
+    Z = nullspace_mod_p(rows, N, p)
+    # coboundaries f(g) = g m - m
+    B = []
+    for k in range(d):
+        m = unit(k)
+        f = []
+        for g in Gl:
+            gm = apply(g, m)
+            f += [(a - b) % p for a, b in zip(gm, m)]
+        B.append(f)
+    rB = rank_mod_p(B, N, p)
+    h1 = len(Z) - rB
+
+    # restriction to a subgroup S: kill classes whose restriction is a coboundary on S.
+    # Condition "f|_S in B^1(S,K)" is linear: f|_S - (s m - m)_s = 0 for some m.
+    # Compute dim of {f in Z : f|_S in B(S)} for all S simultaneously.
+    def restricted_coord_rows(S):
+        idxs = [gi[s] * d + k for s in S for k in range(d)]
+        return idxs
+
+    # Build the space Z_loc = {f in Z : for all S, f|_S in B(S)}.
+    # Parametrise f = sum a_i Z_i, plus auxiliary m_S for each S.
+    nZ = len(Z)
+    unknowns = nZ + d * len(subgroups)
+    eqs = []
+    for si, S in enumerate(subgroups):
+        for s in S:
+            for k in range(d):
+                row = [0] * unknowns
+                for i in range(nZ):
+                    row[i] = Z[i][gi[s] * d + k]
+                # subtract (s m - m)_k
+                for m in range(d):
+                    coeff = (gact[s][m][k] - (1 if m == k else 0)) % p
+                    row[nZ + si * d + m] = (-coeff) % p
+                eqs.append(row)
+    sol = nullspace_mod_p(eqs, unknowns, p) if eqs else [
+        [1 if t == i else 0 for t in range(unknowns)] for i in range(unknowns)]
+    Zloc = []
+    for s in sol:
+        f = [0] * N
+        for i in range(nZ):
+            if s[i]:
+                f = [(x + s[i] * y) % p for x, y in zip(f, Z[i])]
+        Zloc.append(f)
+    dim_loc = rank_mod_p(Zloc + B, N, p) - rB
+
+    # delta(1): lift 1 in F_p to e_0 in F_p[Omega]; cocycle g -> g e_0 - e_0 in K.
+    e0 = [1] + [0] * (Mod.n - 1)
+    dl = []
+    for g in Gl:
+        M = mats[g]
+        ge0 = [sum(M[i][j] * e0[j] for j in range(Mod.n)) % p for i in range(Mod.n)]
+        dl += coords_in_K([(a - b) % p for a, b in zip(ge0, e0)], p)
+    delta_nonzero = rank_mod_p(B + [dl], N, p) > rB
+    delta_local = rank_mod_p(Zloc + B + [dl], N, p) == rank_mod_p(Zloc + B, N, p)
+    return h1, dim_loc, delta_nonzero, delta_local
+
+
+# V4 = F_2^2; sigma_1 = (1,0), sigma_2 = (0,1), sigma_3 = (1,1).  E_i is the fixed
+# field of <sigma_i>; the G-set G/<sigma_i> has two points.
+V4 = [(0, 0), (1, 0), (0, 1), (1, 1)]
+addv = lambda a, b: ((a[0] + b[0]) % 2, (a[1] + b[1]) % 2)
+SIG = {1: (1, 0), 2: (0, 1), 3: (1, 1)}
+
+def coset(i, g):
+    # canonical coset representative of g modulo <sigma_i>
+    return min(g, addv(g, SIG[i]))
+
+Omega6 = sorted({(i, coset(i, g)) for i in (1, 2, 3) for g in V4})
+assert len(Omega6) == 6
+act6 = lambda g, x: (x[0], coset(x[0], addv(g, x[1])))
+cyclic_V4 = [[(0, 0), SIG[i]] for i in (1, 2, 3)] + [[(0, 0)]]
+h1, sha, dnz, dloc = H1_and_sha_cyc(V4, addv, Omega6, act6, 2, cyclic_V4)
+assert (sha, dnz, dloc) == (1, True, True), (h1, sha, dnz, dloc)
+# control: requiring triviality on V4 itself (a non-cyclic decomposition group) kills it
+_, sha_full, _, _ = H1_and_sha_cyc(V4, addv, Omega6, act6, 2, cyclic_V4 + [V4])
+assert sha_full == 0
+print(f"[B] V4 / total parity: dim H^1(V4,K) = {h1}, dim Sha^1_cyc = {sha} "
+      f"(generated by delta(1)); with V4 as a decomposition group: {sha_full}")
+
+# Odd-order control: G = C3 x C3, four lines, Omega = 4 orbits of size 3 (12 points).
+C33 = [(a, b) for a in range(3) for b in range(3)]
+add3 = lambda a, b: ((a[0] + b[0]) % 3, (a[1] + b[1]) % 3)
+LINES = [(1, 0), (0, 1), (1, 1), (1, 2)]
+
+def coset3(i, g):
+    l = LINES[i]
+    return min(add3(g, (k * l[0] % 3, k * l[1] % 3)) for k in range(3))
+
+Omega12 = sorted({(i, coset3(i, g)) for i in range(4) for g in C33})
+assert len(Omega12) == 12
+act12 = lambda g, x: (x[0], coset3(x[0], add3(g, x[1])))
+cyc33 = [[(0, 0), l, ((2 * l[0]) % 3, (2 * l[1]) % 3)] for l in LINES]
+h1o, shao, dnzo, dloco = H1_and_sha_cyc(C33, add3, Omega12, act12, 3, cyc33)
+assert (shao, dnzo, dloco) == (1, True, True)
+print(f"[B] C3xC3 / total sum (|K| = 3^11, odd): dim Sha^1_cyc = {shao} -> "
+      f"'odd order => Sha^1 = 0' (bed3f9e Thm 1.4(1)) is false")
+# Field realisation with all decomposition groups cyclic: cubic subfields of
+# Q(zeta_7) and Q(zeta_181); 7 is a cube mod 181 and 181 is a cube mod 7.
+assert is_prime(181) and 181 % 3 == 1 and pow(7, 60, 181) == 1 and pow(181, 2, 7) == 1
+
+# ---------------------------------------------------------------- C. the character
+
+PSI_D = 7          # chi_28 = quadratic character of Q(sqrt 7)/Q; psi_v(x) = (7, x)_v
+
+def psi_minus_one(v):
+    return hilbert(PSI_D, -1, v)
+
+# values of psi_v(-1): -1 exactly at v = 2 and v = 7 (product formula), +1 at infinity
+assert psi_minus_one('inf') == 1 and psi_minus_one(2) == -1 and psi_minus_one(7) == -1
+for p in range(3, PRIME_BOUND):
+    if is_prime(p) and p != 7:
+        assert psi_minus_one(p) == 1
+
+CHI_FACTORS = {1: None, 2: None, 3: PSI_D}   # chi = (1, 1, psi o N_{E3/Q})
+
+def local_W_check(v):
+    """Enumerate W(Q_v); return the exponent a_v with chi_v = eps_v^{a_v} on W(Q_v)."""
+    comps = []           # list of (i, split?)
+    for i in (1, 2, 3):
+        sp = True if v == 'inf' else (split_type(i, v) == 1)
+        comps.append((i, sp))
+    # coordinates: split factor -> two signs (c, c'), nonsplit -> one sign x in mu_2(E_w)
+    shapes = [2 if sp else 1 for (_, sp) in comps]
+    a_v = None
+    for signs in product([1, -1], repeat=sum(shapes)):
+        pos, eps, chi = 0, 1, 1
+        for (i, sp), s in zip(comps, shapes):
+            xs = signs[pos:pos + s]
+            pos += s
+            if sp:
+                eps *= xs[0] * xs[1]
+                if CHI_FACTORS[i] is not None:
+                    for x in xs:   # E_{i,w} = Q_v at both places w | v
+                        chi *= hilbert(CHI_FACTORS[i], x, v)
+            else:
+                eps *= xs[0] * xs[0]      # norm of +-1 from E_w is 1
+                if CHI_FACTORS[i] is not None:
+                    chi *= hilbert(CHI_FACTORS[i], xs[0] * xs[0], v)  # psi(N x)
+        a = 0 if chi == 1 else 1
+        if eps == 1:
+            assert chi == 1, ("chi nontrivial on K(Q_v)", v, signs)
+        else:
+            if a_v is None:
+                a_v = a
+            assert a == a_v
+    return a_v
+
+places = ['inf'] + [p for p in range(2, 2000) if is_prime(p)]
+avals = {v: local_W_check(v) for v in places}
+assert avals[7] == 1 and all(avals[v] == 0 for v in places if v != 7)
+# chi(w) = prod_v chi_v(w_v) = prod_v (-1)^{a_v} because eps_v(w_v) = -1 for every v.
+print("[C] chi = (1,1,chi_28 o N_E3): chi_v|K(Q_v) = 1 at all tested places; "
+      "a_v = 1 only at v = 7, so chi(w) = -1 for every adelic defect element w")
+# Places >= 2000 not in {13,17,2,7}: all E_i unramified, chi_v unramified, so
+# chi_v(+-1) = 1 and K(Q_v) lies in the maximal compact: no further condition.
+
+# A naive choice that FAILS at infinity: (chi_{-4} o N_E1, 1, 1)
+CHI_FACTORS = {1: -1, 2: None, 3: None}
+try:
+    local_W_check('inf')
+    raise SystemExit("expected failure at infinity")
+except AssertionError:
+    pass
+CHI_FACTORS = {1: None, 2: None, 3: PSI_D}
+print("[C] control: (chi_{-4} o N_E1, 1, 1) is NOT trivial on K(R) (sign mismatch at infinity)")
+
+# ---------------------------------------------------------------- D. ideal description
+
+def chi3_frob(p):
+    """chi_3(P) for a prime P of E3 above p not dividing 14 (geometric = arithmetic here,
+    chi_3 being quadratic): chi_3(P) = chi_28(N P)."""
+    t = split_type(3, p)
+    chi28 = legendre(7, p)            # (28/p) = (7/p) for odd p != 7
+    return t, (chi28 if t != -1 else 1)   # inert: N P = p^2
+
+FROB_TABLE = [(p,) + chi3_frob(p) for p in range(3, 80) if is_prime(p) and p != 7]
+for p, t, c in FROB_TABLE:
+    # cross-check with the Hilbert-symbol description chi_{3,w}(x) = (7, N x)_p
+    if t == 1:
+        assert c == hilbert(7, p, p)          # value on a uniformiser p of E_{3,w} = Q_p
+# 7 is not a sum of two squares in E3: (7,-1) = -1 at the two primes above 7.
+assert split_type(3, 7) == 1 and hilbert(7, -1, 7) == -1
+print("[D] chi_3 = chi_28 o N_{E3/Q}: quadratic, conductor 28 O_E3, trivial at both real places; "
+      "not a square of a quartic character (7 not a norm from E3(i) at P_7)")
+
+# ---------------------------------------------------------------- E. omega_3 (order 4)
+
+D221 = 221
+# fundamental unit (15 + sqrt221)/2, norm +1, minimal b = 1
+assert 15 * 15 - 221 * 1 == 4
+# narrow class number by cycles of reduced indefinite forms of discriminant 221
+def reduced_forms(D):
+    """Gauss-reduced indefinite forms (a,b,c), b^2 - 4ac = D (D > 0 non-square):
+    0 < b < sqrt D and sqrt D - b < 2|a| < sqrt D + b."""
+    r = isqrt(D)
+    out = []
+    for b in range(1, r + 1):
+        if (b * b - D) % 4:
+            continue
+        ac = (b * b - D) // 4
+        for A in range(1, 2 * r + 2):
+            if (2 * A + b) ** 2 <= D:          # need sqrt D - b < 2A
+                continue
+            if 2 * A - b >= 0 and (2 * A - b) ** 2 >= D:   # need 2A - b < sqrt D
+                continue
+            if ac % A == 0:
+                for a in (A, -A):
+                    out.append((a, b, ac // a))
+    return sorted(set(out))
+
+def rho(f, D):
+    """Reduction neighbour (a,b,c) -> (c, b', a'), b' = -b mod 2c, sqrt D - 2|c| < b' < sqrt D."""
+    a, b, c = f
+    r = isqrt(D)
+    m = 2 * abs(c)
+    bp = (-b) % m
+    bp += m * ((r - bp) // m)                  # largest representative <= r
+    assert r - m < bp <= r
+    ap = (bp * bp - D) // (4 * c)
+    return (c, bp, ap)
+
+RF = reduced_forms(D221)
+seen, cycles = set(), 0
+for f in RF:
+    if f in seen:
+        continue
+    cycles += 1
+    g = f
+    while g not in seen:
+        seen.add(g)
+        g = rho(g, D221)
+        assert g in RF, g
+narrow_h = cycles
+assert narrow_h == 4, narrow_h       # h^+ = 4, N(eps) = +1  =>  h = 2
+print(f"[E] Q(sqrt221): narrow class number {narrow_h}, N(eps) = +1, so h = 2 (as claimed in 8a9e537)")
+# alpha_5 = (11 + sqrt221)/2 has norm -25; chi(alpha_5) = (N alpha_5 / 7) = -1
+assert (121 - 221) // 4 == -25 and legendre(-25, 7) == -1
+# p_5 non-principal: a^2 - 221 b^2 = +-20 impossible mod 13
+assert all(legendre(x, 13) == -1 for x in (20, -20))
+# p_7 in the class of p_5: N((9 + sqrt221)/2) = -35
+assert (81 - 221) // 4 == -35
+
+# ---------------------------------------------------------------- F. Wang / Conrad 113
+
+assert is_prime(113) and 113 % 16 == 1 and (32 * 32 - 7) % 113 == 0
+assert 15 * 15 - 7 * 16 == 113                      # Conrad's (15 + 4 sqrt7)
+assert legendre(35, 113) == -1 and legendre(51, 113) == 1 and (51 * 51 - 2) % 113 == 0
+print("[F] bed3f9e Prop. 3.2 / Conrad Example 1.2 congruences at 113 confirmed")
+print("ALL CHECKS PASSED")
