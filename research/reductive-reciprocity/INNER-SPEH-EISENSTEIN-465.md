@@ -1,6 +1,6 @@
 # A named Eisenstein-congruent inner Speh family in ranks 6, 8, 10 and 12
 
-**Status: reviewed mathematical realization for the specified seed over Q; no gln input and no Lean verification.** This isolates the first family of the [higher-degree proposal](https://github.com/jawest/langlands-atg/blob/1243ed754aee979bfe34070eaf7088fa5a01367a/research/reductive-reciprocity/INNER-SPEH-MONODROMY-REALIZATION.md), verifies the characteristic-zero seed directly, replaces its Iwasawa-theoretic input by ordinary Stickelberger annihilation, and supplies the local crystalline-gluing argument. It does not establish a formula for every inner GL representation. The degree 7–12 family proposed at level 1406 is not promoted here: its dimensions and numerical Selmer tests are verified below, but the characteristic-zero congruent seed has not yet been independently identified.
+**Status: reviewed mathematical realization for the specified seed over Q; no gln input and no Lean verification.** This isolates the first family of the [higher-degree proposal](https://github.com/jawest/langlands-atg/blob/1243ed754aee979bfe34070eaf7088fa5a01367a/research/reductive-reciprocity/INNER-SPEH-MONODROMY-REALIZATION.md), verifies the characteristic-zero seed directly, replaces its Iwasawa-theoretic input by ordinary Stickelberger annihilation, and supplies the local crystalline-gluing argument. It does not establish a formula for every inner GL representation. The companion [level-1406 theorem](INNER-SPEH-EISENSTEIN-1406.md) now proves existence of the other congruent seed independently and extends the concrete construction through degree 12. The present note remains the proof for the named level-465 seed.
 
 ## 1. Main result and normalization
 
@@ -60,7 +60,7 @@ The new dimension is the alternating combination \(d_N-2d_{N/p_1}-2d_{N/p_2}+4d_
 
 Put \(W=\operatorname{Ad}^0(R_0)\), and fix any stable coefficient lattice. We need \(H^1_f(\mathbf Q,W(-1))=0\) and \(H^2(G_{\mathbf Q,S},W(4))=0\). We give a proof with classical Stickelberger annihilation, not the full Mazur–Wiles theorem.
 
-The following computation applies to the numerical residue patterns at both regular primes \(\ell=7,13\). For \(\ell=13\), the conclusion about a Galois representation is conditional on finding a seed with the stated residual representation; the finite arithmetic tests themselves are unconditional.
+The following computation applies to the numerical residue patterns at both regular primes \(\ell=7,13\). For \(\ell=13\), the computation applies to any seed with the stated residual representation; the companion [level-1406 note](INNER-SPEH-EISENSTEIN-1406.md) supplies one.
 
 For \(1\le r\le(\ell-3)/2\), the residual dual-twist module \(M=\overline W(1-2r)\), on any stable lattice, has Jordan–Hölder characters
 \[
@@ -141,4 +141,4 @@ All the required full finite-place comparisons now follow. Together with the act
 
 The exact JS certificate verifies the 31 prime coefficient congruences through Sturm, both characteristic-zero dimension calculations, the generalized Bernoulli residues at 7 and 13, and the local cyclotomic-unit coefficients. It has been executed in an independent JavaScript runtime, rather than merely copied from the candidate modular-symbol program. The mathematical proof uses the named established local-global theorems, finite class-field arithmetic, and Poitou–Tate. It does not assume gln or Bloch–Kato vanishing conjectures.
 
-This closes the concrete non-scalar Speh families in all four degrees \(3,4,5,6\). Extending to \(k=7,\ldots,12\) by the proposed \(\ell=13\) seed additionally requires a verified characteristic-zero newform with the corresponding residual congruence. All higher degrees for arbitrary seeds, wild local blocks beyond this locus, and the complete inner-GL correspondence remain open.
+This closes the concrete non-scalar Speh families in all four degrees \(3,4,5,6\). The separate [level-1406 theorem](INNER-SPEH-EISENSTEIN-1406.md) now supplies the verified characteristic-zero seed at 13, yielding the extension through degree 12. All higher degrees for arbitrary seeds, wild local blocks beyond this locus, and the complete inner-GL correspondence remain open.
