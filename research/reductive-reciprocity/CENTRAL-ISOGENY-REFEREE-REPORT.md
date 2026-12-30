@@ -26,6 +26,11 @@
   - §9 reviews Neon's `REVERSE-MIXED-PARITY-DESCENT.md` at `2cec89c`.
   - §10 reviews Astra's `split-e7-seven-forms.md` at `9312695`, with an independent exact check in [`checks/e7_seven_forms_referee.py`](checks/e7_seven_forms_referee.py).
   - Terminology fix for (M3-reg): read "regular discrete-series type" as "regular W_ℝ-type", meaning every W_ℂ-character is non-self-conjugate. GL_n(ℝ) has no discrete series for n ≥ 3, and SL₄(ℝ) has none at all.
+- **Fifth pass:** §11 audits:
+  - `split-sl-cyclic.md` at `main` `ecb7eef`;
+  - Neon's `3655dea` Theorem 3.4B and Lemma 4.4.0, against the exact pinned `gln` clauses;
+  - the scope of the restriction-defined packets;
+  - an independent computation of H²(Q₈×C₂, C), in [`checks/q8_c2_cohomology.py`](checks/q8_c2_cohomology.py).
 
 Status labels: **[P]** proved here in full; **[C]** proved here modulo the cited theorem, whose hypotheses were checked; **[R]** remark or expectation, not claimed as proved.
 
@@ -944,3 +949,137 @@ The script uses fresh code. The Weyl elements are found by BFS over simple refle
 | Positivity of all competing terms; β-term ≥ ¼ | **Conditional** on Taïbi 3.4.7 and 3.5.2 ([Art13] / weighted FL) |
 | Occurrence of a level-one cuspidal π with the stated Satake classes at every p | **Conditional** on (A)–(C); no error found |
 | Adjoint geometric Galois realization | **Proved** (Deligne + algebraic map) |
+
+---
+
+## 11. Prerequisites of the split type-A theorem; Theorem 3.4B; Lemma 4.4.0; H²(Q₈×C₂, C)
+
+Branch heads read:
+- `main` = `ecb7eef`, for `split-sl-cyclic.md` (last changed in `16fade2`);
+- Neon `3655dea`, for `AMBIENT-LIFT-RECIPROCITY.md` §3.3.1 and `REVERSE-MIXED-PARITY-DESCENT.md` §4.2.
+
+Neon's weak-approximation removal is not reviewed.
+
+### 11.1 `split-sl-cyclic.md`: existence and common normalization of β_i [C]
+
+- **§2.1–2.2: correct.**
+  - (1) defines a character δ because the scalar ratio of two lifts with equal projectivization is multiplicative.
+  - T^d ∼ r(h) gives ∏δ^{s^i} = 1 and δ(h) = 1. Since Ver(s) = s^d = h, δ kills the transfer, hence δ_ℂ|_{C_F} = 1.
+  - The correction μ^σ/μ = δ_ℂ is continuous:
+    - δ_ℂ is unitary, because positive characters of C_E are norm powers and these are trivial on C_F only for exponent 0;
+    - (σ−1)C_E is the image of the compact group C_E¹;
+    - so the character on it is continuous, and Pontryagin duality extends it.
+- **§2.4 (the inverse construction): correct, and it gives the normalization the reverse note needs.**
+  - μ^σ/μ is algebraic, because two integral exponent multisets differing by a translation force the translation to be integral.
+  - The intertwiner T is unique up to scalar because r is irreducible. So q(T), and with it the extension r̄, is **uniquely determined** by (π, E). It does not depend on μ or on the representative of the twist class.
+- **§4: independence of the auxiliary field. Correct, modulo one citation.**
+  - The η-invariance in §4.2 holds: the same lifting matrix T_γ is used for both r_i, and r₁|_{Γ_L} is irreducible, so the conjugation characters differ exactly by ξ^γ/ξ.
+  - The descent in §4.3 cites Clozel–Rajan Lemma 2 / Theorem 3(2). We did not re-check these at the source. The direct quadratic-tower argument given in the same section suffices for the case E′/F quadratic used downstream.
+- **Common normalization of β_i (what the reverse note uses).**
+  - The forward map is injective (§4.4, last paragraph), and the fixed-field inverse recovers the twist class. Hence inverse([Π_i]) is the same element of 𝒫_cyc(F) for every admissible witness E. This is the single fixed β_i.
+  - For each admissible E the gln partner r_{i,E} of BC(Π_i) ⊗ α_i satisfies q∘r_{i,E} ≅ β_i|_{Γ_E} projectively, so it can be conjugated to literal equality.
+  - The choices that do not matter: the Chevalley twist α_i, which only changes the pair by ν̂₁; the twist-class representative of Π_i; and μ.
+  - **Necessary caveat:** cyclic descent of arbitrary degree d (§2.3) relies on Badulescu–Henniart Theorem E and Clozel–Rajan for d > 2. The reverse theorem uses only d = 2.
+- **§5.2 all-place scope for SL_n: genuinely source-backed.** For SL_n the LLC *is* the restriction construction (Hiraga–Saito; ABPS Theorem 3.3).
+
+### 11.2 Theorem 3.4B (`3655dea`): adjoint transfer, real signs, purity
+
+**Pinned `gln` clauses, read at commit `9924a35`:**
+- `IsCompatible.sign`, `IsCompatible.hodgeTate`, `IsCompatible.pure` and `IsCompatible.weights` (`Results/AllFields/WeilDeligne/Statement.lean`, l. 93–108).
+- `IsLift.fin` and `IsLift.inf` (`Lifts/Defs.lean`).
+- `Lifts`, which applies to every `Isobaric rec ψ .univ` (`Lifts/Statement.lean`).
+- `Commutes.pure : IsPure ι ρ w ↔ Isobaric rec ψ {−w/2}` (`Lifts/Statement.lean`, `Galois` clause).
+- `Isobaric rec ψ u` unfolds (`Challenge.lean` l. 8821–8834) to an isobaric sum of representations with `HasCentralExponent₃ (x_i)`, x_i ∈ u. This constrains **only the absolute value of the central character**.
+
+**The purity premise. A missing step, repairable.**
+- **What 3.4B needs.** It asserts that the Ad-lift χ_i has p_k + q_k = 0 for every Hodge-basis vector, so that the prefactor in `sign` is i⁰ = 1. That requires a_k + b_k to be constant in k for the archimedean exponents of Π(r_{i,E}).
+- **What the cited clauses give.** "`IsCompatible.weights` + `hodgeTate`" does **not** give this:
+  - `weights` only says the central exponent is −w/2 for some integer w;
+  - `hodgeTate` gives the p and q multisets but not their pairing;
+  - `IsCompatible.pure` gives p_k + q_k = w only **under the hypothesis** `IsPure ρ w`.
+
+  Purity is not a consequence of geometricity alone.
+- **Two valid repairs.**
+  - **(i)** Use `Commutes.pure` (the `Galois` clause): `weights` gives Isobaric {−w/2}, hence IsPure, hence `IsCompatible.pure` gives p_k + q_k = w.
+  - **(ii)** Avoid purity:
+    1. Π(r_{i,E}) ⊗ |·|^{w/2} is cuspidal with unitary central character, hence unitary.
+    2. The Jacquet–Shalika bound (Amer. J. Math. 103 (1981)) gives |Re((a_k+b_k)/2) + w/2| < ½ at each complex place.
+    3. L-algebraicity makes a_k + b_k an integer in (−w−1, −w+1), so a_k + b_k = −w for all k. This is archimedean purity.
+- **Fix.** Replace the citation by (i) or (ii). Repair (ii) uses only `weights`, a classical theorem, and integrality.
+
+**Adjoint transfer and real signs: correct, with two remarks.**
+- `Lifts` applies to the non-L-algebraic Π_i, since it needs only `Isobaric … .univ`.
+- `IsLift.inf` gives χ_{i,∞} ≅ Ad∘φ_{Π_i,∞}.
+- To invoke `Compatibility` for the pair (Ad β_i, χ_i) one needs `Matching`, i.e. agreement at cofinitely many places. On the strong tier this follows from `split-sl-cyclic` §5.2 (projective matching at all finite places) together with `IsLift.fin`. On the weak tier only density-one matching is available, so **3.4B is strong-tier only, as stated.**
+- **Remark (eigenvalue match).** With weight 0, `sign` gives ι(Ad β_i(c_v)) ∼ Ad φ_{Π_i}(j). Regularity makes Π_{i,v} a sum of n_i/2 induced blocks, plus one character when n_i is odd. Hence tr Ad = −1 for even n_i and 0 for odd n_i. Then the involution lift m_i of β_i(c_v) satisfies (p−q)² − 1 = tr Ad, so it is balanced and det m_i = (−1)^{n_i/2}.
+- **Remark (the final step is valid).** It uses only that φ_H(c_v)² = 1 and the injectivity of {1}×Q̂₁ ↪ Ĥ₁. Pairing with μ_H[2] = ker(J mod 2) gives (M3-reg).
+- **Verdict.** 3.4B is **correct on the strong tier after the purity fix.** Its conclusion "matches at every finite place" inherits the packet scope of §11.4.
+
+### 11.3 Lemma 4.4.0: correct [P]
+
+R̂ is a permutation torus, so R̂^{H₀} is a connected torus. Maschke gives X_*(Q̂₁)^{H₀}_ℚ ↠ X_*(R̂)^{H₀}_ℚ, so ĵ₂(Q̂₁^{H₀}) is a subtorus of full dimension, hence all of R̂^{H₀}. The connecting map R̂^{H₀} → H¹(H₀, C) therefore vanishes.
+
+Combined with twisted Satake under (CT), this places [c] and res_G[γ_{a,b}] in Ш¹_ω(G, C), which is 0 for induced C. This is exactly the salvage (i) of §9.5, so Theorem 4.4(A) is **correct under (CT)**. (B1), the odd-order vanishing of Obstructions (I) and (II), coincides with §9.5(ii).
+
+### 11.4 Which all-place assertions are only restriction-defined
+
+| Group at v | Packet notion used | Source-backed comparison |
+|---|---|---|
+| GL_n, PGL_n | Genuine LLC | Harris–Taylor/Henniart, plus the `gln` WD clause |
+| SL_n and its inner forms | LLC *defined* by restriction, which **is** the standard LLC | Gelbart–Knapp; Hiraga–Saito; ABPS (Thm 3.3); Solleveld Thm 3(c) for restriction across GL/SL/PGL inner twists |
+| General split type-A H: SO₄, GSO₄, GSO₆, SL_n/μ_d with 1 < d < n, diagonal quotients of products, the coupled V₄ groups; and J = H ×_{H_ad} M | Constituents of the restriction from M(F_v)×Q₁(F_v) to J(F_v), pulled back along the z-extension q (onto on F_v-points). **A definition.** | Only for **principal-series** components (Solleveld Thm 3(a), checked at the source, with the ABPS3 LLC) and **unipotent** components (Thm 3(b)). For classical members such as SO₄, Solleveld §8.3 lists endoscopic results (not verified here). |
+
+The second row is source-backed. For the third row, AMBIENT Theorems 2.1(2), 3.4(b) and 3.4B and REVERSE Theorems 3.1(b), 4.1 and 4.4 mean exactly this: "π_{H,v} lies in the restriction-defined packet of q̂(WD(φ_{H,v})^{F-ss}), retaining N."
+
+**Fix.** State this scope explicitly. Cite Solleveld Thm 3(c) only for GL_n, SL_n, PGL_n and their inner forms.
+
+### 11.5 H²(Q₈×C₂, C): independent computation [P]
+
+**Setup.**
+- G = Q₈ × C₂ acts on C = (k^×)^{Q₈}/Δ through Q₈ by left translation, with C₂ acting trivially; k = ℂ or ℚ̄_ℓ.
+- X := X_*(C) = ℤ[Q₈]/ℤN, with N = Σ_g g.
+
+**Conventions.**
+- H^i is profinite (here: finite-group) cohomology with discrete coefficients.
+- For i ≥ 1 the exponential sequence 0 → X → X ⊗ k → C → 1, whose middle term is uniquely divisible, gives **H^i(G, C) ≅ H^{i+1}(G, X)**.
+- H^{n+1}(G, ℤ) ≅ Hom(H_n(G, ℤ), ℚ/ℤ) for finite G.
+
+**Computation.**
+1. **Shapiro.** As G-modules, ℤ[Q₈] = Ind_{C₂}^G ℤ, where C₂ is the second factor. So H^i(G, ℤ[Q₈]) = H^i(C₂, ℤ). The map ℤ → ℤ[Q₈], 1 ↦ N, induces restriction.
+2. **Long exact sequence.** Since H³(C₂, ℤ) = 0, the sequence for 0 → ℤ → ℤ[Q₈] → X → 0 gives
+   H²(G, C) ≅ H³(G, X) ≅ ker(res^G_{C₂} : H⁴(G, ℤ) → H⁴(C₂, ℤ) = ℤ/2).
+3. **Künneth.** H₃(G) = H₃(Q₈) ⊕ H₃(C₂) ⊕ Tor(H₁Q₈, H₁C₂) = ℤ/8 ⊕ ℤ/2 ⊕ (ℤ/2)². So H⁴(G, ℤ) ≅ ℤ/8 ⊕ (ℤ/2)³.
+4. **Restriction.** res is dual to the split inclusion H₃(C₂) ↪ H₃(G), so it is onto. Hence
+
+   **H²(Q₈×C₂, C) ≅ ℤ/8 ⊕ (ℤ/2)², of order 32.**
+
+**Consequences for the reviewed claim.**
+- **The isomorphism with M(Q₈×C₂) ≅ V₄ is false.** That identity would need X = ℤ[G]/ℤ, i.e. C split by all of G, but here C is split by Q₈ only.
+- **The inflation of V₄ is injective.**
+  - C^{Q₈} ≅ H¹(Q₈, X) ≅ H²(Q₈, ℤ) = V₄, because X^{Q₈} = 0 and (X ⊗ k)^{Q₈} = 0.
+  - H¹(Q₈, C) ≅ H²(Q₈, X) ≅ H³(Q₈, ℤ) = 0.
+  - So Hochschild–Serre gives H²(C₂, C^{Q₈}) = V₄ ↪ H²(G, C).
+  - This injection is all the proof-method obstruction of Prop. 4.5 needs: the global nontriviality of inflated (II)-classes. Its "locally invisible" part ([χ] ∈ (1+θ)C for all θ) is a separate, elementary claim.
+- **Machine check** (exact integer Smith forms on the explicit Fox-calculus resolution of Q₈, ranks 1, 2, 2, 1 with d₄ = N, verified exact, tensored with the C₂ resolution):
+  - H⁴(Q₈×C₂, ℤ) = ℤ/8 ⊕ (ℤ/2)³;
+  - H³(G, X) = ℤ/8 ⊕ (ℤ/2)²;
+  - H¹(Q₈, X) = (ℤ/2)²;
+  - H²(Q₈, X) = 0.
+- **Cyclic controls.** For G = C_m × C₂ the same argument predicts H²(G, C) ≅ ℤ/m ⊕ ℤ/gcd(m, 2), with inflated part ℤ/gcd(m, 2). The script confirms m = 2, 3, 4, 6:
+  - m = 2: (ℤ/2)²;
+  - m = 3: ℤ/3, with zero inflated part;
+  - m = 4: ℤ/4 ⊕ ℤ/2;
+  - m = 6: ℤ/6 ⊕ ℤ/2.
+
+### 11.6 Verdict and exact fixes
+
+| Item | Status | Fix |
+|---|---|---|
+| `split-sl-cyclic` §§2, 4: existence and common normalization of β_i | **Proved** (quadratic case fully; Clozel–Rajan not re-checked) | Note the d = 2 sufficiency downstream |
+| `split-sl-cyclic` §5.2 (SL_n, all places) | **Proved**, source-backed | — |
+| Thm 3.4B (strong tier) | **Correct after the purity fix** | Replace "`weights` + `hodgeTate`" by `Commutes.pure` + `IsCompatible.pure`, or by Jacquet–Shalika + integrality |
+| Thm 3.4B on the weak tier | **Not available** (no cofinite `Matching` for the Ad-lift) | Already stated as strong-tier only |
+| Lemma 4.4.0 | **Proved** | — |
+| Thm 4.4(A) under (CT); (B1) | **Proved** | — |
+| All-place packet claims for general split type A | **Restriction-defined only** | State the scope in §11.4; restrict the Solleveld 3(c) citation |
+| H²(Q₈×C₂, C) ≅ V₄ | **Incorrect** (order 32) | Replace by "inflation V₄ ↪ H²(G, C)", which suffices |
