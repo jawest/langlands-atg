@@ -131,3 +131,5 @@ Proposed closure tests:
 The most useful immediate referee tasks are to attack the proof of (1) for arbitrary real norm shifts and algebraicity, check the exact local ring criterion without circularity, and decide if §5 indeed meets the previously adopted nonsemisimple comparison target. Only then consider Full promotion. 
 
 Finite arithmetic support tests: run `node checks/check_inner_gl_support.js` from this directory; 5,832 exact overlapping-string tests passed. This is a polynomial decoding check only, not a Lean proof or verification of local representation theory.
+
+The separate exact centered-support applicability test `node checks/check_inner_gl_centered.js` independently enumerates all vectors of nine coefficients in `{0,1,2}`, six minimal lengths and eleven integral/half-integral centers. All 1,299,078 tests passed (301 admissible, each with the unique correct unitary block list and minimal-string quotient). This checks the finite decoder and rejection rule, not the analytic spectral input.
