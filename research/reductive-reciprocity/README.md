@@ -4,6 +4,8 @@
 
 ## 30 December: reviewed results and reader's guide
 
+- **Outer adjoint type A:** [odd projective unitary groups](odd-projective-unitary.md) on the generic discrete Hermitian locus, with a proof of rational/adelic surjectivity and determinant-one parameter uniqueness. Even rank remains separate.
+
 **For the future exposition:** [Key mathematical insights](KEY-INSIGHTS.md) records the arguments that unlocked the proofs, the false shortcuts, and the exact distinction between established and still-open steps. Keep it current as substantive milestones land.
 
 The following notes distinguish the classical interpretation of the pinned GL inputs, named transfer and packet results, and independently checked finite Lean pieces. They are separate scoped results, not a completed general correspondence.
