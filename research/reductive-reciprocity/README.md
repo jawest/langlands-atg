@@ -56,6 +56,8 @@ Next milestones:
 
 [Inner forms of GL with discrete split transfer](inner-gl-speh.md): the residual Speh extension of [the cuspidal split-transfer case](inner-gl.md), with separate tests for transfer and full intrinsic Weil–Deligne equality.
 
+[Non-scalar inner Speh monodromy realization](INNER-SPEH-NONSCALAR-REALIZATION.md): mixed quaternion theorem under exact seed/Selmer hypotheses and unconditional degree-three elliptic families at coefficients 5 and 7, with seven independent arithmetic examples and full finite local WD. General non-scalar realization remains open.
+
 [Induced Jacquet–Langlands for products of Speh blocks](inner-gl-induced-speh.md): common-twist compatible products, exact subquotient uniqueness criterion, and an additive monodromy discrepancy even for overlapping strings.
 
 [Conditional all-place standard reciprocity for split G₂](split-g2-all-places.md): integral generic locus with absolutely irreducible standard parameter and cuspidal GL₇ transfer, including singular infinite places and finite monodromy. See also [the near-equivalence note](split-g2.md).

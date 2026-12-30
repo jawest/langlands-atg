@@ -2,7 +2,7 @@
 
 *Number fields. Normalized induction, geometric Frobenius and the full Speh range.*
 
-For essentially discrete representations with $L$-algebraic split transfer, the Galois objects are single strings of consecutive Tate twists. Their admissibility on a given inner form is a local divisibility condition. The test for equality of intrinsic Weil–Deligne parameters is stricter. We compute the change of monodromy when only the first test passes. [A subsequent exact scalar-tensor criterion](./INNER-SPEH-SCALAR-CRITERION.md) characterizes when a genuine nonsemisimple geometric tensor correction realizes the changed intrinsic monodromy, with a simultaneous global construction; it does not change the semisimple theorem below.
+For essentially discrete representations with $L$-algebraic split transfer, the Galois objects are single strings of consecutive Tate twists. Their admissibility on a given inner form is a local divisibility condition. The test for equality of intrinsic Weil–Deligne parameters is stricter. We compute the change of monodromy when only the first test passes. [A subsequent exact scalar-tensor criterion](./INNER-SPEH-SCALAR-CRITERION.md) characterizes when a genuine nonsemisimple geometric tensor correction realizes the changed intrinsic monodromy, with a simultaneous global construction; it does not change the semisimple theorem below. [The non-scalar realization theorem](INNER-SPEH-NONSCALAR-REALIZATION.md) further gives mixed quaternion examples and unconditional cubic Speh families from semistable elliptic curves at coefficients 5 and 7, without requiring gln for those concrete families.
 
 ## 1. Statement
 
