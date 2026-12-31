@@ -4,6 +4,8 @@
 
 ## 30 December: reviewed results and reader's guide
 
+- **[Classical stabilization dependency guide](CLASSICAL-STABILIZATION-DEPENDENCIES.md)** (31 December): the exact external WFL/TWFL and Arthur–Mok chain, finite bad-set argument, and what the second geometric proof does and does not replace. Source audit, not an independent proof or promotion.
+
 - **[Exact discrete SLₙ and inner type-A multiplicities](SLN-DISCRETE-RESTRICTION-REFEREE.md):** the identity-fibre Fourier projector and derived Casimir exhaustion prove the full discrete automorphic multiplicity formula (cuspidal and residual separately) for arbitrary inner type-A groups including coupled centers and real-ramified division forms. The exact local-global self-twist normalization is retained in the actual ambient automorphic model. [Split](SLN-DISCRETE-RESTRICTION.md) and [inner](INNER-SLN-DISCRETE-RESTRICTION.md) notes with referee supplements and replay; not an arithmetic enhanced correspondence or a Lean proof.
 
 - **[Adjoint inner type-A assembly](ADJOINT-TORUS-ASSEMBLY-REFEREE-REPORT.md):** all groups with adjoint derived group of inner type A, including arbitrary restriction-of-scalars factors, nonsplit inner PGL after inner GL closure and independent tori. Exact local WD and spectral/packet rules are transported factorwise; the full general connected reductive assembly still requires coupled centers, outer and non-type-A cases.

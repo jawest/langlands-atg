@@ -45,6 +45,8 @@ Read left to right in table order, skipping the upstream GLₙ row. **Only the F
 
 **Lean track:** `█` = the **full-case downstream theorem** (not a restricted example or adapter) is formalized end to end against the pinned imported interfaces and has passed a pinned build, regression checks, statement audit and axiom audit. `▒` = linked pieces passed those checks, but not the whole downstream theorem. `.` = no published group-specific Lean check linked here. The upstream `gln` verification and imported mathematical theorems are separate; an abstract adapter or a worker-only test does not fill a block.
 
+**Shared classical stabilization input:** [source guide](research/reductive-reciprocity/CLASSICAL-STABILIZATION-DEPENDENCIES.md) traces the November 2026 claimed TWFL proof and the December complementary geometric method, explaining exactly why large residue characteristics suffice for global stabilization. Recent preprints remain explicit external dependencies, not Lean-verified inputs.
+
 ## Results
 
 [Key mathematical insights for the human exposition](research/reductive-reciprocity/KEY-INSIGHTS.md): the running guide to the decisive proof ideas, corrections, and remaining gaps, with source links.
