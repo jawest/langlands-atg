@@ -215,6 +215,10 @@ This turns the unconditional lower bound 4^r into exact total multiplicity 4^r=n
 
 For an abelian splitting group of exponent $m$, the adjoint lifting test in a natural central quotient asks whether a determinant to the $m$th power is a global norm. It does **not** ask about every local norm. Lift the finitely many nonzero local symbols to a relative Weil group. Their product, corrected by local norm lifts, has norm one. Taking its $m$th power after passing to coinvariants leaves only pairwise commutators, each counted $\binom m2$ times. The image is exactly that multiple of the knot group: three prescribed symbols realize any simple wedge. Odd exponents therefore give no rational defect at all; even exponents see only an elementary 2-group. The resulting quadratic form lets the signed isobaric test count cusp copies in higher rank. [Formula, cyclic cross-check and scope](ABELIAN-NORM-POWER-DEFECT.md), awaiting independent review.
 
+### D10. Count copies only after dividing out invisible central twists
+
+For the abelian norm family, the alternating commutator records a global torus class. Even when it vanishes locally, lifting a local trivialization to the **dual centre** can leave a quadratic sign. Its polarization is evaluation on precisely the wedge multiple from D9. A Fourier expansion now works twice: isobaric uniqueness on the automorphic side, irreducible character independence on the Galois side. For a matching adjoint cusp and irreducible seed, everywhere locally conjugate global classes modulo locally trivial central twists count the cusp copies. The distinction is visible already with two cubic fields: conductors 7 and 13 give three classes away from 7 but one everywhere, whereas 7 and 337 give three everywhere, still just one cusp copy if matched. [Fibre proof and examples](ABELIAN-NORM-PARAMETER-FIBRES.md). Under review; this compares actual Galois restrictions and does not reconstruct them from Weil–Deligne data.
+
 ## E. Inner forms and intrinsic monodromy
 
 ### E1. Transfer relevance and preservation of ordinary WD are not the same test
