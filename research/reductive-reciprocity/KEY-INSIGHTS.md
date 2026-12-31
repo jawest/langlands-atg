@@ -205,6 +205,10 @@ For Q8 alone H²(Q8,C*)=0 (the free quaternion action on S³ gives an injection 
 
 This turns the unconditional lower bound 4^r into exact total multiplicity 4^r=n^(2/3) on the engineered rank n=8^r family conditional on strong GL reciprocity. The explicit rank-64 example has 16 copies. The 2/3 Chevalley–Warning bound pertains to a particular class-two finite-group problem; it is not a universal automorphic multiplicity bound. [Detector family §5](QUATERNION-POWER-MULTIPLICITY.md#5-exact-total-multiplicity-for-a-detector-family-conditional-on-strong-gl-reciprocity), [28-symbol control](checks/check_quaternion_detector.js), [beaa862](https://github.com/jawest/langlands-atg/commit/beaa8623053cb91c7b50c915b3f4975bbd2c1ccc).
 
+### D8. The same local self-twist absorbs arbitrarily many independent global signs
+
+**Research candidate, independent review pending.** Couple the centre of one split SL₂ diagonally to $r$ biquadratic norm-one tori, all sharing $\mathbf Q(\sqrt{13})$. Every local adjoint matrix lifts, but the rational image has index $2^r$: the distinct failures of the norm principle are detected by independent quadratic signs on rational determinants. Fourier decomposition on this finite cover gives $2^r$ different left character spaces. Locally each twist on the right is either trivial or the very same quadratic character. One fixed dihedral PGL₂ cusp absorbs all of them, giving exact multiplicity $2^r$ while the derived group stays SL₂ and only the centre grows. On the dual side, the square root in the central cover is decisive: a cochain that trivializes the torus class changes that root by a sign. [Proof, local table and limits](RANK-ONE-CENTRAL-MULTIPLICITY.md). Not a claim at fixed group, a priority claim, or a Lean result.
+
 ## E. Inner forms and intrinsic monodromy
 
 ### E1. Transfer relevance and preservation of ordinary WD are not the same test
