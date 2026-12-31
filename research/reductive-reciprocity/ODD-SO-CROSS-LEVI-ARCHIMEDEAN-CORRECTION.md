@@ -2,6 +2,8 @@
 
 **Review draft, 31 December 2026.** The finite-local packet labels in D10b of [the odd-SO closure dossier](https://github.com/jawest/langlands-atg/blob/cdd4a078721e9f616d3da2536688b875dd0fe770/research/reductive-reciprocity/SPLIT-ODD-SO-ARTHUR-CLOSURE.md) can be justified explicitly. But the proposed **finite-only** nonexistence is false: the sole complex place can repair precisely the missing sign. The corrected **all-place** counterexample survives if its infinity member is specified. This distinction does not affect D10a. Use the actual arithmetic seed in [ODD-SO-GLUING-ARITHMETIC-SEEDS.md](ODD-SO-GLUING-ARITHMETIC-SEEDS.md), not hypothetical root signs.
 
+**A finite-only obstruction still exists.** Keep the negative choice over 11 but use the base member at the distinguished place over 7. Then neither infinity choice works. See [Which local changes can repair a global packet sign?](ODD-SO-PACKET-TAILS.md) for the exact criterion, the proof that the separate local witnesses exist, and a family where every finite set of local prescriptions is simultaneously realizable but the whole tuple is not.
+
 ## 1. The three decisive finite places
 
 Work over the field \(F'\) and with the pair \((\tau',\eta)\) of §2 of the seed note, and write
