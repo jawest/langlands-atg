@@ -1,6 +1,6 @@
 # Whittaker coefficients as a Fourier transform on the norm obstruction
 
-**Research draft.** Why can one generic representation occur many times if the Whittaker model is unique? The local model is a line, but the global datum can vary without changing its local orbit. On the determinant-norm groups below, varying it through one such fibre reads off the entire multiplicity space.
+**Research draft.** [Independent model review](https://github.com/jawest/langlands-atg/blob/de1fcd5d19336df39799d7467530a4af14de4648/research/reductive-reciprocity/WHITTAKER-SECTOR-FOURIER-REFEREE.md) supports the claims under the companion inputs. Why can one generic representation occur many times if the Whittaker model is unique? The local model is a line, but the global datum can vary without changing its local orbit. On the determinant-norm groups below, varying it through one such fibre reads off the entire multiplicity space.
 
 This generalizes the [two-by-two calculation in §4.6 of the sector comparison](https://github.com/jawest/langlands-atg/blob/050d2ad35240c8ded30515fc16b2fdcb36284fe5/research/reductive-reciprocity/FULL-KNOT-LS-SECTOR-COMPARISON.md). Section 5 below repairs the non-norm argument in §4.1 of that comparison.
 
@@ -28,7 +28,7 @@ In particular it has rank $m$. Every nonzero embedded copy is globally generic f
 
 ## 2. Finding a common datum
 
-Here are the input details. We use global genericity of cuspidal GL representations (the Shalika–Piatetski-Shapiro Fourier expansion), local Whittaker uniqueness, and the support projection in the companion note. Fix one contributing GL cusp $\pi$ in one sector. Write $A=\mathrm{Gal}(K/F)$ additively, $D_v\subset A$ for the local decomposition group, and $X_v\subset D_v^\vee$ for the determinant self-twists of $\pi_v$ through that group.
+Here are the input details. We use global genericity of cuspidal GL representations (the Shalika–Piatetski-Shapiro Fourier expansion), local Whittaker uniqueness, and the support projection in the companion note. Fix one contributing GL cusp $\pi$ in one sector. Write $A=\mathrm{Gal}(K/F)$ additively, $D_v\subset A$ for the local decomposition group (not a local knot), and $X_v\subset D_v^\vee$ for the determinant self-twists of $\pi_v$ through that group.
 
 Start with a standard global character of the upper unipotent group. Its normalized local self-intertwiners distinguish the local constituents by elements of $X_v^\vee$. Conjugating the datum by $\mathrm{diag}(x_v,1,\ldots,1)$ moves the generic constituent by evaluation of the local Artin symbol on $X_v$ (or inverse evaluation, with the opposite intertwiner convention). Indeed translating the functional across a self-intertwiner multiplies it by that determinant character. Thus the symbols making our constituent generic form one coset $a_v+X_v^\perp$ inside $D_v$, and we may take $a_v=0$ almost everywhere.
 
@@ -54,12 +54,14 @@ The columns are orthogonal by character orthogonality. In fact if $y_a$ denotes 
 $$
                  b_l=|D|^{-1}\sum_{a\in D}l(a)y_a.
 $$
-Selecting independent rows proves the minimality assertion. A nonzero coefficient on a realization means the functional is not identically zero there, not that it is nonzero on every vector.
+Selecting independent rows proves sufficiency. Fewer than $m$ cannot suffice even if data from other orbits are allowed, since each gives at most one independent functional. A nonzero coefficient on a realization means the functional is not identically zero there, not that it is nonzero on every vector.
 
 ## 4. Two extreme patterns
 
 * In the maximal free-orbit construction the Fourier matrix is square. For any one chosen datum there is a line of embeddings invisible to all the **other** data in the fibre.
 * In the [repeated-block case](REPEATED-BLOCK-MISSING-SECTOR.md), $D=C_p$ and a single column is missing. The coefficient vectors satisfy one relation, whose coefficients are all nonzero (the omitted Fourier character). Thus **any** $p-1$ rows suffice. For rank nine, two of the three data always recover the two copies.
+
+For a general set of columns the least support size of a nonzero column combination is exactly the smallest number of readings whose deletion can destroy recovery. In the [composite repeated-block family](COMPOSITE-SECTORS-AND-LOST-READINGS.md), the number of columns is $\varphi(b)$ and this least support is $2^{\omega(b)}$, with $\omega(b)$ the number of distinct prime divisors. In particular “any two” fails already for two copies on a knot of order four.
 
 This distinguishes the sector count from genericity with one fixed character. Compare [Labesse–Schwermer, §§5.1, 5.4–5.5](https://arxiv.org/pdf/1812.03033#page=10): their proof of Theorem 5.4.1 fixes an upstairs central character. We keep the extended-character summands separate and sum them for the fixed downstairs centre. We do not need an assertion about the intended scope of the journal statement.
 
