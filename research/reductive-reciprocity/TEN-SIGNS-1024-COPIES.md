@@ -2,7 +2,7 @@
 
 **Worked example for review.** A representation can have multiplicity one on an adjoint group and acquire 1,024 copies after pullback. The local groups have not grown modulo centre. What changed is the group of **rational** points acting on the left.
 
-We give a direct argument with explicit primes. It does not assume the general norm-power formula, the signed isobaric test, or the proposed GL reciprocity package. It uses classical results listed where they enter. The claim concerns complex automorphic representations and awaits independent review.
+We give a direct argument with explicit primes. It does not assume the general norm-power formula, the signed isobaric test, or the proposed GL reciprocity package. It uses classical results listed where they enter. The claim concerns complex automorphic representations and has separate [arithmetic](https://github.com/jawest/langlands-atg/blob/cafc6aab46447903e412e142d7e1bacb6b6e539d/research/reductive-reciprocity/NORM-POWER-REFEREE.md) and [spectral](https://github.com/jawest/langlands-atg/blob/1f5e824dd3b4c944cbac44148d3009637f1e63c4/research/reductive-reciprocity/NORM-SPECTRUM-REFEREE-REPORT.md) model reviews. Their conclusions cited here concern only the example at trivial central character. For a correction to the extension argument in the spectral report §4.2 and a contrasting length-four maximum of 128 see [the fixed-centre calculation](FIXED-CENTRE-SIGN-SPECTRUM.md).
 
 ## The example
 
@@ -22,7 +22,7 @@ $$
 Three facts explain the number:
 
 1. Ten independent binary tests distinguish rational matrices that lift from those that do not.
-2. Each test gives a different left eigenspace of functions. The right translations see only a local quadratic twist.
+2. All products of the tests give distinct left eigenspaces of functions. The right translations see only a local quadratic twist.
 3. Four quadratic self-twists suffice to absorb all ten tests, because any pair of indices from five meets the first four.
 
 ## 1. See exactly one failed test at a time
@@ -37,7 +37,7 @@ On field points, a matrix $M$ representing a projective class lifts iff
 $$
                      (\det M)^2=N_{K/\mathbf Q}(t).
 $$
-Indeed the group has the model of pairs $(M,t)$ satisfying this equation, modulo $(zI,z)$ for arbitrary scalars. Geometrically divide both entries by a sixteenth root of $\det M$; the two norms agree because $[K:\mathbf Q]=32$. Hilbert 90 for the split scalar kernel justifies the pointwise test. Locally every square is a norm: in a product of quadratic factors put the scalar in one factor and 1 in all others, and in the split case put the square in one coordinate. These lifts are integral for units at good primes. Thus $H(\mathbf A)/T(\mathbf A)\simeq G:=\mathrm{PGL}_{16}(\mathbf A)$.
+Indeed the group has the model of pairs $(M,t)$ satisfying this equation, modulo $(zI,z)$ for arbitrary scalars. Geometrically divide both entries by a sixteenth root of $\det M$; the two norms agree because $[K:\mathbf Q]=32$. Hilbert 90 for the split scalar kernel justifies the pointwise test. Locally every square is a norm: in a product of quadratic factors put the scalar in one factor and 1 in all others, and in the split case put the square in one coordinate. These lifts are integral for units at good primes. The local maps are open by smoothness and the integral unit lifts give openness for the restricted product. Thus $H(\mathbf A)/T(\mathbf A)\simeq G:=\mathrm{PGL}_{16}(\mathbf A)$.
 
 Let $\chi_i$ be the quadratic idèle class character of $\mathbf Q(\sqrt{a_i})$. For $i<j$ define a sign $\lambda_{ij}$ of the idèles by using $\chi_{i,v}$ at the places where **both** quadratic factors are nonsplit, and 1 elsewhere. Where used, $\chi_{i,v}=\chi_{j,v}$ since the decomposition group is cyclic. The signs are unramified at every finite place and trivial at infinity. They are **not** Hecke characters: on the following positive rational primes the indicated sign is $-1$ and every other sign is $+1$.
 
@@ -58,7 +58,7 @@ Put $\Gamma=\mathrm{PGL}_{16}(\mathbf Q)$ and $\Gamma'=p(H(\mathbf Q))$. The ten
 
 ## 2. Why ten bits count copies rather than merely parameters
 
-The trivial-central-character space is $L^2(\Gamma'\backslash G)$. The ten signs on $\Gamma$ and all their products exhaust the characters of the deck group $\Gamma/\Gamma'$. Write $\Lambda$ for any product of the corresponding adelic determinant signs. Multiplication by $\Lambda$ maps ordinary functions on $\Gamma\backslash G$ to functions in that left eigenspace, with inverse division. With compatible measure normalization this gives the right-module decomposition
+Normalize the compact fibre $T(\mathbf Q)\backslash T(\mathbf A)$ to volume one (the norm-one torus is anisotropic). The trivial-central-character space is $L^2(\Gamma'\backslash G)$. The ten signs on $\Gamma$ and all their products exhaust the characters of the deck group $\Gamma/\Gamma'$. Write $\Lambda$ for any product of the corresponding adelic determinant signs. Multiplication by $\Lambda$ maps ordinary functions on $\Gamma\backslash G$ to functions in that left eigenspace, with inverse division. With compatible measure normalization this gives the right-module decomposition
 $$
  L^2(\Gamma'\backslash G)
    \simeq\bigoplus_\Lambda L^2(\Gamma\backslash G)\otimes\Lambda.
