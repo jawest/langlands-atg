@@ -1,0 +1,103 @@
+# Split PGLₙ: decorated closure in Lean against pinned gln (lane B)
+
+*Branch `review/opus-pgl-decorated-closure`, based on `398a39a`, rev. 2 of
+[PGL-FULL-CLOSURE.md](PGL-FULL-CLOSURE.md). Lean project: [`lean/pgl-decorated/`](../../lean/pgl-decorated/README.md).
+Dependency table and gates: [`lean/pgl-decorated/DEPENDENCIES.md`](../../lean/pgl-decorated/DEPENDENCIES.md).*
+
+*Status: partial formalization. **Not** full Lean, and no README meter changes. The dossier is not
+modified.*
+
+## Scope and relation to lane A
+
+Lane A (`review/opus-pgl-pinned-interface`) owns the semisimple core (A) and the §11 interface.
+This lane formalizes the *decorations* of §§3–10:
+* the central-character/determinant bridge;
+* the exact constituent fibre;
+* the nonsemisimple `own` equivalence;
+* the C-group determinant normalization;
+* spectral multiplicity, where the pinned types permit.
+
+The files are disjoint from A's and the namespace is `PGLDecorated`. Conventions are shared:
+`TrivCC` has the exact §11 shape, and "SL-valued" means `det = 1`.
+
+## What compiles at the pin
+
+The pin is gln `9924a35`, Lean `v4.34.1`, mathlib `d13f23b`. `#print axioms` shows only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+1. **Global → local central character (Lemma 3.2(5)), with no hypotheses.** Suppose a pinned `Rep`
+   has adelic central character `Ω`, modulo `W`. Then every finite local component `σ` (pinned
+   `Rep.Loc`) satisfies `σ(z) = Ω(z_v)`. The proof uses only irreducibility of `σ` and stability of
+   `W`. The finite-adelic part `FinTrivCC` is invariant under the pinned `IsoTo`.
+2. **Determinant bridge at every finite place (Lemma 3.3, local 3.4, (D-i)).** With the pinned LLC
+   field `cc`:
+   * `TrivCC P` gives `det φ.fin v = 1` at **every** finite `v` (not just almost every `v`);
+   * central character `|·|^k` gives `det φ.fin v = nrm k`;
+   * locally, `det rec σ = 1 ⟺ ω = 1` and `det rec σ = nrm k ⟺ ω = ‖·‖^k`.
+3. **Galois side, `k = 0` (Lemma 3.4 ⇐).** `FinTrivCC P` together with `Matching ι ρ φ` gives
+   `det ρ = 1` on all of `Gal(F̄/F)`. The inputs are `cc`, the pinned `LocalDataNonempty` and
+   Chebotarev density.
+4. **Exact fibre (B1–B2).** `Matching ι ρ φ` holds iff `P` is a constituent of a representation
+   induced from a cuspidal datum of `ψ` (pinned `constituents`). The decorated `PGL` fibre theorem
+   combines:
+   * `SL`-valued local parameters and `det ρ = 1`;
+   * equal Weil-group traces;
+   * `P ≅ Q ⟺ ψ ≅ φ` (Flath);
+   * at each place, local isomorphism iff WD isomorphism (pinned `inj`).
+5. **`own` (B3) and Prop. 8.1.**
+   * Existence and uniqueness up to `IsoTo`.
+   * `π_ρ ≅ π_{ρ'}` iff the Frobenius-semisimplified WD representations agree at every finite
+     place. The archimedean agreement is *derived*, via Frobenius eigenvalues and uniqueness of the
+     isobaric family.
+   * `π_ρ ≅ Π_{ρ^ss}` iff the ranks of `N^k` agree at every place.
+6. **C-group (D-iii, D-iv), mathlib only.**
+   * The kernel of `(g, μ) ↦ (μ^{n-1} g, μ²)` is `{1, (e, -1)}`.
+   * Over a field with square roots, the quotient is isomorphic to `{det h = s^{k_n}}`.
+   * C-parameters with `d ∘ ρ̃ = χ` are the same as `ρ` with `det ρ = χ^{k_n}`.
+   * `Ĝ`-conjugacy equals `GL_n`-conjugacy.
+   * Even `n` gives `n ∤ k_n`.
+7. **Spectral.**
+   * Cuspidal `Rep`s with isomorphic families have the same space of cusp forms (Flath plus
+     [Sha74]/[PS79]).
+   * Lemma 3.7: the number of centred strings of length `m` is `count(m-1) − count(m+1)`, so the
+     decomposition is unique.
+8. **Lemma 3.5** (SL-conjugacy of WD data) and **negative controls** NC1–NC5:
+   * square roots are needed;
+   * the quotient is needed;
+   * F4 parity;
+   * local conjugacy everywhere does not give global conjugacy (the D2 mechanism);
+   * length-0 strings are invisible.
+
+## How the pinned package enters
+
+* **Light upstream modules are imported.** The union of their closures is 392 gln modules.
+* **Five heavy pinned statement modules are mirrored verbatim.** Each pulls in about 67.8k modules,
+  because the statement files import proofs. The mirrors cover `Matching`, `Isobaric`, `Algebraic`,
+  the `Place` WD notions, five fields of `Gs.IsAutomorphic`, and the first conjunct of
+  `Field.GeometricRepresentations`. `scripts/check_mirror.py` checks 23/23 declarations textually
+  against the pin. `PGLDecoratedConformance.lean` would check them by `rfl` and instantiate
+  Prop. 8.1 with every pinned hypothesis discharged by `Results.words` /
+  `Results.galois_to_automorphic`, but it is **not compiled** (gate G-heavy).
+* **Published theorems are explicit typed hypotheses.** They are `FrobeniusDense` (Chebotarev) and
+  `CuspidalMultiplicityOne` ([Sha74], [PS79]).
+* **Frobenius existence is not assumed.** It is *proved* from the pinned
+  `ArtinSatoTate.FrobeniusExistsAtEveryPlace` (a conjunct of `Results.words`).
+
+## Findings for the dossier and for lane A
+
+1. **`TrivCC` is not visibly `IsoTo`-invariant (G-arch).** The pinned `IsoTo` intertwines only
+   `(𝔤,K) × G(𝔸_f)`, while `TrivCC` quantifies `rt` over archimedean scalars too. Its finite-adelic
+   part is invariant, and every finite-place conclusion here uses only that part. Lane A
+   independently avoids moving `TrivCC` along `IsoTo`.
+2. **Lemma 3.3 holds at every finite place.** It follows from the definitions plus `cc`, with no
+   Schur-lemma input, because the central character is supplied globally.
+3. **The pin supplies Frobenius elements.** The non-vacuity of the pinned `Eigenvalues` needs
+   Frobenius elements, and `FrobeniusExistsAtEveryPlace` provides them. Prop. 8.1's archimedean
+   step therefore needs no external input.
+4. **Dossier §8.1 is complete.** Its proof sketch ("the archimedean parts agree") is fully formal
+   given `own`, `Field.GeometricRepresentations`, Flath and `LocalDataNonempty`.
+
+## Remaining gates
+
+G-heavy, G-arch, G-cc⇒, G-WDdet, G-ε, G-twist, G-arch-Hodge, G-Lan79, G-L2, G-S1, G-Selmer. Each is
+stated precisely in `DEPENDENCIES.md` §4.

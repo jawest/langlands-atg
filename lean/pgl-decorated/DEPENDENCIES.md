@@ -1,0 +1,99 @@
+# Dependency table and remaining contract gates
+
+The pin is gln `9924a353b78b2920c20fdf585ae0e302d6206451`, with Lean `v4.34.1` and mathlib `d13f23b`.
+"Compiled" means: built by `lake build` in this project at the pin, with `#print axioms` showing
+only `propext`, `Classical.choice` and `Quot.sound` (see `AXIOMS.txt`).
+
+## 1. Upstream modules actually imported
+
+The closure sizes count gln source imports (`scripts/closure.py`).
+
+| Upstream module | gln closure | Constants used |
+|---|---|---|
+| `Reciprocity.RegularWeight.PadicGroups.LocalLanglands.Statement` | 3 | `LF`, `WD`, `Irr`, `Rec`, `IsArt`, `IsLocalLanglandsCorrespondence` (`cc`, `inj`), `LocalDataNonempty`, `lf` |
+| `Functoriality.Statements.Statements.AutomorphicRepresentations.Functoriality` | 8 | `Rep`, `Fam`, `Rep.Rec`, `Rep.RecFin`, `Rep.Loc`, `Rep.IsoTo`, `Rep.Constituent`, `Fam.Sum`, `Automorphic`, `rt`, `finitePlaceEmbedding`, `finiteAdelicInclusion`, `blockScalarDiagonal`, `adelicAbs` |
+| `Functoriality.Statements.Statements.AutomorphicRepresentations.LanglandsConverse` | 4 | `Langlands`, `LanglandsConv` (available, not used) |
+| `Functoriality.SmallRank.Statements.ArtinConjecture.Statement` | 1 | `ArtinSatoTate.FrobeniusExistsAtEveryPlace` |
+| `Results.AllFields.RestrictedTensorProducts.Statement` | 18 | `FlathDecomposition.Uniqueness`, `Fam.Iso` |
+| `Results.Clauses.NumberFields.ReciprocityModels.AdicDefs` | 3 | `Model.Geometric`, `Model.Eigenvalues` |
+| `Functoriality.Statements.Statements.CompletedLFunctions.PolesConductorsRootNumbers` | 18 | `HasFrobeniusEigenvalues` |
+| `Functoriality.Statements.Statements.CompletedLFunctions.Statement` | 15 | `wt` |
+| `Results.Clauses.PadicHodgeTheory.PeriodRings.Defs` | 367 | `Ring.IsFontaineWeilDeligne`, `PadicHodge.Γ`, `PadicCoeffField` |
+
+The union of these closures is 392 gln modules (114,977 lines).
+
+**Not imported (heavy, about 67.8k modules each):** `ReciprocityModels.AdicStatement`,
+`AutomorphicForms.AbstractNumberField.Statement`, `AllFields.WeilDeligne.Statement`,
+`AllFields.NonSemisimple.Statement`, `NumberFields.HasseWeilTransport.Statement` and `Results.Main`.
+Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 textual matches by
+`scripts/check_mirror.py`). `Challenge.lean` is never imported.
+
+## 2. Hypotheses (typed; none is an axiom; none states a conclusion)
+
+| Hypothesis | Kind | Exact source | Discharged by |
+|---|---|---|---|
+| `IsLocalLanglandsCorrespondence a ε rec` | pinned | upstream type | `LLC` (in `Results.words`) |
+| `IsArt a` | pinned | upstream type | `IsLocalLanglandsData` |
+| `LocalDataNonempty` | pinned | upstream type | `LLC.2.1` |
+| `FlathDecomposition.Uniqueness F rec` | pinned | upstream type | `FlathDecomposition.Result` (in `Results.words`) |
+| `Mirror.Gs.GsClauses rec F` | pinned (mirror) | five fields of `Gs.IsAutomorphic`, via `Gs.Automorphy` | `Results.galois_to_automorphic` + `Conformance.gsClauses_of_pinned` (**G-heavy**) |
+| `Mirror.Field.GeometricRepresentationsIsobaric rec F` | pinned (mirror) | first conjunct of `Field.GeometricRepresentations` | `Results.galois_to_automorphic` + `Conformance.geomRepsIsobaric_of_pinned` (**G-heavy**) |
+| `FrobeniusElementsExist F` | pinned, derived | — | **proved** from `ArtinSatoTate.FrobeniusExistsAtEveryPlace` (`frobeniusElementsExist_of_pinned`, compiled) |
+| `FrobeniusDense F` | published | Chebotarev [Neu99, VII.13.4] + profinite passage [Neu99, IV §1–2] | — |
+| `CuspidalMultiplicityOne F n` | published | [Sha74], [PS79] | — |
+
+## 3. Dossier items → Lean
+
+| Dossier | Lean declaration(s) | Status | Inputs |
+|---|---|---|---|
+| Lemma 3.2(5): local comps carry the local central character | `loc_central`, `loc_central_one`, `loc_central_one_of_fin`, `loc_central_normPow` | compiled | none (upstream definitions only) |
+| Lemma 3.3 (finite places) | `rec_WDSL_iff`, `trivCC_fin_WDSL`, `finTrivCC_fin_WDSL` | compiled | `cc`, `IsArt` |
+| Lemma 3.4 local / (D-i) finite places | `rec_WDDetNrm_iff`, `normPow_fin_WDDetNrm`, `WDDetNrm.det_frob` | compiled | `cc`, `IsArt` |
+| Lemma 3.4 (`k = 0`, ⇐) global | `det_eq_one_of_finTrivCC` | compiled* | `cc`, `LocalDataNonempty`, `FrobeniusDense` |
+| Lemma 3.4 (⇒) and `k ≠ 0` global | — | **gate G-cc⇒, G-ε** | |
+| `TrivCC` invariance under `IsoTo` | `FinTrivCC.of_isoTo` (finite part only) | compiled / **gate G-arch** | none |
+| Lemma 3.5 | `WD.iso_SL` | compiled | none |
+| Flath / §4 well-definedness | `isoTo_iff_fam_iso`, `fam_iso_of_rec`, `exists_rec` | compiled | Flath |
+| (B1)–(B2) exact fibre | `fibre_iff_constituent` | compiled* | `GsClauses` |
+| (B2) decorated `PGL` fibre (det, traces, constituent, iso criteria) | `pgl_fibre`, `loc_iso_iff`, `isoTo_iff_places` | compiled* | `cc`, `inj`, Flath, `GsClauses`, `LocalDataNonempty`, `FrobeniusDense` |
+| (B2) archimedean rule (Hodge multisets), Lemma 3.8 | — | **gate G-arch-Hodge** | |
+| (B2) fibre as `⊗′` of local constituents | — | **gate G-Lan79** | |
+| (B3) existence / uniqueness of `π_ρ` | `own_exists`, `own_unique` | compiled* | `GsClauses`, `GeometricRepresentationsIsobaric`, Flath |
+| (B3) `π_ρ ≅ Π_{ρ^ss}` iff monodromy ranks agree | `own_iso_isobaric_iff` | compiled* | `GsClauses`, Flath |
+| **Prop. 8.1** | `own_equiv` | compiled* | `GsClauses`, `GeometricRepresentationsIsobaric`, Flath, `LocalDataNonempty`, Frobenius existence (pinned) |
+| (B3) `π_ρ` is a `PGL` rep for `SL_n`-valued `ρ` | — | **gate G-WDdet** + G-cc⇒ | |
+| (C1) cuspidal multiplicity one | `cuspidal_space_unique` | compiled | Flath, `CuspidalMultiplicityOne` |
+| (C1) residual spectrum, (C3) continuous spectrum | — | **gate G-L2** | |
+| (C3) `π_ψ` determines `ψ`, combinatorial core (Lemma 3.7) | `strings_mult`, `strings_injective` | compiled | none |
+| (C4) / Lemma 3.6 `S = 1` | — | **gate G-S1** | |
+| (D-iii) C-group | `cmap_eq_one_iff`, `mem_ker_cmap_iff`, `range_cmap`, `cGroupEquiv`, `cParamEquiv`, `cmap_one_left`, `rpow_normalization` | compiled | none |
+| (D-iii) conjugacy | `exists_SL_conj`, `cmap_conj` | compiled | none |
+| (D-iv) parity | `not_dvd_kn_of_even`, `kn_eq_of_odd` | compiled | none |
+| (D-i)/(D-ii) global twist `T_{t_n}` (Lemma 3.9) | — | **gate G-twist** | |
+| §8.2–8.4 image criterion | — | outside closure target (**G-Selmer**) | |
+| (A) semisimple core, §11 interface | — | lane A | |
+| §9 D2/F2 mechanism | `nc4_*` | compiled | none |
+| §9 D4/F4 | `nc3_*` | compiled | none |
+
+`*` marks theorems that compile against the **mirrors**. Their pinned instantiation
+(`PGLDecoratedConformance.lean`, e.g. `own_equiv_pinned`) is gated on **G-heavy**.
+
+## 4. Open gates (precise)
+
+| Gate | What is missing | Why it is not closed here |
+|---|---|---|
+| **G-heavy** | Compile `PGLDecoratedConformance.lean`: mirror conformance by `rfl` / `Iff.rfl`, pinned instantiation, `#print axioms` through upstream proofs | Closure of `Results.Main` is about 68k modules (~11.3M lines). The 367-module medium closure took 50m46s wall (226 CPU-min) under shared load, so linear extrapolation by lines (×100) gives ~375 CPU-hours, i.e. ~1.5–3 days wall at 6–12 threads on this machine |
+| **G-arch** | `TrivCC P → P'.IsoTo P.W P.V → TrivCC P'` | `IsoTo` intertwines only `(𝔤, K) × G(𝔸_f)`. Archimedean scalars act by `rt`; their action is determined by `exp(𝔷)` and `Z(ℝ) ∩ K` on `𝔷`-finite vectors, which needs an analytic argument |
+| **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` | needs (i) Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (central character existence); (ii) a character of `𝔸^×/F^×` is determined by almost all local components (weak approximation); (iii) the archimedean central action (G-arch) |
+| **G-WDdet** | `det WD_v(ρ)^{F-ss} = det ρ|_{W_v}` at every `v` | `v ∤ ℓ`: needs surjectivity of `Gal(F̄/F) → Gal(K̄_v/K_v)` against `IsRestriction`. `v ∣ ℓ`: needs `det ∘ D_pst = D_pst ∘ det` (Fontaine) |
+| **G-ε** | the `ℓ`-adic cyclotomic character in pinned light types | no light-closure upstream definition; (D-ii) global statements use it |
+| **G-twist** | Lemma 3.9: `f ↦ |det|^s f` maps pinned `Rep`s to `Rep`s, twisting families | requires `IsAut` preservation (smoothness, `𝔷`-finiteness, growth) for upstream `IsAut` |
+| **G-arch-Hodge** | Lemma 3.8 and the archimedean rules of (A3)/(B2) | the upstream archimedean parameter API (`ArchimedeanLanglandsParameter`) is not developed here |
+| **G-Lan79** | (B2) fibre as all `⊗′π_v` with `π_v` a local constituent | needs Flath `Factorisation` together with upstream `Langlands`/`LanglandsConv`, and local induced constituents |
+| **G-L2** | (C1) `L²_disc` = Speh with multiplicity one; (C3) direct integral | no `L²(G(F)\G(𝔸)¹)` model upstream; [MW89], [Lan76] would be typed against it |
+| **G-S1** | Lemma 3.6 | no component-group API for centralizers in `SL_n(ℂ)` |
+| **G-Selmer** | §8.2–8.4 | Poitou–Tate is absent from Mathlib; outside the closure target |
+
+**No claim of full Lean is made.** It would require closing every gate above, compiling the
+conformance module, and auditing the upstream `#print axioms` of `Results.words` /
+`galois_to_automorphic` / `automorphic_to_galois` at the pin.

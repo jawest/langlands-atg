@@ -1,0 +1,25 @@
+name = "pgl_decorated"
+defaultTargets = ["PGLDecorated"]
+
+# Pinned GL package: constantterm/gln at 9924a35 (the commit audited in
+# research/reductive-reciprocity/PGL-FULL-CLOSURE.md).  Only module files are
+# imported; Challenge.lean (sorry-valued auxiliaries) is never imported.
+[[require]]
+name = "gln"
+git = "https://github.com/constantterm/gln"
+rev = "9924a353b78b2920c20fdf585ae0e302d6206451"
+
+[[lean_lib]]
+name = "PGLDecorated"
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+
+# GATED (G-heavy): imports Results.Main (~68k-module closure). Not a default target; not built.
+[[lean_lib]]
+name = "PGLDecoratedConformance"
+roots = ["PGLDecoratedConformance"]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+
+# Axiom audit (prints `#print axioms` for every main theorem).
+[[lean_lib]]
+name = "PGLDecoratedAxioms"
+roots = ["PGLDecoratedAxioms"]

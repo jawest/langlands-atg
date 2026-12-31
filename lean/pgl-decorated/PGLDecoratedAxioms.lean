@@ -1,0 +1,53 @@
+import PGLDecorated
+
+/-! Axiom audit: every main theorem must depend only on `propext`, `Classical.choice`, `Quot.sound`.
+Pinned clauses and published theorems enter as explicit hypotheses, never as axioms. -/
+
+open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
+
+-- C-group (D-iii, D-iv)
+#print axioms cmap_eq_one_iff
+#print axioms mem_range_cmap_iff
+#print axioms cGroupEquiv
+#print axioms exists_SL_conj
+#print axioms cmap_conj
+#print axioms not_dvd_kn_of_even
+-- local bridge (Lemma 3.3, local Lemma 3.4)
+#print axioms rec_WDSL_iff
+#print axioms rec_WDDetNrm_iff
+-- global → local central character (Lemma 3.2.5, 3.3, D-i finite places)
+#print axioms loc_central
+#print axioms trivCC_fin_WDSL
+#print axioms FinTrivCC.of_isoTo
+#print axioms finTrivCC_fin_WDSL
+#print axioms normPow_fin_WDDetNrm
+-- Galois side (Lemma 3.4, k = 0, ⇐)
+#print axioms det_eq_one_of_finTrivCC
+-- Flath
+#print axioms isoTo_iff_fam_iso
+#print axioms loc_iso_iff
+-- own (B3, Prop. 8.1)
+#print axioms own_exists
+#print axioms own_unique
+#print axioms own_equiv
+#print axioms own_iso_isobaric_iff
+-- fibre (B1–B2)
+#print axioms fibre_iff_constituent
+#print axioms pgl_fibre
+-- spectral
+#print axioms cuspidal_space_unique
+#print axioms strings_mult
+#print axioms strings_injective
+-- pinned discharge of Frobenius existence
+#print axioms frobeniusElementsExist_of_pinned
+-- negative controls
+#print axioms nc1_not_onto_over_reals
+#print axioms nc2_not_injective
+#print axioms nc3_no_half_twist
+#print axioms nc3_even_general
+#print axioms nc4_local_first
+#print axioms nc4_local_second
+#print axioms nc4_not_global
+#print axioms nc5_length_zero_invisible
+#print axioms PGLDecorated.WD.iso_SL
+#print axioms PGLDecorated.CGroup.cParamEquiv

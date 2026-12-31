@@ -1,0 +1,54 @@
+# `pgl-decorated`: Lean for `PGL-FULL-CLOSURE.md` §§3–10 against pinned gln
+
+This is a Lake project requiring [`constantterm/gln`](https://github.com/constantterm/gln) at
+`9924a353b78b2920c20fdf585ae0e302d6206451`, with Lean `v4.34.1` and mathlib `d13f23b`
+(the pin's own manifest). It formalizes the **decorated** layer of the split `PGL_n` closure dossier:
+* the central-character/determinant bridge;
+* the exact constituent fibre;
+* the nonsemisimple `own` equivalence;
+* the C-group determinant normalization;
+* spectral multiplicity, where the pinned types allow it.
+
+The semisimple core (A) and the dossier's §11 interface belong to lane A
+(`review/opus-pgl-pinned-interface`). This project uses disjoint files and the namespace
+`PGLDecorated`. It shares A's conventions: `TrivCC` has the §11 shape, and `SL`-valued means
+`det = 1`.
+
+**Status: not "full Lean".** Every module in the default target compiles at the pin, and
+`#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound` (`AXIOMS.txt`). Pinned
+clauses and published theorems enter only as explicit, typed hypotheses. Several contract gates
+remain open; see `DEPENDENCIES.md`. In particular, the conformance module
+`PGLDecoratedConformance.lean` is **not compiled**, because its import closure is about 68k modules
+(gate G-heavy).
+
+## Build
+
+```sh
+cd lean/pgl-decorated
+lake build                      # default target PGLDecorated (all compiled modules)
+lake build PGLDecoratedAxioms   # prints #print axioms for every main theorem
+python3 -I scripts/check_mirror.py .lake/packages/gln PGLDecorated/Mirror.lean
+```
+
+Dependencies resolve through `lake-manifest.json`, which pins gln and gln's own manifest. Lake
+fetches and builds only the import closure of the light upstream modules listed in
+`DEPENDENCIES.md` §1, about 9.3k modules including mathlib. Never import `Challenge.lean`: its
+auxiliaries are `sorry`-valued.
+
+## Files
+
+| File | Content |
+|---|---|
+| `PGLDecorated/CGroup.lean` | (D-iii)/(D-iv): `ᶜPGL_n⁰ = (SL_n × GL_1)/⟨(e,−1)⟩ ≃ {det h = s^{k_n}}`, `d`, Frobenius normalization, conjugacy, parity |
+| `PGLDecorated/LocalBridge.lean` | Lemma 3.3 / local 3.4: `det rec σ = 1 ⟺ ω = 1`; `det rec σ = nrm k ⟺ ω = ‖·‖^k` |
+| `PGLDecorated/CentralCharacter.lean` | Lemma 3.2(5), 3.3, (D-i) at finite places: adelic central character ⇒ local central characters ⇒ `det φ.fin v` |
+| `PGLDecorated/Flath.lean` | Flath: `P' ≅ P ⟺ φ ≅ φ'`; local fibre criterion via LLC `inj`; Lemma 3.5 |
+| `PGLDecorated/Hypotheses.lean` | published theorems as typed hypotheses; pinned discharge of Frobenius existence |
+| `PGLDecorated/Mirror.lean` | verbatim mirrors of heavy-closure pinned definitions (checked by `scripts/check_mirror.py`) |
+| `PGLDecorated/Own.lean` | (B3) existence/uniqueness; **Prop. 8.1**; `π_ρ ≅ Π ⟺` monodromy ranks agree |
+| `PGLDecorated/GaloisBridge.lean` | Lemma 3.4 (`k = 0`, ⇐): `FinTrivCC` + `Matching` ⇒ `det ρ = 1` (Chebotarev) |
+| `PGLDecorated/Fibre.lean` | (B1)–(B2): exact fibre = constituents of a cuspidal datum of `ψ`; decorated `PGL` fibre |
+| `PGLDecorated/Spectral.lean` | cuspidal multiplicity one in pinned terms; Lemma 3.7 (centred strings) |
+| `PGLDecorated/NegativeControls.lean` | NC1–NC5 |
+| `PGLDecoratedAxioms.lean` | axiom audit |
+| `PGLDecoratedConformance.lean` | **gated**: mirror conformance by `rfl`, pinned instantiation of Prop. 8.1 |
