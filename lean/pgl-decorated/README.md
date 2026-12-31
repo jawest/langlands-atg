@@ -72,6 +72,8 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/FiniteTwistControls.lean` | finite-twist regressions: `s = 0`, `±1/2`, degree `-1`, central `i = n`, inverse with `W ≠ ⊥` |
 | `PGLDecorated/ArchTwist.lean` | infinity: local twist `D_s`, `Receives` transport by `T_s ∘ A ∘ D_{-s}`, principal series and block rotations, `RecAt` both directions, all-place family and `Rec` equivalence |
 | `PGLDecorated/ArchTwistControls.lean` | archimedean-twist regressions: `±1/2`, complex raw-derivative control, real block, `s = 0`, `W ≠ ⊥` |
+| `PGLDecorated/InducedTwist.lean` | induced spaces: Levi determinant, `InInd` equivalence, `IrrSub`/`IsoTo` for `SmFin` numerators, `Constituent` and `Quotient` equivalences, `Cuspidal`, `HasCentralExponent₃` (`x ↦ x + s`) |
+| `PGLDecorated/InducedTwistControls.lean` | induced-twist regressions: blocks `(1, 2)`, `rho`, central exponents, `W ≠ ⊥`, inverse, `s = 0` |
 | `PGLDecorated/NegativeControls.lean` | NC1–NC8 (NC6: nontrivial quadratic character passing the absolute-value test; NC7: single-valued-up-to-equivalence is not a graph of an equivalence, so §7A needs record equality; NC8: `GL_2(ℚ)`- but not `SL_2(ℚ)`-conjugate unipotents) |
 | `PGLDecoratedCentral/CuspCentralPinned.lean` | the same with exact pinned types (`Existence`, `Model.Matching`, …) (**G-heavy+**) |
 | `PGLDecoratedAxioms.lean` | axiom audit |

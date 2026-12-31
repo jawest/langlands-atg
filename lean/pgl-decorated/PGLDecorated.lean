@@ -30,6 +30,8 @@ import PGLDecorated.FiniteTwist
 import PGLDecorated.FiniteTwistControls
 import PGLDecorated.ArchTwist
 import PGLDecorated.ArchTwistControls
+import PGLDecorated.InducedTwist
+import PGLDecorated.InducedTwistControls
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls
 
