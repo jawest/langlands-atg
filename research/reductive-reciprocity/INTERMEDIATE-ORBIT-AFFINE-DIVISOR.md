@@ -58,7 +58,7 @@ Here $\lambda_i=iu+\binom i2 c\eta$. For $t=-b/c$ one has
 $$
                     \lambda_i-ib\eta=\lambda_{i+t}-\lambda_t .
 $$
-Thus the translated sum is the original twisted by $-\lambda_t$. At any place needing comparison let $Y$ be the local character self-twists of the full original sum, including its Deligne factor. It contains the localizations of $X$. For nonzero $b$, membership $\lambda_t\in Y+\langle\eta_w\rangle$ is equivalent to $u\in Y+\langle\eta_w\rangle$ since $pu=0$ modulo $X$. Hence all nonzero changes pass together or fail together. At good places they all pass: the unramified unitary circle modulo the finite unramified self-twists has a unique subgroup of order $p$, and if the image of $\eta_w$ is trivial the test is automatic.
+Thus the translated sum is the original twisted by $-\lambda_t$. At any place needing comparison let $Y$ be the local character self-twists of the full original sum, including its Deligne factor. It contains the localizations of $X$. For nonzero $b$, membership $\lambda_t\in Y+\langle\eta_w\rangle$ is equivalent to $u\in Y+\langle\eta_w\rangle$ since $pu=0$ modulo $X$. Hence all nonzero changes pass together or fail together. At good places they all pass: the unramified unitary circle modulo the finite unramified self-twists of the **common block** has a unique subgroup of order $p$, and if the image of $\eta_w$ is trivial the test is automatic.
 
 ## 5. The other case is a finite colouring problem
 
@@ -88,3 +88,22 @@ For an element $g$ with $\mathrm{tr}\,P(g)=0$ the trace comparison is automatic.
 Intersect the symmetry groups **before** projecting to slopes at this place: the translation must be common to all these elements. Only then intersect the resulting slope subgroups over places and with the subgroup from §5. The final slope set is a subgroup, proving the divisor law because $b\mapsto r$ is bijective off $d$. If there was no nonzero pass at the outset, the multiplicity is one.
 
 For $p=3$, a two-colour pattern always admits a reflection, but several such patterns at one ramified place may require different axes. This explains the [single-place failure at 13](RANK-NINE-SIGN-AT-THIRTEEN.md). The still-open case here is that of conjugates not related by Hecke twists.
+
+## 7. Local controls
+
+For a small check of the change of variables, take $d=1$, $q$ coprime to $p$ and each ordered string $(a_i)\in(\mathbf Z/q)^p$. For each sector $b$ search for a $j$ giving equality of multisets
+$$
+ \{q(1-b)i+p a_i-jq\bmod pq\}_i=\{qi+p a_i\bmod pq\}_i .
+$$
+This compares roots of unity by integer exponents, independently of the affine subgroup test. Count the number of successful $b$ for each string. Exhaustive counts:
+
+| $p$ | $q$ | Number of successful sectors : number of strings |
+|---:|---:|---|
+| 3 | 2 | 2 : 8 |
+| 5 | 2 | 2 : 20, 4 : 12 |
+| 5 | 3 | 1 : 120, 2 : 90, 4 : 33 |
+| 7 | 2 | 2 : 84, 3 : 28, 6 : 16 |
+| 7 | 3 | 1 : 1512, 2 : 504, 3 : 126, 6 : 45 |
+| 11 | 2 | 1 : 1320, 2 : 660, 5 : 44, 10 : 24 |
+
+In all 4,646 strings the successful slopes $1-b$ form a multiplicative subgroup. This checks the local scalar comparison only, not automorphic realizability of these strings.
