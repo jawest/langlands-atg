@@ -4,6 +4,8 @@
 
 ## 30 December: reviewed results and reader's guide
 
+- **[Exact discrete SLₙ and inner type-A multiplicities](SLN-DISCRETE-RESTRICTION-REFEREE.md):** the identity-fibre Fourier projector and derived Casimir exhaustion prove the full discrete automorphic multiplicity formula (cuspidal and residual separately) for arbitrary inner type-A groups including coupled centers and real-ramified division forms. The exact local-global self-twist normalization is retained in the actual ambient automorphic model. [Split](SLN-DISCRETE-RESTRICTION.md) and [inner](INNER-SLN-DISCRETE-RESTRICTION.md) notes with referee supplements and replay; not an arithmetic enhanced correspondence or a Lean proof.
+
 - **[Adjoint inner type-A assembly](ADJOINT-TORUS-ASSEMBLY-REFEREE-REPORT.md):** all groups with adjoint derived group of inner type A, including arbitrary restriction-of-scalars factors, nonsplit inner PGL after inner GL closure and independent tori. Exact local WD and spectral/packet rules are transported factorwise; the full general connected reductive assembly still requires coupled centers, outer and non-type-A cases.
 
 - **Second full conditional mathematical case: [all inner GLₘ(D)](INNER-GL-FULL-CLOSURE.md).** The [independent referee and three supplements](INNER-GL-FULL-CLOSURE-REFEREE.md) prove exact arithmetic support, intrinsic WD comparison, quaternionic signs, all actual decorated constituents and the canonical nonsemisimple attachment, together with L/C-algebraicity and spectral multiplicity rules. All division algebras and number fields; no genericity restriction or new conjectural input beyond the pinned classical GL statements and established results. The downstream Lean proof and arbitrary extension-image classification remain separate.
