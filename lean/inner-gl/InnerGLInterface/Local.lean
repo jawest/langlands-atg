@@ -42,6 +42,9 @@ structure InnerLocalData (x : LF) where
   blocks : ∀ {n : ℕ}, WD x n → List Block
   /-- the Speh representation `u(δ, k)` of `GL_{nk}` has an inner antecedent ([BR10] §15) -/
   CompatibleSpeh : ∀ {n : ℕ}, Irr x n → ℕ → Prop
+  /-- unitarizability of a split irreducible (gln has `Irr.Generic` but no unitarity
+  predicate); with `Generic` it delimits the domain of [BR10, §15] -/
+  UnitaryGL : ∀ {n : ℕ}, Irr x n → Prop
 
 variable {x : LF}
 
@@ -53,20 +56,31 @@ structure InnerLLC (D : InnerLocalData x) (rec : Rec) : Prop where
   split : ∀ hdv : D.dv = 1, ∃ e : ∀ n, Irr x n ≃ D.Irr' n,
     ∀ n (σ : Irr x n), (D.recD (by rw [hdv, Nat.mul_one]) (e n σ)).Iso (rec x n σ)
 
-/-- [BR10, Prop. 15.1, 15.3]: compatibility of `u(δ, k)` is read off the
-blocks of `rec δ` by the arithmetic rule `InnerGL.Compatible`. -/
+/-- [BR10, Prop. 15.1, 15.3, 15.4]: compatibility of `u(δ, k)` is read off the
+blocks of `rec δ` by the arithmetic rule `InnerGL.Compatible`.  **Domain**: the
+statements of [BR10, §15] concern Speh lengths `k ≥ 1` and the generic unitary
+`δ` that occur as local components of unitary cuspidal representations; the
+field is not asserted for length zero or arbitrary irreducibles. -/
 structure BRCompatibility (D : InnerLocalData x) (rec : Rec) : Prop where
   blocks_dim : ∀ {n : ℕ} (V : WD x n), dim (D.blocks V) = n
   blocks_iso : ∀ {n : ℕ} (V V' : WD x n), V.Iso V' → D.blocks V = D.blocks V'
-  compatible_iff : ∀ {n : ℕ} (δ : Irr x n) (k : ℕ),
-    D.CompatibleSpeh δ k ↔ ∀ B ∈ D.blocks (rec x n δ), Compatible D.dv B k
+  compatible_iff : ∀ {n : ℕ} (δ : Irr x n) (k : ℕ), 0 < k → δ.Generic → D.UnitaryGL δ →
+    (D.CompatibleSpeh δ k ↔ ∀ B ∈ D.blocks (rec x n δ), Compatible D.dv B k)
 
 /-- Under [BR10, 15.1/15.3] the minimal compatible Speh length at `x` is the
 core `localLen`, and compatibility of length `k` is `localLen ∣ k`. -/
 theorem compatibleSpeh_iff_localLen {D : InnerLocalData x} {rec : Rec} (h : BRCompatibility D rec)
-    {n : ℕ} (δ : Irr x n) (k : ℕ) :
+    {n : ℕ} (δ : Irr x n) (k : ℕ) (hk : 0 < k) (hg : δ.Generic) (hu : D.UnitaryGL δ) :
     D.CompatibleSpeh δ k ↔ localLen D.dv (D.blocks (rec x n δ)) ∣ k := by
-  rw [h.compatible_iff, compatible_all_iff D.dv_pos]
+  rw [h.compatible_iff δ k hk hg hu, compatible_all_iff D.dv_pos]
+
+/-- The same, read on any parameter isomorphic to `rec δ` (for instance the
+`φ.fin v` of a global family). -/
+theorem compatibleSpeh_iff_localLen_of_iso {D : InnerLocalData x} {rec : Rec} (h : BRCompatibility D rec)
+    {n : ℕ} (δ : Irr x n) (V : WD x n) (hV : (rec x n δ).Iso V) (k : ℕ) (hk : 0 < k)
+    (hg : δ.Generic) (hu : D.UnitaryGL δ) :
+    D.CompatibleSpeh δ k ↔ localLen D.dv (D.blocks V) ∣ k := by
+  rw [compatibleSpeh_iff_localLen h δ k hk hg hu, h.blocks_iso _ _ hV]
 
 /-- The local rank bookkeeping: `d_v` divides `K_v · n` for every seed. -/
 theorem dv_dvd_localLen_mul {D : InnerLocalData x} {rec : Rec} (h : BRCompatibility D rec)

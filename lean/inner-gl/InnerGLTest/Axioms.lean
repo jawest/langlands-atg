@@ -6,6 +6,7 @@ subset).  `check.sh` fails on `sorryAx` or on any other axiom.
 import InnerGLCore
 import InnerGLInterface
 import InnerGLTest.Regression
+import InnerGLTest.SplitGL2Fibre
 
 -- core: minimal-string division
 #print axioms InnerGL.strMul_sub_prev
@@ -61,6 +62,13 @@ import InnerGLTest.Regression
 #print axioms InnerGL.stringPoly_ne_zero
 #print axioms InnerGL.admissible_iff_laurent
 #print axioms InnerGL.quotient_unique_laurent
+-- core: (K-1)/2 normalization
+#print axioms InnerGL.mwExps_start
+#print axioms InnerGL.integral_startExps_iff
+#print axioms InnerGL.spaced_startExps
+#print axioms InnerGL.discrete_centre
+#print axioms InnerGL.start_reading_K2
+#print axioms InnerGL.centre_reading_K2
 -- core: executable deciders
 #print axioms InnerGL.admissibleB_iff
 #print axioms InnerGL.decodeB_iff
@@ -74,8 +82,28 @@ import InnerGLTest.Regression
 #print axioms InnerGL.Interface.Seeds.rank_sum
 #print axioms InnerGL.Interface.theoremA_exists
 #print axioms InnerGL.Interface.theoremA_param
+#print axioms InnerGL.Interface.compatibleSpeh_iff_localLen_of_iso
+#print axioms InnerGL.Interface.InnerGLData.placeData_pos
+#print axioms InnerGL.Interface.InnerGLData.splitExps_eq_mw
+#print axioms InnerGL.Interface.BadulescuRenard.minLen_dvd_iff
+#print axioms InnerGL.Interface.BadulescuRenard.minLen_dvd_iff_all
+#print axioms InnerGL.Interface.BadulescuRenard.minLen_pos
+#print axioms InnerGL.Interface.BadulescuRenard.minLen_minimal
+#print axioms InnerGL.Interface.BadulescuRenard.splitDim_le
+#print axioms InnerGL.Interface.BadulescuRenard.rank_support
+#print axioms InnerGL.Interface.BRDiscrete.disc_support_iff
+#print axioms InnerGL.Interface.BRDiscrete.existsUnique_witness
+#print axioms InnerGL.Interface.BRDiscrete.not_disc_of_ne
 #print axioms InnerGL.Interface.discrete_param
 #print axioms InnerGL.Interface.discrete_exists
 -- regression
 #print axioms InnerGL.Test.division_regression
 #print axioms InnerGL.Test.centered_regression
+#print axioms InnerGL.Test.SplitGL2.support_one_nu
+#print axioms InnerGL.Test.SplitGL2.same_infinity_different_at_p
+#print axioms InnerGL.Test.SplitGL2.old_interface_unsatisfiable
+#print axioms InnerGL.Test.SplitGL2.new_interface_holds
+#print axioms InnerGL.Test.SplitGL2.witness_is_const
+#print axioms InnerGL.Test.SplitGL2.steinberg_not_disc
+#print axioms InnerGL.Test.SplitGL2.quaternion_normalization
+#print axioms InnerGL.Test.SplitGL2.discrete_transfer_K2
