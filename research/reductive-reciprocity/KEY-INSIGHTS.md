@@ -211,6 +211,10 @@ This turns the unconditional lower bound 4^r into exact total multiplicity 4^r=n
 
 **Which local sign choices are automorphic?** Write the sign at good primes as a Fourier sum of genuine global characters. Its coefficients need not be positive. Clear denominators and move the negative summands across the equality: now there are two ordinary isobaric sums, with equal Satake multisets. Uniqueness of cuspidal support forces the Fourier coefficients to sum to a point mass modulo self-twists. Equivalently the quadratic sign exponent must become linear on the annihilator of those self-twists. That test also repairs the bad places by extending a linear functional separately at each one. The [resulting graph formula](RANK-ONE-GRAPH-MULTIPLICITY.md) gives sharp maxima and an infinite-image weight-two example. Under review.
 
+### D9. A failed norm principle need not create a single extra copy
+
+For an abelian splitting group of exponent $m$, the adjoint lifting test in a natural central quotient asks whether a determinant to the $m$th power is a global norm. It does **not** ask about every local norm. Lift the finitely many nonzero local symbols to a relative Weil group. Their product, corrected by local norm lifts, has norm one. Taking its $m$th power after passing to coinvariants leaves only pairwise commutators, each counted $\binom m2$ times. The image is exactly that multiple of the knot group: three prescribed symbols realize any simple wedge. Odd exponents therefore give no rational defect at all; even exponents see only an elementary 2-group. The resulting quadratic form lets the signed isobaric test count cusp copies in higher rank. [Formula, cyclic cross-check and scope](ABELIAN-NORM-POWER-DEFECT.md), awaiting independent review.
+
 ## E. Inner forms and intrinsic monodromy
 
 ### E1. Transfer relevance and preservation of ordinary WD are not the same test
