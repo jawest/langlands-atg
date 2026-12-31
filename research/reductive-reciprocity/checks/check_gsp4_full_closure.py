@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Deterministic verification suite for GSP4-FULL-CLOSURE.md.
+"""Deterministic finite algebraic & arithmetic control suite for GSP4-FULL-CLOSURE.md.
+
+Scope boundary: this script verifies finite algebraic, root-datum, branching,
+and explicit arithmetic-control identities only; it does NOT prove or verify
+any global automorphic or reciprocity theorem.
 
 Uses only the Python 3 standard library. Checks:
   1. Root datum of split GSp_4, spin weights, rho_G, and ^C GSp_4 isomorphism.
@@ -11,10 +15,13 @@ Uses only the Python 3 standard library. Checks:
      and packet-wide Hodge-type multiset invariance.
   6. Exact arithmetic of Diagnostic D2 (empty discrete SK packet over Q(sqrt(-15))) & D6.
   7. Polynomial square-root isometry correction on non-diagonalizable matrices.
-  8. Original-Levi Lemma 3.9 matrix proofs & negative controls (Siegel/Klingen IV,
-     Klingen IIIa (3,1)-killing + explicit Sp_4-conjugator, Group VI / Aubert duality)
-     and wrong-parity SK/HPS negative controls (real SK U(2)-type bound, HPS Borel
-     similitude check, real HPS type A M_B cap U(2) character orthogonality).
+  8. Original-Levi Lemma 3.9 matrix controls (Siegel/Klingen IV, Klingen IIIa
+     (3,1)-killing + explicit Sp_4-conjugator, Group VI / Aubert duality) and
+     wrong-parity SK/HPS exclusions (real SK HC/Blattner shift & U(2)-type bound,
+     HPS Borel similitude check, real HPS type A M_B cap U(2) orthogonality).
+  9. Sections 7-9 controls: Soudry Poitou-Tate rank equivalence, regular CM
+     Greenberg-Wiles weight cancellation, complex [MR18] doubleton check, and
+     Soule h_f^1(F, Q_l(3)) = r1 + r2 Euler-Poincare identity.
 """
 
 from fractions import Fraction
@@ -368,6 +375,15 @@ def check_unitary_reducibility_and_hps_cone():
         assert len(hits) == expected_hits
 
     # 3c. HPS strict negative Borel dual cone: spin multiset {1/2, 1/2, -1/2, -1/2}
+    # Verify fundamental coweights varpi1^v = (1, 0), varpi2^v = (1/2, 1/2) are dual to
+    # simple roots alpha1 = (1, -1), alpha2 = (0, 2) of Sp_4 (modulo Z(G)):
+    alpha1, alpha2 = (Fraction(1), Fraction(-1)), (Fraction(0), Fraction(2))
+    varpi1_v, varpi2_v = (Fraction(1), Fraction(0)), (Fraction(1, 2), Fraction(1, 2))
+    def dot2(u, v):
+        return u[0] * v[0] + u[1] * v[1]
+    assert dot2(alpha1, varpi1_v) == 1 and dot2(alpha1, varpi2_v) == 0
+    assert dot2(alpha2, varpi1_v) == 0 and dot2(alpha2, varpi2_v) == 1
+
     # Spin exponents from (s1, s2) with sigma = -(s1+s2)/2 are:
     # {-(s1+s2)/2, -(s1-s2)/2, (s1-s2)/2, (s1+s2)/2}
     target = [Fraction(-1, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(1, 2)]
@@ -382,9 +398,9 @@ def check_unitary_reducibility_and_hps_cone():
             ])
             if spin_exp == target:
                 all_hps.append((s1_v, s2_v))
-                # Dual cone to alpha1^vee = f1-f2, alpha2^vee = f2:
-                # fundamental weights varpi1 = e1 (s1 < 0), varpi2 = e1+e2 (s1+s2 < 0)
-                if s1_v < 0 and (s1_v + s2_v) < 0:
+                # Langlands L^2 negative dual cone ([MW95, Lemma I.4.11]):
+                # <lambda, varpi1^v> = s1 < 0 and <lambda, varpi2^v> = (s1+s2)/2 < 0
+                if dot2((s1_v, s2_v), varpi1_v) < 0 and dot2((s1_v, s2_v), varpi2_v) < 0:
                     strict_neg.append((s1_v, s2_v))
     assert set(all_hps) == {(1, 0), (-1, 0), (0, 1), (0, -1)}
     assert strict_neg == [(-1, 0)]
@@ -556,7 +572,10 @@ def check_real_conjugation_and_hodge_invariance():
 
 def check_diagnostic_d2_empty_sk():
     # F = Q(sqrt(-15)), E = Q(sqrt(-3), sqrt(5)), p = 241, a_inf = 3
-    # 6a. Algebraic checks on alpha = (sqrt(5) + sqrt(-3)) / 2
+    # 6a. Algebraic checks on alpha = (sqrt(5) + sqrt(-3)) / 2, discriminants, nonprincipality of p_2
+    assert ((-3) ** 2) * (5 ** 2) == (-15) ** 2  # disc(E/Q) = disc(F/Q)^2 => E/F unramified everywhere
+    # Principal norm form of O_F is x^2 + xy + 4y^2; check no integer solution to = 2 (so p_2 is nonprincipal)
+    assert all(x * x + x * y + 4 * y * y != 2 for x in range(-5, 6) for y in range(-5, 6))
     a1 = (math.sqrt(5) + 1j * math.sqrt(3)) / 2
     a2 = (-math.sqrt(5) - 1j * math.sqrt(3)) / 2  # c(alpha) = -alpha
     assert abs(a1**4 - a1**2 + 4) < 1e-12
@@ -606,7 +625,8 @@ def check_diagnostic_d2_empty_sk():
     u0_1 = (1 + math.sqrt(5)) / 2
     u0_2 = (1 - math.sqrt(5)) / 2
 
-    # Trivial on O_E^* = <zeta_6, u0>
+    # Trivial on O_E^* = <zeta_6, u0> and on F_inf^* diagonal (z, z)
+    assert abs(theta_inf(1.3 + 2.7j, 1.3 + 2.7j) - 1) < 1e-12
     assert abs(theta_inf(z6_1, z6_2) * chi(r_z6) - 1) < 1e-12
     assert abs(theta_inf(u0_1, u0_2) * chi(r_u0) - 1) < 1e-12
     # Even at v0 => eps_{v0}(1/2, tau_0) = chi(-1) = +1
@@ -839,26 +859,33 @@ def check_original_levi_and_wrong_parity_controls():
     # Wrong-parity HPS positive control at xi_v = 1: VIc IS in Klingen(1) subset Borel!
     assert "VIc" in klingen_1
 
-    # 8d. Real SK wrong-parity negative control: U(2)-type Frobenius reciprocity bound
+    # 8d. Real SK wrong-parity negative control: HC-to-Blattner shift & U(2)-type branching bound
+    # For Sp_4(R), rho_c = (1/2, -1/2), rho_n = (3/2, 3/2), so rho_n - rho_c = (1, 2).
+    # D^hol(k-1, k-2) has HC parameter (k-1, k-2), minimal U(2)-type (k-1, k-2) + (1, 2) = (k, k),
+    # and spin L-parameter I_{(k-1)+(k-2)} + I_{(k-1)-(k-2)} = I_{2k-3} + I_1 (k=2 => D^hol(1,0) = A).
     # Every U(2)-type V_{(m1,m2)} containing O(2)-type theta_{2m} (m >= k-1) has
-    # m1 + m2 even and m1 - m2 >= 2m >= 2k - 2 > 0, so D^hol(k,k) minimal U(2)-type (k,k) has mult 0!
+    # m1 + m2 even and m1 - m2 >= 2m >= 2k - 2 > 0, so (k, k) has mult 0!
     for k in (2, 3, 4, 5):
+        lam = (k - 1, k - 2)
+        mu_hol = (lam[0] + 1, lam[1] + 2)
+        assert mu_hol == (k, k)
+        assert (lam[0] + lam[1], lam[0] - lam[1]) == (2 * k - 3, 1)
         m_min = k - 1
-        # Check minimal U(2)-type (k, k) of D^hol(k, k) against O(2) branching rule:
+        # Check minimal U(2)-type (k, k) of D^hol(k-1, k-2) against O(2) branching rule:
         # V_{(m1, m2)}|_{O(2)} contains theta_{2m} (m >= 0) iff (m1+m2) even and m1 - m2 >= 2m and (m1-m2-2m) even
-        m1, m2 = k, k
+        m1, m2 = mu_hol
         mult_in_ind = sum(
             1 for m in range(m_min, m_min + 20)
             if (m1 + m2) % 2 == 0 and (m1 - m2) >= 2 * m and (m1 - m2 - 2 * m) % 2 == 0
         )
         assert mult_in_ind == 0
-        # Sanity: D^gen / SK+ minimal type (2k-1, 1) (m1-m2 = 2k-2) DOES occur!
-        m1g, m2g = 2 * k - 1, 1
-        mult_gen = sum(
+        # Check actual SK+ minimal U(2)-type (k-1, 1-k) from [Sch18, Table 2] DOES occur with mult 1!
+        m1_plus, m2_plus = k - 1, 1 - k
+        mult_plus = sum(
             1 for m in range(m_min, m_min + 20)
-            if (m1g + m2g) % 2 == 0 and (m1g - m2g) >= 2 * m and (m1g - m2g - 2 * m) % 2 == 0
+            if (m1_plus + m2_plus) % 2 == 0 and (m1_plus - m2_plus) >= 2 * m and (m1_plus - m2_plus - 2 * m) % 2 == 0
         )
-        assert mult_gen == 1
+        assert mult_plus == 1
 
     # 8e. HPS Borel datum similitude check & real HPS type A negative control
     # Represent character as (xi_power mod 2, nu_exponent)
@@ -900,6 +927,107 @@ def check_original_levi_and_wrong_parity_controls():
     print("[PASS] 8. Original-Levi Lemma 3.9 matrix controls & wrong-parity SK/HPS exclusions.")
 
 
+# ---------- 9. Sections 7-9 Controls: Poitou-Tate Rank, CM Cancellation, MR18, Soule ----------
+
+def nullspace_basis_frac(rows, n_cols):
+    """Exact RREF basis for {x in Q^n_cols : row . x = 0 for all row in rows}."""
+    M = [[Fraction(x) for x in r] for r in rows]
+    n_rows = len(M)
+    piv_cols = []
+    r = 0
+    for c in range(n_cols):
+        piv = None
+        for i in range(r, n_rows):
+            if M[i][c] != 0:
+                piv = i
+                break
+        if piv is None:
+            continue
+        M[r], M[piv] = M[piv], M[r]
+        inv = Fraction(1, M[r][c])
+        M[r] = [x * inv for x in M[r]]
+        for i in range(n_rows):
+            if i != r and M[i][c] != 0:
+                f = M[i][c]
+                M[i] = [M[i][j] - f * M[r][j] for j in range(n_cols)]
+        piv_cols.append(c)
+        r += 1
+    free_cols = [c for c in range(n_cols) if c not in piv_cols]
+    basis = []
+    for fc in free_cols:
+        vec = [Fraction(0)] * n_cols
+        vec[fc] = Fraction(1)
+        for idx, pc in enumerate(piv_cols):
+            vec[pc] = -M[idx][fc]
+        basis.append(vec)
+    return basis
+
+
+def check_sections_7_to_9_controls():
+    # 9a. Soudry Poitou-Tate rank equivalence: dim pr_v(B_T) = 2 - (rank(L) - rank(L_hat_v))
+    # Test on explicit matrices L: Q^k -> Q^{a + 2b} (here a=1, b=2 => 5 cols; split v1 = cols (0,1), v2 = cols (2,3))
+    test_matrices_L = [
+        # L^T rows (each row is an image vector in V^v = Q^5)
+        [[1, 0, 0, 0, 0], [0, 1, 0, 0, 0]],                    # blocks v1 completely: rank(L)-rank(L_v1)=2 => pr_v1(B_T)=0
+        [[1, 1, 0, 0, 0], [0, 0, 1, -1, 1]],                   # rank diff 1 on v1, 1 on v2 => both projections dim 1
+        [[1, 0, 1, 0, 0], [0, 1, 0, 1, 0], [0, 0, 0, 0, 1]],   # coupled v1, v2: rank diff 1 on each => pr dim 1
+        [[1, 0, 0, 0, 1], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0]],   # rank(L)=3, rank(L_v1)=2 => diff 1 (v1 survives!)
+        [[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 1, 0]],   # rank(L)=3, rank(L_v1)=1 => diff 2 (v1 killed!)
+    ]
+    for rows_imL in test_matrices_L:
+        n_cols = 5
+        rk_L = mat_rank_frac(rows_imL)
+        B_T = nullspace_basis_frac(rows_imL, n_cols)
+        assert len(B_T) == n_cols - rk_L
+        for pair in ((0, 1), (2, 3)):
+            keep = [c for c in range(n_cols) if c not in pair]
+            rows_hat = [[row[c] for c in keep] for row in rows_imL]
+            rk_hat = mat_rank_frac(rows_hat)
+            proj_B = [[v[pair[0]], v[pair[1]]] for v in B_T]
+            dim_proj = mat_rank_frac(proj_B) if proj_B else 0
+            assert dim_proj == 2 - (rk_L - rk_hat)
+            assert (dim_proj > 0) == (rk_L - rk_hat <= 1)
+
+    # 9b. Regular CM Greenberg-Wiles tangent/complex weight cancellation:
+    # For nonzero n_tau in Z, twisting {n_tau, -n_tau} by 1 (HT(eps_l) = -1) gives {n_tau - 1, -n_tau - 1},
+    # which has EXACTLY ONE strictly negative weight (< 0), cancelling 1 complex place per pair.
+    for n_tau in range(-10, 11):
+        neg_cnt = sum(1 for w in (n_tau - 1, -n_tau - 1) if w < 0)
+        if n_tau != 0:
+            assert neg_cnt == 1
+        else:
+            # Negative control: at n_tau = 0 (non-regular!), BOTH weights are -1 < 0 (count = 2 != 1)
+            assert neg_cnt == 2
+
+    # 9c. Complex [MR18] doubleton parameter check (Ex. 7.12 m=1, Thm. 10.1):
+    # chi_{p,q}(z) = z^p zbar^q:
+    # + (base): chi_{1/2,1/2} + chi_{-1/2,-1/2} + P_v = 2 P_v (spherical: p == q on all 4 chars)
+    # - (add.): chi_{1/2,-1/2} + chi_{-1/2,1/2} + P_v = P_v + u + u^{-1} (nonspherical: p - q = +-1)
+    P_v = [(Fraction(1, 2), Fraction(1, 2)), (Fraction(-1, 2), Fraction(-1, 2))]
+    mr_plus = P_v + [(Fraction(1, 2), Fraction(1, 2)), (Fraction(-1, 2), Fraction(-1, 2))]
+    mr_minus = P_v + [(Fraction(1, 2), Fraction(-1, 2)), (Fraction(-1, 2), Fraction(1, 2))]
+    assert sorted(p for p, _ in mr_plus) == sorted(p for p, _ in mr_minus)
+    assert sorted(q for _, q in mr_plus) == sorted(q for _, q in mr_minus)
+    assert all(p == q for p, q in mr_plus)          # spherical (trivial on S^1)
+    assert not all(p == q for p, q in mr_minus)     # nonspherical (nontrivial on S^1)
+
+    # 9d. Soule Euler-Poincare & Bloch-Kato dimension check for h_f^1(F, Q_l(3)) = r1 + r2
+    for r1 in range(0, 4):
+        for r2 in range(0, 4):
+            if r1 == 0 and r2 == 0:
+                continue
+            deg = r1 + 2 * r2
+            # Global EP: h^0 - h^1 + h^2 = sum_{v|inf} h^0(F_v, Q_l(3)) - deg = (0*r1 + 1*r2) - (r1 + 2*r2)
+            # With h^0 = 0 and Soule h^2 = 0:
+            h1_global = -(r2 - deg)
+            assert h1_global == r1 + r2
+            # Local at v|l: h^1(F_v, Q_l(3)) = d_v and h_f^1(F_v, Q_l(3)) = d_v (HT = -3 < 0 => full tangent)
+            # Greenberg-Wiles dual: h_f^1(Q_l(3)) - h_f^1(Q_l(-2)) = deg - r2 = r1 + r2 => h_f^1(Q_l(-2)) = 0
+            assert deg - r2 == h1_global
+
+    print("[PASS] 9. Sections 7-9 controls (Soudry Poitou-Tate, CM weights, MR18, Soule).")
+
+
 def main():
     check_root_datum_and_cgroup()
     check_arthur_injectivity()
@@ -909,7 +1037,8 @@ def main():
     check_diagnostic_d2_empty_sk()
     check_poly_sqrt_isometry()
     check_original_levi_and_wrong_parity_controls()
-    print("\nALL 8 VERIFICATION SUITES PASSED.")
+    check_sections_7_to_9_controls()
+    print("\nALL 9 FINITE CONTROL SUITES PASSED.")
 
 
 if __name__ == "__main__":
