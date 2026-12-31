@@ -65,6 +65,9 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/WeightedCentral.lean` | `PGL-ANCHOR-CHARACTER.md` §2: cofinite `WDDetNrm k` ⇒ `CentralNormPow P k` for every `k : ℤ` and any `W`; pinned principal product formula; upgrade to every finite place |
 | `PGLDecorated/OwnCentral.lean` | (B3) central part: `IsOwnRep.matching → good_places_WDSL → trivCC_of_det_one_subquotient → trivCC_fin_WDSL` (no G-WDdet) |
 | `PGLDecorated/Cyclotomic.lean` | `det ρ = ε_ℓ^k ⟺ CentralNormPow P k` for continuous `ρ` matching `φ`, every `k : ℤ`; mathlib `cyclotomicCharacter`; Frobenius congruence by cancelling before reducing |
+| `PGLDecorated/TwistCore.lean` | real twist `T_s`, analytic core: one-column derivative of `det` at `1`, `\|det\|_𝔸^s`, allowed charts, Lie and elementary shifts, ordered Capelli conjugation |
+| `PGLDecorated/TwistRep.lean` | `IsAut`, `Stable`, `IrrSub` transport; `twistRep P s` (pinned `Rep`, inverse `T_{-s}`); central action `Ω · \|·\|^{ns}` |
+| `PGLDecorated/TwistControls.lean` | twist regressions: off-diagonal, complex imaginary, `n = 1` at `s = ±1/2`, nonzero denominator |
 | `PGLDecorated/NegativeControls.lean` | NC1–NC8 (NC6: nontrivial quadratic character passing the absolute-value test; NC7: single-valued-up-to-equivalence is not a graph of an equivalence, so §7A needs record equality; NC8: `GL_2(ℚ)`- but not `SL_2(ℚ)`-conjugate unipotents) |
 | `PGLDecoratedCentral/CuspCentralPinned.lean` | the same with exact pinned types (`Existence`, `Model.Matching`, …) (**G-heavy+**) |
 | `PGLDecoratedAxioms.lean` | axiom audit |

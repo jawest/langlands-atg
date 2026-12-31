@@ -82,7 +82,8 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | (D-iii) C-group | `cmap_eq_one_iff`, `mem_ker_cmap_iff`, `range_cmap`, `cGroupEquiv`, `cParamEquiv`, `cmap_one_left`, `rpow_normalization` | compiled | none |
 | (D-iii) conjugacy | `exists_SL_conj`, `cmap_conj` | compiled | none |
 | (D-iv) parity | `not_dvd_kn_of_even`, `kn_eq_of_odd` | compiled | none |
-| (D-i)/(D-ii) global twist `T_{t_n}` (Lemma 3.9) | — | **gate G-twist** | |
+| (D-i)/(D-ii) global twist `T_s` on pinned `Rep`s, `s` real (Lemma 3.9, representation part): `T_s V`, `T_s W` form a pinned `Rep`, inverse `T_{-s}`, central action `Ω · \|·\|^{ns}` | `twistRep`, `isAut_twist`, `irrSub_twist`, `twistRep_neg`, `centralBy_twistRep`, `centralNormPow_twistRep` (`TwistRep.lean`) | compiled | none beyond `Rep` |
+| Lemma 3.9, family part: `Rec`/`Loc`/`RecAt` of `T_s P` (local `\|det\|_v^s`-twist, `u_a ↦ u_a + s`), `InInd`/`Quotient`, `IsoTo` witnesses `T_s L T_{-s}`, `Fam.Sum`/`Isobaric` exponent shift | — | **gate G-twist** (family) | not attempted; kept separate from the representation part |
 | §8.2–8.4 image criterion | — | outside closure target (**G-Selmer**) | |
 | (A) semisimple core, §11 interface | — | lane A | |
 | §9 D2/F2 mechanism | `nc4_*` | compiled | none |
@@ -172,7 +173,8 @@ plus `finite_scalar_formula_pt` in `CuspCentral.lean`.
 
 Not done in this table: the cyclotomic character and the passage between `det ρ = ε^k` and cofinite
 `WDDetNrm`. Both are now compiled, without G-WDdet (next table). Still not done: the automorphic
-twist `f ↦ |det|^s f` (G-twist) and the heavy-import replay (G-heavy+).
+twist `f ↦ |det|^s f` on families (G-twist, family part) and the heavy-import replay (G-heavy+). The
+representation part of the twist is compiled (next tables but one).
 
 ### Cyclotomic determinant and B3 central part (`PGL-CYCLOTOMIC-FROBENIUS.md`, `PGL-OWN-DETERMINANT.md` §1, `010a51b`), compiled
 
@@ -191,6 +193,29 @@ Read from `review/dot-pgl-central-bridge` without merging. Files `PGLDecorated/C
 | forward / converse / equivalence | `cofinite_WDDetNrm_of_det_cycPow`, `det_eq_cycPow_of_WDDetNrm`, `det_eq_cycPow_iff_centralNormPow`, `det_eq_cycPow_iff_WDDetNrm`, `IsOwnRep.det_eq_cycPow_iff` | as in §3 row "Lemma 3.4, every `k`" |
 | regressions: `k = 0` (`det ρ = 1 ⟺ TrivCC`), `k = 1`, `k = -1`; arithmetic vs geometric (`q^{-k} ≠ q^k` for `q ≥ 2`, `k ≠ 0`); `2⁻¹ = 3` in `ZMod 5` | `cycPow_zero`, `det_eq_one_iff_trivCC`, two `example`s, `geom_ne_arith`, an `example` | none / as above |
 
+### Real determinant twist `T_s f(g) = |det g|_𝔸^s f(g)` (`PGL-TWIST-COLUMN-DERIVATIVE.md`, `PGL-PINNED-CENTRAL-BRIDGE.md` §5, `18efacea`), compiled
+
+Read from `review/dot-pgl-central-bridge` without merging. Files `PGLDecorated/TwistCore.lean`,
+`PGLDecorated/TwistRep.lean`, `PGLDecorated/TwistControls.lean`. `s` is real throughout.
+
+| Item | Lean | Inputs |
+|---|---|---|
+| one updated column: `det(1 + t X_b) = 1 + t X_bb` (`det_updateCol_sum`); `det` smooth; `d/dt det(exp tX)\|₀ = tr X` from the differential on single columns (no `det(exp X)` formula) | `det_one_add_colPart`, `contDiff_det`, `hasDerivAt_det_exp` | none (mathlib) |
+| local norm power: `d/dt ‖det exp(tX)‖^p\|₀ = p Re tr X`, every real `p` (base `re² + im²`, positive near `1`) | `hasDerivAt_norm_det_exp_rpow` | none (mathlib) |
+| `D_s = \|det\|_𝔸^s`: positive, multiplicative, `D_{s+t} = D_s D_t`, rational invariance (product formula); `R(h) T_s = D_s(h) T_s R(h)`; `T_s` a linear equivalence with inverse `T_{-s}` | `twistFactor_pos`, `twistFactor_mul`, `twistFactor_add`, `detAbs_rat`, `rt_twist`, `twistEquiv` | `adelicAbs_principal` |
+| determinants of `infinitePlaceEmbedding` and `jArch`: `\|det j(h)\|_𝔸 = ‖e⁻¹ det h‖^{mult w}`, `\|det jArch k\|_𝔸 = N_∞(det k)` | `detAbs_ipe`, `detAbs_jArch`, `det_emb_of_comp` | none |
+| allowed charts: every real chart, every continuous complex chart preserves `‖·‖`, `mult w = [𝕜 : ℝ]` | `chartIso_real`, `chartIso_complex`, `ChartIso.archFactor`, `twistFactor_ipe` | none (`Real.RingHom.unique`, `Complex.ringHom_eq_id_or_conj_of_continuous`) |
+| Lie shift `lie_X T_s = T_s(lie_X + d s Re tr X)`; elementary shift `E_ab T_s = T_s(E_ab + s δ_ab)` at real **and** complex places | `lie_twist`, `eld_twist` | pinned `SmFin` (product rule via `exists_lie_linear`) |
+| ordered Capelli conjugation `capelli(u) T_s = T_s capelli(u + s)`, by fold induction carrying tail membership in `V` | `foldr_capStep_twist`, `capelli_twist`, `capelli_mem` | Lie-stable `V` of `SmFin` functions |
+| `IsAut (T_s f)` field by field: level (`stab f ∩ intDetSet`, open by `RestrictedProduct.isOpen_forall_mem`), smooth chart (`D_s(g) N_∞(det x)^s Φ(x)`), compact finiteness (unitary determinants have modulus one), rational invariance, centre witness **`T_s(U ⊓ V)`**, growth (`N_∞(det h)^s ≤ (n!)^{d\|s\|} H^{⌈n d \|s\|⌉}`, using `h` and `h⁻¹`) | `level_twist`, `smooth_twist`, `compactFinite_twist`, `inv_twist`, `centreFinite_twist`, `growth_twist`, `isAut_twist` | pinned `IsAut`, `Stable V` |
+| `Stable` transports along `T_s` (any subspace of smooth functions); `IrrSub` via both directions | `stable_map_twist`, `irrSub_twist` | none beyond `Rep` |
+| the twisted `Rep`, composition, inverse (any `W`) | `twistRep`, `twistRep_twistRep`, `twistRep_neg` | none |
+| central action `Ω ↦ Ω · \|·\|^{ns}`; integer weights `k ↦ k + m` if `ns = m` | `twistFactor_scalar`, `centralBy_twistRep`, `centralNormPow_twistRep` | none |
+| regressions: rank two `s = ±1/2` gives central exponent `±1`; off-diagonal and complex-imaginary directions unshifted; complex real diagonal shift `2s`, real diagonal `s`; `n = 1`, `ℂ`, `s = 1/2`: radial `1`, elementary `1/2`, imaginary `0`; `s = -1/2`; inverse with `W ≠ ⊥` | `centralNormPow_twistRep_half`, `centralNormPow_twistRep_neg_half`, `lie_twist_offdiag`, `lie_twist_complex_imag`, `lie_twist_complex_real`, `lie_twist_real_diag`, `lie_twist_one_half_radial`, `eld_twist_one_half`, `lie_twist_one_half_imag`, `twist_neg_half_checks`, `twistRep_neg_nonzero_W` | as above |
+
+Not done: family transport (`Rec`, `Loc`, `RecAt`), induction (`InInd`, `Quotient`), `IsoTo` witnesses,
+isobaric exponent sets and spectral labels (G-twist, family part).
+
 ## 4. Open gates (precise)
 
 | Gate | What is missing | Why it is not closed here |
@@ -203,7 +228,7 @@ Read from `review/dot-pgl-central-bridge` without merging. Files `PGLDecorated/C
 | **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` for a general subquotient: **closed** for every pinned subquotient with Flath data and the cofinite determinant test (`trivCC_of_det_one_subquotient`); the archimedean slice (`RadialSlice`) is now a theorem (`radialSlice`). G-arch along `IsoTo` is closed (`TrivCC.of_isoTo`, and `CentralBy.of_isoTo` for any prescribed `Ω`). Weight `k ≠ 0` is **closed for the prescribed character `\|·\|^k`**: cofinite `WDDetNrm (φ.fin v) k` gives `CentralNormPow P k` for every pinned subquotient (`centralNormPow_of_WDDetNrm`), with no global `Ω`, no Schur lemma and no closedness of `W`. Open: only a character of **unspecified** weight from finite data (`PGL-ANCHOR-CHARACTER.md` §1), which the `PGL_n` route does not need | the Galois side is now compiled for a matching family: `det ρ = ε_ℓ^k ⟺ CentralNormPow P k` (`det_eq_cycPow_iff_centralNormPow`), without G-WDdet; the twist is G-twist |
 | **G-WDdet** | comparison of local WD constructions: `det V_v(ρ)` for a WD object `V_v` satisfying the pinned local predicate, against the rank-one WD character of `det ρ`. **Not** an input to the B3 central part (`IsOwnRep.trivCC`) or to `det ρ = ε_ℓ^k ⟺ CentralNormPow P k` for a matching family (`det_eq_cycPow_iff_centralNormPow`) | at `v ∣ ℓ` the right-hand side must be the rank-one **WD** character, not the raw restriction `det ρ\|_{W_v}` (for `ℚ_ℓ(1)` inertia acts through an infinite group, so it is not smooth). At `v ∤ ℓ`, `IsRestriction` needs no global-to-local surjection (`j(F̄)` is the algebraic part of the local closure, stable under `s`). Not formalized (`PGL-OWN-DETERMINANT.md` §§2–3) |
 | ~~**G-ε**~~ | **closed**: `cycChar` is mathlib's `cyclotomicCharacter` (continuous), and its Frobenius value `ε_ℓ(g) = q` is proved (`cyclotomicCharacter_frob`) | no gln definition is used; if the heavy closure has its own cyclotomic character, identifying it with `cycChar` is part of G-heavy |
-| **G-twist** | Lemma 3.9: `f ↦ |det|^s f` maps pinned `Rep`s to `Rep`s, twisting families | requires `IsAut` preservation (smoothness, `𝔷`-finiteness, growth) for upstream `IsAut` |
+| **G-twist** (family part) | Lemma 3.9 on families: `Rep.Rec`, `Loc`, `RecAt` of `T_s P`; `InInd`, `Quotient`, `IsoTo`; isobaric exponent sets `B ↦ B + s`. The **representation part is closed**: `twistRep P s` is a pinned `Rep` for every real `s` (`IsAut` field by field, `Stable`, `IrrSub`), with inverse `T_{-s}` and central action `Ω · \|·\|^{ns}` | the local finite-place twist (`IsDetCharacterTwist`, `tw`), the archimedean parameter shift and the induced spaces are not formalized here |
 | **G-arch-Hodge** | Lemma 3.8 and the archimedean rules of (A3)/(B2) | the upstream archimedean parameter API (`ArchimedeanLanglandsParameter`) is not developed here |
 | **G-Lan79** | (B2) fibre as all `⊗′π_v` with `π_v` a local constituent | needs Flath `Factorisation` together with upstream `Langlands`/`LanglandsConv`, and local induced constituents |
 | **G-L2** | (C1) `L²_disc` = Speh with multiplicity one; (C3) direct integral | no `L²(G(F)\G(𝔸)¹)` model upstream; [MW89], [Lan76] would be typed against it |

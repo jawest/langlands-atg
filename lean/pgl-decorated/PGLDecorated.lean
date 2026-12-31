@@ -23,6 +23,9 @@ import PGLDecorated.ScalarTransportControls
 import PGLDecorated.WeightedCentral
 import PGLDecorated.OwnCentral
 import PGLDecorated.Cyclotomic
+import PGLDecorated.TwistCore
+import PGLDecorated.TwistRep
+import PGLDecorated.TwistControls
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls
 
