@@ -219,6 +219,10 @@ For an abelian splitting group of exponent $m$, the adjoint lifting test in a na
 
 For the abelian norm family, the alternating commutator records a global torus class. Even when it vanishes locally, lifting a local trivialization to the **dual centre** can leave a quadratic sign. Its polarization is evaluation on precisely the wedge multiple from D9. A Fourier expansion now works twice: isobaric uniqueness on the automorphic side, irreducible character independence on the Galois side. For a matching adjoint cusp and irreducible seed, everywhere locally conjugate global classes modulo locally trivial central twists count the cusp copies. The distinction is visible already with two cubic fields: conductors 7 and 13 give three classes away from 7 but one everywhere, whereas 7 and 337 give three everywhere, still just one cusp copy if matched. [Fibre proof and examples](ABELIAN-NORM-PARAMETER-FIBRES.md). Under review; this compares actual Galois restrictions and does not reconstruct them from Weil–Deligne data.
 
+### D11. The parity that blocks one extension supplies the other
+
+For the same norm family write $[K:F]=mn$ with $m$ the exponent. Extending an algebraic central character to a Hecke character of $K$ can fail: the average infinity weights over different embeddings of $F$ may be integral at one place and half-integral at another. But then $m$ is even. The weight sums are automatically multiples of $n$, so the infinity type kills the very $\mu_n$ used to couple the centre to $\mathrm{SL}_n$. It therefore descends to the abelianization. Realize that type by an automorphic character there and twist the entire problem first; the leftover finite character extends. This removes the mixed-parity restriction for the cuspidal calculation without pretending the original global character descends. [Integral test, example and repair](ABELIAN-NORM-CENTRAL-CHARACTERS.md#3a-why-the-obstruction-always-disappears-on-the-coupled-group). Conditional draft for independent review, not general type A or a Lean proof.
+
 ## E. Inner forms and intrinsic monodromy
 
 ### E1. Transfer relevance and preservation of ordinary WD are not the same test
