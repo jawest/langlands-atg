@@ -1,8 +1,8 @@
 # Arithmetic Langlands for reductive groups
 
-This repo develops **conditional deductions** from the classical interpretation of the arithmetic GL statements in [`constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and the stated transfer and packet theorems, with selected verified Lean components. 
+The goal is to prove **global Langlands reciprocity for every connected reductive group over a number field** and verify the proof in Lean 4. Given an arithmetic Galois parameter, which automorphic representations actually occur, and with what multiplicities? Conversely, what can one recover about the parameter from an automorphic representation?
 
-Separate existence and recognition notes specify their own inputs. The result is a collection of scoped theorems and two closed conditional mathematical cases, intended to become a full correspondence for general reductive groups. 
+**Status · 31 December 2026.** The general case is open. Two of the 18 cases have reviewed mathematical proofs conditional on the classical interpretation of the [pinned GLₙ results in `constantterm/gln`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) and established theorems: [split PGLₙ](research/reductive-reciprocity/PGL-FULL-CLOSURE.md) and [inner forms GLₘ(D)](research/reductive-reciprocity/INNER-GL-FULL-CLOSURE.md). Neither proof is yet verified end to end in Lean.
 
 ```text
  /\_/\
@@ -10,6 +10,21 @@ Separate existence and recognition notes specify their own inputs. The result is
  > ^ <   Full  [.........#.#......]  2/18 full mathematical cases closed
          Lean  [▒▒.▒▒▒▒▒..▒.▒▒.▒▒▒]  0/18 full downstream proofs | 13 checked pieces
 ```
+
+## Target theorem: arithmetic Langlands reciprocity over number fields
+
+**Research target, not a proved theorem.** Let $F$ be a number field, $G$ a connected reductive group over $F$, and $\ell$ a prime. Fix an identification $\iota:\overline{\mathbf Q}_\ell \simeq \mathbf C$. In the L-algebraic normalization, the two sides are:
+
+- **Automorphic:** irreducible L-algebraic automorphic representations of $G(\mathbf A_F)$, whether cuspidal, residual or constituents of parabolic induction. Neither regularity nor genericity is required.
+- **Galois:** geometric $\ell$-adic parameters up to conjugacy by the dual group $\widehat{G}$. Writing $\Gamma_F=\mathrm{Gal}(\overline{F}/F)$, such a parameter is a continuous section $\rho:\Gamma_F\to\widehat{G}(\overline{\mathbf Q}_\ell)\rtimes\Gamma_F$ of the L-group projection, unramified outside finitely many places and de Rham at every place above $\ell$.
+
+The aim is to determine the global parameters attached to each such automorphic representation and, conversely, construct the packet of automorphic realizations of each admissible parameter relevant to the given form of $G$. This is not a proposed bijection between bare parameters and individual representations. **The precise admissibility, equivalence and packet rules are part of the problem.** In particular, the theorem must specify:
+
+1. **Local–global compatibility.** At almost every finite place, the Frobenius class matches the Satake class under $\iota$. At every finite place, including ramified places and those above $\ell$, compare Weil–Deligne parameters with their monodromy operators. Where a constituent changes monodromy, describe the change rather than asserting equality. Match Hodge–Tate data with infinity types and account for complex conjugation at real places.
+2. **Packets and multiplicities.** Determine which combinations of local members occur globally and with what multiplicities, distinguishing the discrete and continuous spectrum. Specify any Arthur parameters, packet labels or other refinements needed. Separate semisimple support from genuine nonsemisimple attachments and state exactly which extension data the correspondence identifies.
+3. **Uniformity.** Relate the L-algebraic and C-algebraic normalizations, using the C-group where needed. Cover inner and outer forms, tori, products, restriction of scalars and central quotients, including the effects of central characters and twists on occurrence.
+
+Why are local comparisons not enough? In the [split SL₄ example over ℚ](research/reductive-reciprocity/split-sl4-projective-ambiguity.md), **28 globally nonconjugate parameters** are conjugate at every place. Composing with any one algebraic representation of the dual group gives 28 isomorphic Galois representations. Six commutator signs distinguish them. See the [completion criteria](research/reductive-reciprocity/COMPLETION-CRITERIA.md) for the exact proof and verification requirements.
 
 ## First completed conditional mathematical case: split PGLₙ
 
@@ -67,12 +82,14 @@ Read left to right in table order, skipping the upstream GLₙ row. **Only the F
 
 The [research index](research/reductive-reciprocity/README.md) links the proofs and examples. The largest remaining gaps are automorphic existence beyond the established loci and recovery of global parameters from joint arithmetic data.
 
-### Research in review (30 December)
+### Research in review (31 December)
 
-The following pinned research notes are public while their broader arguments are independently checked. They supplement the stable results table below; **they do not change the completion meter or the Lean track**.
+These drafts and component checks supplement the results on `main`. **They do not change the completion meters.**
 
 | Direction | Current advance | Remaining check or obstruction |
 |---|---|---|
+| Split PGLₙ in Lean | The [Capelli argument](https://github.com/jawest/langlands-atg/tree/ff19c76272f1dfeb4b68ba83fed0e5913916497a/lean/pgl-decorated) removes an extra hypothesis from the determinant-one criterion for trivial central character on automorphic subquotients. The recorded audit lists 121 declarations with only standard axioms. | The component build is separate from the full upstream imports and theorem instantiation. The complete deduction has not been verified. |
+| Rank-nine multiplicity | An [octahedral example](https://github.com/jawest/langlands-atg/blob/9c5ed85a4685f1601d8192925cc297e73f6c93c3/research/reductive-reciprocity/UNRELATED-CUBIC-BLOCKS.md) gives multiplicity two without nontrivial self-twists: the matching pair of blocks can vary with the prime. The [aligned adjoint draft](https://github.com/jawest/langlands-atg/blob/ba79d449a40974ab6ceaed610f64106032f3d7f7/research/reductive-reciprocity/ALIGNED-ADJOINT-MOMENTS.md) gives separation at relative density one among the specified primes for non-CM Hilbert modular forms under its hypotheses. | The example uses induction from a nonnormal cubic field. The general case excluding all cubic induction remains open, as does separation for general Maass forms. |
 | Type A central descent | [Reviewed arbitrary-signature reverse theorem](research/reductive-reciprocity/REVERSE-ARBITRARY-SIGNATURE.md) and [forward Weil patching §9](research/reductive-reciprocity/FORWARD-WEIL-MENU.md#9-removing-the-potential-liftability-and-totally-real-field-restrictions-under-the-full-classical-gln-package) give both directions for arbitrary centers and number fields on the stated split/inner (cuspidal JL transfer) adjoint type-A locus, without Lie-irreducibility. | Full GL algebraic-lift and arithmetic-descent package, Patrikis, cyclic base change and classical central restriction; strong GL WD for all finite places. [Odd adjoint outer type A](research/reductive-reciprocity/odd-projective-unitary.md) is also covered on its generic discrete Hermitian locus. Even outer type A and general central extensions, [non-scalar residual Speh monodromy](research/reductive-reciprocity/INNER-SPEH-SCALAR-CRITERION.md), enhanced packets, and general reductive groups remain. |
 | Dense exceptional parameters, especially F₄ | [Joint GL₂₆/GL₅₂ periods](https://github.com/jawest/langlands-atg/blob/931269512f059d84e132a0de643e4cdeb5a3d08a/research/reductive-reciprocity/dense-exceptional-periods.md) proposes a conditional nonzero cuspidal-period construction with Zariski-dense spectral support at each finite set of good places. It also isolates why approximate eigenvectors and restriction periods do not select the required global eigensystem. [Reviewed conditional compact rank-one and transverse level raising](research/reductive-reciprocity/f4-integral-bridge.md) identifies a dimension-one compact level and, under specified stabilization inputs, a Spin₉ source. The integral argument gives actual nonspherical congruences at five roots under its hypotheses and a transverse single-link criterion; torsion comparisons show that traces can fail to see first-order inertia. [Independent audit](research/reductive-reciprocity/f4-integral-audit.md) proves finite projectivity rejects every chamber countermodel in the considered family. | **Exact automorphic occurrence remains open.** Finite-set spectral density does not prove occurrence of the prescribed compatible system. The rank-one dimension, classical source, integral argument and finite projectivity rejection are independently checked; ordinary exceptional stabilization and specified transfer identities remain hypotheses. The decisive missing input is an actual characteristic-zero GL₂₆ interpolation of a ramified nonspherical system (or another exact occurrence mechanism), with enough local comparison to force full F₄. Torsion interpolation with unchanged traces is not characteristic-zero interpolation. |
 
@@ -86,7 +103,7 @@ The next mathematical milestones are to extend the reviewed two-way type-A resul
 
 **Two different meanings of “all the other cases are solved.”** If the absolutely almost simple cases are known over the needed number fields and for the needed forms, with compatible transfer, central character and packet statements on both sides, the remaining assembly is much smaller than proving another exceptional case from scratch. The scoped rows below do not assert that input. Even closing every row on its stated scope would leave untreated forms and parameters, the global existence step, and the problem of reconstructing joint dual-group data from individual GL transfers. The latter cannot in general be solved by adding more single-representation character comparisons: the torus and [split SL₄ examples](research/reductive-reciprocity/split-sl4-projective-ambiguity.md) already exhibit the ambiguity. [Lafforgue’s excursion construction](https://arxiv.org/abs/1209.5352) supplies joint data in the automorphic-to-Galois direction over function fields, not a number-field descent theorem.
 
-**First general-case milestone:** prove an explicit reduction for products, restriction of scalars and z-extensions on a fixed generic algebraic locus. State exactly what must be compatible across the central map, and test it against one classical family and the norm-one obstruction before broadening the group or packet scope.
+**Next general-case milestone:** extend the reviewed assembly for adjoint inner type A and tori through central quotients and z-extensions. Prove that the parameter, packet and multiplicity rules survive passage between rational and adelic points, including when several factors share a centre.
 
 **What “depends only on `gln`” means here.** Beyond published classical theorems and the stated restrictions on the input, there is no further unproved arithmetic conjecture on the indicated locus. This is conditional on interpreting the pinned Lean interfaces as the conventional number-field statements. It does not mean the downstream proof is checked in Lean, or that a standard GL transfer determines an entire packet.
 
@@ -119,7 +136,7 @@ The next mathematical milestones are to extend the reviewed two-way type-A resul
 
 “N/A” means no result published in this repository for that target, not that the group has no results in the literature.
 
-**Upstream submission order.** First package the generic GSp₄ existence and uniqueness argument, with the GL clauses and external descent theorem identified exactly. The determinant-one PGLₙ deduction is the next compact candidate; keep it separate from the SLₙ packet draft. Treat the all-finite-place GSp₄ comparison and the stronger G₂ local extensions as separate follow-ups, not prerequisites for the first submission. An upstream contribution should say exactly which theorem is new, which inputs are already published, and which steps Lean checks.
+**Upstream integration.** The [first upstream proposal](https://github.com/constantterm/gln/pull/42) is documentation only. The next goal is to contribute complete, independently replayed Lean deductions for individual cases, starting with split PGLₙ and inner GLₘ(D). Each contribution must identify its imported statements, external inputs and verified conclusions.
 
 [Tensor-data comparison](research/reductive-reciprocity/tensor-data.md) explains what compatible data a general reductive parameter needs beyond separate GL transfers.
 
