@@ -217,7 +217,7 @@ $$
                     u=(s+t)/2,\qquad v=(s-t)/2.
 $$
 
-**Why 25?** Take $K=\mathbf Q(\sqrt{13},\sqrt{17})$ and the group of pairs $(g,p)$ with $\det g=N_{K/\mathbf Q}p$, modulo $(aI_4,a)$. The number $25$ is a norm in every completion but not a norm of any element of $K^\times$. Thus the two data are conjugate everywhere locally but not over $\mathbf Q$. The two embeddings come from the two characters of this order-two norm obstruction. Moving between the data leaves the trivial character alone and flips the sign of the other. This is the source of the minus sign, not a second local Whittaker functional.
+**Why 25?** Take $K=\mathbf Q(\sqrt{13},\sqrt{17})$ and the group of pairs $(g,p)$ with $\det g=N_{K/\mathbf Q}p$, modulo $(aI_4,a)$. The number $25$ is a norm in every completion but not a norm of any element of $K^\times$. Thus the two data are conjugate under $H(\mathbf Q_v)$ at every place but not under $H(\mathbf Q)$. The two embeddings come from the two characters of this order-two norm obstruction. Moving between the data leaves the trivial character alone and flips the sign of the other. This is the source of the minus sign, not a second local Whittaker functional.
 
 **The general mechanism.** Write $D=(F^\times\cap N J_K)/N K^\times$, where $J_K$ is the idèle group. The datum varies through one everywhere-local orbit indexed, after a choice of origin, by $a\in D$. Retain one column for each character $\chi$ whose sector contributes the given representation. The coefficient matrix, after normalization, is the corresponding part of the finite Fourier matrix:
 
@@ -225,11 +225,13 @@ $$
                         y_a=\sum_{\chi\ \mathrm{occurring}} b_\chi\,\chi(a)^{-1}.
 $$
 
-Character orthogonality recovers the $b_\chi$. In the rank-nine repeated-block example one of the three columns is missing, so the three readings obey one relation with no zero coefficient. **Any two readings recover both copies.** In fact, use first simple-root coefficients [1, 7 and 49](https://github.com/jawest/langlands-atg/blob/7bb89017172bbc29f13969aa5f6864c0ee4f8acf/research/reductive-reciprocity/WHITTAKER-SECTOR-FOURIER.md#6-three-concrete-readings-in-rank-nine). After normalizing the first column, the readings are
+Character orthogonality recovers the $b_\chi$. In the rank-nine repeated-block example one of the three columns is missing, so the three readings obey one relation with no zero coefficient. **Any two readings recover both copies.** In fact, use first simple-root coefficients [1, 7 and 49](https://github.com/jawest/langlands-atg/blob/7bb89017172bbc29f13969aa5f6864c0ee4f8acf/research/reductive-reciprocity/WHITTAKER-SECTOR-FOURIER.md#6-three-concrete-readings-in-rank-nine). After scaling the two embeddings so that datum 1 reads $u+v$ and dividing each row by its first coefficient, the readings are
 $$
              u+v,\qquad u+\zeta v,\qquad u+\zeta^2 v,
 $$
 where $\zeta$ is a primitive cube root of unity. Subtract any two to find $v$, then substitute back for $u$. The arithmetic work is showing that 7 generates the order-three norm obstruction; the recovery itself is just simultaneous equations.
+
+**Why “any two” matters.** Put the [rank-sixteen draft example](https://github.com/jawest/langlands-atg/blob/d13d19798dd5ff8fa6ee3220ea0ded92f143bfc7/research/reductive-reciprocity/COMPOSITE-SECTORS-AND-LOST-READINGS.md#4-why-the-rank-sixteen-example-really-uses-31) alongside rank nine. There are still two copies, but now the four data $1,31,31^2,31^3$ read $u+v,u-v,u+v,u-v$. The data 1 and 961 are genuinely different, yet they ask the same question. Any three work, but to get away with two one must choose opposite parities of the exponent. The distinction is between the number of unknowns and the number of independent measurements.
 
 Contrast D5: there Fourier analysis separates the copies in an inner product; here it tells us how to observe them.
 
