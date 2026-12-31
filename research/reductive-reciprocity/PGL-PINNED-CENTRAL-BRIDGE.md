@@ -59,9 +59,36 @@ R(z_j I_n)f-\Omega(z_j)f\in W
 $$
 eventually. All these differences lie in the sum of the fixed finite translate by $z_f$ of the archimedean scalar orbit span and the line through $f$. This space is finite-dimensional; its intersection with $W$ is closed in the Hausdorff pointwise topology. Smoothness gives pointwise convergence to the desired difference for $z$, proving (3). No general continuity of the quotient action was invoked.
 
-## 4. Boundaries and regression cases
+## 4. Exact central eigenfunctions without decomposing the automorphic space
+
+There is a further issue in passing from (3) to [Lemma 3.2](PGL-FULL-CLOSURE.md). A trivial action on a quotient need not give even one invariant representative of a nonzero class. Nevertheless we can **realize an isomorphic subquotient inside the exact eigenspace**. The argument below needs no global generalized-eigenspace decomposition, logarithm of an operator or semisimplicity of the centre.
+
+First, all scalar translations preserve both $V$ and $W$. For $W$, repeat the proof of §3 with the Capelli witness intersected with $W$ for each $f\in W$; the compact and finite actions already preserve $W$. Moreover the full central orbit of any $f\in V$ has finite-dimensional span. Indeed the compact finite unit group has finite orbit by the open level. The fractional ideal of a finite idèle, modulo principal ideals, has only [finitely many possibilities](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/ClassNumber.html). Fix finite idèle representatives. After removing one of these and a principal idèle (acting trivially), only a finite unit and an archimedean scalar remain. Now apply §3 to the finitely many required translates.
+
+**Cyclic-space lemma.** Let $A$ be a commutative unital algebra of operators on $V$ preserving $W$. Suppose $V/W$ is nonzero and irreducible under a family of linear actions preserving $V,W$ and commuting with $A$. Assume each $Ag$ is finite-dimensional, and $A$ acts on $V/W$ via a character $\chi$. Then there are a stable subspace $U\subset V$ and $D\in A$ such that
+$
+ U+W=V,\qquad U\cap\ker D\subset W,\qquad
+ DU\subset\{h\in V:ah=\chi(a)h\text{ for all }a\in A\}.
+$
+Consequently $DU/D(U\cap W)\simeq V/W$ equivariantly.
+
+*Proof.* Choose $f\notin W$ minimizing $\dim Af$. Put $I=\{a\in A:af=0\}$ and $U=\{g\in V:Ig=0\}$. The commuting actions preserve $U$, which contains $f$, so irreducibility gives $U+W=V$. For every $g\in U$ there is a surjection
+$
+ Af\longrightarrow Ag,\qquad af\longmapsto ag.
+$
+It is well defined by the choice of $U$. For $g\notin W$ it is an isomorphism by minimality. In particular **any** $D$ with $Df\ne0$ has $U\cap\ker D\subset W$.
+
+Now choose such a $D$ minimizing $\dim A(Df)$. For $a\in A$ put $b=a-\chi(a)1$. If $bDf\ne0$, minimality gives $A(bDf)=A(Df)$, hence $cbDf=Df$ for some $c\in A$. But then $g=(1-cb)f$ lies in $U$, is congruent to $f$ modulo $W$, and satisfies $Dg=0$, contradicting the preceding paragraph. Thus $bD\in I$ for every $a$, so $bDU=0$. The map $Dg\mapsto g+W$ on $DU$ is well defined, surjective and has kernel exactly $D(U\cap W)$. This proves the assertion.
+
+**What to implement.** Take $A$ to be the span of the central translations, and $\chi$ their action on the nonzero quotient from (3). The character is well defined even if the translations satisfy linear relations. The commuting actions are exactly those in §2, with Lie operators restricted to smooth functions in $V$. Both $V'=DU$ and $W'=D(U\cap W)$ are stable subspaces of $V$, and irreducibility transfers along the displayed quotient isomorphism. For the precise [`Rep.IsoTo` interface](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L61-L63), take a linear section $s:V'\to U$ of $D|_U$ and extend it linearly to the ambient space of functions. Then $s(V')+W=V$, and for $h\in V'$ we have $s(h)\in W$ iff $h\in W'$. Each equivariance defect of $s$ lies in $U\cap\ker D\subset W$, exactly as required. No continuity of the section is needed.
+
+For $k=0$ the functions in $V'$ themselves descend through the adelic scalar quotient. This proves the subquotient step; the analytic dictionary for the resulting functions, the parabolic and spectral identifications, and their Lean implementations remain distinct tasks. If $W=0$, simply use $D=1$.
+
+**Stress test.** On a direct sum of two Jordan chains $a_1\to a_0\to0$ and $b_2\to b_1\to b_0\to0$ for $N$, take central translation $1+N$ and let $W$ be the span of every basis vector except $a_1$. Every fixed vector lies in $W$. With $f=a_1$ the construction gives $U=\ker N^2$, $D=N$, and $V'/W'=\langle a_0,b_0\rangle/\langle b_0\rangle$. Applying $D$ to **all** of $V$ would leave $b_1$ in the image, which is not fixed. Replacing $W'$ by $V'\cap W$ would kill the entire quotient.
+
+## 5. Boundaries and regression cases
 
 * Do not substitute `Rep.HasCentralExponent₃` or `Rep.Unitary` for (3): they control the absolute value of a scalar, not its phase. A nontrivial quadratic character in rank one passes the absolute-value test at $k=0$.
 * Do not require scalar translation to fix the chosen representatives as functions. On the span of $1,t$ with translation $t\mapsto t+s$, quotient by constants to see the distinction.
 * A degree $-1$ Weil element is compared with the **inverse** of the arithmetic lift. For $n=2,k=1$ the root product must be $q_v^{-1}$, not $q_v$.
-* This proves a scalar criterion on the pinned GL subquotient. It does not construct the PGL space of automorphic forms, identify the full spectral decomposition, or verify Lean declarations. The classical quotient comparison of Lemma 3.2, norm twisting of Lemma 3.9, and the remaining completion contract are separate formalization obligations.
+* This proves a scalar criterion on the pinned GL subquotient. It does not construct the PGL space of automorphic forms, identify the full spectral decomposition, or verify Lean declarations. The remaining classical quotient comparisons of Lemma 3.2, norm twisting of Lemma 3.9, and the remaining completion contract are separate formalization obligations.
