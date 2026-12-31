@@ -53,3 +53,55 @@ Two reproducible checks of the separating argument:
 * For each ordered triple of rank-three multisets drawn from $\{1,\zeta_3,\zeta_3^2\}$ (ten multisets per block), compare the direct shift test (7) with the seven traces for each $b=0,1,2$. In exact $\mathbf Z[\zeta_3]$ arithmetic, 522 triples admit one sector, 396 admit two, and 82 admit three. These are local combinatorial checks, **not** counts of global cusps.
 
 The tests are finite in number, but tensor spaces can be large. Their input is an actual representation, not finitely many Frobenius samples. The unconditional automorphic criterion for nonalgebraic $\sigma$ remains open here.
+
+<details>
+<summary>Reproduce the finite checks (Python 3, standard library)</summary>
+
+```python
+from itertools import product
+
+def signature(v):
+    x, y, z = v
+    return (x**3, y**3, z**3, x*x*y, x*x*z, y*y*z)
+
+triples = list(product(range(7), repeat=3))
+def mod7(v):
+    return tuple(a % 7 for a in signature(v))
+for v in triples:
+    orbit = {tuple(t*a % 7 for a in v) for t in (1, 2, 4)}
+    assert all((mod7(v) == mod7(w)) == (w in orbit) for w in triples)
+
+# Exact complex arithmetic using pairs a + b*zeta. No floating point.
+from collections import Counter
+def mul(u, v):
+    a,b = u
+    c,d = v
+    return (a*c-b*d, a*d+b*c-b*d)
+def add(u,v):
+    return (u[0]+v[0], u[1]+v[1])
+def traces(V):
+    c = [(1,0)] + [(0,0)]*9
+    for m,z in zip(V, [(1,0),(0,1),(-1,-1)]):
+        for _ in range(m):
+            for j in range(9,0,-1):
+                c[j] = add(c[j],mul(c[j-1],z))
+    return (c[3],) + tuple(mul(mul(c[i],c[i]),c[j]) for i in (1,4,7)
+                           for j in (1,4,7) if i <= j)
+def shift(v,j):
+    return tuple(v[(i+j)%3] for i in range(3))
+blocks = [v for v in product(range(4), repeat=3) if sum(v)==3]
+counts = Counter()
+for B in product(blocks, repeat=3):
+    def total(b):
+        return tuple(map(sum,zip(*(shift(v,i*b) for i,v in enumerate(B)))))
+    V = total(0)
+    orbit = {shift(V,j) for j in range(3)}
+    for b in range(3):
+        W = total(b)
+        assert (traces(V)==traces(W)) == (W in orbit)
+    counts[sum(total(b) in orbit for b in range(3))] += 1
+assert counts == {1:522, 2:396, 3:82}
+print(counts)
+```
+
+</details>
