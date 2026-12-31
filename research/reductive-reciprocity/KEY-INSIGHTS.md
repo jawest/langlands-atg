@@ -225,7 +225,13 @@ $$
                         y_a=\sum_{\chi\ \mathrm{occurring}} b_\chi\,\chi(a)^{-1}.
 $$
 
-Character orthogonality recovers the $b_\chi$. In the rank-nine repeated-block example one of the three columns is missing, so the three readings obey one relation with no zero coefficient. **Any two readings recover both copies.** Contrast D5: there Fourier analysis separates the copies in an inner product; here it tells us how to observe them.
+Character orthogonality recovers the $b_\chi$. In the rank-nine repeated-block example one of the three columns is missing, so the three readings obey one relation with no zero coefficient. **Any two readings recover both copies.** In fact, use first simple-root coefficients [1, 7 and 49](https://github.com/jawest/langlands-atg/blob/7bb89017172bbc29f13969aa5f6864c0ee4f8acf/research/reductive-reciprocity/WHITTAKER-SECTOR-FOURIER.md#6-three-concrete-readings-in-rank-nine). After normalizing the first column, the readings are
+$$
+             u+v,\qquad u+\zeta v,\qquad u+\zeta^2 v,
+$$
+where $\zeta$ is a primitive cube root of unity. Subtract any two to find $v$, then substitute back for $u$. The arithmetic work is showing that 7 generates the order-three norm obstruction; the recovery itself is just simultaneous equations.
+
+Contrast D5: there Fourier analysis separates the copies in an inner product; here it tells us how to observe them.
 
 **Reading order.** Start with the [two signs and the corrected norm argument, §5](https://github.com/jawest/langlands-atg/blob/51efe44cd1745322fc071f43cb8bf0e9f2e9b265/research/reductive-reciprocity/WHITTAKER-SECTOR-FOURIER.md#5-the-two-signs-over-the-rationals). For the longer account, derive the [sector decomposition and actual occurrence](https://github.com/jawest/langlands-atg/blob/ae017c32ee92f1a62a6433df764e198fa7eb22af/research/reductive-reciprocity/FULL-KNOT-CUSPIDAL-MULTIPLICITY.md), then explain [why a common datum exists and the matrix has full column rank](https://github.com/jawest/langlands-atg/blob/51efe44cd1745322fc071f43cb8bf0e9f2e9b265/research/reductive-reciprocity/WHITTAKER-SECTOR-FOURIER.md), and finally [why a repeated block removes one sector](https://github.com/jawest/langlands-atg/blob/184b267f174e5a84be0e710d89d3b1ae05421f45/research/reductive-reciprocity/REPEATED-BLOCK-MISSING-SECTOR.md). The Fourier argument uses the per-sector multiplicity bound; it does not prove that bound or assert that every group has this description.
 
