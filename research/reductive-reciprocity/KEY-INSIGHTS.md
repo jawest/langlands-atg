@@ -227,6 +227,10 @@ For the same norm family write $[K:F]=mn$ with $m$ the exponent. Extending an al
 
 For a group with split adjoint $\mathrm{PGL}_n$ and torus centre, pull back along $\mathrm{GL}_n$ and abelianize. The resulting determinant torus remembers a left character on rational determinants as well as the central character. If the adjoint map is locally onto everywhere, lifting a uniformizer gives an integral lift of the central coupling fixed by any **one** chosen Galois element. A common lift may not exist. That does not matter: a parity discrepancy between two embeddings would pair an anti-invariant weight with just one invariant cocharacter. The pairing must vanish integrally, not merely modulo $n$. The same elementwise splitting removes hidden conjugation twists on the dual side. Tate vanishing is then needed only for a finite error, not to posit a geometric lift of a general projective representation. [Determinant torus and intrinsic sectors](TYPE-A-DETERMINANT-TORUS.md). Conditional cuspidal draft for review, not a full-case claim.
 
+### D13. Count residual copies by removing a Speh string
+
+A change of left sector twists the GL coordinate by local scalar characters which may not form a Hecke character. Could it change a residual length? At one good prime the largest logarithmic Satake modulus determines the length by the strict half-unit bound for a unitary cusp. At every place the repeated shifts then multiply the seed multiset by the same Laurent polynomial. Cancel it on each twist orbit, keeping the full WD blocks, and the multiplicity test is just the one on the smaller cusp. In a single norm-one centre family with rank $n=4,8,16,\ldots$, one fixed quaternionic GL₂ seed gives $n^2/2$ residual copies, sharp for rank-two seeds there. [Cancellation and family](TYPE-A-DETERMINANT-SPECTRUM.md#5-changing-sector-only-the-seed-matters). Draft pending review; the spectral count is separate from conditional arithmetic compatibility.
+
 ## E. Inner forms and intrinsic monodromy
 
 ### E1. Transfer relevance and preservation of ordinary WD are not the same test
