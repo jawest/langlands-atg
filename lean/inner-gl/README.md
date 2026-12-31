@@ -1,0 +1,89 @@
+# Inner GLₘ(D): verified Speh-string core and pinned-gln interfaces
+
+This directory formalizes the finite combinatorial core of the reviewed [inner GL closure dossier](../../research/reductive-reciprocity/INNER-GL-FULL-CLOSURE.md) and its [referee report](../../research/reductive-reciprocity/INNER-GL-FULL-CLOSURE-REFEREE.md). It also states the inner-form interfaces needed to attach that core to the pinned `constantterm/gln` package.
+
+It is a separate Lake project from the Lean 4.19 library in [`../reductive-reciprocity`](../reductive-reciprocity), which is unchanged, and from the PGL integration lanes. Everything lives in the namespace `InnerGL`.
+
+| Pin | Value |
+|---|---|
+| Lean | `leanprover/lean4:v4.34.1` |
+| gln | `constantterm/gln` at `9924a353b78b2920c20fdf585ae0e302d6206451` (audited in PGL-FULL-CLOSURE §2) |
+| Mathlib | `d13f23b723b8a846827a245b89c10fc7d3f11612`, inherited from the gln manifest |
+| gln modules imported | `Reciprocity.RegularWeight.PadicGroups.LocalLanglands.Statement` and `Functoriality.Statements.Statements.AutomorphicRepresentations.Defs`, a light closure of a few modules. `Challenge.lean` and the heavy `AdicStatement`/`WeilDeligne`/`NonSemisimple` closures (about 68k modules) are **not** imported. |
+
+**Replay.** Run `./check.sh` from this directory. It requires the pinned packages under `.lake/packages`; `lake update` fetches them, and Mathlib's `lake exe cache get` avoids rebuilding Mathlib.
+
+The script:
+1. rejects any `sorry`, `admit`, `native_decide` or `axiom` in the sources;
+2. builds `InnerGLCore`, `InnerGLInterface` and `InnerGLTest`, which runs the kernel regressions;
+3. checks `#print axioms` for 64 named declarations.
+
+Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; the regression theorems depend on `propext` alone. A clean rebuild of the three libraries takes about 3½ minutes with prebuilt Mathlib, plus about 5 minutes once for the light gln closure.
+
+## 1. Verified combinatorial core (`InnerGLCore`, Mathlib only)
+
+All statements are about finitely supported multiplicity functions `ℤ →₀ ℤ`. None mentions automorphic representations.
+
+| Dossier statement | Lean |
+|---|---|
+| String operator `B_K`, (1) `M_U = B_K Q_U`, `Q_U ≥ 0` | `strMul`, `Admissible` (`StringDivision`); literal Laurent form `admissible_iff_laurent`, `toLaurent_strMul` (`LaurentBridge`) |
+| Uniqueness of the quotient (referee §3.1 step 6) | `strMul_injective`, `quotient_unique`; second proof via the domain `ℤ[T,T⁻¹]`: `quotient_unique_laurent` |
+| Exact finite test; "fail as soon as a coefficient is negative" | `admissible_iff_fq`: formal division by `(1−T^K)/(1−T)` with nonnegativity on `[0, N−K]` and vanishing on `(N−K, N+K)`. Executable `admissibleB`, proved equal: `admissibleB_iff` |
+| Change of orbit representative translates `M_U, Q_U` | `admissible_shift`, `quotient_shift`; all orbits at once: `famAdmissible_reindex`, `admissibleP_twist` |
+| Supports ↔ admissible polynomials, no grouping of overlapping strings | `expand_injective`, `admissible_iff_expand`, `startsEquiv`, `startsMultisetEquiv`; multi-orbit `famEquiv`; multiset form `expandP_injective`, `admissibleP_iff` (`MultisetForm`) |
+| Inner ranks sum to `m` iff `dim R = md` | `dim_eq_rank_sum`, `sum_map_fst_expandP` |
+| Local rule for `K` ([BR10] 15.1, 15.3, 15.4), `K = lcm K_v`, minimality, rank `K·dim U/d` integral | `compatible_iff`, `compatible_all_iff`, `compatible_everywhere_iff`, `globalLen_minimal`, `rank_integral` (with `d = lcm d_v` as a hypothesis), `real_char`, `real_two` (`LocalLength`) |
+| Arbitrary centered-interval decoder (§6): integral or half-integral centre `c2/2`, any `K` | `cblock`, `CDecomp`, closed-form decoder `dec` (successive differences at the weights `(L−1)/2` and `(L+1)/2`) (`CenteredDecoder`) |
+| Uniqueness of the centered decomposition | `decomp_eq_dec`, `decomp_unique`, `decomp_decoded` |
+| Decode-or-reject, and exactly which inputs are rejected | `accepts_iff`; `rejects_iff`: asymmetry, a negative difference, or a length not divisible by `K`. Executable `decodeB`, proved equal: `decodeB_iff` |
+| Decoded blocks agree with Theorem A (`L/K` starts spaced by `K`) | `strMul_spaced`, `decomp_strMul`, `decomp_admissible`, `decomp_quotient_eq`, `discrete_quotient` |
+| Tate invariance of the decoder (exponents and centre move together) | `dec_shift`, `decomp_shift`, `accepts_shift` |
+
+The dossier's farthest-point greedy subtraction is not formalized as an algorithm. It returns the unique decomposition, so it agrees with `decoded` by `decomp_unique`. The regressions compare the executable closed form with brute force.
+
+## 2. Regression (`InnerGLTest`)
+
+`Regression.lean` contains three kinds of kernel-checked tests (`decide`, no `native_decide`):
+- **Dossier examples.** I2 and I4, overlapping strings, negative-quotient rejection, the discrete datum, and centered examples with integral and half-integral centres.
+- **Division cross-check.** All 1,074 nonvacuous windows in `{0,1,2}^N`, `1 ≤ N ≤ 5`, `K ≤ min(3,N)`, compared against brute-force nonnegative quotients.
+- **Centered cross-check.** All 5,103 cases (243 windows × 3 values of `K` × 7 centres), compared against brute-force centered decompositions.
+
+This is the Lean analogue of `checks/check_inner_gl_centered.js`. That script and `check_inner_gl_support.js` still pass: 1,299,078 and 5,832 tests.
+
+`Axioms.lean` is the axiom audit.
+
+## 3. Interfaces to pinned gln (`InnerGLInterface`)
+
+Pinned gln has no inner forms. Every inner-form object is therefore **data plus a `Prop` hypothesis structure** whose fields cite the published theorem they record. Nothing is an `axiom`, and every theorem below takes the hypotheses explicitly.
+
+| Structure (file) | Field | Exact input |
+|---|---|---|
+| `Relevant` (`Local`) | — | [ABPS §2 (9)–(13)]: Langlands sum of essentially discrete gln `WD` blocks of degree divisible by `d_v` |
+| `InnerLocalData` | `Irr'`, `recD`, `indMult`, `blocks`, `CompatibleSpeh` | Representations of `GL_r(D_v)`, inner LLC, induction coefficients `c_v` of (3), blocks `τ ⊠ S_b`, compatible Speh blocks |
+| `InnerLLC` | `inj`, `image`, `split` | [ABPS §2] inner LLC: injective, image = relevant; equals the pinned `LocalCorrespondence.Rec` (`IsLocalLanglandsCorrespondence`) when `d_v = 1` |
+| `BRCompatibility` | `compatible_iff` | [BR10 Prop. 15.1, 15.3], linked to the verified rule by `compatibleSpeh_iff_localLen` and `dv_dvd_localLen_mul` |
+| `InductionRing` | `iso_invariant`, `perm_invariant`, `finite`, `langlandsSum`, `u0` | Tadić and [Mínguez–Sécherre] for the ring; [Bad08 Prop. 2.1] and [BR10 §7.2 U(4)] for the Langlands sum; [Sécherre] and [BR10 Thm. 1.1] for U(0). Consequence: `unique_refinement_of_unitary` |
+| `InnerGLData` (`Global`) | `splitRep` | Split cusps are pinned gln `AutomorphicRepresentation.Rep F p` |
+| `BadulescuRenard` | `antecedent_bijective` | [BR10 Prop. 18.2(b)] extending [Bad08 App. Cor. A.8], and [BR10 Thm. 18.1(a)] |
+| | `rank`, `minLen_eq` | [BR10 Prop. 18.2(a), 15.1–15.4] |
+| | `lalg_class`, `lalg_iff` | Referee §3.1 steps 3–5, [BR10 Lemma 13.1] |
+| | `support_rank`, `support_exists` | [Bad08 Prop. 5.7(b,c)], [BR10 §18, last paragraph], [Lan79 Lemma 1, Prop. 2] |
+| `Seeds` | `seed`, `seed_lalg`, `seed_inj`, `seed_surj` | The pinned `Model.AdicReciprocity` for irreducible seeds (`galois`, `automorphic`, `cuspidal`, `form_unique`, `representation_unique`) with `ε_ℓ ↔ ν`. **Stated, not imported**: that gln module needs the heavy closure |
+| `BRDiscrete` (`Spectral`) | `support_iff`, `unique` | [BR10 Thm. 18.1(b), Prop. 18.2(c)] |
+
+**Proved from these hypotheses together with the core:**
+- **Theorem A, Galois → automorphic.** `theoremA_exists`: every admissible `R` of dimension `md` has an L-algebraic `π` with the decoded support.
+- **Theorem A, automorphic → Galois.** `theoremA_param`: every L-algebraic `π` has an admissible parameter of dimension `md`, and two of them coincide exactly when the supports coincide.
+- **Supporting results.** `supportOf_injective`, `exists_starts`, `rank_sum`.
+- **The §6 discrete criterion.** `discrete_param`: a discrete member is `T^j B_{hK}` on one orbit. `discrete_exists`: such a member exists and is unique.
+
+## 4. What is not formalized
+
+- **Global occurrence.** Existence of any automorphic representation of `GL_m(D)`: the Badulescu–Renard transfer, Langlands's constituent theorem, and multiplicity one. These are hypotheses, not theorems.
+- **Local representation theory.** The inner LLC, local Jacquet–Langlands, the induction ring with its finiteness, U(0), formulas (5)–(7a) and the real quaternionic replacement are interface fields only.
+- **gln reciprocity.** `Seeds` is not instantiated from `Model.AdicReciprocity`, and Theorem B fibres, Theorem A′, Propositions S and N, and the §7 C-group are not formalized.
+- **Spectral analysis.** The continuous-spectrum and measure-zero statements are not formalized. The unitary decoder is verified only as finite combinatorics.
+
+## 5. Porting note
+
+`InnerGLCore` uses only `Finsupp`, `Finset` and `Multiset` API, apart from `LaurentBridge`. That file uses the 4.34-era `AddMonoidAlgebra` structure with field `coeff`. The rest of the core should port to the 4.19 library with routine lemma renames (for example `finsetSum_apply`). No such port was attempted, and the 4.19 library was not modified.

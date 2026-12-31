@@ -1,0 +1,24 @@
+name = "inner_gl"
+defaultTargets = ["InnerGLCore", "InnerGLInterface", "InnerGLTest"]
+
+# Pinned GL package: constantterm/gln at 9924a35 (audited in
+# research/reductive-reciprocity/PGL-FULL-CLOSURE.md §2).  Only the light
+# module closure of LocalCorrespondence (3 modules) is imported by the
+# interface library; Challenge.lean and the heavy AdicStatement closure are
+# never imported.  The core library needs Mathlib only.
+[[require]]
+name = "gln"
+git = "https://github.com/constantterm/gln"
+rev = "9924a353b78b2920c20fdf585ae0e302d6206451"
+
+[[lean_lib]]
+name = "InnerGLCore"
+leanOptions = [{name = "autoImplicit", value = false}]
+
+[[lean_lib]]
+name = "InnerGLInterface"
+leanOptions = [{name = "autoImplicit", value = false}]
+
+[[lean_lib]]
+name = "InnerGLTest"
+leanOptions = [{name = "autoImplicit", value = false}]
