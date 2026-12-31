@@ -2,6 +2,8 @@
 
 **Review draft.** Here is a direct argument for the integral calculation left as (H) in [the independent comparison, §7](https://github.com/jawest/langlands-atg/blob/cebc4920c3d93495025ac8a0f6085df489973fb7/research/reductive-reciprocity/WHITEHOUSE-REFEREE.md). It uses neither the recurrences in Whitehouse §7.2 nor a general weighted fundamental lemma. It covers the **integral representatives** in [Whitehouse §7.1, pp. 396–397](https://numdam.org/item/AST_2005__302__291_0.pdf#page=107), strongly regular as there, in odd residue characteristic. We take the two rational representatives, hyperspecial measures, discriminant normalization and rank-one real weight as in [the index comparison](WHITEHOUSE-EXTENSION-INDICES.md). No assertion here about other Levi pairs, global stabilization or Lean.
 
+**Review update.** The [independent tail proof and integration tests](https://github.com/jawest/langlands-atg/blob/68c42ae7246be941a8fcbcecc77a75de1deb1e7a/research/reductive-reciprocity/WHITEHOUSE-SHELLS-REFEREE.md#2-proof-of-the-signed-tail-identities-for-all-q-h-and-k) support this calculation. Use [the corrected two-plane criterion and support reduction](WHITEHOUSE-STRONG-REGULARITY.md) instead of the report’s simple-spectrum test. The latter omits two strongly regular families. The matched centralizer volume in §1 is the [kernel-four, compact-index-four computation](WHITEHOUSE-CENTRALIZER-MEASURES.md).
+
 ## The identity
 
 Write $v(\pi)=1$, $|x|=q^{-v(x)}$, $\mathcal O$ for the integers, $E=F(\sqrt D)$ with $D$ a nonsquare unit. Take $c,d,e$ units and $\beta=a+b\sqrt D$ a unit of $E$, with
