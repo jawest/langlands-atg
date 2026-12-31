@@ -43,3 +43,23 @@ All twists in $X$ fix this cusp by induction. Conversely a self-twist from $A$ t
 Take the [five-radicand group](TEN-SIGNS-1024-COPIES.md) over $\mathbf Q$ with $n=16$, $h=k=4$. The prime $p=3889$ splits completely: square roots of $37,157,173,197,233$ modulo $p$ are respectively $1241,779,806,1776,769$. Also $427^4=-1\bmod p$; lift to $z^4=-1$ by Hensel. Choose a faithful Dirichlet character modulo $p$ and denote its Hecke character by $\xi$, so $\xi_p(-1)=-1$. Extend $\xi^{-4}$ along $C_{\mathbf Q}\subset C_K$ to any unitary $\Psi$ and restrict to $T$ to get $\omega$. Then $\omega_p(z)=-1$ and the length-four space is nonempty.
 
 Here $U=\bigwedge^2\mathbf F_2^5$. For $r=\dim X$, the multiplicity is $2^{10-\binom{5-r}{2}}$. The **entire** length-four list at this $\omega$ is therefore $1,16,128$ ($r=0,1,2$). At trivial central character the [worked example](TEN-SIGNS-1024-COPIES.md) attains 1,024 at this very length. The rational index remains 1,024 throughout.
+
+## 5. A single nonsplit sign suffices
+
+**Addendum for review.** There is no need for the sign place to split completely in $K$. The point is to split it in the **one quadratic field used at each step**, not in all the fields at once.
+
+Keep the sign and root hypotheses of §1 except for splitting. Let $e$ be the dimension of the image of $X$ under restriction to $F_v^\times$. Applying §2 to the kernel alone gives $\dim X-e\le s$. Equivalently, if $R=X^\perp$ in $V=A/2A$ and $\bar D_v$ is the image of the decomposition group, then
+$$
+ \dim V/(R+\bar D_v)\le s.
+$$
+If every local twist in the image is trivial **on $-1$**, there is a stronger bound:
+$$
+ \dim X\le s+\max(e-1,0).
+$$
+The extra hypothesis holds at any unramified place of $K/F$, and also whenever $h$ is even, since then $-1$ is a square at the sign place.
+
+To prove the stronger bound, the case $e=0$ is §2. For $e>0$, suppose $\dim X\ge s+e$. If $s=0$, the odd rank excludes any nontrivial quadratic self-twist by central characters. Otherwise cut by a nontrivial twist in the local kernel. At a place above $v$ in that split quadratic step, the two cuspidal factors again have opposite central signs at $-1$. Even a locally nontrivial twist cannot exchange them: it changes either sign by $\chi_v(-1)^{k/2}=1$. Thus the odd factor inherits the entire restricted group. Its dimension drops by exactly one, but its local image is unchanged because the completion did not change. Repeat for $s$ steps; the kernel has dimension at least $s-i$ after $i$ steps, so every required cut is available. This would leave at least $e$ independent twists in odd rank, a contradiction.
+
+In particular, at an unramified finite place $e\le1$ and the exact list in §1 follows without complete splitting. For a concrete alternative in §4 use **only $p=89$**, not 3889. In the displayed radicand order the nonsquare bits modulo 89 are $10010$, so the prime is unramified and nonsplit. Since $12^4\equiv-1\bmod89$, lift by Hensel and take a faithful character modulo 89 for $\xi$. The same extension of $\xi^{-4}$ produces $\omega$. At all other finite places the scalar character is unramified, hence trivial on every fourth root of $-1$, and there is no such root at infinity. There is therefore **no completely split sign witness** for this $\omega$, but the exact length-four list is still $1,16,128$.
+
+This refinement changes only the upper bound. Attainment still uses §3 and the numerical interpretation still uses the companion spectral calculation.
