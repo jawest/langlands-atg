@@ -28,3 +28,27 @@ The two eigenlattices span an index-two sublattice. For $\theta_0\times 1$ they 
 4. **Global application.** For each fixed global datum enlarge the auxiliary set of places to include small residue characteristics and ramification, as in HD §1.14. Outside it one has the required hyperspecial data. Inside it one needs local transfer and the specified local character comparisons, not a large-characteristic calculation at a dyadic place. Apply [X §8.1](https://webusers.imj-prg.fr/~jean-loup.waldspurger/stabilisationXfinal.pdf#page=106) to the actual twisted datum for each application. [Atobe et al., introduction](https://arxiv.org/pdf/2410.13504) addresses other dependencies of Arthur's classification. This does not turn Arthur's odd SO theorem alone into the similitude theorem.
 
 **Verdict.** The determinant correction is a repair to the *application*, not evidence against Gee–Taïbi. Assuming the general stabilization implication asserted in HD §1.14 together with the other named inputs, it does not call for a new similitude-specific weighted lemma. For independent review prioritize the nonstandard transfer comparison above and the packet hypotheses used after stabilization. This note has not checked the proofs of the underlying preprints, the rest of either closure dossier, or a Lean deduction.
+
+## A published low-rank shortcut worth checking first
+
+[Whitehouse, Astérisque 302 (2005), Theorem 1.1 and table on p. 294](https://numdam.org/item/AST_2005__302__291_0.pdf#page=5) proves the twisted weighted fundamental lemma for the **four proper pairs** below in characteristic zero and odd residue characteristic. For this global application one can omit the places over 2 and 3, so the temporary larger residue-field bound in the proof outline is immaterial. [Section 2.4](https://numdam.org/item/AST_2005__302__291_0.pdf#page=9) has the determinant-coupled automorphism above and the integral hyperspecial subgroup. This is a much closer match than the bare twisted GL₄ problem.
+
+| GL₄ blocks (retain the extra GL₁) | Elliptic unramified endoscopic group of the twisted Levi | Relative weight dimension |
+|---|---|---:|
+| 2+2 | GL₂ × GL₁ | 1 |
+| 1+2+1 | GL₂ × GL₁ | 1 |
+| 1+2+1 | $\mathrm{Res}_{E/F}\mathbf G_m\times\mathbf G_m$, unramified quadratic $E/F$ | 1 |
+| 1+1+1+1 | three split GL₁ factors | 2 |
+
+**Cross-check of the indexing.** Pinned reversal fixes exactly the palindromic ordered compositions of 4. Apart from the whole group these are the three block lists above. In dual central coordinates the action on a Levi with $r$ blocks is
+$$
+ (z_1,\ldots,z_r;t)\longmapsto (t/z_r,\ldots,t/z_1;t).
+$$
+Thus every opposite pair has product $t$ on the fixed torus. For even $r$, choose $t$ and one coordinate per pair freely; for odd $r$, choose the middle coordinate instead of $t$, which is its square. The fixed centres are connected. The full fixed centre is $(z;z^2)$, and subtracting its dimension gives $\lfloor r/2\rfloor$. In particular it is the *same* one-dimensional weight space for the two middle-block endoscopes, not two independent weight coordinates. The list of endoscopes itself uses Whitehouse §3, not just dimension counting.
+
+**What matches and what still needs checking.** [Whitehouse’s appendix, pp. 434–435](https://numdam.org/item/AST_2005__302__291_0.pdf#page=145) uses strongly regular classes, the hyperspecial unit and the transfer factor normalized at the Levi hyperspecial. Those are precisely the support and test-function scope to compare *before* the germ extension in [II §§4.3–4.4](https://webusers.imj-prg.fr/~jean-loup.waldspurger/stabilisationIIfinal.pdf#page=100). No arbitrary weighted spherical function theorem is needed for that comparison. The whole-group case has no proper weight and requires ordinary twisted transfer. Before invoking the shortcut:
+
+* Match the two coefficient and transfer-factor conventions term by term, including auxiliary data, centralizer components and the quadratic torus. Match the measure transported on the relative real vector spaces in II §4.3, not only the compact-open group volumes. Equal dimensions do **not** check covolumes.
+* Check the connected stable terms and the other twisted data used recursively by stabilization and by Arthur’s classification. The four pairs are for this particular ambient space. They do **not** by themselves supply the bare GL₄ application for SO₅, much less arbitrary odd SO.
+
+Consequently the low-rank alternative deserves its own short comparison. Even a successful match would only discharge this local input, not the global arithmetic theorem.
