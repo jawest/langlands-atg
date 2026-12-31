@@ -26,6 +26,8 @@ import PGLDecorated.Cyclotomic
 import PGLDecorated.TwistCore
 import PGLDecorated.TwistRep
 import PGLDecorated.TwistControls
+import PGLDecorated.FiniteTwist
+import PGLDecorated.FiniteTwistControls
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls
 
