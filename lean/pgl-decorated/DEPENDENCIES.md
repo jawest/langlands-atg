@@ -42,6 +42,9 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | `FrobeniusDense F` | published | Chebotarev [Neu99, VII.13.4] + profinite passage [Neu99, IV §1–2] | — |
 | `LocalCentralCharacters` | pinned (verbatim type) | `Existence.central.2.2` (`Results/AllFields/Existence/Objects.lean`) | `Pinned.localCentralCharacters_of_existence` (**G-heavy+**) |
 | ~~`WeakApproximation F`~~ | **proved** | Artin–Whaples [Neu99, II.3.4] | `PGLDecorated.weakApproximation` (compiled): one application of mathlib's `AbsoluteValue.denseRange_algebraMap_pi` to `InfinitePlace F ⊕ S`; no longer a hypothesis anywhere |
+| `Mirror.Model.AdicReciprocity rec F r ι` | pinned (mirror, verbatim five fields) | `Model.AdicReciprocity` (`AdicStatement.lean`) | `Pinned.adicReciprocity_of_pinned` (**G-heavy+**), then `Results.automorphic_to_galois` (**G-main**) |
+| `Mirror.Model.StrongArtinIsobaric rec F` | pinned (projection) | `Model.StrongArtin` (`AbstractNumberField/Statement.lean`) | `Pinned.strongArtinIsobaric_of_pinned` (**G-heavy+**), then `Results.base_change_induction_strong_artin` (**G-main**) |
+| `CuspFamiliesIsobaric rec F` | pinned consequence | `Forms.bijection`, `OneRepresentation.parameters`, `Forms.isobaric` | `Pinned.cuspFamiliesIsobaric_of_dictionary` (**G-heavy+**) |
 | `CuspidalMultiplicityOne F n` | published, **dischargeable** | [Sha74], [PS79] | `Pinned.cuspidalMultiplicityOne_of_dictionary` from pinned `Model.Extensions`, `Model.AutomorphicFormDictionary`, Flath (**G-heavy**; then `Results.words`, **G-main**) |
 
 ## 3. Dossier items → Lean
@@ -53,6 +56,8 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | Lemma 3.4 local / (D-i) finite places | `rec_WDDetNrm_iff`, `normPow_fin_WDDetNrm`, `WDDetNrm.det_frob` | compiled | `cc`, `IsArt` |
 | Lemma 3.4 (`k = 0`, ⇐) global | `det_eq_one_of_finTrivCC` | compiled* | `cc`, `LocalDataNonempty`, `FrobeniusDense` |
 | Lemma 3.4 (⇒), `k = 0`, **actual embedded cusp** (`W = ⊥`): `det ρ = 1 ⇒ TrivCC` | `good_places_WDSL`, `exists_bad_finset`, `finite_scalar_formula`, `rt_principal`, `rt_infPart_principal`, `arch_continuous`, `localChars_trivial`, `trivCC_of_embedded`, `trivCC_of_det_one_embedded`, `trivCC_of_det_one_cuspidal` | compiled* | `cc`, `IsArt`, `LocalDataNonempty`, Frobenius (pinned), `LocalCentralCharacters` (= pinned `Existence.central.2.2`), Flath `Factorisation`/`Uniqueness` (weak approximation proved: `weakApproximation`) |
+| §7A embedded two-way statement (`GalSide` ↔ `AutSide` under `Rel`; `det ρ = 1` by the rank-one route, **no Chebotarev**) | `det_one_of_finTrivCC_rankOne`, `matching_conj`, `embedded_two_way` | compiled* | `AdicReciprocity` (mirror), `StrongArtinIsobaric`, `CuspFamiliesIsobaric`, LLC, Flath, `LocalCentralCharacters`, Frobenius (all pinned) |
+| §7A with exact pinned clauses, record equality for fixed `ρ` | `embedded_two_way_clauses` (`PGLDecoratedCentral`), `embedded_two_way_pinned` (`PGLDecoratedInstantiate`) | **G-heavy+ / G-main** | as above, real clauses; `cuspidal_record_eq` |
 | same, with pinned types | `trivCC_of_det_one_cuspidal_clauses` (`PGLDecoratedCentral`), `trivCC_of_det_one_cuspidal_pinned` (`PGLDecoratedInstantiate`) | **G-heavy+ / G-main** | as above, real `Existence` |
 | Lemma 3.4 (⇒) for a general subquotient (`W ≠ ⊥`), and `k ≠ 0` | — | **gate G-cc⇒, G-ε** | the finite product formula holds for any `W`; the limit step needs §3's finite-dimensional slice |
 | `TrivCC` invariance under `IsoTo` | `FinTrivCC.of_isoTo` (finite part only) | compiled / **gate G-arch** | none |

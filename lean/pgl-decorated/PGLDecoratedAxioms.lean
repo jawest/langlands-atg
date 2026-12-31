@@ -65,6 +65,10 @@ open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
 #print axioms PGLDecorated.trivCC_of_embedded
 #print axioms PGLDecorated.trivCC_of_det_one_embedded
 #print axioms PGLDecorated.trivCC_of_det_one_cuspidal
+-- §7A embedded two-way statement
+#print axioms PGLDecorated.det_one_of_finTrivCC_rankOne
+#print axioms PGLDecorated.matching_conj
+#print axioms PGLDecorated.embedded_two_way
 -- quadratic-character negative control
 #print axioms PGLDecorated.NegativeControls.nc6_abs_one
 #print axioms PGLDecorated.NegativeControls.nc6_quadratic

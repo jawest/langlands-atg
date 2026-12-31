@@ -49,6 +49,7 @@ example : @Mirror.Model.Isobaric = @Model.Isobaric := rfl
 example : @Mirror.Model.Algebraic = @Model.Algebraic := rfl
 example : @Mirror.Model.Matching = @Model.Matching := rfl
 example : @Mirror.IsSemisimple = @MainClauses.ArithmeticGeometry.IsSemisimple := rfl
+example : @Mirror.IsIrreducible = @MainClauses.ArithmeticGeometry.IsIrreducible := rfl
 
 -- BEGIN SHARED
 /-! ### Transport of the WD data record -/

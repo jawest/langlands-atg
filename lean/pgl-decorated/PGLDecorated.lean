@@ -9,6 +9,7 @@ import PGLDecorated.GaloisBridge
 import PGLDecorated.Fibre
 import PGLDecorated.WeakApprox
 import PGLDecorated.CuspCentral
+import PGLDecorated.Embedded7A
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls
 

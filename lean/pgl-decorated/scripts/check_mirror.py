@@ -66,6 +66,12 @@ def field(upfile, struct, fname, mname):
     m = norm(re.sub(rf'^def {mname} : Prop :=', '', norm(block(mir, rf'^def {mname}\b', TOP))))
     checks.append((f'{struct}.{fname}', u == m, u, m))
 
+def sfield(upfile, struct, fname, mstruct):
+    t = up(upfile)
+    u = norm(block(t[t.index(f'structure {struct}'):], rf'^  {fname}\b', FIELD))
+    m = norm(block(mir[mir.index(f'structure {mstruct}'):], rf'^  {fname}\b', FIELD))
+    checks.append((f'{struct}.{fname} (structure field)', u == m, u, m))
+
 ANF = 'Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean'
 ADIC = 'Results/Clauses/NumberFields/ReciprocityModels/AdicStatement.lean'
 ISUM = 'Results/Clauses/GaloisRepresentations/IsobaricSums/Defs.lean'
@@ -77,6 +83,9 @@ decl(ANF, 'def', 'Isobaric')
 decl(ADIC, 'def', 'Algebraic')
 decl(ADIC, 'def', 'Matching')
 decl(ISUM, 'def', 'IsSemisimple')
+decl(ISUM, 'def', 'IsIrreducible')
+for f in ['galois', 'automorphic', 'form_unique', 'representation_unique', 'cuspidal']:
+    sfield(ADIC, 'AdicReciprocity', f, 'AdicReciprocity')
 decl(WD, 'structure', 'WeilDeligne')
 for n in ['WeilDeligne.IsoOver', 'WeilDeligne.IsoAfter', 'WeilDeligne.Semisimplifies', 'IsGrothendieck',
           'IsFontaineAlong', 'IsFontaine', 'IsWeilDeligne', 'IsRestriction', 'IsWeilDeligneAt']:

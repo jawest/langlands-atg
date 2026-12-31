@@ -85,7 +85,45 @@ def IsSemisimple {G E : Type} [Group G] [Field E] {n : ℕ} (τ : G →* GL (Fin
   ∀ W : Submodule E (Fin n → E), (∀ g, ∀ v ∈ W, (τ g).val *ᵥ v ∈ W) →
     ∃ W' : Submodule E (Fin n → E), (∀ g, ∀ v ∈ W', (τ g).val *ᵥ v ∈ W') ∧ IsCompl W W'
 
+/-- Verbatim: `MainClauses.ArithmeticGeometry.IsIrreducible` (IsobaricSums/Defs.lean, line 24). -/
+def IsIrreducible {G E : Type} [Group G] [Field E] {n : ℕ} (τ : G →* GL (Fin n) E) : Prop :=
+  0 < n ∧ ∀ W : Submodule E (Fin n → E), (∀ g, ∀ v ∈ W, (τ g).val *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤
+
 end PGLDecorated.Mirror
+
+/-! ## `Model.AdicReciprocity`, first five fields (AdicStatement.lean, lines 25–32) -/
+
+section AdicReciprocityCore
+open NumberField Filter
+noncomputable section
+namespace PGLDecorated.Mirror.Model
+open AutomorphicRepresentation (Rep Fam)
+open MainClauses.ArithmeticGeometry.Model (Geometric)
+open PGLDecorated.Mirror (IsSemisimple IsIrreducible)
+
+variable (rec : LocalCorrespondence.Rec) {F : Type} [Field F] [NumberField F] {ℓ r : ℕ} [Fact ℓ.Prime] (ι : PadicAlgCl ℓ ≃+* ℂ)
+
+variable (F r) in
+/-- Verbatim: the fields `galois`, `automorphic`, `form_unique`, `representation_unique`, `cuspidal`
+of `MainClauses.ArithmeticGeometry.Model.AdicReciprocity` (the field `models` is omitted). -/
+structure AdicReciprocity : Prop where
+  galois (ψ : Fam F r) : Isobaric rec ψ .univ → Algebraic ψ → ∃ ρ, Geometric ρ ∧ IsSemisimple ρ ∧ Matching ι ρ ψ
+  automorphic (ρ) : Geometric ρ → IsSemisimple ρ → ∃ ψ : Fam F r, Isobaric rec ψ .univ ∧ Matching ι ρ ψ
+  form_unique (ρ) (ψ ψ' : Fam F r) : Isobaric rec ψ .univ → Isobaric rec ψ' .univ → Matching ι ρ ψ → (Matching ι ρ ψ' ↔ ψ.Iso ψ')
+  representation_unique (ρ ρ' : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)) (ψ) : Isobaric rec ψ .univ → Continuous ρ → IsSemisimple ρ → Continuous ρ' → IsSemisimple ρ' →
+    Matching ι ρ ψ → (Matching ι ρ' ψ ↔ ∃ T, ∀ g, ρ' g = T * ρ g * T⁻¹)
+  cuspidal (ρ) (ψ : Fam F r) : Geometric ρ → IsSemisimple ρ → Isobaric rec ψ .univ → Matching ι ρ ψ → Algebraic ψ ∧ (IsIrreducible ρ ↔ ∃ π : Rep F r, π.Cuspidal ∧ π.Rec rec ψ)
+
+variable (F) in
+/-- Projection of the pinned `Model.StrongArtin ε rec F` (AbstractNumberField/Statement.lean,
+lines 94–99): for a continuous complex representation `r`, every family `ψ` with `ψ.Gal r` is
+isobaric with exponent set `{0}`. The epsilon factors `ε` do not enter this conjunct. -/
+def StrongArtinIsobaric : Prop := ∀ (n : ℕ) (r : Gal(AlgebraicClosure F/F) →* GL (Fin n) ℂ), Continuous r →
+  ∀ ψ : Fam F n, ψ.Gal r → Isobaric rec ψ {0}
+
+end PGLDecorated.Mirror.Model
+end
+end AdicReciprocityCore
 
 /-! ## `Place` (Results/AllFields/WeilDeligne/Statement.lean) -/
 

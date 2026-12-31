@@ -183,3 +183,25 @@ absolute values.
 The hypothesis `hWA` is removed from `trivCC_of_det_one_embedded`/`_cuspidal` and from both pinned
 wrappers. The weight-zero embedded-cusp implication `det ρ = 1 ⇒ TrivCC` now needs only pinned
 clauses.
+
+## Fifth pass: the embedded two-way statement (§7A)
+
+`PGLDecorated/Embedded7A.lean` (compiled) contains `embedded_two_way`. The two sides are:
+* geometric irreducible `ρ` with `det ρ = 1`;
+* actual pinned cuspidal records `P` with `TrivCC` and an algebraic family.
+
+They are related by `∃ φ, P.Rec rec φ ∧ Matching ι ρ φ`. The theorem gives existence in both
+directions, uniqueness of `ρ` up to `SL_n(\bar ℚ_ℓ)`-conjugacy, uniqueness of `P` up to `IsoTo`,
+and conjugation invariance of the relation.
+* **`det ρ = 1` from `TrivCC`, without Chebotarev.** The bridge's §1 rank-one route
+  (`det_one_of_finTrivCC_rankOne`) runs through the trivial family `oneFam`, the Strong Artin
+  isobaricity projection, and `representation_unique` in rank one.
+* **Inputs.**
+  - Pinned: the five mirrored `AdicReciprocity` fields (textually checked, 29/29 mirror
+    declarations) and the `StrongArtin` projection.
+  - `CuspFamiliesIsobaric`, derived from `Forms` in the heavy layer.
+  - The pinned light clauses.
+* **Record equality.** `embedded_two_way_clauses` (`PGLDecoratedCentral`, unbuilt) has exact
+  pinned clause types and upgrades uniqueness of `P` to record equality via `cuspidal_record_eq`.
+  `embedded_two_way_pinned` (`Results.Main`, unbuilt) discharges every clause through
+  `Results.words`, `automorphic_to_galois` and `base_change_induction_strong_artin`.

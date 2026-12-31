@@ -85,6 +85,25 @@ theorem trivCC_of_det_one_cuspidal_pinned (hl : LocalCorrespondence.IsLocalLangl
   obtain ⟨_, hLLC, _, _, _, _, hFlath, _, _, _, _, _, _, hEx, hFrob⟩ := Results.words
   exact trivCC_of_det_one_cuspidal_clauses hl hLLC hFlath hFrob hEx P hP hφ ι ρ hdet hm
 
+/-- **§7A, embedded two-way statement, pinned.** No hypothesis beyond the choice of local
+Langlands data. -/
+theorem embedded_two_way_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec) (ι : PadicAlgCl ℓ ≃+* ℂ) :
+    (∀ ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ), GalSide ρ → ∃ P, AutSide rec P ∧ Rel rec ι ρ P) ∧
+    (∀ P : Rep F n, AutSide rec P → ∃ ρ, GalSide ρ ∧ Rel rec ι ρ P) ∧
+    (∀ (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)) (P P' : Rep F n), GalSide ρ → AutSide rec P →
+      AutSide rec P' → Rel rec ι ρ P → Rel rec ι ρ P' → P = P') ∧
+    (∀ (P : Rep F n) (ρ ρ' : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)), AutSide rec P → GalSide ρ →
+      GalSide ρ' → Rel rec ι ρ P → Rel rec ι ρ' P →
+      ∃ T : Matrix.SpecialLinearGroup (Fin n) (PadicAlgCl ℓ), ∀ g,
+        ρ' g = Matrix.SpecialLinearGroup.toGL T * ρ g * (Matrix.SpecialLinearGroup.toGL T)⁻¹) ∧
+    (∀ (ρ ρ' : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)) (P : Rep F n) (T : GL (Fin n) (PadicAlgCl ℓ)),
+      (∀ g, ρ' g = T * ρ g * T⁻¹) → (Rel rec ι ρ P ↔ Rel rec ι ρ' P)) := by
+  obtain ⟨_, hLLC, _, hExt, hDict, _, hFlath, _, _, _, _, _, _, hEx, hFrob⟩ := Results.words
+  exact embedded_two_way_clauses hl hLLC hFlath hFrob hEx hExt (hDict a ε rec hl) ι
+    (fun r => Results.automorphic_to_galois.1 a ε rec hl F ℓ r ι)
+    (Results.base_change_induction_strong_artin.1 a ε rec hl F).2
+
+#print axioms embedded_two_way_pinned
 #print axioms trivCC_of_det_one_cuspidal_pinned
 #print axioms own_equiv_pinned
 #print axioms pgl_fibre_pinned
