@@ -176,7 +176,52 @@ On invariant functions all scalar Lie directions act by zero. The finite and com
 
 For example, take $n=1$, $V=\langle 1,\log|\cdot|_{\mathbf A}\rangle$ and $W=\langle 1\rangle$. The product formula gives rational invariance, the unit and compact actions are trivial, and translations add constants to the logarithm. Infinity derivatives of the logarithm are constants, and logarithmic growth is bounded by the height including its inverse term. Thus the quotient is the trivial representation. The [literal predicate](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L43-L49) fails for this presentation because $W\ne0$, but holds for its isomorphic constant-function presentation with zero denominator. In a theorem about isomorphism classes, quantify over a cuspidal realization.
 
-## 7. Boundaries and regression cases
+## 7. One block forces the whole matching fibre to be cuspidal
+
+There is a shortcut for the first arithmetic case to formalize. One need not classify every local constituent of an induced representation to handle an **irreducible** Galois input. Count the global cuspidal blocks of the isobaric family first.
+
+**Claim.** Fix the pinned local data, a comparison model of the number field carrying `Model.Forms`, and a geometric, semisimple $\rho$ of positive rank. Let $\psi$ be isobaric with unrestricted exponents and match $\rho$. Take **any** pinned $P$ and $\phi$ satisfying $P.\mathrm{Rec}(\phi)$ and $\mathrm{Matching}(\iota,\rho,\phi)$. There is no isobaricity assumption on $\phi$. Then:
+
+1. Every induction witness supplied for $P$ by `Gs.IsAutomorphic.constituents` has as many blocks as the cardinality, **with multiplicity**, of the unique cuspidal multiset of $\psi$ in the chosen model.
+2. The class of $P$ has a cuspidal realization if and only if $\rho$ is irreducible.
+3. If $\rho$ is irreducible then $P.\mathrm{Rec}(\psi)$ and $\phi\simeq\psi$ at all places. In particular, among automorphic representations, the entire matching fibre is **one isomorphism class**, not just one isobaric class. An isobaric representative exists by the very definition of `Model.Isobaric`.
+
+Here a cuspidal realization means a pinned $Q$ with $Q.\mathrm{Cuspidal}$ and $P.\mathrm{IsoTo}(Q.W,Q.V)$. The qualifier in §6 is necessary.
+
+### Count before analyzing the induction
+
+Use the [forms dictionary](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean#L38-L49) for a fixed field comparison $\alpha$. By `Forms.isobaric` take $A$ with $\mathrm{Has}(\alpha,\psi,A)$. By `Forms.unique` this $A$ is unique and
+$
+ |A|=1 \iff \exists Q,\ Q.\mathrm{Cuspidal}\ \land\ Q.\mathrm{Rec}(\psi)
+ \iff \rho\ \text{is irreducible}.
+$
+The last step is [`AdicReciprocity.cuspidal`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicStatement.lean#L25-L32).
+
+Now [`Gs.Automorphy`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/NonSemisimple/Statement.lean#L75-L76), applied to $\rho,\psi$, gives [`constituents`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/NonSemisimple/Statement.lean#L42-L47). In the matching direction it gives **both** $\psi.\mathrm{Sum}(\sigma)$ and $P.\mathrm{Constituent}(\sigma)$ after transporting the rank. The sum is for $\psi$, not $\phi$. Its blocks $\sigma_i$ are embedded cuspidal representations of positive ranks $m_i$. By `Forms.bijection` choose the corresponding classical cusps $\pi_i$ in this same field model. By `Forms.sums` and uniqueness,
+$
+ A=\sum_{i\in\mathrm{Fin}(s)}\{\mathrm{cf}(\pi_i)\}.
+$
+Taking multiset cardinalities gives $s=|A|$, even if two summands coincide. This count uses the forms dictionary and `Gs.Automorphy` for the given geometric input and isobaric matching family, not semisimplicity; semisimplicity was used to identify the one-block case with irreducibility.
+
+### Collapse a one-block witness using only the identity compact element
+
+Suppose $s=1$. Transport $n=\sum_i m_i=m_0$, writing $\sigma=\sigma_0$. By [`InInd` and `Constituent`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L66-L79) there is an irreducible subquotient $V_1/V_0$ of the induced space with $P.\mathrm{IsoTo}(V_0,V_1)$. We only need the inclusion $V_1\subseteq\sigma.V$.
+
+For $f\in V_1$ specialize `InInd` to $k=1$. It gives **one** function $\Phi$ for every $p$ and its block tuple. With just one block, every matrix qualifies, the modulus exponent is zero and the span `prods` consists of functions coming from $\sigma.V$ by evaluation on that single block. Thus $f$ belongs to $\sigma.V$. If the finite-index equivalence used for the block introduces a permutation matrix, its conjugation preserves this space: left rational invariance removes the left factor and stability under the compact infinity and finite actions absorbs the right factor. In particular no adelic Iwasawa decomposition is needed in this step.
+
+Since $\sigma.W=0$ and $\sigma$ is irreducible, the nonzero stable subspace $V_1$ is all of $\sigma.V$, and its proper stable subspace $V_0$ is zero. Therefore the very same `IsoTo` witness serves for $\sigma$. The singleton equality for $A$ and [`OneRepresentation.parameters`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean#L30-L37) give $\sigma.\mathrm{Rec}(\psi)$. Apply [Flath uniqueness](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/RestrictedTensorProducts/Statement.lean#L89-L92) first to $\sigma,\psi,P$ to get $P.\mathrm{Rec}(\psi)$, then to $P,\phi,\psi$ to get $\phi.\mathrm{Iso}(\psi)$. This identifies the full local parameters, including monodromy, by a global argument. Equality of Weil traces by itself would not do so.
+
+Conversely suppose $P$ has a cuspidal realization $Q$. Choose a family of $Q$ by Flath and transfer it to $P$ along the given `IsoTo`. By uniqueness and the symmetry of family isomorphism, $Q.\mathrm{Rec}(\phi)$. Apply the forms dictionary to $Q$: its parameter family $\phi$ has a singleton model, hence is isobaric. Now apply `AdicReciprocity.cuspidal` directly to $\rho,\phi$ with the **given** matching and this witness $Q$. It yields irreducibility.
+
+### Consequence for split PGL and limits of the shortcut
+
+For irreducible $\rho$ with $\det\rho=1$, apply §§1–3 to the embedded cusp $Q$ itself. Its denominator vanishes, so the scalar action on functions is already trivial. Section 6 descends that space, and inflation identifies its class uniquely. For the determinant $\varepsilon^{n(n-1)/2}$ use the inverse twist of §5 before descending. This route to the irreducible case bypasses even the change of representative in §4.
+
+The proof does **not** say a multiset of size greater than one has a matching fibre of size greater than one. Nor does it extract a cuspidal support from an arbitrary automorphic form with no matching input. For the wider constituent problem, [Langlands, Lemma 1 and Proposition 2](https://publications.ias.edu/sites/default/files/on-the-notion-of-an-automorphic-representation_rpl.pdf) distinguish the restricted tensor product description from the assertion of automorphic occurrence. The bare [`AutomorphicRepresentation.Langlands` definition](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L80-L83) should not be read as a classification of all given `Rep` objects.
+
+**Source boundary.** The intended inputs are [`Results.words`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L111-L115) for Flath and the forms dictionary, [`Results.galois_to_automorphic`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L174-L176) for `Gs.Automorphy` and [`Results.automorphic_to_galois`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L190-L194) for the adic clause. This argument does not require a separate strong multiplicity-one theorem for arbitrary non-isobaric objects. It is not a kernel check.
+
+## 8. Boundaries and regression cases
 
 * Do not substitute `Rep.HasCentralExponent₃` or `Rep.Unitary` for (3): they control the absolute value of a scalar, not its phase. A nontrivial quadratic character in rank one passes the absolute-value test at $k=0$.
 * Do not require scalar translation to fix the chosen representatives as functions. On the span of $1,t$ with translation $t\mapsto t+s$, quotient by constants to see the distinction.
