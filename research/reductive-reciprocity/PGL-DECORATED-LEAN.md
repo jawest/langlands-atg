@@ -223,3 +223,35 @@ The published hypothesis `FrobeniusDense` is deleted.
 The only published hypothesis left in the lane is `CuspidalMultiplicityOne` (of
 `cuspidal_space_unique`), which `cuspidalMultiplicityOne_of_dictionary` discharges from pinned
 clauses.
+
+## Seventh pass: §7A as an equivalence
+
+`PGLDecorated/EmbeddedEquiv.lean` (compiled) upgrades `embedded_two_way` to an equivalence
+`embeddedEquiv : SLClass F ℓ n ≃ AutPt F n rec`.
+* **The two types.**
+  - `SLClass` is the quotient of `GalPt = {ρ // GalSide ρ}` by `SL_n(\bar ℚ_ℓ)`-conjugacy. The
+    relation is proved to be an equivalence (`slConj_equivalence`).
+  - `AutPt` is `{P : Rep F n // AutSide rec P}`: actual embedded algebraic cusps with `TrivCC`.
+* **The laws proved.**
+  - The inverse laws `embeddedEquiv_symm_apply_apply` and `embeddedEquiv_apply_symm_apply`.
+  - The graph statements `embeddedEquiv ⟦ρ⟧ = P ↔ Rel rec ι ρ P` (`embeddedEquiv_mk_eq_iff`)
+    and `embeddedEquiv.symm P = ⟦ρ⟧ ↔ Rel rec ι ρ P`.
+* **The construction** is generic (`equivOfGraph`). A relation that respects a setoid, is total
+  and onto, is single-valued on the nose and is injective up to the setoid is the graph of an
+  equivalence out of the quotient.
+* **Record equality, separated from `IsoTo`.** Single-valuedness is `rel_record_eq`: `form_unique`
+  gives `φ ≅ φ'`, then the exact cuspidal uniqueness input `CuspidalRecordUnique` applies
+  (cuspidal records with isomorphic families are equal). This is the statement of
+  `Pinned.cuspidal_record_eq`, and it is discharged by `cuspidalRecordUnique_of_dictionary`
+  (heavy, pinned `Forms`). Neither `IsoTo` nor Flath enters; the `IsoTo` clause (3) of
+  `embedded_two_way` is not used. `cuspidalMultiplicityOne_of_recordUnique` derives the `IsoTo`
+  form with Flath, in that direction only.
+* **Negative controls.**
+  - NC7: single-valued only up to an equivalence does not give an equivalence (`Unit`, `Bool`,
+    full relation).
+  - NC8: `[[1,1],[0,1]]` and `[[1,2],[0,1]]` are `GL₂(ℚ)`- but not `SL₂(ℚ)`-conjugate, so the
+    `SL_n` rescaling in (4) genuinely uses `IsAlgClosed`.
+* **Pinned wrappers (unbuilt).** `embeddedEquiv_clauses` and its graph lemma live in
+  `PGLDecoratedCentral`. `embeddedEquiv_pinned` and its graph lemma live in
+  `PGLDecoratedInstantiate`, with the `Results.words` conjuncts extracted by `Prop`-level
+  destructuring, so the `def` contains no `And` elimination.

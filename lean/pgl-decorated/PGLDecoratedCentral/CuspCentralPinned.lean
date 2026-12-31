@@ -100,6 +100,32 @@ theorem embedded_two_way_clauses (hl : LocalCorrespondence.IsLocalLanglandsData 
   obtain ⟨k', hk', ⟨σ⟩⟩ := hE.1.1 F
   exact cuspidal_record_eq_of_isoTo (hD k' F σ).1 hU hP.1 hP'.1 (H.2.2.1 ρ P P' hρ hP hP' hR hR')
 
+/-! ### §7A as an equivalence, with exact pinned types -/
+
+/-- **§7A as an equivalence, with pinned clauses.** `SL_n`-conjugacy classes of geometric
+irreducible `ρ` with `det ρ = 1` are in bijection with actual embedded algebraic cusps with
+trivial scalar action. Record equality is `cuspidalRecordUnique_of_dictionary` (pinned `Forms`). -/
+def embeddedEquiv_clauses (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)
+    (hLLC : LocalCorrespondence.LLC) (hFlath : FlathDecomposition.Result)
+    (hFrob : ArtinSatoTate.FrobeniusExistsAtEveryPlace) (hEx : MainClauses.ArithmeticGeometry.Existence)
+    (hE : Model.Extensions) (hD : Model.AutomorphicFormDictionary ε rec)
+    (ι : PadicAlgCl ℓ ≃+* ℂ) (hAR : ∀ r, Model.AdicReciprocity rec F r ι) (hSA : Model.StrongArtin ε rec F) :
+    SLClass F ℓ n ≃ AutPt F n rec :=
+  embeddedEquiv hl.1 hl.2.2 hLLC.2.1 (frobeniusElementsExist_of_pinned hFrob F)
+    (localCentralCharacters_of_existence hEx) (hFlath.2 F).1 ((hFlath.2 F).2 a ε rec hl) ι
+    (fun r => adicReciprocity_of_pinned (hAR r)) (strongArtinIsobaric_of_pinned hSA)
+    (cuspFamiliesIsobaric_of_dictionary hE hD) (cuspidalRecordUnique_of_dictionary hE hD)
+
+/-- The graph of `embeddedEquiv_clauses` is `Rel`. -/
+theorem embeddedEquiv_clauses_mk_eq_iff (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)
+    (hLLC : LocalCorrespondence.LLC) (hFlath : FlathDecomposition.Result)
+    (hFrob : ArtinSatoTate.FrobeniusExistsAtEveryPlace) (hEx : MainClauses.ArithmeticGeometry.Existence)
+    (hE : Model.Extensions) (hD : Model.AutomorphicFormDictionary ε rec)
+    (ι : PadicAlgCl ℓ ≃+* ℂ) (hAR : ∀ r, Model.AdicReciprocity rec F r ι) (hSA : Model.StrongArtin ε rec F)
+    (ρ : GalPt F ℓ n) (P : AutPt F n rec) :
+    embeddedEquiv_clauses hl hLLC hFlath hFrob hEx hE hD ι hAR hSA ⟦ρ⟧ = P ↔ Rel rec ι ρ.1 P.1 :=
+  embeddedEquiv_mk_eq_iff _ _ _ _ _ _ _ _ _ _ _ _ ρ P
+
 end PGLDecorated.Pinned
 
 end

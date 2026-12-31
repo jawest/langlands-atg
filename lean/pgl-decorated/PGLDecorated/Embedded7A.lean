@@ -20,7 +20,8 @@ They are related by `Rel ι ρ P :⇔ ∃ φ, P.Rec rec φ ∧ Matching ι ρ φ
 5. `Rel` is invariant under conjugation of `ρ`.
 
 So `Rel` induces a bijection between `SL_n`-conjugacy classes and isomorphism classes of records.
-Record equality makes it a bijection onto records once `PGLDecoratedCentral` compiles.
+`EmbeddedEquiv.lean` makes it an actual equivalence onto records (`embeddedEquiv`), using the exact
+cuspidal uniqueness input `CuspidalRecordUnique` in place of (3).
 
 **The determinant (2).** `det ρ = 1` is proved **without Chebotarev**, by the rank-one route of
 the bridge's §1:

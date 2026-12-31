@@ -19,6 +19,8 @@ Proof, using only the pinned fields named in the task:
 4. `Forms.bijection` (first half): exactly one `Rep` carries `π`, so `P = P'`.
 
 Consequences:
+* `cuspidalRecordUnique_of_dictionary`: the light input `CuspidalRecordUnique` of `embeddedEquiv`
+  (`PGLDecorated/EmbeddedEquiv.lean`) is exactly this theorem, quantified over ranks.
 * `cuspidal_record_eq_of_isoTo`: with pinned Flath uniqueness, `P' ≅ P` (`IsoTo`) gives `P = P'`.
 * `cuspidalMultiplicityOne_of_dictionary`: the published hypothesis `CuspidalMultiplicityOne` of
   `PGLDecorated/Hypotheses.lean` follows from three pinned clauses: `Model.Extensions` (its
@@ -85,6 +87,14 @@ theorem cuspidal_record_eq_of_isoTo {σ : k ≃+* F} (hF : Model.Forms rec σ)
   obtain ⟨φ, hφ⟩ := (hU n P).1
   have hφ' : P'.Rec rec φ := (((hU n P).2 φ hφ).2.2 P').2 hiso
   exact cuspidal_record_eq hF hP hP' hφ hφ' (Fam.iso_refl φ)
+
+/-- **Discharge of `CuspidalRecordUnique` from pinned clauses** (`Model.Extensions` for a field
+model, then `Forms` of the dictionary and `cuspidal_record_eq`). No `IsoTo`, no Flath. -/
+theorem cuspidalRecordUnique_of_dictionary {ε : LocalCorrespondence.EpsilonFactorFunction}
+    (hE : Model.Extensions) (hD : Model.AutomorphicFormDictionary ε rec) : CuspidalRecordUnique rec F := by
+  obtain ⟨k', hk', ⟨σ⟩⟩ := hE.1.1 F
+  intro m P P' φ φ' hP hP' hφ hφ' hiso
+  exact cuspidal_record_eq (hD k' F σ).1 hP hP' hφ hφ' hiso
 
 /-- **Discharge of `CuspidalMultiplicityOne` from pinned clauses.** -/
 theorem cuspidalMultiplicityOne_of_dictionary {ε : LocalCorrespondence.EpsilonFactorFunction}

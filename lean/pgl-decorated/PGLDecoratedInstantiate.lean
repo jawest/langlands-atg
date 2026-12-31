@@ -103,7 +103,39 @@ theorem embedded_two_way_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a
     (fun r => Results.automorphic_to_galois.1 a ε rec hl F ℓ r ι)
     (Results.base_change_induction_strong_artin.1 a ε rec hl F).2
 
+/-! The conjuncts of `Results.words` used by the data-valued `embeddedEquiv_pinned`, extracted by
+destructuring in `Prop` so that the `def` contains no `And` eliminations. -/
+
+theorem words_llc : LocalCorrespondence.LLC := by
+  obtain ⟨_, h, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := Results.words; exact h
+theorem words_extensions : Model.Extensions := by
+  obtain ⟨_, _, _, h, _, _, _, _, _, _, _, _, _, _, _⟩ := Results.words; exact h
+theorem words_dictionary (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec) :
+    Model.AutomorphicFormDictionary ε rec := by
+  obtain ⟨_, _, _, _, h, _, _, _, _, _, _, _, _, _, _⟩ := Results.words; exact h a ε rec hl
+theorem words_flath : FlathDecomposition.Result := by
+  obtain ⟨_, _, _, _, _, _, h, _, _, _, _, _, _, _, _⟩ := Results.words; exact h
+theorem words_existence : MainClauses.ArithmeticGeometry.Existence := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩ := Results.words; exact h
+theorem words_frob : ArtinSatoTate.FrobeniusExistsAtEveryPlace := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, h⟩ := Results.words; exact h
+
+/-- **§7A as an equivalence, pinned.** No hypothesis beyond the choice of local Langlands data. -/
+def embeddedEquiv_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec) (ι : PadicAlgCl ℓ ≃+* ℂ) :
+    SLClass F ℓ n ≃ AutPt F n rec :=
+  embeddedEquiv_clauses hl words_llc words_flath words_frob words_existence words_extensions
+    (words_dictionary hl) ι (fun r => Results.automorphic_to_galois.1 a ε rec hl F ℓ r ι)
+    (Results.base_change_induction_strong_artin.1 a ε rec hl F).2
+
+/-- The graph of `embeddedEquiv_pinned` is `Rel`. -/
+theorem embeddedEquiv_pinned_mk_eq_iff (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)
+    (ι : PadicAlgCl ℓ ≃+* ℂ) (ρ : GalPt F ℓ n) (P : AutPt F n rec) :
+    embeddedEquiv_pinned hl ι ⟦ρ⟧ = P ↔ Rel rec ι ρ.1 P.1 :=
+  embeddedEquiv_clauses_mk_eq_iff _ _ _ _ _ _ _ _ _ _ ρ P
+
 #print axioms embedded_two_way_pinned
+#print axioms embeddedEquiv_pinned
+#print axioms embeddedEquiv_pinned_mk_eq_iff
 #print axioms trivCC_of_det_one_cuspidal_pinned
 #print axioms own_equiv_pinned
 #print axioms pgl_fibre_pinned

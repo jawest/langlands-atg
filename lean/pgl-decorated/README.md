@@ -47,13 +47,14 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/Hypotheses.lean` | published theorems as typed hypotheses; pinned discharge of Frobenius existence |
 | `PGLDecorated/Mirror.lean` | verbatim mirrors of heavy-closure pinned definitions (checked by `scripts/check_mirror.py`) |
 | `PGLDecorated/Own.lean` | (B3) existence/uniqueness; **Prop. 8.1**; `π_ρ ≅ Π ⟺` monodromy ranks agree |
-| `PGLDecorated/GaloisBridge.lean` | Lemma 3.4 (`k = 0`, ⇐): `FinTrivCC` + `Matching` ⇒ `det ρ = 1` (Chebotarev) |
+| `PGLDecorated/GaloisBridge.lean` | Lemma 3.4 (`k = 0`, ⇐): `FinTrivCC` + `Matching` ⇒ `det ρ = 1` (rank-one `AdicReciprocity` + Strong Artin; no Chebotarev) |
 | `PGLDecorated/Fibre.lean` | (B1)–(B2): exact fibre = constituents of a cuspidal datum of `ψ`; decorated `PGL` fibre |
 | `PGLDecorated/Spectral.lean` | cuspidal multiplicity one in pinned terms; Lemma 3.7 (centred strings) |
 | `PGLDecorated/WeakApprox.lean` | joint weak approximation at `∞ ∪ S`, proved from mathlib (`weakApproximation`) |
 | `PGLDecorated/CuspCentral.lean` | `det ρ = 1 ⇒ TrivCC` for an embedded cusp (weight 0): finite product formula, principal invariance, weak-approximation elimination (no hypothesis beyond the pinned clauses) |
 | `PGLDecorated/Embedded7A.lean` | §7A: irreducible `det = 1` Galois reps ↔ embedded cusps with trivial central action (both directions, uniqueness up to `SL_n`/`IsoTo`); rank-one `det ρ = 1` without Chebotarev |
-| `PGLDecorated/NegativeControls.lean` | NC1–NC6 (NC6: nontrivial quadratic character passing the absolute-value test) |
+| `PGLDecorated/EmbeddedEquiv.lean` | §7A as an equivalence `SLClass ≃ AutPt` (`SL_n`-conjugacy classes ≃ embedded algebraic cusps with `TrivCC`), inverse laws, graph `= Rel`; record equality from `CuspidalRecordUnique`, separate from `IsoTo` |
+| `PGLDecorated/NegativeControls.lean` | NC1–NC8 (NC6: nontrivial quadratic character passing the absolute-value test; NC7: single-valued-up-to-equivalence is not a graph of an equivalence, so §7A needs record equality; NC8: `GL_2(ℚ)`- but not `SL_2(ℚ)`-conjugate unipotents) |
 | `PGLDecoratedCentral/CuspCentralPinned.lean` | the same with exact pinned types (`Existence`, `Model.Matching`, …) (**G-heavy+**) |
 | `PGLDecoratedAxioms.lean` | axiom audit |
 | `PGLDecoratedTest/ShadowTransport.lean` | generated shadow regression test of the transport proofs, with `Iff.rfl` negative controls (compiled) |

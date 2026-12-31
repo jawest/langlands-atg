@@ -68,8 +68,24 @@ open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
 -- §7A embedded two-way statement
 #print axioms PGLDecorated.matching_conj
 #print axioms PGLDecorated.embedded_two_way
+-- §7A as an equivalence (EmbeddedEquiv)
+#print axioms PGLDecorated.equivOfGraph
+#print axioms PGLDecorated.equivOfGraph_mk_eq_iff
+#print axioms PGLDecorated.equivOfGraph_symm_eq_iff
+#print axioms PGLDecorated.slConj_equivalence
+#print axioms PGLDecorated.cuspidalMultiplicityOne_of_recordUnique
+#print axioms PGLDecorated.rel_record_eq
+#print axioms PGLDecorated.rel_isQuotientGraph
+#print axioms PGLDecorated.embeddedEquiv
+#print axioms PGLDecorated.embeddedEquiv_mk_eq_iff
+#print axioms PGLDecorated.embeddedEquiv_symm_eq_iff
+#print axioms PGLDecorated.embeddedEquiv_symm_apply_apply
+#print axioms PGLDecorated.embeddedEquiv_apply_symm_apply
 -- quadratic-character negative control
 #print axioms PGLDecorated.NegativeControls.nc6_abs_one
 #print axioms PGLDecorated.NegativeControls.nc6_quadratic
 #print axioms PGLDecorated.NegativeControls.nc6_nontrivial
 #print axioms PGLDecorated.NegativeControls.nc6_abs_test_insufficient
+#print axioms PGLDecorated.NegativeControls.nc7_single_valued_needed
+#print axioms PGLDecorated.NegativeControls.nc8_GL_conj
+#print axioms PGLDecorated.NegativeControls.nc8_not_SL_conj

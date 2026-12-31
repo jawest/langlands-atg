@@ -1,5 +1,6 @@
 import PGLDecorated.CGroup
 import PGLDecorated.Spectral
+import PGLDecorated.EmbeddedEquiv
 
 /-!
 # Negative controls
@@ -26,6 +27,13 @@ is necessary, or it is the formal core of one of the dossier's false formulation
   correction that `trivCC_of_embedded` eliminates.
 * **NC5 (Lemma 3.7 needs `m ≥ 1`).** Strings of length `0` are empty, so `k 0` is invisible:
   `strings (single 0 1) = strings 0`.
+* **NC7 (§7A needs record equality, not `IsoTo`).** A relation that is total, onto, respects a
+  setoid and is injective up to it, but is single-valued only up to an equivalence, need not be
+  the graph of an equivalence: `Unit`, `Bool`, the full relation. This is why `embeddedEquiv`
+  takes `CuspidalRecordUnique` and not the `IsoTo` statement (3) of `embedded_two_way`.
+* **NC8 (`SL_n` rescaling needs an algebraically closed field).** `[[1,1],[0,1]]` and
+  `[[1,2],[0,1]]` are `GL_2(ℚ)`-conjugate but not `SL_2(ℚ)`-conjugate, since `2` is not a
+  rational square. `exists_SL_conj` (used in `embedded_two_way` (4)) uses `IsAlgClosed`.
 -/
 
 set_option autoImplicit false
@@ -148,5 +156,49 @@ theorem nc6_nontrivial : signChar ≠ 1 := by
 theorem nc6_abs_test_insufficient :
     ¬ ∀ χ : ℝˣ →* ℂˣ, (∀ z, ‖((χ z : ℂˣ) : ℂ)‖ = 1) → χ = 1 :=
   fun h => nc6_nontrivial (h signChar nc6_abs_one)
+
+/-! ### NC7 -/
+
+/-- **NC7 (record equality is needed, not just `IsoTo`).** `R` is total, onto, respects the
+setoid and is injective up to it, but is single-valued only up to the trivial relation (the
+analogue of `IsoTo`). There is no equivalence from the quotient. -/
+theorem nc7_single_valued_needed :
+    let s : Setoid Unit := ⊤
+    let R : Unit → Bool → Prop := fun _ _ => True
+    (∀ x x' y, s x x' → R x y → R x' y) ∧ (∀ x, ∃ y, R x y) ∧ (∀ y, ∃ x, R x y) ∧
+      (∀ x x' y, R x y → R x' y → s x x') ∧ ¬ IsQuotientGraph s R ∧ IsEmpty (Quotient s ≃ Bool) := by
+  intro s R
+  refine ⟨fun _ _ _ _ _ => trivial, fun _ => ⟨true, trivial⟩, fun _ => ⟨(), trivial⟩,
+    fun _ _ _ _ _ => trivial, fun h => Bool.noConfusion (h.single () true false trivial trivial), ⟨fun e => ?_⟩⟩
+  have hq : ∀ q q' : Quotient s, q = q' := fun q q' => Quotient.inductionOn₂ q q' fun _ _ => Quotient.sound trivial
+  exact Bool.noConfusion (e.symm.injective (hq (e.symm true) (e.symm false)))
+
+/-! ### NC8 -/
+
+/-- **NC8 (`SL_n` rescaling needs an algebraically closed coefficient field).** The unipotents
+`[[1,1],[0,1]]` and `[[1,2],[0,1]]` are conjugate under `GL_2(ℚ)` but not under `SL_2(ℚ)`.
+So the passage from `GL_n`- to `SL_n`-conjugacy in `embedded_two_way` (4) (`exists_SL_conj`,
+which takes an `n`-th root of `det⁻¹`) is not formal. -/
+theorem nc8_GL_conj : ∃ D : GL (Fin 2) ℚ, D.val * !![1, 1; 0, 1] = !![1, 2; 0, 1] * D.val :=
+  ⟨GeneralLinearGroup.mkOfDetNeZero !![2, 0; 0, 1] (by simp [det_fin_two]), by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [GeneralLinearGroup.mkOfDetNeZero]⟩
+
+theorem nc8_not_SL_conj :
+    ¬ ∃ T : SpecialLinearGroup (Fin 2) ℚ, (T : Matrix (Fin 2) (Fin 2) ℚ) * !![1, 1; 0, 1] = !![1, 2; 0, 1] * (T : Matrix (Fin 2) (Fin 2) ℚ) := by
+  rintro ⟨T, hT⟩
+  have h00 := congrFun (congrFun hT 0) 0
+  have h01 := congrFun (congrFun hT 0) 1
+  have hdet : (T : Matrix (Fin 2) (Fin 2) ℚ).det = 1 := T.det_coe
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+  rw [det_fin_two] at hdet
+  have hc : (T : Matrix (Fin 2) (Fin 2) ℚ) 1 0 = 0 := by linarith
+  have ha : (T : Matrix (Fin 2) (Fin 2) ℚ) 0 0 = 2 * (T : Matrix (Fin 2) (Fin 2) ℚ) 1 1 := by linarith
+  set d := (T : Matrix (Fin 2) (Fin 2) ℚ) 1 1
+  have h2 : (2 * d) ^ 2 = 2 := by rw [ha, hc] at hdet; nlinarith [hdet]
+  apply irrational_sqrt_two
+  refine ⟨|2 * d|, ?_⟩
+  rw [Rat.cast_abs, ← Real.sqrt_sq_eq_abs]
+  congr 1
+  exact_mod_cast h2
 
 end PGLDecorated.NegativeControls
