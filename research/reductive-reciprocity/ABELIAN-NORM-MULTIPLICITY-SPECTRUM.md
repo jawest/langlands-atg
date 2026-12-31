@@ -4,6 +4,8 @@
 
 **Example.** On one fixed group with derived group $\mathrm{SL}_{16}$ over $\mathbf Q$, a cuspidal representation can occur **1,024 times**. On the same group, in the same trivial-central-character space, a residual representation built from a rank-four seed can also occur 1,024 times. No discrete representation there can occur more often. The example uses a single norm-one centre of dimension 31. The general answer below gives every possible multiplicity, not just the maximum.
 
+For a proposed refinement at **each fixed character** on the locally cyclic positive multiquadratic family, see [the depth table](FIXED-CENTRE-DEPTH-TABLE.md).
+
 ## 1. The spectrum in terms of an alternating map
 
 Let $K/F$ be a finite abelian extension of number fields with group $A$ of exponent $m$, $n=|A|/m\ge2$. Set
@@ -39,7 +41,7 @@ $$
 $$
 To recall the logic, the left sectors form a torsor under $U^\vee$. Changing sector twists the GL coordinate by a collection of local signs that need **not** form a Hecke character. The Speh length is recovered from the largest unramified Satake modulus and the common string cancels at every place. On the cuspidal seed the [signed isobaric calculation](RANK-ONE-GRAPH-MULTIPLICITY.md#3-when-is-a-patchwork-of-local-signs-automorphic) says the resulting twist is cuspidal precisely when the quadratic sign is linear on $X^\perp$, or equivalently its polarization vanishes there. For odd $k$ the only allowable sector change is trivial by the central character of the seed; in this case $X=0$ and (2) still holds.
 
-In fact **any** finite elementary group of quadratic self-twists of a GL cusp has dimension at most $2v_2(k)$. Here and below use [Arthur–Clozel, *Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula*, Ch. III, Theorem 4.2(b), pp. 202–203](https://www.claymath.org/library/cw/arthur/pdf/30.pdf#page=215). For odd $k$ compare central characters. Otherwise if the group is nontrivial choose one nontrivial self-twist cutting out a quadratic field $L/F$. Base change is the isobaric sum of two **distinct** conjugate cusps of rank $k/2$ over $L$. Every self-twist restricts to a character permuting those two cusps by base change at good places and isobaric uniqueness. The subgroup fixing the two summands has index at most two. Its restriction kernel has order at most two by class field theory, and the restricted group fixes one cusp of rank $k/2$. Induction gives
+In fact **any** finite elementary group of quadratic self-twists of a GL cusp has dimension at most $2v_2(k)$. Here and below use [Arthur–Clozel, *Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula*, Ch. III, Theorem 4.2(b), pp. 202–203](https://www.claymath.org/library/cw/arthur/pdf/30.pdf#page=218). For odd $k$ compare central characters. Otherwise if the group is nontrivial choose one nontrivial self-twist cutting out a quadratic field $L/F$. Base change is the isobaric sum of two **distinct** conjugate cusps of rank $k/2$ over $L$. Every self-twist restricts to a character permuting those two cusps by base change at good places and isobaric uniqueness. The subgroup fixing the two summands has index at most two. Its restriction kernel has order at most two by class field theory, and the restricted group fixes one cusp of rank $k/2$. Induction gives
 $$
                  \dim X\le1+1+2v_2(k/2)=2v_2(k).
 $$
