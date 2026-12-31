@@ -1,6 +1,6 @@
 # Explicit arithmetic seeds for the odd-SO global gluing diagnostics
 
-**Review note.** This supplies actual number fields and GL₂ cusp forms for the hypothetical arithmetic inputs in D10a and D10b of [the odd-SO closure dossier, cdd4a07](https://github.com/jawest/langlands-atg/blob/cdd4a078721e9f616d3da2536688b875dd0fe770/research/reductive-reciprocity/SPLIT-ODD-SO-ARTHUR-CLOSURE.md). The D10a parity obstruction follows using the indicated Arthur classification. For D10b only the arithmetic seed is established here: its rank-three local packet-member and minimal-support assertions still require review. All statements retain the dossier's classical and pinned GL dependencies.
+**Review note.** This supplies actual number fields and GL₂ cusp forms for the hypothetical arithmetic inputs in D10a and D10b of [the odd-SO closure dossier, cdd4a07](https://github.com/jawest/langlands-atg/blob/cdd4a078721e9f616d3da2536688b875dd0fe770/research/reductive-reciprocity/SPLIT-ODD-SO-ARTHUR-CLOSURE.md). The D10a parity obstruction follows using the indicated Arthur classification. For D10b this file establishes its arithmetic seed. **Subsequent review of the finite packet labels found an archimedean correction:** see [ODD-SO-CROSS-LEVI-ARCHIMEDEAN-CORRECTION.md](ODD-SO-CROSS-LEVI-ARCHIMEDEAN-CORRECTION.md). The originally proposed finite-only obstruction fails; fixing the positive complex member gives the corrected all-place obstruction. All statements retain the dossier's classical and pinned GL dependencies.
 
 ## 1. A small concrete example for D10a
 
@@ -54,7 +54,7 @@ The twisted global root number is \(+1\). At bad places the twisting character i
 \]
 The cusp \(\tau'\) and \(\eta\) meet every arithmetic seed hypothesis of D10b, including the two prescribed root signs and the three distinct finite places.
 
-**Remaining rank-three check.** This computation alone does not prove that the three specific SO₇ local representations in D10b lie in the stated local Arthur packets with exactly the displayed signs. In particular \(\eta|\cdot|^{1/2}\rtimes \mathrm{XIa}^*\) is not automatically irreducible; specify the intended irreducible constituent and verify its packet membership and character. The support obstruction must exclude every admissible global proper Levi, not just the original one. These are local representation-theoretic review gates; they should not be silently replaced by the arithmetic existence proved here.
+**Rank-three check (resolved separately, see linked correction).** This computation alone does not prove that the three specific SO₇ local representations in D10b lie in the stated local Arthur packets with exactly the displayed signs. In particular \(\eta|\cdot|^{1/2}\rtimes \mathrm{XIa}^*\) is not automatically irreducible; specify the intended irreducible constituent and verify its packet membership and character. The support obstruction must exclude every admissible global proper Levi, not just the original one. These are local representation-theoretic review gates; they should not be silently replaced by the arithmetic existence proved here.
 
 ## 3. Reproducible elementary checks
 
