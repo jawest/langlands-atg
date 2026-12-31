@@ -205,6 +205,30 @@ For Q8 alone H²(Q8,C*)=0 (the free quaternion action on S³ gives an injection 
 
 This turns the unconditional lower bound 4^r into exact total multiplicity 4^r=n^(2/3) on the engineered rank n=8^r family conditional on strong GL reciprocity. The explicit rank-64 example has 16 copies. The 2/3 Chevalley–Warning bound pertains to a particular class-two finite-group problem; it is not a universal automorphic multiplicity bound. [Detector family §5](QUATERNION-POWER-MULTIPLICITY.md#5-exact-total-multiplicity-for-a-detector-family-conditional-on-strong-gl-reciprocity), [28-symbol control](checks/check_quaternion_detector.js), [beaa862](https://github.com/jawest/langlands-atg/commit/beaa8623053cb91c7b50c915b3f4975bbd2c1ccc).
 
+### D8. One Whittaker datum sees the sum, another sees the difference
+
+*Opening example for the human exposition, 31 December 2026. Research draft under review; not a Lean-verified claim.*
+
+**How can a representation with a unique Whittaker model occur twice?** Imagine two copies of the same representation in the space of cusp forms. Write $u,v$ for the coordinates of an embedding in this two-dimensional multiplicity space. Once we choose a Whittaker datum, each copy supplies a functional on the same abstract representation. Uniqueness says the two functionals are proportional. It does not say there is only one copy.
+
+In the rank-four example, normalize the two embeddings so that the first datum reads $s=u+v$. The copy with coordinates $(1,-1)$ is invisible to that measurement. Now change just the coefficient of the first simple root from $1$ to $25$. After identifying the two model lines, the new datum reads $t=u-v$. So we recover both coordinates:
+
+$$
+                    u=(s+t)/2,\qquad v=(s-t)/2.
+$$
+
+**Why 25?** Take $K=\mathbf Q(\sqrt{13},\sqrt{17})$ and the group of pairs $(g,p)$ with $\det g=N_{K/\mathbf Q}p$, modulo $(aI_4,a)$. The number $25$ is a norm in every completion but not a norm of any element of $K^\times$. Thus the two data are conjugate everywhere locally but not over $\mathbf Q$. The two embeddings come from the two characters of this order-two norm obstruction. Moving between the data leaves the trivial character alone and flips the sign of the other. This is the source of the minus sign, not a second local Whittaker functional.
+
+**The general mechanism.** Write $D=(F^\times\cap N J_K)/N K^\times$, where $J_K$ is the idèle group. The datum varies through one everywhere-local orbit indexed, after a choice of origin, by $a\in D$. Retain one column for each character $\chi$ whose sector contributes the given representation. The coefficient matrix, after normalization, is the corresponding part of the finite Fourier matrix:
+
+$$
+                        y_a=\sum_{\chi\ \mathrm{occurring}} b_\chi\,\chi(a)^{-1}.
+$$
+
+Character orthogonality recovers the $b_\chi$. In the rank-nine repeated-block example one of the three columns is missing, so the three readings obey one relation with no zero coefficient. **Any two readings recover both copies.** Contrast D5: there Fourier analysis separates the copies in an inner product; here it tells us how to observe them.
+
+**Reading order.** Start with the [two signs and the corrected norm argument, §5](https://github.com/jawest/langlands-atg/blob/51efe44cd1745322fc071f43cb8bf0e9f2e9b265/research/reductive-reciprocity/WHITTAKER-SECTOR-FOURIER.md#5-the-two-signs-over-the-rationals). For the longer account, derive the [sector decomposition and actual occurrence](https://github.com/jawest/langlands-atg/blob/ae017c32ee92f1a62a6433df764e198fa7eb22af/research/reductive-reciprocity/FULL-KNOT-CUSPIDAL-MULTIPLICITY.md), then explain [why a common datum exists and the matrix has full column rank](https://github.com/jawest/langlands-atg/blob/51efe44cd1745322fc071f43cb8bf0e9f2e9b265/research/reductive-reciprocity/WHITTAKER-SECTOR-FOURIER.md), and finally [why a repeated block removes one sector](https://github.com/jawest/langlands-atg/blob/184b267f174e5a84be0e710d89d3b1ae05421f45/research/reductive-reciprocity/REPEATED-BLOCK-MISSING-SECTOR.md). The Fourier argument uses the per-sector multiplicity bound; it does not prove that bound or assert that every group has this description.
+
 ## E. Inner forms and intrinsic monodromy
 
 ### E1. Transfer relevance and preservation of ordinary WD are not the same test
@@ -258,6 +282,8 @@ A regular tame Coxeter parameter at q can isolate the stable term without a prop
 **Not established:** existence of this interpolation for any one of the stable systems. The tempting residue shortcut also fails: the regular ℓ-power Coxeter Deligne–Lusztig type does not contain the trivial simple modulo ℓ ([Dudas–Rouquier, Fig. 2](https://www.math.ucla.edu/~rouquier/papers/coxorbits3.pdf#page=24)); the exact four-form level-one compact packet has zero multiplicity under the stated packet formula ([Shan §6.3.8(ii)](https://arxiv.org/pdf/2407.05859#page=82)). Thus a real level-raising congruence onto an exceptional-adjacent projective summand, rather than just a spherical or Steinberg vector, is the next concrete residual step. Even that is not characteristic-zero interpolation. [Coxeter review note, de6fdf2](https://github.com/jawest/langlands-atg/blob/de6fdf20da87cb9aa88477f504c29ae3cd7b0aca/research/reductive-reciprocity/dense-f4-coxeter.md). Keep this labelled under review.
 
 ## G. Suggested narrative and a rule for keeping this ledger useful
+
+**Opening question for the multiplicity discussion:** [How can a unique Whittaker model coexist with two copies?](#d8-one-whittaker-datum-sees-the-sum-another-sees-the-difference) Show the two measurements before introducing the norm obstruction. Save the general Fourier matrix and the missing column for the longer account.
 
 **One-page explanation:** GL reciprocity gives companions; invariant tensors and rank-one characters isolate the correct group; true automorphic descent and packet selection require separate arguments. The type-A breakthrough is to bypass central descent obstructions using the ambient fibre product plus literal adjoint alignment and a finite menu of auxiliary local matches. The multiplicity examples explain why the target cannot be an indiscriminate bijection of individually unmarked parameters. The exceptional bottleneck is exact automorphic occurrence.
 
