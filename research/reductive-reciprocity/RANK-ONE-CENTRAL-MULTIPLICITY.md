@@ -10,6 +10,8 @@ The central character is trivial. The map $p$ is onto at every completion and on
 
 The mechanism is simple. A rational determinant may pass every local norm test but fail several independent global tests. The resulting signs distinguish copies on the left of the automorphic quotient. On the right, each sign is locally either trivial or the **same** quadratic self-twist of the fixed dihedral form.
 
+**Further result under review.** The [graph multiplicity formula](RANK-ONE-GRAPH-MULTIPLICITY.md) gives the exact count for every cusp in the trivial-central-character spectrum of these groups, sharp bounds for arbitrary graphs of biquadratic norm tori, and the same unbounded multiplicity for one fixed weight-two form.
+
 ## 1. The graph splits everywhere locally, but not globally
 
 Let $L=\mathbf Q(\sqrt{13})$. Take $b_1=17$ and distinct additional primes $b_i\equiv1\bmod 104$ (Dirichlet). Set
