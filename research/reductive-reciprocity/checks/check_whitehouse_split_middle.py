@@ -784,7 +784,7 @@ def part3():
     g1, g2 = Fr(11), Fr(13)
     dlt = siegel_delta([[e_ * a_ * g1, 0], [0, e_ * a_ * g2]], e_ * e_ * a_ * b_ * g1 * g2)
     nt = norm_gsp4((a_, g1, g2, b_, e_))
-    check("norm of (a, diag(g1,g2), b; e) = diag(eag, e^2 ab det g w g^-T w) (Prop. 6.3 element)",
+    check("norm of (a, diag(g1,g2), b; e) = diag(eag, eb det g w g^-T w) = diag(h, lam w h^-T w), h = eag, lam = e^2 ab det g",
           [dlt[i][i] for i in range(4)] == list(nt))
     check("Siegel Levi diag(h, lam w h^-T w) lies in GSp4 for the printed J",
           in_gsp4(siegel_delta([[Fr(2), Fr(3)], [Fr(5), Fr(7)]], Fr(11))))
@@ -1016,7 +1016,7 @@ def part5(i_twist, i_gsp):
             Ddef = (-1) ** h * (Rq(P, m) + 2 * Rq(P * P, t))
             pred_g, pred_gp = (Sdef + Ddef) / 2, (Sdef - Ddef) / 2
             print(f"       r(gamma)={rg} pred={pred_g}   r(gamma')={rgp} pred={pred_gp}")
-            check(f"{label}: individual classes r(gamma) = (S+D)/2, r(gamma') = (S-D)/2 from the "
+            check(f"{label}: individual classes r(gamma) = (S+Sm)/2, r(gamma') = (S-Sm)/2 (Sm = signed difference) from the "
                   f"Sec. 6 sum and the Sec. 7 signed difference", rg == pred_g and rgp == pred_gp)
 
 

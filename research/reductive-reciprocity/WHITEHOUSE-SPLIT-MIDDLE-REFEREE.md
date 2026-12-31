@@ -18,7 +18,7 @@ There is no stabilization claim. The checks are in [`checks/check_whitehouse_spl
   * 68c42ae, §6: “a direct evaluation at one class with $h=1$ would close it” is **withdrawn**. The absolute sign is fixed separately at each depth, with the unweighted unit lemma as an explicit input. One depth does not determine the others.
 * **Prop. 6.3 is Waldspurger’s identity for the split datum.** All of the following agree with Waldspurger’s definitions: the coefficient $2=2\cdot\iota_{M'}(G,\mathrm{GSp}_4)$; the connected stable subtraction $s^{\mathrm{GSp}_4}_{M'}=r^{\mathrm{GSp}_4}_{M'}-\tfrac12 r^{G''}_{M'}$; the transported weights; and the compact volumes for each type of centralizer.
 * **Exact tests from definitions agree in all three regimes, with nonzero values in each.** There are 14 classes in all.
-  * **Ramified elliptic:** the identity holds with compact volume $2$ and fails with volume $1$, in 3 nonzero cases. The unweighted unit identity independently forces volume $2$.
+  * **Ramified elliptic:** with $\Delta_0=1$ the identity holds with compact volume $2$ and fails with volume $1$, in 3 nonzero cases. The volume $2$ itself comes from the kernel/index computation of §4. The unit identity and the weighted identity both see only the ratio $\Delta_0/\mathrm{vol}$ (see §4, corrected 2026-12-31).
   * **Unramified elliptic:** the §6 sum and the §7 signed difference recover $r(\gamma)$ and $r(\gamma')$ separately. They match the direct integrals in 5 classes.
 * **No counterexample was found.**
 
@@ -58,7 +58,7 @@ So [W II §4.2(4), p. 99](https://webusers.imj-prg.fr/~jean-loup.waldspurger/sta
 
 The transfer factor for this datum is constant on the stable class, because $\kappa$ is trivial: $\widehat{M'}$ is the full $\hat\theta$-fixed identity component. Its value is not assumed. It is forced at each class by the unweighted unit identity, used as an input (§4 below).
 
-**Norm and elements.** Whitehouse’s $\mathrm{GSp}_4$ norm (p. 300 (1)) kills $(1-\theta)T$. It sends $(a,\mathrm{diag}(g_1,g_2),b;e)$ to $\mathrm{diag}(eag,\ e^2ab\det g\cdot wg^{-t}w)$, the element of Prop. 6.3. It sends $\mu=(\mathrm{diag}(t,1,1,t^{-1});1)$ to $\mathrm{diag}(t,t,t^{-1},t^{-1})$. The $G''$ element $(\mathrm{diag}(1,b/a),eag)$ follows from p. 304.
+**Norm and elements.** Whitehouse’s $\mathrm{GSp}_4$ norm (p. 300 (1)) kills $(1-\theta)T$. It sends $(a,\mathrm{diag}(g_1,g_2),b;e)$ to $\mathrm{diag}(eag,\ eb\det g\cdot wg^{-t}w)$, the element of Prop. 6.3. The similitude $\lambda=e^2ab\det g$ multiplies the inverse transpose of $h=eag$, not of $g$: $\lambda\,w(eag)^{-t}w=eb\det g\cdot wg^{-t}w$. *(Corrected 2026-12-31: the earlier display wrote $e^2ab\det g\cdot wg^{-t}w$.)* It sends $\mu=(\mathrm{diag}(t,1,1,t^{-1});1)$ to $\mathrm{diag}(t,t,t^{-1},t^{-1})$. The $G''$ element $(\mathrm{diag}(1,b/a),eag)$ follows from p. 304.
 
 ## 3. Transported weights
 
@@ -70,7 +70,7 @@ The transfer factor for this datum is constant on the stable class, because $\ka
 
 ## 4. Centralizers by type, compact volumes, and the Levi parts
 
-The twisted centralizer $F^\times\times\mathrm{Cent}^1(A)\times F^\times$ is matched to the Siegel-Levi centralizer $\mathrm{Cent}(h)\times F^\times$ by $\xi(a,g,e)=(eag,e^2)$ ([W I §2.4](https://webusers.imj-prg.fr/~jean-loup.waldspurger/stabilisationIfinal.pdf#page=28)). Its kernel has order 4. The index is $2\cdot[\mathcal O^\times:N\mathcal O_E^\times\cdot\mathcal O^{\times2}]$. This was computed at the residue level for $q=3,5,7,11$.
+The twisted centralizer $F^\times\times\mathrm{Cent}^1(A)\times F^\times$ is matched to the Siegel-Levi centralizer $\mathrm{Cent}(h)\times F^\times$ by $\xi(a,g,e)=(eag,e^2)$ ([W I §2.4](https://webusers.imj-prg.fr/~jean-loup.waldspurger/stabilisationIfinal.pdf#page=28)). Its kernel has order 4. Write $U=\mathcal O_F^\times$ and $U_E=\mathcal O_E^\times$. The image of the compact part is $\{(x,y):\ y\in U^2,\ N(x)\in U^2\}$, so the index is $2\cdot[N(U_E)U^2:U^2]$: $4$ when $N(U_E)=U$ (split or unramified), and $2$ when $N(U_E)\subset U^2$ (ramified). *(Corrected 2026-12-31: the earlier text wrote $2\cdot[U:N(U_E)U^2]$. The table and the script always used the right indices.)* This was computed at the residue level for $q=3,5,7,11$.
 
 | type of $A$ | index | $\mathrm{vol}(M_\gamma(F)_c)$ | Whitehouse | rational classes | twisted lattices (mass $1/\mathrm{vol}$ each) | $\mathrm{GSp}_4$ lattice classes (mass 1 each) |
 |---|---:|---:|---|---|---|---|
@@ -79,7 +79,9 @@ The twisted centralizer $F^\times\times\mathrm{Cent}^1(A)\times F^\times$ is mat
 | ramified elliptic | 2 | **2** | p. 379 | $\gamma$, and $(a,c^{-1}A,b,ce)$ with $c\notin N E^\times$ | even vertices for **each** class | $\varpi_E$-orbits, one per even vertex |
 
 **Unit identity.** With the unweighted unit lemma for $(M,M')$ as an explicit input, a single constant $\Delta_0$ must satisfy
-$\Delta_0\cdot(\text{twisted Levi mass})=(\text{Siegel-Levi orbital count})$ at each class. The table gives equality with $\Delta_0=1$ in every case, and the script checks it class by class. In the ramified case this is only possible with volume 2: with volume 1 the identity would read $2\#\text{even}=\#\text{even}$. Whitehouse also states that the two ramified classes have equal weighted integrals (p. 379); this holds in every ramified test.
+$\Delta_0\cdot(\text{twisted Levi mass})=(\text{Siegel-Levi orbital count})$ at each class. The table gives equality with $\Delta_0=1$ in every case, and the script checks it class by class. In the ramified case it reads $\Delta_0\cdot2\#\text{even}/\mathrm{vol}=\#\text{even}$, i.e. $\Delta_0/\mathrm{vol}=\tfrac12$.
+
+**What the unit identity does not fix (corrected 2026-12-31).** The unit identity alone does **not** determine the volume. It is linear in $\Delta_0/\mathrm{vol}$, and so is the weighted identity of §5: rescaling $\Delta_0$ and $\mathrm{vol}$ by the same factor changes neither. The volume $2$ comes from the measure transport (kernel 4, index 2) above. Given that volume, the unit identity yields $\Delta_0=1$, consistent with the $\tilde K$-normalized factor taking values in roots of unity (W I §6.3). The test “fails with volume 1” in §5 holds with $\Delta_0=1$ kept fixed. It is a test of the ratio, not of the volume alone. Whitehouse also states that the two ramified classes have equal weighted integrals (p. 379); this holds in every ramified test.
 
 ## 5. Tests of Prop. 6.3 from definitions
 
@@ -115,12 +117,12 @@ Three further $m=0$ classes give $0=0$: split, unramified with $h=1$, and ramifi
 
 The §6 datum (trivial $\kappa$) and the §7 datum (nontrivial $\kappa$) involve the **same two rational classes** $\gamma,\gamma'$ and the same weighted integrals $r^G_M$. So
 $$
-S=r(\gamma)+r(\gamma')=\lvert D\rvert^{1/2}\,\mathrm{RHS}_{6.3},\qquad
-D=r(\gamma)-r(\gamma')=(-1)^h\bigl(R_q(m)+2R_{q^2}(t)\bigr).
+S=r(\gamma)+r(\gamma')=\lvert D(A)\rvert^{1/2}\,\mathrm{RHS}_{6.3},\qquad
+\Sigma^-=r(\gamma)-r(\gamma')=(-1)^h\bigl(R_q(m)+2R_{q^2}(t)\bigr).
 $$
-The second formula is the §7 evaluation proved in the shell note (68c42ae). Solving gives a prediction for each class separately. Each prediction was compared with the direct lattice-by-lattice integral, without using any of Whitehouse’s labels:
+The second formula is the §7 evaluation proved in the shell note (68c42ae). Here $\lvert D(A)\rvert^{1/2}$ is the discriminant factor and $\Sigma^-$ the signed difference. *(Corrected 2026-12-31: both were previously written $D$.)* Solving gives a prediction for each class separately. Each prediction was compared with the direct lattice-by-lattice integral, without using any of Whitehouse’s labels:
 
-| class | $r(\gamma)$ direct = $(S+D)/2$ | $r(\gamma')$ direct = $(S-D)/2$ |
+| class | $r(\gamma)$ direct = $(S+\Sigma^-)/2$ | $r(\gamma')$ direct = $(S-\Sigma^-)/2$ |
 |---|---:|---:|
 | $q=3$, $h=1,m=1$ | 50/81 | 248/81 |
 | $q=3$, $h=2,m=2$ | 47318/6561 | 12488/6561 |
