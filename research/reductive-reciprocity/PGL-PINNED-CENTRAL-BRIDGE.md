@@ -86,9 +86,48 @@ For $k=0$ the functions in $V'$ themselves descend through the adelic scalar quo
 
 **Stress test.** On a direct sum of two Jordan chains $a_1\to a_0\to0$ and $b_2\to b_1\to b_0\to0$ for $N$, take central translation $1+N$ and let $W$ be the span of every basis vector except $a_1$. Every fixed vector lies in $W$. With $f=a_1$ the construction gives $U=\ker N^2$, $D=N$, and $V'/W'=\langle a_0,b_0\rangle/\langle b_0\rangle$. Applying $D$ to **all** of $V$ would leave $b_1$ in the image, which is not fixed. Replacing $W'$ by $V'\cap W$ would kill the entire quotient.
 
-## 5. Boundaries and regression cases
+## 5. The norm twist directly on the pinned operators
+
+The half-integral shift in the C-algebraic case occurs on **functions**, before invoking arithmetic reciprocity. We spell out the real $s$ case of [Lemma 3.9](PGL-FULL-CLOSURE.md), which suffices here and agrees with the type of the pinned archimedean `tw`. Write
+$
+ T_s f(g)=|\det g|_{\mathbf A}^s f(g),\qquad s\in\mathbf R.
+$
+The inverse is $T_{-s}$. For a pinned `Rep`, take the images of **both** subspaces under $T_s$. Then central exponents increase by $s$, local parameters acquire the norm twist below, and isobaric exponent sets translate by $s$. This is an equivalence of the indicated algebraic data; it is not an isometry of the original unitary spectrum.
+
+### The complex-place factor of two
+
+For the [right derivatives and ordered Capelli product](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/GeneralLinear/EveryPlace/Statement.lean#L84-L92), let $d=[F_v:\mathbf R]$. On smooth functions the product rule and $\det(\exp tX)=\exp(t\,\mathrm{tr} X)$ give
+$
+ \mathrm{lie}_X T_s f=T_s(\mathrm{lie}_X f+d s\,\mathrm{Re}(\mathrm{tr} X)f).
+$
+At a complex place the diagonal real derivative contributes $2s$, the imaginary derivative contributes zero, and `elementaryLieDerivative` divides the combination by two. At a real place the divisor is one. Thus in **either** chart, for the elementary operators $E_{ab}$ one gets
+$
+ E_{ab} T_s=T_s(E_{ab}+s\delta_{ab}),\qquad
+ \mathrm{capelli}(u) T_s=T_s\,\mathrm{capelli}(u+s).
+$
+Indeed move $T_s$ through the ordered factors, starting at the right. The scalar addition occurs precisely when the row permutation fixes the column. There is no interchange of noncommuting differential operators. In particular the infinitesimal multiset in `InfAt` shifts by **plus** $s$.
+
+For [`IsAut` and `Stable`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L19-L47), intersect a Capelli witness with $V$ as in §3, then take its $T_s$-image. This ensures smooth inputs to all product rules. The product formula gives rational invariance. The norm character is trivial on the maximal compact, and the finite stabilizer contains the old open level intersected with the open kernel of the finite norm. For growth at fixed $g$, bound the archimedean determinant norms of $h$ and $h^{-1}$ by a constant times $\mathrm{height}(h)^{n[F:\mathbf Q]}$ by the determinant expansion. Increase the growth exponent by $\lceil |s|n[F:\mathbf Q]\rceil$. Constant terms scale by the same factor since the unipotent determinant is one.
+
+Right translation by $h$ satisfies $R(h)T_s=|\det h|^s T_s R(h)$. Along with the Lie identity and the inverse twist this transports stable intermediate subspaces in both directions, hence `IrrSub`. An `IsoTo` witness $L$ becomes $T_s L T_{-s}$: the added scalar derivatives cancel modulo the target kernel. Here one uses smooth inputs, as supplied by the automorphic or induced spaces, not arbitrary vectors in the ambient function type.
+
+### Induction and local components
+
+* **Induction.** In [`InInd`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L75-L79), $|\det(pk)|^s=\prod_i|\det y_i|^s$ for the diagonal blocks $y_i$ of $p$ and the stipulated compact $k$. Twist each factor in each pure product of the witness and extend linearly. The modulus exponents stay put. The inverse gives equality of the entire induced spaces, not just inclusion, as required by [`Quotient`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Functoriality.lean#L28-L39). A scalar $zI_m$ in rank $m$ contributes $|z|^{ms}$, so each real central exponent $x_i$ becomes $x_i+s$ without affecting their order.
+* **Finite places.** Twist the action on the same local space by $|\det|_v^s$. Smoothness follows from the open norm kernel, and invariant subspaces are unchanged. Postcompose the `Loc` witness by $T_s$. With the identity as local linear equivalence, [`IsDetCharacterTwist`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean#L100-L102) and [`tw`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean#L179-L181) give the family $(w\mapsto q_v^{s\deg w}r_v(w),N_v)$ up to simultaneous conjugacy. In particular $N_v$ is retained. At an unramified place this also follows on the Hecke side for the eigenvalues: every representative in the $i$th double coset contributes $q_v^{-is}$, just the degree-$i$ elementary symmetric scaling for Satake roots multiplied by $q_v^{-s}$.
+* **Infinity.** In the [actual parameter predicates](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/ArchimedeanParameters/Statement.lean#L13-L45), retain the basis, integers $l_a$ and real-place signs $e_a$, and change $u_a$ to $u_a+s$. This is exactly quaternionic norm to the power $2s$ on the Weil group; $j$ has norm one. The local operator $T_{s,v}$ multiplies by the normalized local determinant norm to the power $s$. It carries the indicated principal series onto the shifted one. In the real discrete-series block test, multiplication is constant along each left rotation since the rotation has determinant one, so every required vanishing integral persists. For a [`Receives` witness](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L52-L54) use $T_s L T_{-s,v}$. The local and global derivative corrections cancel. This proves transport of `RecAt` also for real two-dimensional blocks, not only characters.
+
+The same block maps witness the direct sums defining `Fam.Sum`: a common scalar factor commutes with every embedding, while monodromy is unchanged. Hence [`Model.Isobaric`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean#L28) for an exponent set $B$ is equivalent to its twisted counterpart for $B+s$.
+
+### A rank-two sign check
+
+Start with the trivial representation on split PGL₂. In normalized induction the spherical roots are $\{q^{1/2},q^{-1/2}\}$. After $s=1/2$ they are $\{1,q^{-1}\}$, with product $q^{-1}$ as in §1, and zero monodromy. The archimedean restriction written as $z^{-p}\bar z^{-q'}$ has indices $(p-s,q'-s)$ after twisting: this **minus** sign is consistent with the **plus** shift of the Capelli roots, since the two conventions write characters with opposite exponent signs. More generally $s=(n-1)/2$ turns a trivial central character into $|\cdot|^{n(n-1)/2}$. Only the integer $n(n-1)/2$ enters the determinant on the Galois side.
+
+**Reproducible operator check.** For $n=2,3$, take all monomials of total degree at most two in $n^2$ matrix entries, $s=1,2$, and $2u=-5,0,3$. Use $E_{ab}=\sum_r x_{ra}\partial_{rb}$ and evaluate $2^n\mathrm{capelli}(u)$ by applying columns in descending order, with diagonal addition $2u+n-1-2b$ to $2E_{bb}$ (zero-based $b$). Comparing the two polynomial coefficient lists after multiplication by $\det^s$ on the indicated side gave 420 equalities over the integers. This tests ordering and shift on polynomial functions, not the absolute-value multiplier on the negative determinant component or the analytic assertions.
+
+## 6. Boundaries and regression cases
 
 * Do not substitute `Rep.HasCentralExponent₃` or `Rep.Unitary` for (3): they control the absolute value of a scalar, not its phase. A nontrivial quadratic character in rank one passes the absolute-value test at $k=0$.
 * Do not require scalar translation to fix the chosen representatives as functions. On the span of $1,t$ with translation $t\mapsto t+s$, quotient by constants to see the distinction.
 * A degree $-1$ Weil element is compared with the **inverse** of the arithmetic lift. For $n=2,k=1$ the root product must be $q_v^{-1}$, not $q_v$.
-* This proves a scalar criterion on the pinned GL subquotient. It does not construct the PGL space of automorphic forms, identify the full spectral decomposition, or verify Lean declarations. The remaining classical quotient comparisons of Lemma 3.2, norm twisting of Lemma 3.9, and the remaining completion contract are separate formalization obligations.
+* This proves a scalar criterion on the pinned GL subquotient. It does not construct the PGL space of automorphic forms, identify the full spectral decomposition, or verify Lean declarations. The remaining classical quotient comparisons of Lemma 3.2, Lean implementation of the real twist above, and the remaining completion contract are separate formalization obligations.
