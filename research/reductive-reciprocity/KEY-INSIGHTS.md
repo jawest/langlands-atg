@@ -231,6 +231,10 @@ For a group with split adjoint $\mathrm{PGL}_n$ and torus centre, pull back alon
 
 A change of left sector twists the GL coordinate by local scalar characters which may not form a Hecke character. Could it change a residual length? At one good prime the largest logarithmic Satake modulus determines the length by the strict half-unit bound for a unitary cusp. At every place the repeated shifts then multiply the seed multiset by the same Laurent polynomial. Cancel it on each twist orbit, keeping the full WD blocks, and the multiplicity test is just the one on the smaller cusp. In a single norm-one centre family with rank $n=4,8,16,\ldots$, one fixed quaternionic GL₂ seed gives $n^2/2$ residual copies, sharp for rank-two seeds there. [Cancellation and family](TYPE-A-DETERMINANT-SPECTRUM.md#5-changing-sector-only-the-seed-matters). Draft pending review; the spectral count is separate from conditional arithmetic compatibility.
 
+### D14. A factor of two in the seed buys two independent self-twists
+
+Quadratic base change at a self-twist splits a GL cusp into two distinct conjugates. One bit disappears on restriction and a second can permute the two constituents. Repeating gives the bound $2v_2(k)$ on the dimension of quadratic self-twists at rank $k$. Translation and sign matrices on binary strings attain the bound: their commutator pairing realizes every twist, and classical monomial induction supplies the cusp. This turns the left-sector count into a sharp subspace problem. In the single norm-one centre examples with $n=2^{d-1}$, a seed of rank $2^{\lfloor d/2\rfloor}$ already fills all $2^{\binom d2}$ sectors, since the last **one** dimension contributes no wedge. At $n=16$ this gives 1,024 residual copies from rank four, and a different example gives 1,024 cuspidal copies. [Spectrum and proof](ABELIAN-NORM-MULTIPLICITY-SPECTRUM.md). Classical-input draft under review; the group varies with $n$.
+
 ## E. Inner forms and intrinsic monodromy
 
 ### E1. Transfer relevance and preservation of ordinary WD are not the same test
