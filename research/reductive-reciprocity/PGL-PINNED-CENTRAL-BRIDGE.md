@@ -59,6 +59,31 @@ R(z_j I_n)f-\Omega(z_j)f\in W
 $$
 eventually. All these differences lie in the sum of the fixed finite translate by $z_f$ of the archimedean scalar orbit span and the line through $f$. This space is finite-dimensional; its intersection with $W$ is closed in the Hausdorff pointwise topology. Smoothness gives pointwise convergence to the desired difference for $z$, proving (3). No general continuity of the quotient action was invoked.
 
+### 3A. A shorter first target: do not differentiate an embedded cusp
+
+For an embedded representation ($W=0$), in particular for a pinned cusp, there is a direct proof of (2) ⇒ (3) which bypasses the Capelli calculation, integration of Lie derivatives, the general Schur argument and even the finite-level truncation. It uses two concrete fields of the pin. This is the route to use first for the irreducible case.
+
+**Finite action in one step.** Take $c,e,T$ from [Flath factorisation and uniqueness](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/RestrictedTensorProducts/Statement.lean#L60-L92), with $c$ carrying the given family. The penultimate conjunct of [`Results.words`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L111-L119) supplies [`Existence.central.2.2`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/Existence/Objects.lean#L15-L18): at **every** finite place $c_v$ has a continuous central character $\omega_v$. This includes bad places, without any spherical-vector hypothesis there. By `cc` and `IsArt` as in §2, for some finite $S$ the correction characters
+$$
+ \delta_v(x)=\omega_v(x)|x|_v^{-k}
+$$
+are identically one outside $S$. No global central character has been presumed.
+
+For a finite idèle $b$ put $D(b)=\prod_{v\in S}\delta_v(b_v)$ and $B(b)=\prod_v |b_v|_v$. Then
+$$
+ R(bI_n)f=B(b)^kD(b)f \pmod W\qquad(f\in V).
+$$
+To see this, use `IsProduct.finite` with the **whole** finite scalar $h=bI_n$, $g_v=b_vI_n$ and a restricted pure tensor $y$. Take $y'$ equal to $y$ at infinity and $\omega_v(b_v)y_v$ at finite places. Only finitely many factors change: in addition to $S$ include the [finite support of the local norms different from one](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/NumberField/FiniteAdeleRing.lean#L49-L51). Apply [multilinearity in one coordinate](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/PiTensorProduct/Basic.lean#L274-L283) finitely often to pull out this product. There is no division by a tensor coordinate, so this works also with zeros. Extend by [span induction](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/RestrictedTensorProducts/Statement.lean#L16-L17), `IsProduct.onto` and finite stability of $W$. This finite formula still works when $W\ne0$. For $k=0$, $b|_S=1$, one can simply take $y'=y$.
+
+**One limit with the finite coordinate held fixed.** Now assume $W=0$. For an arbitrary idèle $z$ choose $a_j\in F^\times$ approaching $z_\infty$ at infinity and $z_v$ at the finitely many $v\in S$. Set $z_j=(a_{j,\infty},z_f)$. Principal invariance and the finite formula applied to $b_j=z_f/a_{j,f}$ give, pointwise in $g$,
+$$
+ f(gz_jI_n)=|z_j|_{\mathbf A}^k
+   \left(\prod_{v\in S}\delta_v(z_v/a_j)\right) f(g).
+$$
+Here $|z_j|_{\mathbf A}=B(b_j)$ by the [product formula](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/NumberField/ProductFormula.lean#L96-L100); when $k=0$ even this step drops out. Each correction tends to one. On the left only the infinity coordinates vary, so [`SmFin.smooth`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L19-L30) at $g$ translated by the fixed finite scalar suffices. The limit gives (3) as an identity of functions. Nothing requires that the sequence of finite idèles $b_j$ tend to one in the restricted product. For general $W$, use the finite-dimensional slice above before taking the limit; pointwise continuity alone would not suffice.
+
+**Precise approximation input for Lean.** Apply [`AbsoluteValue.denseRange_algebraMap_pi`](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/AbsoluteValue/Equivalence.lean#L407-L412) to the finite disjoint union of all archimedean places and $S$. Use ordinary archimedean absolute values, not their squares. [Infinite-place nontriviality and inequivalence](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/NumberField/InfinitePlace/Basic.lean#L603-L626) are built in. For finite places the test $|x|_v<1$ on integers [recovers precisely the prime ideal](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/NumberField/Completion/FinitePlace.lean#L268-L305). Each prime contains a nonzero element, and equivalent absolute values would give equal ideals. The rational integer 2 is greater than one at infinity and [at most one at each finite place](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/NumberField/Completion/FinitePlace.lean#L172-L175). Compose with the dense completion embeddings coordinatewise as in [`InfiniteAdeleRing.denseRange_algebraMap`](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/NumberField/InfiniteAdeleRing.lean#L91-L108). The target coordinates are nonzero, so eventually the approximants are nonzero; inversion is continuous there.
+
 ## 4. Exact central eigenfunctions without decomposing the automorphic space
 
 There is a further issue in passing from (3) to [Lemma 3.2](PGL-FULL-CLOSURE.md). A trivial action on a quotient need not give even one invariant representative of a nonzero class. Nevertheless we can **realize an isomorphic subquotient inside the exact eigenspace**. The argument below needs no global generalized-eigenspace decomposition, logarithm of an operator or semisimplicity of the centre.
@@ -66,16 +91,16 @@ There is a further issue in passing from (3) to [Lemma 3.2](PGL-FULL-CLOSURE.md)
 First, all scalar translations preserve both $V$ and $W$. For $W$, repeat the proof of §3 with the Capelli witness intersected with $W$ for each $f\in W$; the compact and finite actions already preserve $W$. Moreover the full central orbit of any $f\in V$ has finite-dimensional span. Indeed the compact finite unit group has finite orbit by the open level. The fractional ideal of a finite idèle, modulo principal ideals, has only [finitely many possibilities](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/ClassNumber.html). Fix finite idèle representatives. After removing one of these and a principal idèle (acting trivially), only a finite unit and an archimedean scalar remain. Now apply §3 to the finitely many required translates.
 
 **Cyclic-space lemma.** Let $A$ be a commutative unital algebra of operators on $V$ preserving $W$. Suppose $V/W$ is nonzero and irreducible under a family of linear actions preserving $V,W$ and commuting with $A$. Assume each $Ag$ is finite-dimensional, and $A$ acts on $V/W$ via a character $\chi$. Then there are a stable subspace $U\subset V$ and $D\in A$ such that
-$
+$$
  U+W=V,\qquad U\cap\ker D\subset W,\qquad
  DU\subset\{h\in V:ah=\chi(a)h\text{ for all }a\in A\}.
-$
+$$
 Consequently $DU/D(U\cap W)\simeq V/W$ equivariantly.
 
 *Proof.* Choose $f\notin W$ minimizing $\dim Af$. Put $I=\{a\in A:af=0\}$ and $U=\{g\in V:Ig=0\}$. The commuting actions preserve $U$, which contains $f$, so irreducibility gives $U+W=V$. For every $g\in U$ there is a surjection
-$
+$$
  Af\longrightarrow Ag,\qquad af\longmapsto ag.
-$
+$$
 It is well defined by the choice of $U$. For $g\notin W$ it is an isomorphism by minimality. In particular **any** $D$ with $Df\ne0$ has $U\cap\ker D\subset W$.
 
 Now choose such a $D$ minimizing $\dim A(Df)$. For $a\in A$ put $b=a-\chi(a)1$. If $bDf\ne0$, minimality gives $A(bDf)=A(Df)$, hence $cbDf=Df$ for some $c\in A$. But then $g=(1-cb)f$ lies in $U$, is congruent to $f$ modulo $W$, and satisfies $Dg=0$, contradicting the preceding paragraph. Thus $bD\in I$ for every $a$, so $bDU=0$. The map $Dg\mapsto g+W$ on $DU$ is well defined, surjective and has kernel exactly $D(U\cap W)$. This proves the assertion.
@@ -89,22 +114,22 @@ For $k=0$ the functions in $V'$ themselves descend through the adelic scalar quo
 ## 5. The norm twist directly on the pinned operators
 
 The half-integral shift in the C-algebraic case occurs on **functions**, before invoking arithmetic reciprocity. We spell out the real $s$ case of [Lemma 3.9](PGL-FULL-CLOSURE.md), which suffices here and agrees with the type of the pinned archimedean `tw`. Write
-$
+$$
  T_s f(g)=|\det g|_{\mathbf A}^s f(g),\qquad s\in\mathbf R.
-$
+$$
 The inverse is $T_{-s}$. For a pinned `Rep`, take the images of **both** subspaces under $T_s$. Then central exponents increase by $s$, local parameters acquire the norm twist below, and isobaric exponent sets translate by $s$. This is an equivalence of the indicated algebraic data; it is not an isometry of the original unitary spectrum.
 
 ### The complex-place factor of two
 
 For the [right derivatives and ordered Capelli product](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/GeneralLinear/EveryPlace/Statement.lean#L84-L92), let $d=[F_v:\mathbf R]$. On smooth functions the product rule and $\det(\exp tX)=\exp(t\,\mathrm{tr} X)$ give
-$
+$$
  \mathrm{lie}_X T_s f=T_s(\mathrm{lie}_X f+d s\,\mathrm{Re}(\mathrm{tr} X)f).
-$
+$$
 At a complex place the diagonal real derivative contributes $2s$, the imaginary derivative contributes zero, and `elementaryLieDerivative` divides the combination by two. At a real place the divisor is one. Thus in **either** chart, for the elementary operators $E_{ab}$ one gets
-$
+$$
  E_{ab} T_s=T_s(E_{ab}+s\delta_{ab}),\qquad
  \mathrm{capelli}(u) T_s=T_s\,\mathrm{capelli}(u+s).
-$
+$$
 Indeed move $T_s$ through the ordered factors, starting at the right. The scalar addition occurs precisely when the row permutation fixes the column. There is no interchange of noncommuting differential operators. In particular the infinitesimal multiset in `InfAt` shifts by **plus** $s$.
 
 For [`IsAut` and `Stable`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L19-L47), intersect a Capelli witness with $V$ as in §3, then take its $T_s$-image. This ensures smooth inputs to all product rules. The product formula gives rational invariance. The norm character is trivial on the maximal compact, and the finite stabilizer contains the old open level intersected with the open kernel of the finite norm. For growth at fixed $g$, bound the archimedean determinant norms of $h$ and $h^{-1}$ by a constant times $\mathrm{height}(h)^{n[F:\mathbf Q]}$ by the determinant expansion. Increase the growth exponent by $\lceil |s|n[F:\mathbf Q]\rceil$. Constant terms scale by the same factor since the unipotent determinant is one.
@@ -138,26 +163,26 @@ Over a field the quotient is the open set of invertible projective matrices. On 
 An invariant function therefore descends uniquely. Rational invariance, open level and smoothness pass in both directions by the surjections and charts. In the pinned smoothness test the smooth function of a matrix only has to be smooth **on the invertible open set**; values outside it can be assigned arbitrarily. Pullback intertwines the compact actions and identifies their orbit spans.
 
 At each archimedean place $v$, set $a_v=\max_{ij}|h_{v,ij}|$ and $b_v=\max_{ij}|(h_v^{-1})_{ij}|$, using ordinary real or complex modulus. Define
-$
+$$
  H_{\rm ad}([h])=1+\max_v a_v b_v .
-$
+$$
 This is independent of the lift. Indeed the coefficient of the matrix unit $E_{ij}$ in $h_v E_{kl}h_v^{-1}$ is $h_{v,ik}(h_v^{-1})_{lj}$, so the product is the largest absolute matrix entry of the conjugation action on the **full matrix algebra**. Its inverse has the same maximum. For the pinned height $H$, with constants depending only on the fixed coordinates and $n,F$,
-$
+$$
  H_{\rm ad}([h])\ll H(h)^2,\qquad
  H(zh)\ll H_{\rm ad}([h])\quad\text{for }z_v=a_v^{-1}.
-$
+$$
 For the second inequality the largest forward entry at each place is now one and the largest inverse entry is $a_v b_v$. Both estimates use only equivalence of the mixed-space norm with the finite coordinate maximum. There is no need to take an infimum or extract a root of the determinant. In the pinned growth bound for a fixed $g$, replace **only** $h$ by $zh$. The function value is unchanged and the constants are those for the same $g$. The first inequality gives the converse.
 
 ### Why the pinned Capelli tests give exactly centre-finiteness
 
 We include the algebra to specify the column order and the effect of the quotient. In a single complexified $\mathfrak{gl}_n$ factor let $E_{ij}$ now denote the Lie generators, indexed from zero. The operator in the [pinned definition](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/GeneralLinear/EveryPlace/Statement.lean#L84-L92) is the column determinant of
-$
+$$
  E+\mathrm{diag}\big(u+(n-1)/2-j\big)_{0\le j<n}.
-$
+$$
 The rightmost factor acts first. Here is a direct check of centrality. In the exterior algebra of the dual standard representation tensored with the enveloping algebra put $C_j(t)=\sum_i e_i E_{ij}+t e_j$. The Lie brackets give
-$
+$$
  C_j(t)C_l(t-1)+C_l(t)C_j(t-1)=0.
-$
+$$
 Indeed the unshifted anticommutator is $C_l(0)e_j+C_j(0)e_l$, cancelled by the cross terms. Thus the product of $n$ columns at successive decreasing arguments is alternating in the column **indices**, keeping the arguments in their slots. Its top exterior coefficient for the ordered columns is the stated determinant.
 
 Act by $E_{pq}$ on both factors, by the dual action $e_i\mapsto-\delta_{ip}e_q$ and the adjoint action on the enveloping algebra. The two terms involving $E_{pj}$ cancel, leaving $C_j(t)\mapsto-\delta_{jp}C_q(t)$. By alternation the product transforms by $-\delta_{pq}$, which is already the action on the top exterior power. The coefficient therefore commutes with every generator.
@@ -191,16 +216,16 @@ Here a cuspidal realization means a pinned $Q$ with $Q.\mathrm{Cuspidal}$ and $P
 ### Count before analyzing the induction
 
 Use the [forms dictionary](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/AutomorphicForms/AbstractNumberField/Statement.lean#L38-L49) for a fixed field comparison $\alpha$. By `Forms.isobaric` take $A$ with $\mathrm{Has}(\alpha,\psi,A)$. By `Forms.unique` this $A$ is unique and
-$
+$$
  |A|=1 \iff \exists Q,\ Q.\mathrm{Cuspidal}\ \land\ Q.\mathrm{Rec}(\psi)
  \iff \rho\ \text{is irreducible}.
-$
+$$
 The last step is [`AdicReciprocity.cuspidal`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicStatement.lean#L25-L32).
 
 Now [`Gs.Automorphy`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/NonSemisimple/Statement.lean#L75-L76), applied to $\rho,\psi$, gives [`constituents`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/AllFields/NonSemisimple/Statement.lean#L42-L47). In the matching direction it gives **both** $\psi.\mathrm{Sum}(\sigma)$ and $P.\mathrm{Constituent}(\sigma)$ after transporting the rank. The sum is for $\psi$, not $\phi$. Its blocks $\sigma_i$ are embedded cuspidal representations of positive ranks $m_i$. By `Forms.bijection` choose the corresponding classical cusps $\pi_i$ in this same field model. By `Forms.sums` and uniqueness,
-$
+$$
  A=\sum_{i\in\mathrm{Fin}(s)}\{\mathrm{cf}(\pi_i)\}.
-$
+$$
 Taking multiset cardinalities gives $s=|A|$, even if two summands coincide. This count uses the forms dictionary and `Gs.Automorphy` for the given geometric input and isobaric matching family, not semisimplicity; semisimplicity was used to identify the one-block case with irreducibility.
 
 ### Collapse a one-block witness using only the identity compact element
@@ -220,6 +245,21 @@ For irreducible $\rho$ with $\det\rho=1$, apply §§1–3 to the embedded cusp $
 The proof does **not** say a multiset of size greater than one has a matching fibre of size greater than one. Nor does it extract a cuspidal support from an arbitrary automorphic form with no matching input. For the wider constituent problem, [Langlands, Lemma 1 and Proposition 2](https://publications.ias.edu/sites/default/files/on-the-notion-of-an-automorphic-representation_rpl.pdf) distinguish the restricted tensor product description from the assertion of automorphic occurrence. The bare [`AutomorphicRepresentation.Langlands` definition](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L80-L83) should not be read as a classification of all given `Rep` objects.
 
 **Source boundary.** The intended inputs are [`Results.words`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L111-L115) for Flath and the forms dictionary, [`Results.galois_to_automorphic`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L174-L176) for `Gs.Automorphy` and [`Results.automorphic_to_galois`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L190-L194) for the adic clause. This argument does not require a separate strong multiplicity-one theorem for arbitrary non-isobaric objects. It is not a kernel check.
+
+### 7A. A two-sided embedded milestone using fewer inputs
+
+Fix the field, positive rank, local data and coefficient comparison. Consider the relation on:
+
+* geometric **irreducible** $\ell$-adic representations with determinant one, modulo $\mathrm{SL}_n$-conjugacy over $\overline{\mathbf Q}_\ell$;
+* actual pinned **cuspidal records** $P$ with trivial central action, admitting an algebraic family.
+
+Relate $\rho$ and $P$ when some $\phi$ satisfies `P.Rec rec φ` and `Matching ι ρ φ`. Under the pinned inputs this relation is a bijection. This is the central-trivial GL model of the cuspidal PGL problem. The assertion here is about **records**, not the much larger set of all presentations of isomorphic subquotients.
+
+* From $\rho$, irreducibility gives semisimplicity. Apply [`AdicReciprocity.automorphic` then `cuspidal`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/AdicStatement.lean#L25-L32) to obtain an algebraic isobaric matching family and an embedded cusp. Sections 1 and 3A at $k=0$ give the scalar identity directly because `Cuspidal` requires $W=0$.
+* From $P$, its algebraic family is isobaric: a carried cusp gives a singleton by `OneRepresentation.parameters`, then use `Forms.isobaric`. Apply `galois` and `cuspidal` to produce an irreducible geometric matching representation. The finite scalar implication of §2 and the rank-one test of §1 give determinant one.
+* For a fixed $\rho$, every matching **cusp** has an isobaric family by the preceding singleton argument. Thus `form_unique` identifies the families and [the two uses of the forms bijection](PGL-DECORATED-INTERFACE-REVIEW.md#1-the-pinned-dictionary-supplies-embedded-cuspidal-uniqueness) give equality of the actual records. For fixed $P$, Flath identifies its families; use `form_unique` to transfer the matching to a common family, then `representation_unique`. A GL conjugator is rescaled by an $n$th root of its inverse determinant. The matching is invariant under conjugation by invariance of the characteristic polynomial.
+
+In contrast to the stronger assertion about **all matching constituents** in §7, this first milestone does not use `Gs.Automorphy` or analyze `InInd` at all. It does not require `IsWeilDeligneAt` mirror conformance to state and prove the matching bijection. Full local comparison, passage to the quotient function model, the noncuspidal fibre and the spectral assertions remain separate obligations. This is a reduced source proof target, not a claim of Lean verification.
 
 ## 8. Boundaries and regression cases
 
