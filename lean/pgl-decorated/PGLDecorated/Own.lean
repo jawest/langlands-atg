@@ -52,25 +52,6 @@ variable {F : Type} [Field F] [NumberField F] {ℓ n : ℕ} [Fact ℓ.Prime]
 section local_inv
 variable {x : LF}
 
-lemma WD.inv_eq_top_iff (V : WD x n) : V.inv = ⊤ ↔ ∀ w : x.W, LF.deg w = 0 → V.ρ w = 1 := by
-  constructor
-  · intro h w hw
-    have hmem : ∀ y : Fin n → ℂ, y ∈ V.inv := fun y => h ▸ Submodule.mem_top
-    have hker : ∀ y : Fin n → ℂ, (V.ρ w - 1) *ᵥ y = 0 := fun y => by
-      have := hmem y
-      simp only [WD.inv, Submodule.mem_iInf] at this
-      exact LinearMap.mem_ker.1 (this w hw)
-    have h0 : V.ρ w - 1 = 0 := by
-      ext i j
-      have := congrFun (hker (Pi.single j 1)) i
-      simpa [Matrix.mulVec_single_one] using this
-    exact sub_eq_zero.1 h0
-  · intro h
-    refine eq_top_iff.2 fun y _ => ?_
-    simp only [WD.inv, Submodule.mem_iInf]
-    intro w hw
-    simp [h w hw]
-
 lemma WD.unr_of_iso {V U : WD x n} (h : V.Iso U) (hV : V.Unr) : U.Unr := by
   obtain ⟨X, hN, hρ⟩ := h
   have hXu : IsUnit X.val := X.isUnit

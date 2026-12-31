@@ -1,5 +1,5 @@
-# lake build PGLDecoratedAxioms at gln 9924a35 / Lean v4.34.1 / mathlib d13f23b, 2026-12-31T09:36Z
-# 55 main theorems; every line must list a subset of [propext, Classical.choice, Quot.sound]
+# lake build PGLDecoratedAxioms at gln 9924a35 / Lean v4.34.1 / mathlib d13f23b, 2026-12-31T09:55Z
+# 54 main theorems; every line must list a subset of [propext, Classical.choice, Quot.sound]
 'PGLDecorated.CGroup.cmap_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.CGroup.mem_range_cmap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.CGroup.cGroupEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,7 +48,6 @@
 'PGLDecorated.trivCC_of_embedded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.trivCC_of_det_one_embedded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.trivCC_of_det_one_cuspidal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PGLDecorated.det_one_of_finTrivCC_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.matching_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.embedded_two_way' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.NegativeControls.nc6_abs_one' depends on axioms: [propext, Classical.choice, Quot.sound]

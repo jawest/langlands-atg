@@ -39,7 +39,6 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | `Mirror.Gs.GsClauses rec F` | pinned (mirror) | five fields of `Gs.IsAutomorphic`, via `Gs.Automorphy` | `Pinned.gsClauses_of_automorphy` (real `Gs.Automorphy`; **G-heavy**), then `Results.galois_to_automorphic` (**G-main**) |
 | `Mirror.Field.GeometricRepresentationsIsobaric rec F` | pinned (mirror) | first conjunct of `Field.GeometricRepresentations` | `Pinned.geomRepsIsobaric_of_pinned` (**G-heavy**), then `Results.galois_to_automorphic` (**G-main**) |
 | `FrobeniusElementsExist F` | pinned, derived | — | **proved** from `ArtinSatoTate.FrobeniusExistsAtEveryPlace` (`frobeniusElementsExist_of_pinned`, compiled) |
-| `FrobeniusDense F` | published | Chebotarev [Neu99, VII.13.4] + profinite passage [Neu99, IV §1–2] | — |
 | `LocalCentralCharacters` | pinned (verbatim type) | `Existence.central.2.2` (`Results/AllFields/Existence/Objects.lean`) | `Pinned.localCentralCharacters_of_existence` (**G-heavy+**) |
 | ~~`WeakApproximation F`~~ | **proved** | Artin–Whaples [Neu99, II.3.4] | `PGLDecorated.weakApproximation` (compiled): one application of mathlib's `AbsoluteValue.denseRange_algebraMap_pi` to `InfinitePlace F ⊕ S`; no longer a hypothesis anywhere |
 | `Mirror.Model.AdicReciprocity rec F r ι` | pinned (mirror, verbatim five fields) | `Model.AdicReciprocity` (`AdicStatement.lean`) | `Pinned.adicReciprocity_of_pinned` (**G-heavy+**), then `Results.automorphic_to_galois` (**G-main**) |
@@ -54,7 +53,7 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | Lemma 3.2(5): local comps carry the local central character | `loc_central`, `loc_central_one`, `loc_central_one_of_fin`, `loc_central_normPow` | compiled | none (upstream definitions only) |
 | Lemma 3.3 (finite places) | `rec_WDSL_iff`, `trivCC_fin_WDSL`, `finTrivCC_fin_WDSL` | compiled | `cc`, `IsArt` |
 | Lemma 3.4 local / (D-i) finite places | `rec_WDDetNrm_iff`, `normPow_fin_WDDetNrm`, `WDDetNrm.det_frob` | compiled | `cc`, `IsArt` |
-| Lemma 3.4 (`k = 0`, ⇐) global | `det_eq_one_of_finTrivCC` | compiled* | `cc`, `LocalDataNonempty`, `FrobeniusDense` |
+| Lemma 3.4 (`k = 0`, ⇐) global | `frob_det_one_ae`, `det_eq_one_of_finTrivCC` | compiled* | `cc`, `LocalDataNonempty`, rank-one `AdicReciprocity` (mirror), `StrongArtinIsobaric` — **no Chebotarev** |
 | Lemma 3.4 (⇒), `k = 0`, **actual embedded cusp** (`W = ⊥`): `det ρ = 1 ⇒ TrivCC` | `good_places_WDSL`, `exists_bad_finset`, `finite_scalar_formula`, `rt_principal`, `rt_infPart_principal`, `arch_continuous`, `localChars_trivial`, `trivCC_of_embedded`, `trivCC_of_det_one_embedded`, `trivCC_of_det_one_cuspidal` | compiled* | `cc`, `IsArt`, `LocalDataNonempty`, Frobenius (pinned), `LocalCentralCharacters` (= pinned `Existence.central.2.2`), Flath `Factorisation`/`Uniqueness` (weak approximation proved: `weakApproximation`) |
 | §7A embedded two-way statement (`GalSide` ↔ `AutSide` under `Rel`; `det ρ = 1` by the rank-one route, **no Chebotarev**) | `det_one_of_finTrivCC_rankOne`, `matching_conj`, `embedded_two_way` | compiled* | `AdicReciprocity` (mirror), `StrongArtinIsobaric`, `CuspFamiliesIsobaric`, LLC, Flath, `LocalCentralCharacters`, Frobenius (all pinned) |
 | §7A with exact pinned clauses, record equality for fixed `ρ` | `embedded_two_way_clauses` (`PGLDecoratedCentral`), `embedded_two_way_pinned` (`PGLDecoratedInstantiate`) | **G-heavy+ / G-main** | as above, real clauses; `cuspidal_record_eq` |
@@ -64,7 +63,7 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | Lemma 3.5 | `WD.iso_SL` | compiled | none |
 | Flath / §4 well-definedness | `isoTo_iff_fam_iso`, `fam_iso_of_rec`, `exists_rec` | compiled | Flath |
 | (B1)–(B2) exact fibre | `fibre_iff_constituent` | compiled* | `GsClauses` |
-| (B2) decorated `PGL` fibre (det, traces, constituent, iso criteria) | `pgl_fibre`, `loc_iso_iff`, `isoTo_iff_places` | compiled* | `cc`, `inj`, Flath, `GsClauses`, `LocalDataNonempty`, `FrobeniusDense` |
+| (B2) decorated `PGL` fibre (det, traces, constituent, iso criteria) | `pgl_fibre`, `loc_iso_iff`, `isoTo_iff_places` | compiled* | `cc`, `inj`, Flath, `GsClauses`, `LocalDataNonempty`, rank-one `AdicReciprocity`, `StrongArtinIsobaric` |
 | (B2) archimedean rule (Hodge multisets), Lemma 3.8 | — | **gate G-arch-Hodge** | |
 | (B2) fibre as `⊗′` of local constituents | — | **gate G-Lan79** | |
 | (B3) existence / uniqueness of `π_ρ` | `own_exists`, `own_unique` | compiled* | `GsClauses`, `GeometricRepresentationsIsobaric`, Flath |

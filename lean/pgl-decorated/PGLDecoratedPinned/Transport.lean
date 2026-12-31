@@ -156,6 +156,19 @@ theorem geomRepsIsobaric_of_pinned (rec : LocalCorrespondence.Rec) (F : Type) [F
     (h : Field.GeometricRepresentations rec F) : Mirror.Field.GeometricRepresentationsIsobaric rec F :=
   fun ℓ r _ ι ρ hρ => (h ℓ r ι ρ hρ).1
 
+/-- The pinned `AdicReciprocity` (`AdicStatement.lean`, lines 25–35) projects onto the five mirrored
+fields. -/
+theorem adicReciprocity_of_pinned {rec : LocalCorrespondence.Rec} {F : Type} [Field F] [NumberField F]
+    {ℓ r : ℕ} [Fact ℓ.Prime] {ι : PadicAlgCl ℓ ≃+* ℂ} (h : Model.AdicReciprocity rec F r ι) :
+    Mirror.Model.AdicReciprocity rec F r ι :=
+  ⟨h.galois, h.automorphic, h.form_unique, h.representation_unique, h.cuspidal⟩
+
+/-- The pinned `Model.StrongArtin` projects onto `StrongArtinIsobaric`. -/
+theorem strongArtinIsobaric_of_pinned {ε : LocalCorrespondence.EpsilonFactorFunction}
+    {rec : LocalCorrespondence.Rec} {F : Type} [Field F] [NumberField F]
+    (h : Model.StrongArtin ε rec F) : Mirror.Model.StrongArtinIsobaric rec F :=
+  fun n r hr ψ hψ => (((h n).1 r hr).2 ψ hψ).1
+
 /-! ### Pinned-clause forms (all statement types upstream) -/
 
 section clauses
@@ -180,12 +193,12 @@ theorem own_equiv_clauses (hl : LocalCorrespondence.IsLocalLanglandsData a ε re
     ((hFlath.2 F).2 a ε rec hl) hLLC.2.1 (frobeniusElementsExist_of_pinned hFrob F) hρ hρ'
     hψ hm hPφ ((isFamilyOfRep_iff ι ρ ψ φ).1 hf) hψ' hm' hPφ' ((isFamilyOfRep_iff ι ρ' ψ' φ').1 hf')
 
-/-- **Decorated `PGL` fibre with pinned clauses.** The one published hypothesis left is
-Chebotarev density (`FrobeniusDense`). -/
+/-- **Decorated `PGL` fibre with pinned clauses.** No published hypothesis: `det ρ = 1` uses the
+pinned rank-one `AdicReciprocity` and `StrongArtin`. -/
 theorem pgl_fibre_clauses (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)
     (hLLC : LocalCorrespondence.LLC) (hFlath : FlathDecomposition.Result) (hGs : Gs.Automorphy rec F)
-    (hFD : FrobeniusDense F)
-    {ι : PadicAlgCl ℓ ≃+* ℂ} {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)} (hρ : Model.Geometric ρ)
+    (hSA : Model.StrongArtin ε rec F)
+    {ι : PadicAlgCl ℓ ≃+* ℂ} (hAR1 : Model.AdicReciprocity rec F 1 ι) {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)} (hρ : Model.Geometric ρ)
     {ψ : Fam F n} (hψ : Model.Isobaric rec ψ .univ) (hm : Model.Matching ι ρ ψ) {Q : Rep F n} (hQ : Q.Rec rec ψ)
     {P : Rep F n} {φ : Fam F n} (hP : P.Rec rec φ) (hcc : FinTrivCC P) (hPm : Model.Matching ι ρ φ) :
     (∀ v, WDSL (φ.fin v)) ∧ (∀ g, (ρ g).val.det = 1) ∧
@@ -194,8 +207,8 @@ theorem pgl_fibre_clauses (hl : LocalCorrespondence.IsLocalLanglandsData a ε re
     (P.IsoTo Q.W Q.V ↔ ψ.Iso φ) ∧
     (∀ v (σ τ : LocalCorrespondence.Irr (lf v) n), (rec _ _ σ).Iso (φ.fin v) → (rec _ _ τ).Iso (ψ.fin v) →
       (σ.Iso τ ↔ (φ.fin v).Iso (ψ.fin v))) :=
-  pgl_fibre hl.2.2 hLLC.2.1 hFD ((hFlath.2 F).2 a ε rec hl) (gsClauses_of_automorphy rec F hGs)
-    hρ hψ hm hQ hP hcc hPm
+  pgl_fibre hl.2.2 hLLC.2.1 (strongArtinIsobaric_of_pinned hSA) ((hFlath.2 F).2 a ε rec hl)
+    (gsClauses_of_automorphy rec F hGs) (adicReciprocity_of_pinned hAR1) hρ hψ hm hQ hP hcc hPm
 end clauses
 
 end PGLDecorated.Pinned

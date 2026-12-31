@@ -53,9 +53,8 @@ theorem own_equiv_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec
   have hG := (Results.galois_to_automorphic a ε rec hl F).1
   exact own_equiv_clauses hl hLLC hFlath hFrob hG.1 hG.2.2 hρ hρ' hψ hm hPφ hf hψ' hm' hPφ' hf'
 
-/-- **Decorated `PGL` fibre, pinned.** The one remaining hypothesis is the published Chebotarev
-density `FrobeniusDense F`. -/
-theorem pgl_fibre_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec) (hFD : FrobeniusDense F)
+/-- **Decorated `PGL` fibre, pinned.** No hypothesis beyond the choice of local Langlands data. -/
+theorem pgl_fibre_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)
     {ι : PadicAlgCl ℓ ≃+* ℂ} {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)} (hρ : Model.Geometric ρ)
     {ψ : Fam F n} (hψ : Model.Isobaric rec ψ .univ) (hm : Model.Matching ι ρ ψ) {Q : Rep F n} (hQ : Q.Rec rec ψ)
     {P : Rep F n} {φ : Fam F n} (hP : P.Rec rec φ) (hcc : FinTrivCC P) (hPm : Model.Matching ι ρ φ) :
@@ -67,7 +66,8 @@ theorem pgl_fibre_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec
       (σ.Iso τ ↔ (φ.fin v).Iso (ψ.fin v))) := by
   obtain ⟨_, hLLC, _, _, _, _, hFlath, _, _, _, _, _, _, _, _⟩ := Results.words
   have hG := (Results.galois_to_automorphic a ε rec hl F).1
-  exact pgl_fibre_clauses hl hLLC hFlath hG.2.2 hFD hρ hψ hm hQ hP hcc hPm
+  exact pgl_fibre_clauses hl hLLC hFlath hG.2.2 (Results.base_change_induction_strong_artin.1 a ε rec hl F).2
+    (Results.automorphic_to_galois.1 a ε rec hl F ℓ 1 ι) hρ hψ hm hQ hP hcc hPm
 
 /-- **Embedded cuspidal records, pinned.** An `IsoTo` between cuspidal `Rep`s is an equality. -/
 theorem cuspidal_record_eq_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)

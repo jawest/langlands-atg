@@ -94,4 +94,24 @@ lemma WDDetNrm.det_frob {V : WD x n} {k : ℤ} (h : WDDetNrm V k) (Φ : x.W) (h�
   have : (((-1 : ℤ) : ℂ) * (k : ℂ)) = ((-k : ℤ) : ℂ) := by push_cast; ring
   rw [this, Complex.cpow_intCast, zpow_neg]
 
+/-- A WD representation has full inertia invariants iff inertia acts trivially. -/
+lemma WD.inv_eq_top_iff (V : WD x n) : V.inv = ⊤ ↔ ∀ w : x.W, LF.deg w = 0 → V.ρ w = 1 := by
+  constructor
+  · intro h w hw
+    have hmem : ∀ y : Fin n → ℂ, y ∈ V.inv := fun y => h ▸ Submodule.mem_top
+    have hker : ∀ y : Fin n → ℂ, Matrix.mulVec (V.ρ w - 1) y = 0 := fun y => by
+      have := hmem y
+      simp only [WD.inv, Submodule.mem_iInf] at this
+      exact LinearMap.mem_ker.1 (this w hw)
+    have h0 : V.ρ w - 1 = 0 := by
+      ext i j
+      have := congrFun (hker (Pi.single j 1)) i
+      simpa [Matrix.mulVec_single_one] using this
+    exact sub_eq_zero.1 h0
+  · intro h
+    refine eq_top_iff.2 fun y _ => ?_
+    simp only [WD.inv, Submodule.mem_iInf]
+    intro w hw
+    simp [h w hw]
+
 end PGLDecorated

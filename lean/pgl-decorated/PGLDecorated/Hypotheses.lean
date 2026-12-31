@@ -24,7 +24,6 @@ References are as in `PGL-FULL-CLOSURE.md` §13, plus:
   compactness.
 * [AM69] M. Atiyah, I. Macdonald, *Introduction to Commutative Algebra* (1969). Thm. 5.10
   (lying over) and Cor. 5.8 (maximality over maximal ideals).
-* Chebotarev density: [Neu99, Ch. VII, Thm. 13.4], for finite Galois extensions.
 -/
 
 set_option autoImplicit false
@@ -63,21 +62,6 @@ theorem frobeniusElementsExist_of_pinned (h : ArtinSatoTate.FrobeniusExistsAtEve
   have := Φ.lies
   have : v.asIdeal.IsMaximal := v.isMaximal
   exact ⟨Φ.P, Ideal.IsMaximal.of_liesOver_isMaximal Φ.P v.asIdeal, Φ.lies, Φ.σ, Φ.frob⟩
-
-/-- **Chebotarev density, profinite form.** [Neu99, Ch. VII, Thm. 13.4] gives, for every finite
-Galois `L/F`, every element of `Gal(L/F)` as a Frobenius at infinitely many (indeed a positive
-density of) unramified primes. Passing to `F̄/F` [Neu99, Ch. IV, §1–2], with basic open sets the
-cosets of `Gal(F̄/L)`, gives the statement below.
-
-*Statement:* for every finite set `S` of finite places, the Frobenius elements at places outside
-`S` are dense in `Gal(F̄/F)` for the Krull topology (the instance used by the pinned
-`Model.Geometric.continuous`). The congruence is the verbatim one of the pinned `Model.Eigenvalues`.
-
-*Hypotheses of the theorem:* `F` a number field. -/
-def FrobeniusDense (F : Type) [Field F] [NumberField F] : Prop :=
-  ∀ S : Set (HeightOneSpectrum (𝓞 F)), S.Finite →
-    Dense {g : Gal(AlgebraicClosure F/F) | ∃ v ∉ S, ∃ 𝔓 : Ideal (𝓞 (AlgebraicClosure F)), 𝔓.IsMaximal ∧
-      𝔓.LiesOver v.asIdeal ∧ ∀ x : 𝓞 (AlgebraicClosure F), g • x - x ^ Ideal.absNorm v.asIdeal ∈ 𝔓}
 
 open AutomorphicRepresentation in
 /-- **Multiplicity one for cuspidal automorphic representations of `GL_n`.**

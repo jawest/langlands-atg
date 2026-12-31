@@ -3,6 +3,7 @@ import Results.Clauses.NumberFields.ReciprocityModels.AdicStatement
 import Results.Clauses.AutomorphicForms.AbstractNumberField.Statement
 import PGLDecorated
 import PGLDecoratedPinned.CuspEq
+import PGLDecoratedPinned.Transport
 
 /-!
 # `det ρ = 1 ⇒ TrivCC` for an actual pinned cusp, with exact pinned types
@@ -61,15 +62,6 @@ theorem trivCC_of_det_one_cuspidal_clauses (hl : LocalCorrespondence.IsLocalLang
 
 
 /-! ### §7A with exact pinned types -/
-
-/-- The pinned `AdicReciprocity` projects onto the five mirrored fields. -/
-theorem adicReciprocity_of_pinned {r : ℕ} {ι : PadicAlgCl ℓ ≃+* ℂ} (h : Model.AdicReciprocity rec F r ι) :
-    Mirror.Model.AdicReciprocity rec F r ι :=
-  ⟨h.galois, h.automorphic, h.form_unique, h.representation_unique, h.cuspidal⟩
-
-/-- The pinned `Model.StrongArtin` projects onto `StrongArtinIsobaric`. -/
-theorem strongArtinIsobaric_of_pinned (h : Model.StrongArtin ε rec F) : Mirror.Model.StrongArtinIsobaric rec F :=
-  fun n r hr ψ hψ => (((h n).1 r hr).2 ψ hψ).1
 
 /-- **Families of embedded cusps are isobaric** (`Forms.bijection`, `OneRepresentation.parameters`,
 `Forms.isobaric`). -/

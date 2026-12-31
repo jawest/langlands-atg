@@ -14,7 +14,7 @@ cuspidally induced from a cuspidal datum of `ψ` (`fibre_iff_constituent`).
 For a `PGL_n` member of the fibre (`FinTrivCC`, implied by `TrivCC`), `pgl_fibre` collects the
 decorations:
 1. **determinant:** `φ.fin v` is `SL_n`-valued at every finite `v` (pinned `cc`), and `det ρ = 1`
-   (Chebotarev);
+   (rank-one adic reciprocity and Strong Artin; no Chebotarev);
 2. **finite traces:** `tr φ.fin v = tr ψ.fin v` on all of `W_{F_v}` (pinned `constituents`);
 3. **isomorphism criterion:** `P ≅ Q` iff `ψ ≅ φ` (Flath), and at each place local components are
    isomorphic iff the WD parameters are (pinned `inj`);
@@ -51,9 +51,10 @@ theorem fibre_iff_constituent (hGs : GsClauses rec F) {ι : PadicAlgCl ℓ ≃+*
 
 /-- **The decorated `PGL_n` fibre.** -/
 theorem pgl_fibre {a : ArtinMapFamily} {ε : EpsilonFactorFunction}
-    (hL : IsLocalLanglandsCorrespondence a ε rec) (hLD : LocalDataNonempty) (hFD : FrobeniusDense F)
+    (hL : IsLocalLanglandsCorrespondence a ε rec) (hLD : LocalDataNonempty)
+    (hSA : Mirror.Model.StrongArtinIsobaric rec F)
     (hU : FlathDecomposition.Uniqueness F rec) (hGs : GsClauses rec F)
-    {ι : PadicAlgCl ℓ ≃+* ℂ} {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)} (hρ : Geometric ρ)
+    {ι : PadicAlgCl ℓ ≃+* ℂ} (hAR1 : Mirror.Model.AdicReciprocity rec F 1 ι) {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)} (hρ : Geometric ρ)
     {ψ : Fam F n} (hψ : Isobaric rec ψ .univ) (hm : Matching ι ρ ψ) {Q : Rep F n} (hQ : Q.Rec rec ψ)
     {P : Rep F n} {φ : Fam F n} (hP : P.Rec rec φ) (hcc : FinTrivCC P) (hPm : Matching ι ρ φ) :
     (∀ v, WDSL (φ.fin v)) ∧ (∀ g, (ρ g).val.det = 1) ∧
@@ -63,7 +64,7 @@ theorem pgl_fibre {a : ArtinMapFamily} {ε : EpsilonFactorFunction}
     (∀ v (σ τ : Irr (lf v) n), (rec _ _ σ).Iso (φ.fin v) → (rec _ _ τ).Iso (ψ.fin v) →
       (σ.Iso τ ↔ (φ.fin v).Iso (ψ.fin v))) := by
   have C := hGs ℓ n ι ρ ψ hρ hψ hm
-  refine ⟨finTrivCC_fin_WDSL hL P hcc φ hP.1, det_eq_one_of_finTrivCC hL hLD hFD P hcc φ hP.1 ι ρ hρ.continuous hPm,
+  refine ⟨finTrivCC_fin_WDSL hL P hcc φ hP.1, det_eq_one_of_finTrivCC hL hLD hSA ι hAR1 P hcc hP.1 ρ hρ.continuous hPm,
     (C.constituents P φ hP).1 hPm, (C.constituents P φ hP).2.1 hPm, isoTo_iff_fam_iso hU hQ hP,
     fun v σ τ hσ hτ => loc_iso_iff hL hσ hτ⟩
 

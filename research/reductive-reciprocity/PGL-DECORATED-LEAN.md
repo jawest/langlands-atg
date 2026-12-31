@@ -205,3 +205,21 @@ and conjugation invariance of the relation.
   pinned clause types and upgrades uniqueness of `P` to record equality via `cuspidal_record_eq`.
   `embedded_two_way_pinned` (`Results.Main`, unbuilt) discharges every clause through
   `Results.words`, `automorphic_to_galois` and `base_change_induction_strong_artin`.
+
+## Sixth pass: Chebotarev eliminated
+
+The published hypothesis `FrobeniusDense` is deleted.
+* `det_eq_one_of_finTrivCC` (`GaloisBridge.lean`) now runs the rank-one route:
+  - the good-place step `frob_det_one_ae` is the old `hgood`, factored out;
+  - `δ = det ρ` in `GL₁` and the trivial character both match `oneFam` via `{1}`, keeping the
+    inverse Frobenius;
+  - Strong Artin is applied to the trivial complex representation, with `{0}` enlarged to `univ`;
+  - `representation_unique` is used in rank one.
+* `pgl_fibre`, `pgl_fibre_clauses` and `pgl_fibre_pinned` take the rank-one `AdicReciprocity` and
+  `StrongArtin` instead.
+* The projections `adicReciprocity_of_pinned` and `strongArtinIsobaric_of_pinned` live in
+  `PGLDecoratedPinned/Transport.lean`.
+
+The only published hypothesis left in the lane is `CuspidalMultiplicityOne` (of
+`cuspidal_space_unique`), which `cuspidalMultiplicityOne_of_dictionary` discharges from pinned
+clauses.
