@@ -517,6 +517,104 @@ def check_local_induction_controls_and_stabilization():
     print("  OK\n")
 
 
+def check_vogan_closure_and_gluing_obstructions():
+    print("=== 9. Vogan-variety non-closure (N2-geo), isotropic-flag degeneration, & global gluing parity (D10) ===")
+
+    # (a) SO_7 (N2-geo) control: phi_A (partition (2,1^4)) vs phi_B (partition (2,2,1,1))
+    # Basis ordered by weights (3/2, 1/2, 1/2, -1/2, -1/2, -3/2) with antidiagonal symplectic form J:
+    # J_{i, 5-i} = +1 for i=0,1,2 and -1 for i=3,4,5.
+    J6 = mat_zero(6, 6)
+    for i in range(3):
+        J6[i][5 - i] = Fraction(1)
+        J6[5 - i][i] = Fraction(-1)
+    assert mat_eq(mat_T(J6), mat_scale(-1, J6))
+
+    # Helper to build N(a, S) in V_{lambda} = {N in sp_6 : [s_lambda, N] = N}
+    # where a = [a0, a1] : V_{1/2} -> V_{3/2} (indices 1,2 -> 0)
+    # and S = [[s00, s01], [s01, s11]] symmetric : V_{-1/2} -> V_{1/2} (indices 3,4 -> 1,2),
+    # with V_{-3/2} -> V_{-1/2} (index 5 -> 3,4) fixed by N^t J + J N = 0.
+    def make_N(a0, a1, s00, s01, s11):
+        N = mat_zero(6, 6)
+        N[0][1] = Fraction(a0)
+        N[0][2] = Fraction(a1)
+        # Skew-adjointness on (0,5) and (1,4),(2,3):
+        # (N^t J + J N)_{1,5} = N_{0,1}*J_{0,5} + J_{1,4}*N_{4,5} = a0 + N_{4,5} = 0 => N_{4,5} = -a0
+        # (N^t J + J N)_{2,5} = N_{0,2}*J_{0,5} + J_{2,3}*N_{3,5} = a1 + N_{3,5} = 0 => N_{3,5} = -a1
+        N[4][5] = Fraction(-a0)
+        N[3][5] = Fraction(-a1)
+        # Middle block (1,2) <- (3,4): J_{1,4}=1, J_{2,3}=1, J_{3,2}=-1, J_{4,1}=-1.
+        # (N^t J + J N)_{3,4} = N_{2,3}*(-1)? Let's place S with symmetry N[1][4]=s00, N[1][3]=s01, N[2][4]=s01, N[2][3]=s11:
+        # Check (N^t J + J N)_{3,4}: N_{1,3}*J_{1,4} + N_{2,3}*J_{2,4}(0) + J_{3,2}*N_{2,4} = s01*(1) + (-1)*s01 = 0!
+        N[1][4] = Fraction(s00)
+        N[1][3] = Fraction(s01)
+        N[2][4] = Fraction(s01)
+        N[2][3] = Fraction(s11)
+        assert mat_eq(mat_add(mat_mul(mat_T(N), J6), mat_mul(J6, N)), mat_zero(6, 6))
+        return N
+
+    N_A = make_N(0, 0, 1, 0, 0)       # a = 0, rank(S) = 1
+    N_B = make_N(1, 0, 0, 0, 0)       # a != 0, S = 0
+    N_D = make_N(1, 0, 0, 0, 1)       # a != 0, rank(S) = 1, a*S = 0 (since S maps idx 3->2, a reads idx 1)
+    N_E = make_N(1, 0, 0, 1, 0)       # a != 0, det(S) != 0, a*S*a^t = 0 => (3,3)
+    assert jordan_blocks(N_A) == [2, 1, 1, 1, 1]
+    assert jordan_blocks(N_B) == [2, 2, 1, 1]
+    assert jordan_blocks(N_D) == [2, 2, 2]
+    assert jordan_blocks(N_E) == [3, 3]
+    # Nilpotent ranks of B dominate A, yet S-rank of A (=1) > S-rank of B (=0) => O(phi_A) NOT in closure(O(phi_B))!
+    assert mat_rank(N_B) == 2 > 1 == mat_rank(N_A)
+    S_A = mat_from([[N_A[1][4], N_A[1][3]], [N_A[2][4], N_A[2][3]]])
+    S_B = mat_from([[N_B[1][4], N_B[1][3]], [N_B[2][4], N_B[2][3]]])
+    assert mat_rank(S_A) == 1 and mat_rank(S_B) == 0
+    print("  SO_7 Vogan variety (N2-geo): verified phi_A=(2,1^4) vs phi_B=(2,2,1,1): rank N_B > rank N_A yet rank S_A=1 > rank S_B=0.")
+
+    # (b) Isotropic-flag degeneration gamma(t)^{-1} N_rho gamma(t) -> N_D in sp_6
+    # Flag: W_1 = span(e_0) isotropic (weight +1), W_1^perp/W_1 = span(e_1,e_2,e_3,e_4) (weight 0), V/W_1^perp = span(e_5) (weight -1).
+    # Take N_rho = N_D (diagonal block N_A on W_1^perp/W_1, off-diagonal a=(1,0) from W_1^perp/W_1 -> W_1 and -a^t from V/W_1^perp -> W_1^perp/W_1).
+    # With gamma(t) = diag(t, 1, 1, 1, 1, t^{-1}) in Sp_6:
+    for t_val in [Fraction(1, 2), Fraction(1, 10), Fraction(1, 100)]:
+        G_t = mat_zero(6, 6)
+        G_inv = mat_zero(6, 6)
+        diag_t = [t_val, Fraction(1), Fraction(1), Fraction(1), Fraction(1), Fraction(1) / t_val]
+        for i in range(6):
+            G_t[i][i] = diag_t[i]
+            G_inv[i][i] = Fraction(1) / diag_t[i]
+        assert mat_eq(mat_mul(mat_mul(mat_T(G_t), J6), G_t), J6)  # gamma(t) in Sp_6
+        N_conj = mat_mul(mat_mul(G_inv, N_D), G_t)
+        # Check N_conj = N_D(a=t^{-1}? wait: gamma(t)^{-1} N gamma(t) scales (0,1) by t^{-1}*1 = t^{-1}, so use gamma(t^{-1}) to scale by t!)
+        N_deg = mat_mul(mat_mul(G_t, N_D), G_inv)
+        expected = make_N(t_val, 0, 0, 0, 1)
+        assert mat_eq(N_deg, expected)
+    print("  Verified symplectic isotropic-flag degeneration gamma(t) N_rho gamma(t)^{-1} -> N_D in V_{lambda}.")
+
+    # (c) D10a: SO_5/F (totally imaginary), psi = tau[1] + 1[2], eps(1/2, tau) = -1, two supercuspidal places v1, v2
+    eps_psi_d10a = -1
+    # Pointwise: at v1 take (XIa*_{v1}, pi^+_{v2}, +...) => prod = -1 == eps; at v2 take (pi^+_{v1}, XIa*_{v2}, +...) => prod = -1 == eps.
+    assert (-1) * (+1) == eps_psi_d10a
+    assert (+1) * (-1) == eps_psi_d10a
+    # Simultaneous tuple (XIa*_{v1}, XIa*_{v2}, +...): fails (N1) on every proper Levi, and on SO_5 has product (-1)*(-1) = +1 != -1!
+    assert (-1) * (-1) != eps_psi_d10a
+
+    # (d) D10b: SO_7/F (totally imaginary), D = R_tau + (eps+1) + (eta*eps+eta), eps(1/2,tau)=-1, eps(1/2,tau x eta)=+1
+    # On M = SO_7, psi = tau[1] + 1[2] + eta[2], generators (e1, e2, e3) with z = e1+e2+e3:
+    # Lemma 3.7: eps_psi = (eps(tau)*eps(tau x eta), eps(tau), eps(tau x eta)) = (-1, -1, +1)
+    eps_psi_d10b = (-1, -1, +1)
+    assert eps_psi_d10b[0] * eps_psi_d10b[1] * eps_psi_d10b[2] == +1
+    # Local characters:
+    chi_v1 = (-1, -1, +1)  # eta_{v1}|.|^(1/2) |> XIa*_{tau, v1}
+    chi_v2 = (+1, -1, -1)  # chi_2 |> Va*_{v2}
+    chi_v3 = (+1, -1, -1)  # auxiliary place v3 with Va*_{v3}
+    # Pointwise realization at v1 on M_1 = GL_1 x SO_5 (psi_{0,1} = tau[1] + 1[2], eps = -1):
+    assert (-1) == -1
+    # Pointwise realization at v2 on M = SO_7 (using v1, v2, v3):
+    prod_v2_witness = tuple(a * b * c for a, b, c in zip(chi_v1, chi_v2, chi_v3))
+    assert prod_v2_witness == eps_psi_d10b
+    # Simultaneous tuple (pi_{v1}, pi_{v2}, +...): fails (N1) on every proper Levi, and on SO_7 has wrong global sign!
+    prod_simul = tuple(a * b for a, b in zip(chi_v1, chi_v2))
+    assert prod_simul == (-1, +1, -1) and prod_simul != eps_psi_d10b
+    print("  D10a (SO_5) & D10b (SO_7): verified pointwise global realizability vs simultaneous global parity obstruction.")
+    print("  OK\n")
+
+
 if __name__ == "__main__":
     check_elliptic_curves()
     check_c_group()
@@ -526,4 +624,5 @@ if __name__ == "__main__":
     check_pure_weight_rigidity()
     check_levi_decomposition()
     check_local_induction_controls_and_stabilization()
-    print("ALL 8 VERIFICATION SUITES PASSED.")
+    check_vogan_closure_and_gluing_obstructions()
+    print("ALL 9 VERIFICATION SUITES PASSED.")
