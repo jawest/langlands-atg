@@ -18,6 +18,8 @@ import PGLDecorated.LinearODE
 import PGLDecorated.ArchSlice
 import PGLDecorated.CapelliAlgebra
 import PGLDecorated.CapelliSlice
+import PGLDecorated.ScalarTransport
+import PGLDecorated.ScalarTransportControls
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls
 

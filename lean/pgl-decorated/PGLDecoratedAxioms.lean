@@ -144,3 +144,24 @@ open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
 #print axioms PGLDecorated.radialSlice
 #print axioms PGLDecorated.archSpan_finiteDimensional
 #print axioms PGLDecorated.trivCC_of_det_one_subquotient
+-- finite scalar interpolation (ScalarTransport): FinTrivCC ↔ TrivCC, G-arch, CentralBy transport
+#print axioms PGLDecorated.denseRange_mixedEmbedding
+#print axioms PGLDecorated.rt_principalInf_shift
+#print axioms PGLDecorated.scalar_interp
+#print axioms PGLDecorated.trivCC_of_finTrivCC
+#print axioms PGLDecorated.trivCC_iff_finTrivCC
+#print axioms PGLDecorated.TrivCC.of_isoTo
+#print axioms PGLDecorated.rt_scalar_mem_W
+#print axioms PGLDecorated.rt_scalar_mem_V
+#print axioms PGLDecorated.central_at_of_isoTo
+#print axioms PGLDecorated.CentralBy.of_isoTo
+#print axioms PGLDecorated.CentralNormPow.of_isoTo
+#print axioms PGLDecorated.TrivCC.of_isoTo'
+#print axioms PGLDecorated.unitary_of_isoTo
+#print axioms PGLDecorated.hasCentralExponent₃_of_isoTo
+#print axioms PGLDecorated.centralBy_of_fam_iso
+#print axioms PGLDecorated.trivCC_of_fam_iso
+#print axioms PGLDecorated.pgl_fibre_trivCC
+#print axioms PGLDecorated.scalarInv_of_finTrivCC
+#print axioms PGLDecorated.ScalarTransportControls.nc9_log_jordan
+#print axioms PGLDecorated.ScalarTransportControls.nc10_nonclosed

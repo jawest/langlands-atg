@@ -62,7 +62,7 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | §7A with exact pinned clauses, record equality for fixed `ρ` | `embedded_two_way_clauses` (`PGLDecoratedCentral`), `embedded_two_way_pinned` (`PGLDecoratedInstantiate`) | **G-heavy+ / G-main** | as above, real clauses; `cuspidal_record_eq` |
 | same, with pinned types | `trivCC_of_det_one_cuspidal_clauses` (`PGLDecoratedCentral`), `trivCC_of_det_one_cuspidal_pinned` (`PGLDecoratedInstantiate`) | **G-heavy+ / G-main** | as above, real `Existence` |
 | Lemma 3.4 (⇒) for a general subquotient (`W ≠ ⊥`), and `k ≠ 0` | — | **gate G-cc⇒, G-ε** | the finite product formula holds for any `W`; the limit step needs §3's finite-dimensional slice |
-| `TrivCC` invariance under `IsoTo` | `FinTrivCC.of_isoTo` (finite part only) | compiled / **gate G-arch** | none |
+| `TrivCC` invariance under `IsoTo` | `FinTrivCC.of_isoTo`, `trivCC_iff_finTrivCC`, `TrivCC.of_isoTo` (`ScalarTransport.lean`) | compiled (**G-arch closed**) | none beyond `Rep` |
 | Lemma 3.5 | `WD.iso_SL` | compiled | none |
 | Flath / §4 well-definedness | `isoTo_iff_fam_iso`, `fam_iso_of_rec`, `exists_rec` | compiled | Flath |
 | (B1)–(B2) exact fibre | `fibre_iff_constituent` | compiled* | `GsClauses` |
@@ -136,6 +136,21 @@ Added in the second pass. None of these is compiled yet; they are gated as marke
 | **`RadialSlice P` for every pinned `Rep`** | `radialSlice`, `archSpan_finiteDimensional` | none beyond `Rep` |
 | **N9, archimedean side unconditional** | `trivCC_of_det_one_subquotient` | pinned LLC, `LocalCentralCharacters`, Flath (as in `trivCC_of_det_one`) |
 
+### Finite scalar interpolation (`PGL-FINITE-SCALAR-INTERPOLATION.md`, `b92fc34`), compiled
+
+| Item | Lean | Inputs |
+|---|---|---|
+| density of `F` in `ℝ^{r₁} × ℂ^{r₂}`; principal shift `R(a_∞) R(z_f) f = R(a_f⁻¹ z_f) f` | `denseRange_mixedEmbedding`, `rt_principalInf_shift` | none |
+| simultaneous interpolation, closed-intersection form (two vectors, two `Rep`s, any linear `L`, any target submodule `U`; closes only `L⁻¹(U) ⊓ (E₁ × E₂ × ℂ)` with `E_i` the finite archimedean slices) | `scalar_interp` | `archSpan_finiteDimensional` (before quotienting), `arch_continuous`, `weakApproximation`, `isOpen_isUnit_mixed` |
+| `FinTrivCC ↔ TrivCC` for every pinned `Rep`; **G-arch** | `trivCC_of_finTrivCC`, `trivCC_iff_finTrivCC`, `TrivCC.of_isoTo` (via `FinTrivCC.of_isoTo`) | none beyond `Rep` |
+| `P.W`, `P.V` stable under all scalar idèles | `rt_scalar_mem_W`, `rt_scalar_mem_V` | none |
+| one idèle, one scalar: `R(z) - c` maps `V` into `W` transports along `IsoTo` (`T` not continuous, `W′` not closed, no quotient topology) | `central_at_of_isoTo` | none |
+| `CentralBy P Ω` for **arbitrary** `Ω : 𝔸ˣ → ℂ`; `CentralNormPow` (any `k`); pinned `Rep.Unitary`, `Rep.HasCentralExponent₃` (witness by witness); `TrivCC` again | `CentralBy.of_isoTo`, `CentralNormPow.of_isoTo`, `unitary_of_isoTo`, `hasCentralExponent₃_of_isoTo`, `TrivCC.of_isoTo'` | none |
+| central actions depend only on the family up to isomorphism; decorated fibre; scalar quotient under `FinTrivCC` | `centralBy_of_fam_iso`, `trivCC_of_fam_iso`, `pgl_fibre_trivCC`, `scalarInv_of_finTrivCC` | Flath `Uniqueness` (first three) |
+| regressions: logarithmic Jordan action, one translate is not enough (`√2` irrational); a non-closed submodule whose finite-dimensional intersections are closed; a non-unitary `Ω = |·|^3` and an arbitrary `Ω` | `nc9_log_jordan`, `nc10_nonclosed`, three `example`s in `ScalarTransport.lean` | none (mathlib) |
+
+Not done here: construction of a nonzero-weight central character from finite determinant data.
+
 ## 4. Open gates (precise)
 
 | Gate | What is missing | Why it is not closed here |
@@ -145,8 +160,7 @@ Added in the second pass. None of these is compiled yet; they are gated as marke
 | **G-main** | Compile `PGLDecoratedInstantiate.lean` (imports `Results.Main`, 125,229-module closure): discharge through `Results.words` and audit upstream `#print axioms` | not started; see `BUILD.md` |
 | **G-RP** | `PGLAd ≅ ∏' PGL_n(F_v)` (restricted product of local projective groups) | only injectivity of each local factor is proved (`localToAd_injective`); surjectivity needs Hilbert 90 and integral lifting a.e. (Lemma 3.1) |
 | **G-smooth** | intrinsic smoothness, `K`-finiteness and Capelli centre-finiteness on `PGLAd` (§6 "Charts", "Capelli") | not defined by pullback; requires charts on `PGL_n(F_∞)` and the Capelli generation argument |
-| **G-arch** | `TrivCC P → P'.IsoTo P.W P.V → TrivCC P'` | `IsoTo` intertwines only `(𝔤, K) × G(𝔸_f)`. Archimedean scalars act by `rt`; their action is determined by `exp(𝔷)` and `Z(ℝ) ∩ K` on `𝔷`-finite vectors, which needs an analytic argument |
-| **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` for a general subquotient: **closed** for every pinned subquotient with Flath data and the cofinite determinant test (`trivCC_of_det_one_subquotient`); the archimedean slice (`RadialSlice`) is now a theorem (`radialSlice`). Weight `k ≠ 0` and G-arch along `IsoTo` (N10–N11) remain open | needs (i) Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (central character existence); (ii) a character of `𝔸^×/F^×` is determined by almost all local components (weak approximation); (iii) the archimedean central action (G-arch) |
+| **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` for a general subquotient: **closed** for every pinned subquotient with Flath data and the cofinite determinant test (`trivCC_of_det_one_subquotient`); the archimedean slice (`RadialSlice`) is now a theorem (`radialSlice`). G-arch along `IsoTo` is closed (`TrivCC.of_isoTo`, and `CentralBy.of_isoTo` for any prescribed `Ω`). Weight `k ≠ 0` remains open: no central character `Ω` is **constructed** from finite determinant data | needs Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (existence of a central character `Ω` on `P.V/P.W`); given `Ω`, its transport and its local components are compiled |
 | **G-WDdet** | `det WD_v(ρ)^{F-ss} = det ρ|_{W_v}` at every `v` | `v ∤ ℓ`: needs surjectivity of `Gal(F̄/F) → Gal(K̄_v/K_v)` against `IsRestriction`. `v ∣ ℓ`: needs `det ∘ D_pst = D_pst ∘ det` (Fontaine) |
 | **G-ε** | the `ℓ`-adic cyclotomic character in pinned light types | no light-closure upstream definition; (D-ii) global statements use it |
 | **G-twist** | Lemma 3.9: `f ↦ |det|^s f` maps pinned `Rep`s to `Rep`s, twisting families | requires `IsAut` preservation (smoothness, `𝔷`-finiteness, growth) for upstream `IsAut` |

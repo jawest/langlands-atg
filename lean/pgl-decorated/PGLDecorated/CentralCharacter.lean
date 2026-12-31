@@ -27,11 +27,12 @@ irreducibility of `σ` (`Irr.irr`) and stability of `P.W` (`IrrSub`).
 * central character `|·|^k` gives `det (φ.fin v).ρ = nrm k` at every finite place
   (`normPow_fin_WDDetNrm`). For `k = k_n` this is (D-i)'s finite-place normalization.
 
-**Not claimed (gate G-arch, see `DEPENDENCIES.md`).** Invariance of `TrivCC` under `Rep.IsoTo` is
-not proved. `IsoTo` intertwines only the `(𝔤, K) × G(𝔸_f)` structure, and archimedean scalars
-act through `rt` on the archimedean factor. The finite-adelic part `FinTrivCC` is `IsoTo`-invariant
-(`FinTrivCC.of_isoTo`), and the local conclusions above depend only on that part
-(`finTrivCC_fin_WDSL`).
+**`IsoTo` invariance (gate G-arch).** `IsoTo` intertwines only the `(𝔤, K) × G(𝔸_f)`
+structure, and archimedean scalars act through `rt` on the archimedean factor. Here only the
+finite-adelic part is transported (`FinTrivCC.of_isoTo`), and the local conclusions above depend
+only on that part (`finTrivCC_fin_WDSL`). The full invariance `TrivCC.of_isoTo`, and
+`CentralBy.of_isoTo` for an arbitrary `Ω`, are proved in `ScalarTransport.lean` by finite scalar
+interpolation (`trivCC_iff_finTrivCC`).
 -/
 
 open scoped Classical
