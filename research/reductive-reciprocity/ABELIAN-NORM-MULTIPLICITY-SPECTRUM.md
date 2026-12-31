@@ -29,6 +29,8 @@ Every value is attained at a unitary central character. The upper bound holds at
 
 For example let $t$ be the largest dimension of a simultaneous totally isotropic subspace for $b$, i.e. $W_R=0$. All $|U|$ sectors can contribute the same representation at seed rank $k$ iff $2v_2(k)\ge\dim V-t$. A *single* subspace must annihilate every component of $b$. Minimizing one scalar form at a time does not suffice.
 
+For the sharp range as the field varies, including simultaneous attainment at trivial central character for every divisor of any $n$, see [No gaps between the powers of two](ABELIAN-NORM-NO-GAPS.md).
+
 ## 2. Upper bound: two dimensions per factor of two
 
 For a unitary cuspidal representation $\sigma$ of $\mathrm{GL}_k(\mathbf A_F)$ write $X$ for its quadratic determinant self-twists among characters through $V$, including the identity. The companion formulas give
