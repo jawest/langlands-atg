@@ -1,6 +1,6 @@
 # All central characters in the locally cyclic positive multiquadratic family
 
-**Draft for independent review.** The [graded upper bound, referee §6.2](https://github.com/jawest/langlands-atg/blob/a05b69997d3da138b247af77aa0aab0c6b42daf7/research/reductive-reciprocity/FIXED-CENTRE-SIGN-SPECTRUM-REFEREE.md) suggests counting how many times the central character can be halved. Here that count determines the whole list. The key is to use one quaternion factor for each extra bit beyond the elementary induction range, leaving the rest of the determinant free.
+**Research draft.** An [independent model report](https://github.com/jawest/langlands-atg/blob/2206f148dd142624a0c7134c7153d85599a59b5e/research/reductive-reciprocity/FIXED-CENTRE-DEPTH-TABLE-REFEREE.md) supports this refinement and gives a worked depth-three example. The companion multiplicity formula remains a separate input. The [graded upper bound, referee §6.2](https://github.com/jawest/langlands-atg/blob/a05b69997d3da138b247af77aa0aab0c6b42daf7/research/reductive-reciprocity/FIXED-CENTRE-SIGN-SPECTRUM-REFEREE.md) suggests counting how many times the central character can be halved. Here that count determines the whole list. The key is to use one quaternion factor for each extra bit beyond the elementary induction range, leaving the rest of the determinant free.
 
 ## 1. Statement
 
@@ -32,16 +32,16 @@ For the last implication we use the [sector and multiplicity theorem](ABELIAN-NO
 
 Let $\sigma$ be a unitary cusp of rank $2^s$ with central character $\xi$, and $X$ a group of quadratic self-twists of dimension $r$. The usual quadratic base-change argument gives $r\le2s$: cutting by one twist loses one dimension on restriction and at most one more by passing to the stabilizer of a cusp factor. See [the detailed proof](ABELIAN-NORM-MULTIPLICITY-SPECTRUM.md).
 
-**Local lemma.** At a place $v$ where the local image of $X$ has dimension at most one and each twist is trivial on $-1$, the character $\xi_v$ is a $2^{\max(0,r-s)}$-th power of a continuous unitary character. This lemma works over any number field.
+**Local lemma.** At a place $v$ where the image of $X\to\mathrm{Hom}(F_v^\times,\{\pm1\})$ has dimension at most one and $\chi_v(-1)=1$ for every $\chi\in X$, the character $\xi_v$ is a $2^{\max(0,r-s)}$-th power of a continuous unitary character. This lemma works over any number field.
 
 Induct on $s$, the assertion being empty for $r\le s$. Otherwise $s\ge1$ and $r\ge2$. Cut by a nonidentity element of the local kernel, so the quadratic field splits at $v$. At one fixed place $w$ above it the two distinct cuspidal factors $\tau,\tau^\theta$ of quadratic base change have central characters $\alpha,\beta$ with $\alpha\beta=\xi_v$ by good-place determinants and GL₁ uniqueness. The restricted twists form a group of dimension $r-1$ permuting these factors by [Arthur–Clozel III 4.2(b)](https://www.claymath.org/library/cw/arthur/pdf/30.pdf#page=218) and isobaric uniqueness. The local hypotheses persist at $w$.
 
-* If both are fixed, apply induction to both with $(r-1,s-1)$. Their product has the required power.
+* If both are fixed, apply induction to both with $(r-1,s-1)$. Their product has the required power. For $s=1$ this branch is impossible since a nontrivial twist cannot fix a Hecke character.
 * Otherwise the stabilizer has dimension $r-2$ and $\beta=\alpha\kappa_v^{2^{s-1}}$ for an interchanging twist $\kappa$. For $s\ge2$ the correction is trivial, and induction makes $\alpha$ a $2^{r-s-1}$-th power. Squaring gives the result. For $s=1$ we necessarily have $r=2$. Then $\xi_v=\alpha^2\kappa_v$ is a square as well: $\kappa_v(-1)=1$. Indeed it defines a character on the closed subgroup of squares by $x^2\mapsto\kappa_v(x)$, which extends by character extension. The square map is open onto its image.
 
 For this $K$ the hypotheses hold everywhere. Local cyclicity gives the first; for the second each radicand is a sum of two squares, so its Hilbert symbol with $-1$ is trivial everywhere. Over $\mathbf Q$ the roots on all finite unit groups assemble to a global root: use
 $C_{\mathbf Q}\simeq\mathbf R_{>0}\times\prod_p\mathbf Z_p^\times$
-by normalizing the finite valuations and the real sign. Choose trivial unit roots at unramified places and take a root of the real modulus character. No claim about global root extraction over arbitrary fields is needed.
+by normalizing the finite valuations and the real sign. Choose trivial unit roots at unramified places and take a root of the real modulus character. There is no independent sign condition: $(-1)_\infty$ and $(-1)_{\rm fin}$ represent the same idèle class. No claim about global root extraction over arbitrary fields is needed.
 
 Since a length-$h$ seed has $\xi^h=\psi^{-1}$, this gives $a\ge t+\max(0,r-s)$ (the right side is at most $d-1$). This proves necessity.
 
@@ -53,7 +53,7 @@ Split a basis of $X$ into $u$ pairs and $s-u$ remaining bits, possible since $2u
 
 **The quaternion part.** For each pair of square classes $a',b'$ in the basis, there is a $Q_8$ lift. In fact the three obstruction terms $(a',-1),(a',b'),(b',-1)$ all vanish. This holds on the original generators by the residue and sum-of-squares hypotheses (at 2 use the odd-unit Hilbert formula); it persists under products by bilinearity including $(x,x)=(x,-1)$. See [the worked quaternion calculation](TEN-SIGNS-1024-COPIES.md#3-two-representations-that-pass-the-test). Jointly the lifts and the remaining bits have full image $Q_8^u\times\mathrm{Gal}(E/\mathbf Q)$ by the Frattini quotient. Let $W$ be the tensor product of the faithful two-dimensional representations of the quaternion factors. It has dimension $2^u$, determinant one and remains irreducible over $E$. Its quadratic self-twists over $E$ are precisely the span of the paired bits restricted to $E$: any such twist is trivial on the kernel of the representation by the intertwining identity, and all the linear characters of $Q_8^u$ occur as twists.
 
-**The free determinant.** Choose a unitary Hecke character $\eta$ of $E$ restricting to $\nu$ on scalar idèles, with distinct local unit characters above one fresh prime split completely in $K$ and all the quaternion fields, unramified for $\nu$. This is the same closed-subgroup extension as in the ordinary construction. Let $\tau$ be the cusp for $W|_{G_E}$ by [Arthur–Clozel III 7.1](https://www.claymath.org/library/cw/arthur/pdf/30.pdf#page=236), and form
+**The free determinant.** Choose a unitary Hecke character $\eta$ of $E$ restricting to $\nu$ on scalar idèles, with distinct local unit characters above one fresh prime split completely in $K$ and all the quaternion fields, unramified for $\nu$. The unit labels must multiply to one on diagonal units; take distinct inverse pairs, or the trivial label when $E=\mathbf Q$. Only a unitary extension is required, with no finite-order restriction. This is the same closed-subgroup extension as in the ordinary construction. Let $\tau$ be the cusp for $W|_{G_E}$ by [Arthur–Clozel III 7.1](https://www.claymath.org/library/cw/arthur/pdf/30.pdf#page=236), and form
 $$
                  \sigma=\mathrm{AI}_{E/\mathbf Q}(\tau\otimes\eta).
 $$
