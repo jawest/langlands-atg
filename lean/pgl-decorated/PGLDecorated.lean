@@ -16,6 +16,8 @@ import PGLDecorated.AdjHeight
 import PGLDecorated.SubquotientCentral
 import PGLDecorated.LinearODE
 import PGLDecorated.ArchSlice
+import PGLDecorated.CapelliAlgebra
+import PGLDecorated.CapelliSlice
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls
 

@@ -25,9 +25,9 @@ radial derivatives `radD c` at all archimedean coordinates `c`.
     `U'` span a finite-dimensional space by the pinned `SmFin.compactFinite`.
 * **Assembly (`trivCC_of_det_one_radial`).** N9 with `hArch` replaced by `RadialSlice`.
 
-**Remaining.** `RadialSlice P` is the remaining intermediate hypothesis. It is the content of
-N2–N4: Capelli coefficient extraction from the pinned `IsAut.centreFinite`, applied to
-`U_f ⊓ V`, and the identification of `radD` with the pinned `lie j 1`. This is not formalized here.
+**Discharged.** `RadialSlice P` is proved for every pinned `Rep` in `CapelliSlice.lean`
+(`radialSlice`). That file covers N2–N4: Capelli coefficient extraction from the pinned
+`IsAut.centreFinite` on `U_f ⊓ V`, and the identification of `radD` with the pinned `lie j 1`.
 -/
 
 set_option autoImplicit false
@@ -182,8 +182,8 @@ theorem rt_J_mem (P : Rep F n) (U' : Submodule ℂ (AdelicFunction F n)) [Finite
 
 /-! ### N6: assembly -/
 
-/-- **The radial slice hypothesis.** Every `f ∈ V` lies in a finite-dimensional `U' ≤ V` stable under
-all radial derivatives. This is the remaining intermediate hypothesis; see the file docstring. -/
+/-- **The radial slice property.** Every `f ∈ V` lies in a finite-dimensional `U' ≤ V` stable under
+all radial derivatives. This is an intermediate hypothesis here; `CapelliSlice.radialSlice` proves it. -/
 def RadialSlice (P : Rep F n) : Prop :=
   ∀ f ∈ P.V, ∃ U' : Submodule ℂ (AdelicFunction F n), FiniteDimensional ℂ U' ∧ f ∈ U' ∧ U' ≤ P.V ∧
     ∀ c, ∀ ψ ∈ U', radD c ψ ∈ U'

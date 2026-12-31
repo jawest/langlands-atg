@@ -306,3 +306,32 @@ Following [PGL-SUBQUOTIENT-CENTRAL-AUDIT.md](https://github.com/jawest/langlands
 * **Strongest compiled statement:** `trivCC_of_det_one_radial`.
 * **Remaining hypothesis:** `RadialSlice P`. This is N2–N4: Capelli coefficient extraction from
   `IsAut.centreFinite` on `U_f ⊓ V`, and the identification of `radD` with the pinned `lie j 1`.
+
+## Ninth pass: the Capelli argument (audit N2–N4); `RadialSlice` proved
+
+* **N3, N3′ (`CapelliAlgebra.lean`, mathlib only).**
+  - The pinned `capelli` foldr is modelled as `capOp E u` in any (noncommutative) `ℂ`-algebra. It
+    equals `∑_{k≤n} u^k c_k`, the coefficients of a polynomial in `A[X]`, with
+    `c_{n-1} = ∑_b E_bb`.
+  - Only the identity permutation reaches degree `n-1`, and the shifts sum to zero.
+  - Coefficient extraction: apply every functional on `M ⧸ U` and use `Polynomial.funext`.
+* **N1/N2 (`CapelliSlice.lean`).**
+  - `infinitePlaceEmbedding w e = jArch ∘ emb (placeι w e)`.
+  - Through the pinned `SmFin.smooth` chart, `lie j X ψ g = L X` with `L` real-linear in `X`.
+  - So `lie j X` is `ℂ`-linear on `SmFin` functions.
+  - `lie j_{ē} X = lie j_e X̄` via `map_exp`.
+* **N3 on `V`, N4.**
+  - The `elementaryLieDerivative`s are `ℂ`-linear endomorphisms of the pinned `V`, which is stable
+    by `IrrSub`. The pinned `capelli` is `capOp` of them.
+  - For the pinned `centreFinite` witness `U`, `∑_b E_bb ψ ∈ U` on `U ⊓ V`.
+  - At a real place this sum is `lie j 1 ψ`. At a complex place, the sums for `e` and `ē` (both
+    continuous, both covered by `AtInf`) add to `lie j_e 1 ψ`.
+  - Finally `radD c = lie j_c 1` for the canonical identification.
+* **Result.**
+  - `radialSlice : RadialSlice P` for every pinned `Rep`.
+  - Hence `archSpan_finiteDimensional` (audit N6, unconditional).
+  - Hence **`trivCC_of_det_one_subquotient`**: `TrivCC P` for every pinned subquotient with Flath data
+    and determinant one at almost all places. Its inputs are the named pinned clauses, as in
+    `trivCC_of_det_one`.
+  - There is no `hArch` and no `RadialSlice` hypothesis.
+* **Still open.** Weight `k ≠ 0`, and G-arch along `IsoTo` (N10–N11).

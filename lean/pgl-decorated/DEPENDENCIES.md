@@ -128,6 +128,13 @@ Added in the second pass. None of these is compiled yet; they are gated as marke
 | N5: radially stable finite slices are flow-stable, exactly | `rt_J_mem`, `rt_radProd_mem` | none |
 | N6: `hArch` from radial slices (unitary part via pinned `compactFinite`) | `unit_decomp`, `unitPart_unitary`, `archSpan_finiteDimensional_of_radialSlice` | `RadialSlice P` |
 | N9 with radial slices | `trivCC_of_det_one_radial` | pinned clauses + `RadialSlice P` |
+| N3, N3′ (abstract): Capelli operator = `∑_{k≤n} u^k c_k`, `c_{n-1} = ∑_b E_bb`; coefficient extraction | `capOp_eq_sum`, `capPoly_coeff_pred`, `mem_of_forall_sum_mem` | none (mathlib) |
+| place embeddings factor through `jArch` | `ipe_eq`, `archFactor_of_continuous_symm` | none |
+| N1/N2: Lie derivative linear in the direction, `ℂ`-linear on `SmFin` functions; conjugation | `exists_lie_linear`, `lie_add`, `lie_smul`, `lie_conj` | pinned `SmFin.smooth` |
+| N3 on `V`: pinned `capelli` = abstract Capelli operator; `∑_b E_bb ψ ∈ U` | `capelli_eq_capOp`, `sum_eld_mem` | pinned `Stable V` |
+| N4: `lie j 1 (U ⊓ V) ⊆ U` at real and complex places; `radD = lie j 1` | `lie_one_mem_real`, `lie_one_mem_complex`, `radD_eq_lie_real`, `radD_eq_lie_complex` | pinned `centreFinite` (both `e`, `ē` at complex places) |
+| **`RadialSlice P` for every pinned `Rep`** | `radialSlice`, `archSpan_finiteDimensional` | none beyond `Rep` |
+| **N9, archimedean side unconditional** | `trivCC_of_det_one_subquotient` | pinned LLC, `LocalCentralCharacters`, Flath (as in `trivCC_of_det_one`) |
 
 ## 4. Open gates (precise)
 
@@ -139,7 +146,7 @@ Added in the second pass. None of these is compiled yet; they are gated as marke
 | **G-RP** | `PGLAd ≅ ∏' PGL_n(F_v)` (restricted product of local projective groups) | only injectivity of each local factor is proved (`localToAd_injective`); surjectivity needs Hilbert 90 and integral lifting a.e. (Lemma 3.1) |
 | **G-smooth** | intrinsic smoothness, `K`-finiteness and Capelli centre-finiteness on `PGLAd` (§6 "Charts", "Capelli") | not defined by pullback; requires charts on `PGL_n(F_∞)` and the Capelli generation argument |
 | **G-arch** | `TrivCC P → P'.IsoTo P.W P.V → TrivCC P'` | `IsoTo` intertwines only `(𝔤, K) × G(𝔸_f)`. Archimedean scalars act by `rt`; their action is determined by `exp(𝔷)` and `Z(ℝ) ∩ K` on `𝔷`-finite vectors, which needs an analytic argument |
-| **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` for a general subquotient: **reduced to `RadialSlice P`** (`trivCC_of_det_one_radial`); remaining: N2–N4 (Capelli coefficient extraction from `IsAut.centreFinite`, identification of `radD` with the pinned `lie j 1`) | needs (i) Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (central character existence); (ii) a character of `𝔸^×/F^×` is determined by almost all local components (weak approximation); (iii) the archimedean central action (G-arch) |
+| **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` for a general subquotient: **closed** for every pinned subquotient with Flath data and the cofinite determinant test (`trivCC_of_det_one_subquotient`); the archimedean slice (`RadialSlice`) is now a theorem (`radialSlice`). Weight `k ≠ 0` and G-arch along `IsoTo` (N10–N11) remain open | needs (i) Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (central character existence); (ii) a character of `𝔸^×/F^×` is determined by almost all local components (weak approximation); (iii) the archimedean central action (G-arch) |
 | **G-WDdet** | `det WD_v(ρ)^{F-ss} = det ρ|_{W_v}` at every `v` | `v ∤ ℓ`: needs surjectivity of `Gal(F̄/F) → Gal(K̄_v/K_v)` against `IsRestriction`. `v ∣ ℓ`: needs `det ∘ D_pst = D_pst ∘ det` (Fontaine) |
 | **G-ε** | the `ℓ`-adic cyclotomic character in pinned light types | no light-closure upstream definition; (D-ii) global statements use it |
 | **G-twist** | Lemma 3.9: `f ↦ |det|^s f` maps pinned `Rep`s to `Rep`s, twisting families | requires `IsAut` preservation (smoothness, `𝔷`-finiteness, growth) for upstream `IsAut` |
