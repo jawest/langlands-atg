@@ -5,6 +5,7 @@
 ## 30 December: reviewed results and reader's guide
 
 - **[Classical stabilization dependency guide](CLASSICAL-STABILIZATION-DEPENDENCIES.md)** (31 December): the exact external WFL/TWFL and Arthur–Mok chain, finite bad-set argument, and what the second geometric proof does and does not replace. Source audit, not an independent proof or promotion.
+- **[Graded Weil–Deligne orbit-closure bridge](GRADED-WD-ORBIT-CLOSURE.md):** a fixed-similitude symplectic WD extension degenerates to its associated graded using only the actual GL filtration; all Weil-type path ranks give an exact geometric test. Local source-derived theorem, not packet occurrence or full Lean.
 
 - **[Exact discrete SLₙ and inner type-A multiplicities](SLN-DISCRETE-RESTRICTION-REFEREE.md):** the identity-fibre Fourier projector and derived Casimir exhaustion prove the full discrete automorphic multiplicity formula (cuspidal and residual separately) for arbitrary inner type-A groups including coupled centers and real-ramified division forms. The exact local-global self-twist normalization is retained in the actual ambient automorphic model. [Split](SLN-DISCRETE-RESTRICTION.md) and [inner](INNER-SLN-DISCRETE-RESTRICTION.md) notes with referee supplements and replay; not an arithmetic enhanced correspondence or a Lean proof.
 
