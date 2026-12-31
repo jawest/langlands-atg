@@ -28,6 +28,8 @@ import PGLDecorated.TwistRep
 import PGLDecorated.TwistControls
 import PGLDecorated.FiniteTwist
 import PGLDecorated.FiniteTwistControls
+import PGLDecorated.ArchTwist
+import PGLDecorated.ArchTwistControls
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls
 
