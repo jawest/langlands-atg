@@ -19,8 +19,8 @@ Every hypothesis has its exact upstream type:
 * `Rep.Cuspidal`, `Rep.Rec`;
 * `Model.Matching`.
 
-The single non-pinned input is the isolated `WeakApproximation F`, which is published (see
-`PGLDecorated/Hypotheses.lean`). The whole proof is the compiled light theorem
+There is no non-pinned input. Weak approximation is the compiled theorem
+`PGLDecorated.weakApproximation`. The whole proof is the compiled light theorem
 `PGLDecorated.trivCC_of_det_one_cuspidal`. The only mirror it uses is `Mirror.Model.Matching`,
 which equals `Model.Matching` by `rfl` (checked in `PGLDecoratedPinned/Transport.lean`).
 -/
@@ -48,12 +48,11 @@ variable {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.Epsi
 theorem trivCC_of_det_one_cuspidal_clauses (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)
     (hLLC : LocalCorrespondence.LLC) (hFlath : FlathDecomposition.Result)
     (hFrob : ArtinSatoTate.FrobeniusExistsAtEveryPlace) (hEx : MainClauses.ArithmeticGeometry.Existence)
-    (hWA : WeakApproximation F)
     (P : Rep F n) (hP : P.Cuspidal) {φ : Fam F n} (hφ : P.Rec rec φ)
     (ι : PadicAlgCl ℓ ≃+* ℂ) (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ))
     (hdet : ∀ g, (ρ g).val.det = 1) (hm : Model.Matching ι ρ φ) : TrivCC P :=
   trivCC_of_det_one_cuspidal hl.1 hl.2.2 hLLC.2.1 (frobeniusElementsExist_of_pinned hFrob F)
-    (localCentralCharacters_of_existence hEx) (hFlath.2 F).1 ((hFlath.2 F).2 a ε rec hl) hWA
+    (localCentralCharacters_of_existence hEx) (hFlath.2 F).1 ((hFlath.2 F).2 a ε rec hl)
     P hP hφ ι ρ hdet hm
 
 #print axioms trivCC_of_det_one_cuspidal_clauses

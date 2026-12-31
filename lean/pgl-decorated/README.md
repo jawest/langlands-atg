@@ -50,7 +50,8 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/GaloisBridge.lean` | Lemma 3.4 (`k = 0`, ⇐): `FinTrivCC` + `Matching` ⇒ `det ρ = 1` (Chebotarev) |
 | `PGLDecorated/Fibre.lean` | (B1)–(B2): exact fibre = constituents of a cuspidal datum of `ψ`; decorated `PGL` fibre |
 | `PGLDecorated/Spectral.lean` | cuspidal multiplicity one in pinned terms; Lemma 3.7 (centred strings) |
-| `PGLDecorated/CuspCentral.lean` | `det ρ = 1 ⇒ TrivCC` for an embedded cusp (weight 0): finite product formula, principal invariance, weak-approximation elimination |
+| `PGLDecorated/WeakApprox.lean` | joint weak approximation at `∞ ∪ S`, proved from mathlib (`weakApproximation`) |
+| `PGLDecorated/CuspCentral.lean` | `det ρ = 1 ⇒ TrivCC` for an embedded cusp (weight 0): finite product formula, principal invariance, weak-approximation elimination (no hypothesis beyond the pinned clauses) |
 | `PGLDecorated/NegativeControls.lean` | NC1–NC6 (NC6: nontrivial quadratic character passing the absolute-value test) |
 | `PGLDecoratedCentral/CuspCentralPinned.lean` | the same with exact pinned types (`Existence`, `Model.Matching`, …) (**G-heavy+**) |
 | `PGLDecoratedAxioms.lean` | axiom audit |

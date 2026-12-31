@@ -109,12 +109,10 @@ pinned `SmFin.smooth`), together with the finite places `v ∈ S` in their `adic
 
 *Hypotheses of the theorem:* `F` a number field.
 
-**Status: isolated, not derived.** Mathlib (`d13f23b`) has the abstract form
-`AbsoluteValue.denseRange_algebraMap_pi` (on `WithAbs` types) and the archimedean case
-`NumberField.InfinitePlace.denseRange_algebraMap_pi` / `InfiniteAdeleRing.denseRange_algebraMap`.
-The unformalized step is transporting the abstract form to the pin's completion types: matching
-`WithAbs` completions with `adicCompletion` and with `mixedSpace`. This is the one unproved input
-of `PGLDecorated.trivCC_of_det_one_embedded`. -/
+**Status: proved.** `PGLDecorated.weakApproximation` (`PGLDecorated/WeakApprox.lean`) proves this
+for every number field, from one application of mathlib's `AbsoluteValue.denseRange_algebraMap_pi`
+to `InfinitePlace F ⊕ S`. It is kept here only as the statement; no theorem of this lane takes it
+as a hypothesis. -/
 def WeakApproximation (F : Type) [Field F] [NumberField F] : Prop :=
   ∀ S : Finset (HeightOneSpectrum (𝓞 F)),
     DenseRange fun a : F => (mixedEmbedding F a, fun v : S => algebraMap F (v.1.adicCompletion F) a)

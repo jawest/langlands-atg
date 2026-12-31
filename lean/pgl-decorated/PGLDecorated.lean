@@ -7,6 +7,7 @@ import PGLDecorated.Mirror
 import PGLDecorated.Own
 import PGLDecorated.GaloisBridge
 import PGLDecorated.Fibre
+import PGLDecorated.WeakApprox
 import PGLDecorated.CuspCentral
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls

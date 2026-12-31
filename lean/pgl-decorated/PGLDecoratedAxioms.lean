@@ -51,6 +51,9 @@ open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
 #print axioms nc5_length_zero_invisible
 #print axioms PGLDecorated.WD.iso_SL
 #print axioms PGLDecorated.CGroup.cParamEquiv
+-- weak approximation at ∞ ∪ S (unconditional)
+#print axioms PGLDecorated.apx_denseRange
+#print axioms PGLDecorated.weakApproximation
 -- det ρ = 1 ⇒ TrivCC, embedded cusp (CuspCentral)
 #print axioms PGLDecorated.good_places_WDSL
 #print axioms PGLDecorated.exists_bad_finset

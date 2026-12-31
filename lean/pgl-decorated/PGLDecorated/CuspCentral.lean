@@ -1,5 +1,6 @@
 import PGLDecorated.Own
 import PGLDecorated.GaloisBridge
+import PGLDecorated.WeakApprox
 
 /-!
 # `det ρ = 1 ⇒` trivial scalar action, for an actual embedded cusp (weight zero)
@@ -24,14 +25,14 @@ Steps, all with the light closure:
   (`IsAut.inv`, centrality).
 * **E. Archimedean identity for `W = ⊥`** (`rt_infPart_principal`):
   `R(a_∞) f = (∏_{v∈S} ω_v(a))⁻¹ f` for `a ∈ F^×`.
-* **F. Elimination** (`trivCC_of_cusp_of_weakApprox`). Weak approximation at `∞ ∪ S` together with
+* **F. Elimination** (`localChars_trivial`, `trivCC_of_embedded`). Weak approximation at `∞ ∪ S` together with
   continuity of `m ↦ f(g · m)` on archimedean scalars (from `SmFin.smooth`) and of the `ω_v` give
   `ω_v = 1` for `v ∈ S`. Weak approximation at `∞` then gives triviality at infinity, so `TrivCC P`.
 
-The single isolated, unproved input is **joint weak approximation**, `WeakApproximation F`
-(`Hypotheses.lean`). It is published ([Neu99, II.3.4], Artin–Whaples), and mathlib has the
-abstract form `AbsoluteValue.denseRange_algebraMap_pi`. The unproved part is transporting that
-form to the completions used by the pin.
+Joint weak approximation at `∞ ∪ S` (`WeakApproximation F`) is **proved**, as `weakApproximation`
+in `PGLDecorated/WeakApprox.lean`, by one application of mathlib's
+`AbsoluteValue.denseRange_algebraMap_pi`. So no published hypothesis remains here: the inputs are
+the pinned clauses listed in `trivCC_of_det_one_embedded`.
 -/
 
 set_option autoImplicit false
@@ -408,7 +409,7 @@ lemma extChar_continuousOn {K : Type} [Field K] [TopologicalSpace K] [IsTopologi
 /-- **F₁. Elimination of the finite correction characters.** For an embedded `Rep` with Flath data
 and continuous local characters trivial off `S`, joint weak approximation at `∞ ∪ S` forces all
 local characters to be trivial. -/
-theorem localChars_trivial (hWA : WeakApproximation F) (P : Rep F n) (hW : P.W = ⊥)
+theorem localChars_trivial (P : Rep F n) (hW : P.W = ⊥)
     (c : FlathDecomposition.Components F n) (e : ∀ p, c.V p)
     (T : (PiTensorProduct ℂ fun p => c.V p) →ₗ[ℂ] AdelicFunction F n) (hT : c.IsProduct P e T)
     (ω : ∀ v : Pl F, (lf v).Kˣ →* ℂˣ) (hωc : ∀ v, Continuous (ω v))
@@ -467,7 +468,7 @@ theorem localChars_trivial (hWA : WeakApproximation F) (P : Rep F n) (hW : P.W =
     rw [show Units.mk0 _ hne = finUnitAt (principalFin (Units.mk0 a ha)) v.1 from Units.ext rfl]
   have hEqO : Set.EqOn G (fun _ => f g₀) O :=
     hEq.of_subset_closure hGc continuousOn_const Set.inter_subset_left
-      ((hWA S).open_subset_closure_inter hO)
+      ((weakApproximation S).open_subset_closure_inter hO)
   -- evaluate at `(1, x)`
   have hprod : ∀ x : (v : S) → (v.1.adicCompletion F)ˣ, ∏ v : S, (ω v.1 (x v) : ℂ) = 1 := by
     intro x
@@ -518,17 +519,17 @@ lemma idele_eq (z : (Ad F)ˣ) : z = infUnit (idInf z) * unitVia (finIncl F) (idF
 
 /-- **F₂. Triviality of the full scalar action.** For an embedded `Rep`, with Flath data and
 continuous local central characters trivial off `S`, joint weak approximation gives `TrivCC`. -/
-theorem trivCC_of_embedded (hWA : WeakApproximation F) (P : Rep F n) (hW : P.W = ⊥)
+theorem trivCC_of_embedded (P : Rep F n) (hW : P.W = ⊥)
     (c : FlathDecomposition.Components F n) (e : ∀ p, c.V p)
     (T : (PiTensorProduct ℂ fun p => c.V p) →ₗ[ℂ] AdelicFunction F n) (hT : c.IsProduct P e T)
     (ω : ∀ v : Pl F, (lf v).Kˣ →* ℂˣ) (hωc : ∀ v, Continuous (ω v))
     (hω : ∀ v, (c.fin v).IsCentralCharacter (ω v)) (S : Finset (Pl F)) (hS : ∀ v ∉ S, ω v = 1) :
     TrivCC P := by
-  have hall := localChars_trivial hWA P hW c e T hT ω hωc hω S hS
+  have hall := localChars_trivial P hW c e T hT ω hωc hω S hS
   have hemp : ∀ v ∉ (∅ : Finset (Pl F)), ω v = 1 := fun v _ => hall v
   -- density of the mixed embedding (weak approximation with `S = ∅`)
   have hdense : DenseRange (mixedEmbedding F) := by
-    have h0 := hWA ∅
+    have h0 := (weakApproximation : WeakApproximation F) ∅
     have hfst : DenseRange (Prod.fst : (mixedEmbedding.mixedSpace F × ((v : (∅ : Finset (Pl F))) →
         v.1.adicCompletion F)) → mixedEmbedding.mixedSpace F) :=
       (Prod.fst_surjective).denseRange
@@ -570,12 +571,13 @@ theorem trivCC_of_embedded (hWA : WeakApproximation F) (P : Rep F n) (hW : P.W =
 /-- **F₃. `det ρ = 1 ⇒ TrivCC`, embedded case, weight zero.** Hypotheses, in order: pinned LLC
 data (`IsArt`, `IsLocalLanglandsCorrespondence`, `LocalDataNonempty`), pinned Frobenius existence,
 the pinned `Existence.central.2.2` (`LocalCentralCharacters`), pinned Flath `Factorisation` and
-`Uniqueness`, and the one isolated input `WeakApproximation F`. -/
+`Uniqueness`. Weak approximation is the theorem `weakApproximation` (`WeakApprox.lean`), not a
+hypothesis. -/
 theorem trivCC_of_det_one_embedded {a : ArtinMapFamily} {ε : EpsilonFactorFunction} {rec : Rec}
     (hA : IsArt a) (hL : IsLocalLanglandsCorrespondence a ε rec) (hLD : LocalDataNonempty)
     (hFr : FrobeniusElementsExist F) (hLCC : LocalCentralCharacters)
     (hFact : FlathDecomposition.Factorisation F) (hU : FlathDecomposition.Uniqueness F rec)
-    (hWA : WeakApproximation F) (P : Rep F n) (hW : P.W = ⊥) {φ : Fam F n} (hφ : P.Rec rec φ)
+    (P : Rep F n) (hW : P.W = ⊥) {φ : Fam F n} (hφ : P.Rec rec φ)
     (ι : PadicAlgCl ℓ ≃+* ℂ) (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ))
     (hdet : ∀ g, (ρ g).val.det = 1) (hm : Matching ι ρ φ) : TrivCC P := by
   obtain ⟨c, hc⟩ := (hFact n P).2.1
@@ -584,17 +586,17 @@ theorem trivCC_of_det_one_embedded {a : ArtinMapFamily} {ε : EpsilonFactorFunct
   obtain ⟨T, hT⟩ := hT e he
   choose ω hωc hω using fun v : Pl F => hLCC (lf v) n (c.fin v)
   obtain ⟨S, hS⟩ := exists_bad_finset hA hL c.fin hcRec.1 (good_places_WDSL hLD hFr ι ρ hdet hm) ω hω
-  exact trivCC_of_embedded hWA P hW c e T hT ω hωc hω S hS
+  exact trivCC_of_embedded P hW c e T hT ω hωc hω S hS
 
 /-- The cuspidal case. -/
 theorem trivCC_of_det_one_cuspidal {a : ArtinMapFamily} {ε : EpsilonFactorFunction} {rec : Rec}
     (hA : IsArt a) (hL : IsLocalLanglandsCorrespondence a ε rec) (hLD : LocalDataNonempty)
     (hFr : FrobeniusElementsExist F) (hLCC : LocalCentralCharacters)
     (hFact : FlathDecomposition.Factorisation F) (hU : FlathDecomposition.Uniqueness F rec)
-    (hWA : WeakApproximation F) (P : Rep F n) (hP : P.Cuspidal) {φ : Fam F n} (hφ : P.Rec rec φ)
+    (P : Rep F n) (hP : P.Cuspidal) {φ : Fam F n} (hφ : P.Rec rec φ)
     (ι : PadicAlgCl ℓ ≃+* ℂ) (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ))
     (hdet : ∀ g, (ρ g).val.det = 1) (hm : Matching ι ρ φ) : TrivCC P :=
-  trivCC_of_det_one_embedded hA hL hLD hFr hLCC hFact hU hWA P hP.2.1 hφ ι ρ hdet hm
+  trivCC_of_det_one_embedded hA hL hLD hFr hLCC hFact hU P hP.2.1 hφ ι ρ hdet hm
 
 end PGLDecorated
 

@@ -1,5 +1,5 @@
-# lake build PGLDecoratedAxioms at gln 9924a35 / Lean v4.34.1 / mathlib d13f23b, 2026-12-31T08:48Z
-# 50 main theorems; every line must list a subset of [propext, Classical.choice, Quot.sound]
+# lake build PGLDecoratedAxioms at gln 9924a35 / Lean v4.34.1 / mathlib d13f23b, 2026-12-31T09:25Z
+# 52 main theorems; every line must list a subset of [propext, Classical.choice, Quot.sound]
 'PGLDecorated.CGroup.cmap_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.CGroup.mem_range_cmap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.CGroup.cGroupEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -36,6 +36,8 @@
 'PGLDecorated.NegativeControls.nc5_length_zero_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.WD.iso_SL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.CGroup.cParamEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PGLDecorated.apx_denseRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PGLDecorated.weakApproximation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.good_places_WDSL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.exists_bad_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PGLDecorated.finite_scalar_formula' depends on axioms: [propext, Classical.choice, Quot.sound]

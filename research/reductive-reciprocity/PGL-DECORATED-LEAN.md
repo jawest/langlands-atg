@@ -165,3 +165,21 @@ absolute values.
   abstract form is in mathlib, but its transport to the pin's completion types is not done).
 * **Pinned forms.** `trivCC_of_det_one_cuspidal_clauses` (`PGLDecoratedCentral`, 73,549-module
   closure) and `trivCC_of_det_one_cuspidal_pinned` (`Results.Main`) are written. They are unbuilt.
+
+## Fourth pass: weak approximation proved
+
+`PGLDecorated/WeakApprox.lean` proves `WeakApproximation F` for every number field
+(`weakApproximation`, compiled, standard axioms only).
+* **One joint density result.** `AbsoluteValue.denseRange_algebraMap_pi` is applied once to
+  `InfinitePlace F ⊕ S`. Inequivalence: `eq_iff_isEquiv` for two infinite places; the test
+  element `2` for an infinite against a finite place; an integer in one prime but not the other
+  for two finite places.
+* **Maps out of `WithAbs`.** The finite factors map into `adicCompletion` by
+  `WithAbs.equiv ≫ algebraMap`, an isometry with dense range. The infinite factors go through
+  `w.Completion` and then `ringEquiv_mixedSpace`.
+* **Assembly.** The finite coordinates are kept throughout. No equivalence of completed fields is
+  used, and joint density is never inferred from separate densities.
+
+The hypothesis `hWA` is removed from `trivCC_of_det_one_embedded`/`_cuspidal` and from both pinned
+wrappers. The weight-zero embedded-cusp implication `det ρ = 1 ⇒ TrivCC` now needs only pinned
+clauses.
