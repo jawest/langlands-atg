@@ -165,3 +165,25 @@ open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
 #print axioms PGLDecorated.scalarInv_of_finTrivCC
 #print axioms PGLDecorated.ScalarTransportControls.nc9_log_jordan
 #print axioms PGLDecorated.ScalarTransportControls.nc10_nonclosed
+-- prescribed weighted central action (WeightedCentral, PGL-ANCHOR-CHARACTER.md §2)
+#print axioms PGLDecorated.finite_scalar_formula_pt
+#print axioms PGLDecorated.finNorm_mul
+#print axioms PGLDecorated.finNorm_inv
+#print axioms PGLDecorated.finNorm_principalFin
+#print axioms PGLDecorated.mixedNorm_ringEquiv
+#print axioms PGLDecorated.adelicAbs_idele
+#print axioms PGLDecorated.adelicAbs_principal
+#print axioms PGLDecorated.finNorm_principal_shift
+#print axioms PGLDecorated.finNorm_principalFin_inv
+#print axioms PGLDecorated.corrExt_continuousOn
+#print axioms PGLDecorated.finite_scalar_formula_normPow
+#print axioms PGLDecorated.centralNormPow_of_finite_formula
+#print axioms PGLDecorated.centralNormPow_of_WDDetNrm
+#print axioms PGLDecorated.WDDetNrm_of_cofinite
+#print axioms PGLDecorated.centralNormPow_iff_WDDetNrm
+#print axioms PGLDecorated.WDDetNrm_zero_iff
+#print axioms PGLDecorated.centralNormPow_zero_iff
+#print axioms PGLDecorated.trivCC_of_det_one_weighted
+#print axioms PGLDecorated.adelicAbs_infPlace
+#print axioms PGLDecorated.adelicAbs_complexPlace
+#print axioms PGLDecorated.rt_local_normPow

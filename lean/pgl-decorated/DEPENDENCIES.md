@@ -61,7 +61,9 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | same, pinned clauses | `embeddedEquiv_clauses`, `embeddedEquiv_clauses_mk_eq_iff` (`PGLDecoratedCentral`), `embeddedEquiv_pinned`, `embeddedEquiv_pinned_mk_eq_iff` (`PGLDecoratedInstantiate`) | **G-heavy+ / G-main** | real clauses; `cuspidalRecordUnique_of_dictionary` |
 | §7A with exact pinned clauses, record equality for fixed `ρ` | `embedded_two_way_clauses` (`PGLDecoratedCentral`), `embedded_two_way_pinned` (`PGLDecoratedInstantiate`) | **G-heavy+ / G-main** | as above, real clauses; `cuspidal_record_eq` |
 | same, with pinned types | `trivCC_of_det_one_cuspidal_clauses` (`PGLDecoratedCentral`), `trivCC_of_det_one_cuspidal_pinned` (`PGLDecoratedInstantiate`) | **G-heavy+ / G-main** | as above, real `Existence` |
-| Lemma 3.4 (⇒) for a general subquotient (`W ≠ ⊥`), and `k ≠ 0` | — | **gate G-cc⇒, G-ε** | the finite product formula holds for any `W`; the limit step needs §3's finite-dimensional slice |
+| Lemma 3.4 (⇒), general subquotient (any `W`), `k = 0`: cofinite `WDSL` ⇒ `TrivCC` | `trivCC_of_det_one_subquotient`, `trivCC_of_det_one_weighted` | compiled | pinned LLC, `LocalCentralCharacters`, Flath |
+| Lemma 3.4 (⇒), general subquotient (any `W`), **every `k ∈ ℤ`**: cofinite `WDDetNrm (φ.fin v) k` ⇒ `CentralNormPow P k` ⇒ `WDDetNrm` at every finite place | `centralNormPow_of_WDDetNrm`, `WDDetNrm_of_cofinite`, `centralNormPow_iff_WDDetNrm` (`WeightedCentral.lean`) | compiled | pinned LLC (`IsArt`, `IsLocalLanglandsCorrespondence`), `LocalCentralCharacters`, Flath `Factorisation`/`Uniqueness`; no global `Ω`, no Schur lemma, `W` not closed |
+| Galois side for `k ≠ 0`: `det ρ = ε^k` ⇒ cofinite `WDDetNrm (φ.fin v) k` | — | **gate G-ε** (+ G-WDdet at bad places) | cyclotomic character in pinned light types and its Frobenius normalization |
 | `TrivCC` invariance under `IsoTo` | `FinTrivCC.of_isoTo`, `trivCC_iff_finTrivCC`, `TrivCC.of_isoTo` (`ScalarTransport.lean`) | compiled (**G-arch closed**) | none beyond `Rep` |
 | Lemma 3.5 | `WD.iso_SL` | compiled | none |
 | Flath / §4 well-definedness | `isoTo_iff_fam_iso`, `fam_iso_of_rec`, `exists_rec` | compiled | Flath |
@@ -149,7 +151,28 @@ Added in the second pass. None of these is compiled yet; they are gated as marke
 | central actions depend only on the family up to isomorphism; decorated fibre; scalar quotient under `FinTrivCC` | `centralBy_of_fam_iso`, `trivCC_of_fam_iso`, `pgl_fibre_trivCC`, `scalarInv_of_finTrivCC` | Flath `Uniqueness` (first three) |
 | regressions: logarithmic Jordan action, one translate is not enough (`√2` irrational); a non-closed submodule whose finite-dimensional intersections are closed; a non-unitary `Ω = |·|^3` and an arbitrary `Ω` | `nc9_log_jordan`, `nc10_nonclosed`, three `example`s in `ScalarTransport.lean` | none (mathlib) |
 
-Not done here: construction of a nonzero-weight central character from finite determinant data.
+Not done there: a central character from finite determinant data. For a **prescribed** weight
+`|·|^k` this is done in the next table. §1 of `PGL-ANCHOR-CHARACTER.md`, a character of unspecified
+weight built from one anchor vector, is not formalized.
+
+### Prescribed weighted central action (`PGL-ANCHOR-CHARACTER.md` §2, `b7cf8fb`), compiled
+
+Read from `review/dot-pgl-central-bridge` without merging. File `PGLDecorated/WeightedCentral.lean`,
+plus `finite_scalar_formula_pt` in `CuspCentral.lean`.
+
+| Item | Lean | Inputs |
+|---|---|---|
+| finite product formula with premise `ω_v(b_v) = 1` off `T`, for the given `b` (old statement kept as a corollary) | `finite_scalar_formula_pt`, `finite_scalar_formula` | Flath `IsProduct`, local central characters |
+| pinned norms: `\|z\|_𝔸 = N_∞(z_∞) ‖z_f‖_f`, `N_∞ = mixedEmbedding.norm` with multiplicity two at complex places; `‖·‖_f` multiplicative, equal to mathlib's finite-adele norm | `adelicAbs_idele`, `mixedNorm_ringEquiv`, `finNorm_eq_norm`, `finNorm_mul`, `finNorm_inv` | none (mathlib) |
+| **principal product formula** in the pinned `adelicAbs` convention; inverse principal shift `‖a_f⁻¹ z_f‖_f = N_∞(a) ‖z_f‖_f` | `adelicAbs_principal`, `finNorm_principalFin`, `finNorm_principal_shift`, `finNorm_principalFin_inv` | none (mathlib `coe_norm_eq_abs_norm`, `coe_norm_eq_inv_abs_norm`, `norm_eq_norm`) |
+| weighted finite formula: `ω_v = ‖·‖^k` off `S` ⇒ `R(b) f ≡ ‖b‖_f^k ∏_{v∈S} δ_v(b_v) f`, via `T = S ∪ {‖b_v‖ ≠ 1}` (`hasFiniteMulSupport_norm`) | `finite_scalar_formula_normPow`, `corr`, `char_eq_normPow_mul_corr`, `corr_eq_one` | Flath `IsProduct`, local central characters |
+| limit: `CentralNormPow P k` for any `W`; coefficient `N_∞(m)^k ‖z_f‖_f^k ∏_S δ_v(z_v/t_v)`, continuous on the unit locus for every `k`; only `S` in weak approximation | `centralNormPow_of_finite_formula`, `corrExt_continuousOn` | as above + continuous `ω_v`; `archSpan_finiteDimensional`, `weakApproximation`, `rt_principalInf_shift` |
+| assembly; upgrade cofinite ⇒ every finite place | `centralNormPow_of_WDDetNrm`, `WDDetNrm_of_cofinite`, `centralNormPow_iff_WDDetNrm` | pinned LLC, `LocalCentralCharacters`, Flath `Factorisation`/`Uniqueness` |
+| regressions: `k = 0` (= `TrivCC`, recovers N9); `k = -1`; complex-place multiplicity `‖t‖²`; `‖2_f⁻¹‖_f = 2` over `ℚ`; an idèle at one place `v ∉ S` acts by `‖t‖_v^k`, not `1` | `WDDetNrm_zero_iff`, `centralNormPow_zero_iff`, `trivCC_of_det_one_weighted`, an `example`, `adelicAbs_infPlace`, `adelicAbs_complexPlace`, an `example`, `rt_local_normPow` | none / as above |
+
+Not done: the global cyclotomic character and its Frobenius normalization (G-ε), the passage from
+`det ρ = ε^k` to cofinite `WDDetNrm` (G-ε, G-WDdet), the automorphic twist `f ↦ |det|^s f`
+(G-twist), and the heavy-import replay (G-heavy+).
 
 ## 4. Open gates (precise)
 
@@ -160,7 +183,7 @@ Not done here: construction of a nonzero-weight central character from finite de
 | **G-main** | Compile `PGLDecoratedInstantiate.lean` (imports `Results.Main`, 125,229-module closure): discharge through `Results.words` and audit upstream `#print axioms` | not started; see `BUILD.md` |
 | **G-RP** | `PGLAd ≅ ∏' PGL_n(F_v)` (restricted product of local projective groups) | only injectivity of each local factor is proved (`localToAd_injective`); surjectivity needs Hilbert 90 and integral lifting a.e. (Lemma 3.1) |
 | **G-smooth** | intrinsic smoothness, `K`-finiteness and Capelli centre-finiteness on `PGLAd` (§6 "Charts", "Capelli") | not defined by pullback; requires charts on `PGL_n(F_∞)` and the Capelli generation argument |
-| **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` for a general subquotient: **closed** for every pinned subquotient with Flath data and the cofinite determinant test (`trivCC_of_det_one_subquotient`); the archimedean slice (`RadialSlice`) is now a theorem (`radialSlice`). G-arch along `IsoTo` is closed (`TrivCC.of_isoTo`, and `CentralBy.of_isoTo` for any prescribed `Ω`). Weight `k ≠ 0` remains open: no central character `Ω` is **constructed** from finite determinant data | needs Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (existence of a central character `Ω` on `P.V/P.W`); given `Ω`, its transport and its local components are compiled |
+| **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` for a general subquotient: **closed** for every pinned subquotient with Flath data and the cofinite determinant test (`trivCC_of_det_one_subquotient`); the archimedean slice (`RadialSlice`) is now a theorem (`radialSlice`). G-arch along `IsoTo` is closed (`TrivCC.of_isoTo`, and `CentralBy.of_isoTo` for any prescribed `Ω`). Weight `k ≠ 0` is **closed for the prescribed character `\|·\|^k`**: cofinite `WDDetNrm (φ.fin v) k` gives `CentralNormPow P k` for every pinned subquotient (`centralNormPow_of_WDDetNrm`), with no global `Ω`, no Schur lemma and no closedness of `W`. Open: only a character of **unspecified** weight from finite data (`PGL-ANCHOR-CHARACTER.md` §1), which the `PGL_n` route does not need | the Galois-side input `det ρ = ε^k ⇒` cofinite `WDDetNrm` is G-ε/G-WDdet; the twist is G-twist |
 | **G-WDdet** | `det WD_v(ρ)^{F-ss} = det ρ|_{W_v}` at every `v` | `v ∤ ℓ`: needs surjectivity of `Gal(F̄/F) → Gal(K̄_v/K_v)` against `IsRestriction`. `v ∣ ℓ`: needs `det ∘ D_pst = D_pst ∘ det` (Fontaine) |
 | **G-ε** | the `ℓ`-adic cyclotomic character in pinned light types | no light-closure upstream definition; (D-ii) global statements use it |
 | **G-twist** | Lemma 3.9: `f ↦ |det|^s f` maps pinned `Rep`s to `Rep`s, twisting families | requires `IsAut` preservation (smoothness, `𝔷`-finiteness, growth) for upstream `IsAut` |

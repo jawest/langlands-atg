@@ -18,9 +18,10 @@ Steps, all with the light closure:
   included (`LocalCentralCharacters`). LLC `cc` then gives `ω_v = 1` at good places, so off a
   finite set `S` (`exists_bad_finset`).
 * **C. Finite product formula** (`finite_scalar_formula`, any `W`). For the whole finite scalar
-  idèle `b`, `R(b) f ≡ (∏_{v ∈ S} ω_v(b_v)) f (mod W)`. The proof applies Flath
-  `IsProduct.finite` to `h = b·1_n` and pure restricted tensors, pulls out finitely many scalars
-  by multilinearity, and extends by span induction and `IsProduct.onto`.
+  idèle `b`, `R(b) f ≡ (∏_{v ∈ S} ω_v(b_v)) f (mod W)`. The pointwise form
+  `finite_scalar_formula_pt` only needs `ω_v(b_v) = 1` off `S`, for the given `b`. The proof
+  applies Flath `IsProduct.finite` to `h = b·1_n` and pure restricted tensors, pulls out finitely
+  many scalars by multilinearity, and extends by span induction and `IsProduct.onto`.
 * **D. Principal invariance** (`rt_principal`): `R(a) f = f` for `a ∈ F^×`, exactly
   (`IsAut.inv`, centrality).
 * **E. Archimedean identity for `W = ⊥`** (`rt_infPart_principal`):
@@ -181,14 +182,16 @@ def rtL (g : G F n) : AdelicFunction F n →ₗ[ℂ] AdelicFunction F n where
 
 @[simp] lemma rtL_apply (g : G F n) (f : AdelicFunction F n) : rtL g f = rt g f := rfl
 
-/-- **C. Finite product formula.** Let `P` be any pinned `Rep` with Flath product data `(c, e, T)`.
-Suppose the components `c.fin v` have central characters `ω v`, trivial off a finite set `S`.
-Then the whole finite scalar idèle `b` acts on `P.V/P.W` by `∏_{v ∈ S} ω_v(b_v)`. -/
-theorem finite_scalar_formula (P : Rep F n) (c : FlathDecomposition.Components F n)
+/-- **C. Finite product formula, pointwise premise.** Let `P` be any pinned `Rep` with Flath
+product data `(c, e, T)`, and let the components `c.fin v` have central characters `ω v`. Fix a
+finite scalar idèle `b` and a finite set `S` with `ω_v(b_v) = 1` for `v ∉ S` (the set may depend
+on `b`). Then `b` acts on `P.V/P.W` by `∏_{v ∈ S} ω_v(b_v)`. -/
+theorem finite_scalar_formula_pt (P : Rep F n) (c : FlathDecomposition.Components F n)
     (e : ∀ p, c.V p) (T : (PiTensorProduct ℂ fun p => c.V p) →ₗ[ℂ] AdelicFunction F n)
     (hT : c.IsProduct P e T) (ω : ∀ v : Pl F, (lf v).Kˣ →* ℂˣ)
-    (hω : ∀ v, (c.fin v).IsCentralCharacter (ω v)) (S : Finset (Pl F)) (hS : ∀ v ∉ S, ω v = 1)
-    (b : (FiniteAdeleRingOf F)ˣ) {f : AdelicFunction F n} (hf : f ∈ P.V) :
+    (hω : ∀ v, (c.fin v).IsCentralCharacter (ω v)) (b : (FiniteAdeleRingOf F)ˣ)
+    (S : Finset (Pl F)) (hS : ∀ v ∉ S, ω v (finUnitAt b v) = 1)
+    {f : AdelicFunction F n} (hf : f ∈ P.V) :
     rt (finiteAdelicInclusion (blockScalarDiagonal n b)) f -
       (∏ v ∈ S, (ω v (finUnitAt b v) : ℂ)) • f ∈ P.W := by
   set h : GL (Fin n) (FiniteAdeleRingOf F) := blockScalarDiagonal n b
@@ -231,6 +234,18 @@ theorem finite_scalar_formula (P : Rep F n) (c : FlathDecomposition.Components F
     rw [hLapp]; abel
   rw [this, map_add]
   exact P.W.neg_mem (P.W.add_mem h1 h2)
+
+/-- **C. Finite product formula** (original form, a corollary of `finite_scalar_formula_pt`).
+If the `ω v` are trivial off a finite set `S`, the whole finite scalar idèle `b` acts on
+`P.V/P.W` by `∏_{v ∈ S} ω_v(b_v)`. -/
+theorem finite_scalar_formula (P : Rep F n) (c : FlathDecomposition.Components F n)
+    (e : ∀ p, c.V p) (T : (PiTensorProduct ℂ fun p => c.V p) →ₗ[ℂ] AdelicFunction F n)
+    (hT : c.IsProduct P e T) (ω : ∀ v : Pl F, (lf v).Kˣ →* ℂˣ)
+    (hω : ∀ v, (c.fin v).IsCentralCharacter (ω v)) (S : Finset (Pl F)) (hS : ∀ v ∉ S, ω v = 1)
+    (b : (FiniteAdeleRingOf F)ˣ) {f : AdelicFunction F n} (hf : f ∈ P.V) :
+    rt (finiteAdelicInclusion (blockScalarDiagonal n b)) f -
+      (∏ v ∈ S, (ω v (finUnitAt b v) : ℂ)) • f ∈ P.W :=
+  finite_scalar_formula_pt P c e T hT ω hω b S (fun v hv => by rw [hS v hv, MonoidHom.one_apply]) hf
 
 
 /-! ### D. Principal invariance -/

@@ -61,6 +61,8 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/ArchSlice.lean` | N1, N5, N6: radial flows, `hArch` from `RadialSlice`, `trivCC_of_det_one_radial` |
 | `PGLDecorated/CapelliAlgebra.lean` | N3, N3′ abstractly (mathlib only): Capelli polynomial, `u^{n-1}` coefficient, coefficient extraction |
 | `PGLDecorated/CapelliSlice.lean` | N1/N2 for all Lie directions, N3 on `V`, N4; `radialSlice`, `trivCC_of_det_one_subquotient` |
+| `PGLDecorated/ScalarTransport.lean` | finite scalar interpolation: `FinTrivCC ↔ TrivCC`, `TrivCC.of_isoTo`, `CentralBy.of_isoTo` for an arbitrary `Ω` |
+| `PGLDecorated/WeightedCentral.lean` | `PGL-ANCHOR-CHARACTER.md` §2: cofinite `WDDetNrm k` ⇒ `CentralNormPow P k` for every `k : ℤ` and any `W`; pinned principal product formula; upgrade to every finite place |
 | `PGLDecorated/NegativeControls.lean` | NC1–NC8 (NC6: nontrivial quadratic character passing the absolute-value test; NC7: single-valued-up-to-equivalence is not a graph of an equivalence, so §7A needs record equality; NC8: `GL_2(ℚ)`- but not `SL_2(ℚ)`-conjugate unipotents) |
 | `PGLDecoratedCentral/CuspCentralPinned.lean` | the same with exact pinned types (`Existence`, `Model.Matching`, …) (**G-heavy+**) |
 | `PGLDecoratedAxioms.lean` | axiom audit |
