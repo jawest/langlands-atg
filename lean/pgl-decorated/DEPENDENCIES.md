@@ -102,6 +102,20 @@ Added in the second pass. None of these is compiled yet; they are gated as marke
 | (C1) cuspidal multiplicity one without published input | `cuspidalMultiplicityOne_of_dictionary` | **G-heavy** | `Model.Extensions`, `Model.AutomorphicFormDictionary`, Flath |
 | pinned instantiations | `own_equiv_pinned`, `pgl_fibre_pinned`, `cuspidal_record_eq_pinned` | **G-main** | `Results.words`, `Results.galois_to_automorphic` |
 
+### Scalar quotient `PGLAd = GL_n(𝔸)/𝔸^×` (§6 of the central bridge), compiled
+
+| Item | Lean | Inputs |
+|---|---|---|
+| quotient group from the pinned `G F n` and pinned idèle scalars | `scalarSubgroup`, `PGLAd`, `proj`, `ratMap` | none |
+| pullback / descent with both inverse laws | `descL_pbL`, `pbL_descL_iff`, `descEquiv` | none |
+| rational left invariance; right translations | `leftRatInv_iff`, `pbL_rtQ`, `descL_rt` | none |
+| unipotent radicals meet scalars trivially; constant-term test transports | `uni_eq_scalar`, `proj_uni_injective`, `hasVanishingConstantTerms_iff` | none |
+| local `GL_n(F_v)/F_v^×` embeds in `PGLAd` (not the restricted product) | `localToAd`, `localToAd_injective` | none |
+| actual cusps of `embeddedEquiv` descend | `descSpaceEquiv`, `map_pbL_descSpace`, `descSpace_props`, `embeddedEquiv_descSpace` | `embeddedEquiv` hypotheses |
+| rank one regression | `pglAd_one_subsingleton`, `scalarInv_one_const`, `autPt_one_const` | none |
+| adjoint height: lift-independence, `H_ad ≪ H²`, `H(zh) ≪ H_ad` | `adjHeight_scalar`, `adjHeight_le`, `height_rescale_le` | none |
+| moderate growth: pinned ⟺ adjoint-height, for scalar-invariant functions; actual cusps | `growth_iff`, `autPt_adjGrowth` | none |
+
 ## 4. Open gates (precise)
 
 | Gate | What is missing | Why it is not closed here |
@@ -109,6 +123,8 @@ Added in the second pass. None of these is compiled yet; they are gated as marke
 | **G-heavy** | Compile `PGLDecoratedPinned` (real statement modules; closure 67,874 gln modules / 11.35M lines): mirror ↔ pinned transport, clause-level Prop. 8.1 and fibre, forms-dictionary cusp theorems. Smallest real test: `PGLDecoratedPinned.Probe` (67,869) | That closure is being built now (started 2026-12-31T07:54Z). The 367-module medium closure took 50m46s wall (226 CPU-min) under shared load, so linear extrapolation by lines (×100) gives ~375 CPU-hours, i.e. ~1.5–3 days wall at 6–12 threads |
 | **G-heavy+** | Compile `PGLDecoratedCentral` (`Existence.Objects`; 73,549 modules with the above) | 5,675 modules beyond the running build |
 | **G-main** | Compile `PGLDecoratedInstantiate.lean` (imports `Results.Main`, 125,229-module closure): discharge through `Results.words` and audit upstream `#print axioms` | not started; see `BUILD.md` |
+| **G-RP** | `PGLAd ≅ ∏' PGL_n(F_v)` (restricted product of local projective groups) | only injectivity of each local factor is proved (`localToAd_injective`); surjectivity needs Hilbert 90 and integral lifting a.e. (Lemma 3.1) |
+| **G-smooth** | intrinsic smoothness, `K`-finiteness and Capelli centre-finiteness on `PGLAd` (§6 "Charts", "Capelli") | not defined by pullback; requires charts on `PGL_n(F_∞)` and the Capelli generation argument |
 | **G-arch** | `TrivCC P → P'.IsoTo P.W P.V → TrivCC P'` | `IsoTo` intertwines only `(𝔤, K) × G(𝔸_f)`. Archimedean scalars act by `rt`; their action is determined by `exp(𝔷)` and `Z(ℝ) ∩ K` on `𝔷`-finite vectors, which needs an analytic argument |
 | **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` for a general subquotient (**embedded case done**, unconditionally given the pinned clauses) | needs (i) Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (central character existence); (ii) a character of `𝔸^×/F^×` is determined by almost all local components (weak approximation); (iii) the archimedean central action (G-arch) |
 | **G-WDdet** | `det WD_v(ρ)^{F-ss} = det ρ|_{W_v}` at every `v` | `v ∤ ℓ`: needs surjectivity of `Gal(F̄/F) → Gal(K̄_v/K_v)` against `IsRestriction`. `v ∣ ℓ`: needs `det ∘ D_pst = D_pst ∘ det` (Fontaine) |

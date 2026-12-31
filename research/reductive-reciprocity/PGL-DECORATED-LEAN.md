@@ -255,3 +255,33 @@ clauses.
   `PGLDecoratedCentral`. `embeddedEquiv_pinned` and its graph lemma live in
   `PGLDecoratedInstantiate`, with the `Results.words` conjuncts extracted by `Prop`-level
   destructuring, so the `def` contains no `And` elimination.
+
+## Seventh pass: the scalar quotient on actual functions (§6 of the central bridge)
+
+`PGLDecorated/ScalarQuotient.lean` and `PGLDecorated/AdjHeight.lean` are compiled, using light
+imports only.
+* **The group.** `PGLAd F n = GL_n(𝔸_F)/𝔸_F^×` is built from the pinned `G F n` and the pinned
+  idèle scalars `blockScalarDiagonal n`.
+  - It is the scalar quotient, not the restricted product of local `PGL_n(F_v)`.
+  - Each local `GL_n(F_v)/F_v^×` embeds injectively via `finitePlaceEmbedding`. The
+    restricted-product identification is gate G-RP.
+* **Descent.** Pullback and descent of complex functions satisfy both inverse laws: always
+  `descL ∘ pbL = id`, and `pbL ∘ descL = id` iff the function is scalar invariant. This gives
+  `scalarInvSubmodule ≃ₗ (PGLAd → ℂ)`.
+* **Transport.** The following carry over to `PGLAd`:
+  - rational left invariance (`IsAut.inv`);
+  - right translations;
+  - the pinned unipotent constant-term test, along projected unipotent radicals. These are
+    faithful: a unipotent radical meets the scalars trivially.
+* **Actual cusps.** For every cusp of `embeddedEquiv`, `V ≃ₗ descSpace` and pullback recovers `V`
+  exactly. The descended space is left `GL_n(F)`-invariant, stable under projected finite and
+  archimedean-compact translations, and satisfies the transported cusp test.
+* **Rank one.** `PGLAd F 1` is trivial, and scalar-invariant functions on `GL_1(𝔸)` are constant.
+* **Analytic condition.** §6's adjoint height `H_ad` is proved, not defined by pullback:
+  - it is invariant under archimedean scalars;
+  - `H_ad ≤ 1 + #c · height²`;
+  - after rescaling, `height(zh) ≤ 1 + n²(1 + H_ad(h))`.
+  Hence pinned `IsAut` growth ⟺ `H_ad`-growth for scalar-invariant functions. In particular every
+  actual cusp has `H_ad`-moderate growth (`autPt_adjGrowth`).
+* **Gaps.** Intrinsic smoothness, `K`-finiteness and Capelli centre-finiteness on `PGLAd` (gate
+  G-smooth), and the restricted-product identification (gate G-RP).

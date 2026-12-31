@@ -89,3 +89,25 @@ open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
 #print axioms PGLDecorated.NegativeControls.nc7_single_valued_needed
 #print axioms PGLDecorated.NegativeControls.nc8_GL_conj
 #print axioms PGLDecorated.NegativeControls.nc8_not_SL_conj
+-- scalar quotient PGLAd = GL_n(𝔸)/𝔸^× and descent (ScalarQuotient)
+#print axioms PGLDecorated.descL_pbL
+#print axioms PGLDecorated.pbL_descL_iff
+#print axioms PGLDecorated.descEquiv
+#print axioms PGLDecorated.leftRatInv_iff
+#print axioms PGLDecorated.descL_rt
+#print axioms PGLDecorated.proj_uni_injective
+#print axioms PGLDecorated.hasVanishingConstantTerms_iff
+#print axioms PGLDecorated.localToAd_injective
+#print axioms PGLDecorated.descSpaceEquiv
+#print axioms PGLDecorated.map_pbL_descSpace
+#print axioms PGLDecorated.descSpace_props
+#print axioms PGLDecorated.embeddedEquiv_descSpace
+#print axioms PGLDecorated.pglAd_one_subsingleton
+#print axioms PGLDecorated.scalarInv_one_const
+#print axioms PGLDecorated.autPt_one_const
+-- adjoint height and moderate growth (AdjHeight)
+#print axioms PGLDecorated.adjHeight_scalar
+#print axioms PGLDecorated.adjHeight_le
+#print axioms PGLDecorated.height_rescale_le
+#print axioms PGLDecorated.growth_iff
+#print axioms PGLDecorated.autPt_adjGrowth

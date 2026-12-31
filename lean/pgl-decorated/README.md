@@ -54,6 +54,8 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/CuspCentral.lean` | `det ρ = 1 ⇒ TrivCC` for an embedded cusp (weight 0): finite product formula, principal invariance, weak-approximation elimination (no hypothesis beyond the pinned clauses) |
 | `PGLDecorated/Embedded7A.lean` | §7A: irreducible `det = 1` Galois reps ↔ embedded cusps with trivial central action (both directions, uniqueness up to `SL_n`/`IsoTo`); rank-one `det ρ = 1` without Chebotarev |
 | `PGLDecorated/EmbeddedEquiv.lean` | §7A as an equivalence `SLClass ≃ AutPt` (`SL_n`-conjugacy classes ≃ embedded algebraic cusps with `TrivCC`), inverse laws, graph `= Rel`; record equality from `CuspidalRecordUnique`, separate from `IsoTo` |
+| `PGLDecorated/ScalarQuotient.lean` | `PGLAd = GL_n(𝔸)/𝔸^×` from pinned objects; descent/pullback with inverse laws; rational invariance, right translation and constant-term transport; local embeddings; descent of the cusps of `embeddedEquiv`; rank-one regression |
+| `PGLDecorated/AdjHeight.lean` | §6 adjoint height: lift-independence, comparison with the pinned `height` both ways, growth equivalence, applied to actual cusps |
 | `PGLDecorated/NegativeControls.lean` | NC1–NC8 (NC6: nontrivial quadratic character passing the absolute-value test; NC7: single-valued-up-to-equivalence is not a graph of an equivalence, so §7A needs record equality; NC8: `GL_2(ℚ)`- but not `SL_2(ℚ)`-conjugate unipotents) |
 | `PGLDecoratedCentral/CuspCentralPinned.lean` | the same with exact pinned types (`Existence`, `Model.Matching`, …) (**G-heavy+**) |
 | `PGLDecoratedAxioms.lean` | axiom audit |
