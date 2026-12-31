@@ -56,6 +56,9 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/EmbeddedEquiv.lean` | §7A as an equivalence `SLClass ≃ AutPt` (`SL_n`-conjugacy classes ≃ embedded algebraic cusps with `TrivCC`), inverse laws, graph `= Rel`; record equality from `CuspidalRecordUnique`, separate from `IsoTo` |
 | `PGLDecorated/ScalarQuotient.lean` | `PGLAd = GL_n(𝔸)/𝔸^×` from pinned objects; descent/pullback with inverse laws; rational invariance, right translation and constant-term transport; local embeddings; descent of the cusps of `embeddedEquiv`; rank-one regression |
 | `PGLDecorated/AdjHeight.lean` | §6 adjoint height: lift-independence, comparison with the pinned `height` both ways, growth equivalence, applied to actual cusps |
+| `PGLDecorated/SubquotientCentral.lean` | N7–N9: `TrivCC` for arbitrary subquotients, given `hArch` (finite archimedean spans) |
+| `PGLDecorated/LinearODE.lean` | linear ODE uniqueness via the matrix exponential; Jordan-block regression |
+| `PGLDecorated/ArchSlice.lean` | N1, N5, N6: radial flows, `hArch` from `RadialSlice`, `trivCC_of_det_one_radial` |
 | `PGLDecorated/NegativeControls.lean` | NC1–NC8 (NC6: nontrivial quadratic character passing the absolute-value test; NC7: single-valued-up-to-equivalence is not a graph of an equivalence, so §7A needs record equality; NC8: `GL_2(ℚ)`- but not `SL_2(ℚ)`-conjugate unipotents) |
 | `PGLDecoratedCentral/CuspCentralPinned.lean` | the same with exact pinned types (`Existence`, `Model.Matching`, …) (**G-heavy+**) |
 | `PGLDecoratedAxioms.lean` | axiom audit |

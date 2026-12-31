@@ -13,6 +13,9 @@ import PGLDecorated.Embedded7A
 import PGLDecorated.EmbeddedEquiv
 import PGLDecorated.ScalarQuotient
 import PGLDecorated.AdjHeight
+import PGLDecorated.SubquotientCentral
+import PGLDecorated.LinearODE
+import PGLDecorated.ArchSlice
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls
 

@@ -285,3 +285,24 @@ imports only.
   actual cusp has `H_ad`-moderate growth (`autPt_adjGrowth`).
 * **Gaps.** Intrinsic smoothness, `K`-finiteness and Capelli centre-finiteness on `PGLAd` (gate
   G-smooth), and the restricted-product identification (gate G-RP).
+
+## Eighth pass: `TrivCC` for arbitrary subquotients (audit N1, N5–N9)
+
+Following [PGL-SUBQUOTIENT-CENTRAL-AUDIT.md](https://github.com/jawest/langlands-atg/blob/2996682ca72aaa6c1fee01bb6af32eccd533b7cb/research/reductive-reciprocity/PGL-SUBQUOTIENT-CENTRAL-AUDIT.md).
+
+* **N8/N9 (`SubquotientCentral.lean`).** `TrivCC P` holds for an arbitrary pinned `Rep` with
+  Flath data and the cofinite determinant test, given `hArch`, the finite-dimensionality of the
+  archimedean scalar spans.
+  - The one limit is taken in the closed finite slice `W ⊓ (R(z_f) archSpan f + ℂ f)`.
+  - `W` is never assumed closed.
+* **N1/N5/N6 (`LinearODE.lean`, `ArchSlice.lean`).** `hArch` is discharged from
+  `RadialSlice P`: every `f ∈ V` lies in a finite-dimensional `U' ≤ V` stable under the radial
+  derivatives.
+  - Radial curves are differentiable, via the pinned `SmFin.smooth` chart.
+  - The radial flow acts on `U'` by `exp(tM)`, exactly as functions (linear ODE uniqueness).
+  - The unitary part is absorbed by the pinned `SmFin.compactFinite`.
+* **Jordan-block regression.** For `M = !![0,1;0,0]`, `exp(tM)` acts unipotently: `R(e^t)L = L + t`
+  (audit E2), and the flow is not trivial.
+* **Strongest compiled statement:** `trivCC_of_det_one_radial`.
+* **Remaining hypothesis:** `RadialSlice P`. This is N2–N4: Capelli coefficient extraction from
+  `IsAut.centreFinite` on `U_f ⊓ V`, and the identification of `radD` with the pinned `lie j 1`.

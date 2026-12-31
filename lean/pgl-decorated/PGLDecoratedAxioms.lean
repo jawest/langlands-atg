@@ -111,3 +111,18 @@ open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
 #print axioms PGLDecorated.height_rescale_le
 #print axioms PGLDecorated.growth_iff
 #print axioms PGLDecorated.autPt_adjGrowth
+-- arbitrary subquotients: N7–N9 (SubquotientCentral), N1/N5/N6 (LinearODE, ArchSlice)
+#print axioms PGLDecorated.isClosed_of_finiteDimensional
+#print axioms PGLDecorated.trivCC_of_finite_formula
+#print axioms PGLDecorated.trivCC_of_det_one
+#print axioms PGLDecorated.trivCC_of_det_one_matching
+#print axioms PGLDecorated.linear_ode_eq_exp
+#print axioms PGLDecorated.jordan_flow
+#print axioms PGLDecorated.jordan_flow_ne
+#print axioms PGLDecorated.hasDerivAt_radial
+#print axioms PGLDecorated.rt_J_mem
+#print axioms PGLDecorated.rt_radProd_mem
+#print axioms PGLDecorated.unit_decomp
+#print axioms PGLDecorated.unitPart_unitary
+#print axioms PGLDecorated.archSpan_finiteDimensional_of_radialSlice
+#print axioms PGLDecorated.trivCC_of_det_one_radial
