@@ -125,9 +125,60 @@ Start with the trivial representation on split PGL₂. In normalized induction t
 
 **Reproducible operator check.** For $n=2,3$, take all monomials of total degree at most two in $n^2$ matrix entries, $s=1,2$, and $2u=-5,0,3$. Use $E_{ab}=\sum_r x_{ra}\partial_{rb}$ and evaluate $2^n\mathrm{capelli}(u)$ by applying columns in descending order, with diagonal addition $2u+n-1-2b$ to $2E_{bb}$ (zero-based $b$). Comparing the two polynomial coefficient lists after multiplication by $\det^s$ on the indicated side gave 420 equalities over the integers. This tests ordering and shift on polynomial functions, not the absolute-value multiplier on the negative determinant component or the analytic assertions.
 
-## 6. Boundaries and regression cases
+## 6. The scalar quotient on actual functions
+
+Here is an intrinsic version of the function space in [Lemma 3.2](PGL-FULL-CLOSURE.md). It uses the same **pointwise-in-the-basepoint** growth requirement as [`IsAut`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L19-L39), not a new uniform growth assertion.
+
+On $\mathrm{PGL}_n(\mathbf A)$ take left rationally invariant complex functions with open finite level, smooth at infinity, finite under the image of the standard maximal compact at infinity, finite under the centre of the complexified archimedean enveloping algebra, and of polynomial growth at each fixed basepoint for the conjugation height below. Pullback identifies this space with **exactly** the scalar-invariant functions satisfying `IsAut`. This statement concerns $n\ge1$, including the trivial quotient at $n=1$.
+
+### Charts and growth
+
+Over a field the quotient is the open set of invertible projective matrices. On the chart with an indicated entry nonzero, divide by that entry. These sections are smooth at infinity and continuous at finite places. Integral points over a local integer ring lift to integral invertible matrices: the projective line of representatives is free over the local ring, and invertibility means the determinant of a generator is a unit. Consequently lifts can be taken integral almost everywhere. This gives the rational and adelic surjections, with kernels the corresponding scalar groups. The finite adelic map is open: a basic open product maps to a product of local opens with the full standard compact at almost every place.
+
+An invariant function therefore descends uniquely. Rational invariance, open level and smoothness pass in both directions by the surjections and charts. In the pinned smoothness test the smooth function of a matrix only has to be smooth **on the invertible open set**; values outside it can be assigned arbitrarily. Pullback intertwines the compact actions and identifies their orbit spans.
+
+At each archimedean place $v$, set $a_v=\max_{ij}|h_{v,ij}|$ and $b_v=\max_{ij}|(h_v^{-1})_{ij}|$, using ordinary real or complex modulus. Define
+$
+ H_{\rm ad}([h])=1+\max_v a_v b_v .
+$
+This is independent of the lift. Indeed the coefficient of the matrix unit $E_{ij}$ in $h_v E_{kl}h_v^{-1}$ is $h_{v,ik}(h_v^{-1})_{lj}$, so the product is the largest absolute matrix entry of the conjugation action on the **full matrix algebra**. Its inverse has the same maximum. For the pinned height $H$, with constants depending only on the fixed coordinates and $n,F$,
+$
+ H_{\rm ad}([h])\ll H(h)^2,\qquad
+ H(zh)\ll H_{\rm ad}([h])\quad\text{for }z_v=a_v^{-1}.
+$
+For the second inequality the largest forward entry at each place is now one and the largest inverse entry is $a_v b_v$. Both estimates use only equivalence of the mixed-space norm with the finite coordinate maximum. There is no need to take an infimum or extract a root of the determinant. In the pinned growth bound for a fixed $g$, replace **only** $h$ by $zh$. The function value is unchanged and the constants are those for the same $g$. The first inequality gives the converse.
+
+### Why the pinned Capelli tests give exactly centre-finiteness
+
+We include the algebra to specify the column order and the effect of the quotient. In a single complexified $\mathfrak{gl}_n$ factor let $E_{ij}$ now denote the Lie generators, indexed from zero. The operator in the [pinned definition](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/GeneralLinear/EveryPlace/Statement.lean#L84-L92) is the column determinant of
+$
+ E+\mathrm{diag}\big(u+(n-1)/2-j\big)_{0\le j<n}.
+$
+The rightmost factor acts first. Here is a direct check of centrality. In the exterior algebra of the dual standard representation tensored with the enveloping algebra put $C_j(t)=\sum_i e_i E_{ij}+t e_j$. The Lie brackets give
+$
+ C_j(t)C_l(t-1)+C_l(t)C_j(t-1)=0.
+$
+Indeed the unshifted anticommutator is $C_l(0)e_j+C_j(0)e_l$, cancelled by the cross terms. Thus the product of $n$ columns at successive decreasing arguments is alternating in the column **indices**, keeping the arguments in their slots. Its top exterior coefficient for the ordered columns is the stated determinant.
+
+Act by $E_{pq}$ on both factors, by the dual action $e_i\mapsto-\delta_{ip}e_q$ and the adjoint action on the enveloping algebra. The two terms involving $E_{pj}$ cancel, leaving $C_j(t)\mapsto-\delta_{jp}C_q(t)$. By alternation the product transforms by $-\delta_{pq}$, which is already the action on the top exterior power. The coefficient therefore commutes with every generator.
+
+The coefficient of $u^{n-r}$ has PBW symbol the degree-$r$ characteristic invariant (the sum of principal $r$-minors). These generate the invariant polynomials: restriction to diagonal matrices gives the elementary symmetric polynomials and is injective by density of the regular semisimple locus, using trace to identify the dual. The leading symbol of a central element is invariant. Subtract a polynomial in the coefficients with that symbol and induct on degree. This proves generation of the centre. Interpolation at $n+1$ arguments interchanges stability under the coefficients and stability under all evaluations.
+
+At a real place these are the ordinary complexified matrix generators. At a complex place the real Lie algebra complexifies into two copies; the operators $(X-iJX)/2$ for the real matrix units give one copy, and conjugating the completion chart gives the other. Here $J$ is multiplication by $i$ in the original complex Lie algebra. The universal chart quantifier in `AtInf` is essential. Finally $\mathfrak{gl}_n=\mathfrak{sl}_n\oplus\mathfrak z$; projection kills the scalar summand and maps the enveloping centre onto that of $\mathfrak{pgl}_n$. Indeed the enveloping algebra is a polynomial algebra in the scalar generator over $U(\mathfrak{sl}_n)$, and centrality is coefficientwise. The same argument factor by factor gives the joint centre.
+
+There is a small point about the witness space. Given a smooth invariant function and a finite-dimensional pinned Capelli witness, take the span of **all iterated Capelli evaluations on that function**, including the empty word. This lies inside the witness and consists of smooth scalar-invariant functions because scalar translations commute with differentiation. It therefore descends, and by the generation argument its descent is centre-stable. Conversely pull back the finite-dimensional orbit span under the quotient centre. This supplies a single pinned witness for all charts, without assuming arbitrary members of the original witness were smooth.
+
+**Order check.** In ranks $1$ through $4$, expand $2^n$ times the displayed column determinant for $2u=0,\ldots,n$. For each $E_{pq}$ reduce its commutator to lexicographic PBW order by replacing an inverted pair $XY$ by $YX+[X,Y]$. All $2+12+36+80=130$ commutators reduced to zero over the integers. This is a finite cross-check; the exterior argument above works in every rank.
+
+### What descends
+
+On invariant functions all scalar Lie directions act by zero. The finite and compact actions are surjective onto the quotient actions, and every quotient Lie generator lifts. Hence the pullback correspondence preserves stable subspaces, their inclusions and irreducibility of their subquotients. Together with §4 this gives the comparison **up to isomorphism**, even when the initially supplied `Rep` has no invariant representative of a nonzero class. For an embedded cuspidal space one already has $W=0$; the standard block unipotent groups have the same coordinates on both sides and the constant-term tests coincide. This last observation concerns an embedding, not a claim that the literal field `W` of every isomorphic presentation is zero.
+
+For example, take $n=1$, $V=\langle 1,\log|\cdot|_{\mathbf A}\rangle$ and $W=\langle 1\rangle$. The product formula gives rational invariance, the unit and compact actions are trivial, and translations add constants to the logarithm. Infinity derivatives of the logarithm are constants, and logarithmic growth is bounded by the height including its inverse term. Thus the quotient is the trivial representation. The [literal predicate](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/Statements/AutomorphicRepresentations/Defs.lean#L43-L49) fails for this presentation because $W\ne0$, but holds for its isomorphic constant-function presentation with zero denominator. In a theorem about isomorphism classes, quantify over a cuspidal realization.
+
+## 7. Boundaries and regression cases
 
 * Do not substitute `Rep.HasCentralExponent₃` or `Rep.Unitary` for (3): they control the absolute value of a scalar, not its phase. A nontrivial quadratic character in rank one passes the absolute-value test at $k=0$.
 * Do not require scalar translation to fix the chosen representatives as functions. On the span of $1,t$ with translation $t\mapsto t+s$, quotient by constants to see the distinction.
 * A degree $-1$ Weil element is compared with the **inverse** of the arithmetic lift. For $n=2,k=1$ the root product must be $q_v^{-1}$, not $q_v$.
-* This proves a scalar criterion on the pinned GL subquotient. It does not construct the PGL space of automorphic forms, identify the full spectral decomposition, or verify Lean declarations. The remaining classical quotient comparisons of Lemma 3.2, Lean implementation of the real twist above, and the remaining completion contract are separate formalization obligations.
+* This identifies the scalar quotient for the stated function-space tests, not the full spectral decomposition. It does not verify any Lean declarations. The induction and multiplicity inputs of the dossier, as well as the implementation and independent replay, must still be accounted for separately.
