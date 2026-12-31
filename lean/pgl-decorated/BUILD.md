@@ -4,22 +4,42 @@ Toolchain: `leanprover/lean4:v4.34.1` (`lean-toolchain`). Pin: gln
 `9924a353b78b2920c20fdf585ae0e302d6206451` and mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`,
 both fixed by `lake-manifest.json`. All commands run in `lean/pgl-decorated/`.
 
-| Step | Command | gln closure | Status |
+| Step | Command | gln closure (exact) | Status |
 |---|---|---|---|
-| 1 light library + shadow test | `lake build` | 392 gln modules (+ mathlib) | **built**: 9,330 jobs, 0 errors; mathlib was prebuilt |
-| 2 axiom audit (light) | `lake build PGLDecoratedAxioms` | same | **built**; output in `AXIOMS.txt` |
-| 3 smallest real heavy import | `lake build PGLDecoratedPinned.Probe` | 67,869 | **pending** on the heavy build |
-| 4 real pinned transport + forms dictionary | `lake build PGLDecoratedPinned PGLDecoratedPinnedAxioms` | ≈ 67,9xx (union of `NonSemisimple`, `HasseWeilTransport`, `AbstractNumberField` statements) | **pending** on the heavy build |
-| 5 instantiation through `Results.words` | `lake build PGLDecoratedInstantiate` | 125,229 (`Results.Main`) | **not started** |
+| 1 light library + shadow test | `lake build` | 392 gln modules | **built**: 9,332 Lake jobs (mathlib + gln + project), 0 errors |
+| 2 axiom audit (light) | `lake build PGLDecoratedAxioms` | 392 | **built**: 50 theorems, standard axioms only (`AXIOMS.txt`) |
+| 3 smallest real heavy import | `lake build PGLDecoratedPinned.Probe` | 67,869 | **unbuilt**; covered by the running heavy build |
+| 4a real transport + forms dictionary | `lake build PGLDecoratedPinned PGLDecoratedPinnedAxioms` | 67,874 | **unbuilt**; covered by the running heavy build |
+| 4b real `det ρ = 1 ⇒ TrivCC` (cusp) | `lake build PGLDecoratedCentral` | 73,549 | **unbuilt**; needs 5,675 modules beyond the running build |
+| 5 instantiation through `Results.words` | `lake build PGLDecoratedInstantiate` | 125,229 | **unbuilt**; not started |
 
-Closure sizes come from `python3 -I scripts/closure.py .lake/packages/gln <Module>`, which counts
-source imports.
+### Closure counts: a single source of truth
+
+All counts are gln **source-import** closures from `python3 -I scripts/closure.py .lake/packages/gln <modules…>`, which counts modules and lines. Mathlib modules are not counted.
+
+| Module set | gln modules | lines |
+|---|---|---|
+| light imports of `PGLDecorated` (union) | 392 | 114,977 |
+| `Results.Clauses.AutomorphicForms.AbstractNumberField.Statement` | 67,845 | 11,343,309 |
+| `Results.Clauses.NumberFields.ReciprocityModels.AdicStatement` | 67,847 | 11,343,372 |
+| `Results.AllFields.WeilDeligne.Statement` (`Probe`) | 67,869 | 11,345,603 |
+| `Results.AllFields.NonSemisimple.Statement` | 67,874 | 11,346,095 |
+| union of the four running build targets (= `PGLDecoratedPinned`) | 67,874 | 11,346,095 |
+| `Existence.Objects` ∪ `AdicStatement` ∪ Flath (`PGLDecoratedCentral`) | 73,547 | 12,158,843 |
+| the above ∪ the four running targets | 73,549 | 12,159,045 |
+| `Results.Main` (`PGLDecoratedInstantiate`) | 125,229 | 17,585,208 |
+
+The two figures reported earlier were not in conflict:
+* "about 67.8k" was the single-module closure of `AbstractNumberField`/`AdicStatement`;
+* "≈ 67,9xx" was an unrounded guess for the union, which is exactly 67,874.
+
+The counter `[k/N]` in Lake's log is a different quantity. It counts build jobs discovered so far, mathlib included, and grows as Lake explores the graph.
 
 ## The heavy build (steps 3–4)
 
-The dependency is one shared closure of about 68k gln modules. The statement files import proof
+The dependency of steps 3–4a is one shared closure of exactly 67,874 gln modules. The statement files import proof
 files: `ArtinConjecture` (24.7k), `GaussianModel` (22.1k), `AutomorphicForms` (6.5k),
-`Functoriality` (6.3k), `Reciprocity` (4.9k) and others. Building it once covers steps 3 and 4:
+`Functoriality` (6.3k), `Reciprocity` (4.9k) and others. Building it once covers steps 3 and 4a; step 4b then needs only the 5,675 additional modules of `Existence.Objects`:
 
 ```sh
 LEAN_NUM_THREADS=10 nice -n 10 lake build Results.AllFields.NonSemisimple.Statement \

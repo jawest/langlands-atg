@@ -29,6 +29,12 @@ leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingD
 name = "PGLDecoratedPinnedAxioms"
 roots = ["PGLDecoratedPinnedAxioms"]
 
+# HEAVY+: imports Existence/Objects (73,549-module closure; 5,675 beyond the running build). Not a default target.
+[[lean_lib]]
+name = "PGLDecoratedCentral"
+globs = ["PGLDecoratedCentral.+"]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+
 # BLOCKED: imports Results.Main (125,229-module closure). Not a default target.
 [[lean_lib]]
 name = "PGLDecoratedInstantiate"

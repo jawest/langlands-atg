@@ -18,6 +18,12 @@ is necessary, or it is the formal core of one of the dossier's false formulation
   `ℤ² → GL_2(ℚ)` have conjugate restrictions to each factor `ℤ` (the analogue of the decomposition
   groups at `p` and `q` in D2), yet they are not conjugate. This is the linear-algebra mechanism
   behind D2, and it is why Prop. 8.1's equivalence is strictly coarser than conjugacy.
+* **NC6 (phase, not absolute value).** The sign character `χ` of `ℝ^×` is a nontrivial quadratic
+  character with `‖χ‖ = 1`. So the absolute-value form of the weight-zero central test, i.e. the
+  shape of the pinned `Rep.HasCentralExponent₃ 0` and `Rep.Unitary` (`∃ c, ‖c‖ = 1 ∧ …`), does
+  not force a trivial central character. This is why `CuspCentral.lean` works with exact
+  characters throughout (`TrivCC`, `IsCentralCharacter`). It is the archimedean shape of the
+  correction that `trivCC_of_embedded` eliminates.
 * **NC5 (Lemma 3.7 needs `m ≥ 1`).** Strings of length `0` are empty, so `k 0` is invisible:
   `strings (single 0 1) = strings 0`.
 -/
@@ -107,5 +113,40 @@ theorem nc5_length_zero_invisible :
     strings (Finsupp.single 0 1) = strings 0 ∧ (Finsupp.single 0 1 : ℕ →₀ ℕ) ≠ 0 := by
   refine ⟨?_, by simp⟩
   simp [strings, str, Finsupp.sum_single_index]
+
+
+/-! ### NC6 -/
+
+/-- The sign character of `ℝ^×`, a nontrivial quadratic character of absolute value one. -/
+noncomputable def signChar : ℝˣ →* ℂˣ where
+  toFun z := if 0 < (z : ℝ) then 1 else -1
+  map_one' := by simp
+  map_mul' a b := by
+    have ha := a.ne_zero
+    have hb := b.ne_zero
+    rcases lt_or_gt_of_ne ha with ha' | ha' <;> rcases lt_or_gt_of_ne hb with hb' | hb'
+    · simp [Units.val_mul, mul_pos_of_neg_of_neg ha' hb', not_lt.2 ha'.le, not_lt.2 hb'.le]
+    · simp [Units.val_mul, not_lt.2 (mul_neg_of_neg_of_pos ha' hb').le, not_lt.2 ha'.le, hb']
+    · simp [Units.val_mul, not_lt.2 (mul_neg_of_pos_of_neg ha' hb').le, ha', not_lt.2 hb'.le]
+    · simp [Units.val_mul, mul_pos ha' hb', ha', hb']
+
+theorem nc6_abs_one (z : ℝˣ) : ‖((signChar z : ℂˣ) : ℂ)‖ = 1 := by
+  simp only [signChar, MonoidHom.coe_mk, OneHom.coe_mk]
+  split_ifs <;> simp
+
+theorem nc6_quadratic (z : ℝˣ) : signChar z ^ 2 = 1 := by
+  simp only [signChar, MonoidHom.coe_mk, OneHom.coe_mk]
+  split_ifs <;> simp
+
+theorem nc6_nontrivial : signChar ≠ 1 := by
+  intro h
+  have := congrArg (fun χ : ℝˣ →* ℂˣ => ((χ (-1) : ℂˣ) : ℂ)) h
+  simp [signChar] at this
+
+/-- The absolute-value test does not determine the phase: there is a nontrivial character of
+`ℝ^×` passing it. -/
+theorem nc6_abs_test_insufficient :
+    ¬ ∀ χ : ℝˣ →* ℂˣ, (∀ z, ‖((χ z : ℂˣ) : ℂ)‖ = 1) → χ = 1 :=
+  fun h => nc6_nontrivial (h signChar nc6_abs_one)
 
 end PGLDecorated.NegativeControls

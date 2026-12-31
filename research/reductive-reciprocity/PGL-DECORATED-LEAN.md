@@ -139,3 +139,29 @@ on `review/dot-pgl-central-bridge`.
    * `PGLDecoratedInstantiate` needs `Results.Main`, 125,229 modules, and was not started.
    * Until these compile, items 2–3 are **source**, not checked Lean. `BUILD.md` has the exact
      steps, including the smallest real-import probe (`PGLDecoratedPinned.Probe`, 67,869 modules).
+
+## Third pass: `det ρ = 1 ⇒` trivial scalar action for an actual embedded cusp
+
+Following `PGL-PINNED-CENTRAL-BRIDGE.md` §§2, 3A and 7A, at weight zero (`PGLDecorated/CuspCentral.lean`, compiled):
+* **A.** `det ρ = 1` and `Matching ι ρ φ` give `SL_n`-valued `φ.fin v` at almost every `v`.
+* **B.** The pinned `Existence.central.2.2` supplies continuous local central characters `ω_v` at
+  **every** finite place. `cc` and `IsArt` make them trivial off a finite `S`.
+* **C. Finite product formula** for **any** pinned `Rep`, via Flath `IsProduct.finite` applied to
+  the whole finite scalar idèle. Bad places are included, with no spherical hypothesis:
+  `R(b) f ≡ ∏_{v∈S} ω_v(b_v) f (mod W)`.
+* **D. Principal invariance**, exact: `R(a) f = f` for `a ∈ F^×`.
+* **E.** For `W = ⊥`: `∏_{v∈S} ω_v(a) · R(a_∞) f = f`.
+* **F. Elimination.** Joint weak approximation at `∞ ∪ S` makes the continuous function
+  `(m, t) ↦ H(m) ∏ ω_v(t_v)` constant. Here `H` is continuous on archimedean units, by the pinned
+  `SmFin.smooth` through `jArch`. Evaluating at `(1, x)` kills every `ω_v`. Weak approximation at
+  `∞` then forces triviality at infinity.
+
+Result: `trivCC_of_det_one_cuspidal`, so `TrivCC P` for every actual pinned cusp matched to a
+`ρ` with `det ρ = 1`. There is no global central character, and phases are never replaced by
+absolute values.
+* **Negative control NC6.** The sign character of `ℝ^×` is quadratic, nontrivial and of absolute
+  value 1.
+* **Isolated input.** The one non-pinned input is `WeakApproximation F` (Artin–Whaples; the
+  abstract form is in mathlib, but its transport to the pin's completion types is not done).
+* **Pinned forms.** `trivCC_of_det_one_cuspidal_clauses` (`PGLDecoratedCentral`, 73,549-module
+  closure) and `trivCC_of_det_one_cuspidal_pinned` (`Results.Main`) are written. They are unbuilt.

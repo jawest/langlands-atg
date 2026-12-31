@@ -98,4 +98,25 @@ twisted by `|det|^{-x}` with `|ω| = |·|^{nx}`, which preserves cuspidality and
 def CuspidalMultiplicityOne (F : Type) [Field F] [NumberField F] (n : ℕ) : Prop :=
   ∀ P P' : Rep F n, P.Cuspidal → P'.Cuspidal → P'.IsoTo P.W P.V → P'.V = P.V
 
+
+/-- **Weak approximation (Artin–Whaples), at `∞ ∪ S`.** [Neu99, Ch. II, (3.4)]: finitely many
+pairwise inequivalent nontrivial absolute values have jointly dense diagonal image. Here they are
+the archimedean places, realized in `mixedEmbedding.mixedSpace F` (the target of `jArch` in the
+pinned `SmFin.smooth`), together with the finite places `v ∈ S` in their `adicCompletion`s.
+
+*Statement:* for every finite set `S` of finite places,
+`F → (ℝ^{r₁} × ℂ^{r₂}) × ∏_{v ∈ S} F_v`, `a ↦ (mixedEmbedding a, (a)_v)`, has dense range.
+
+*Hypotheses of the theorem:* `F` a number field.
+
+**Status: isolated, not derived.** Mathlib (`d13f23b`) has the abstract form
+`AbsoluteValue.denseRange_algebraMap_pi` (on `WithAbs` types) and the archimedean case
+`NumberField.InfinitePlace.denseRange_algebraMap_pi` / `InfiniteAdeleRing.denseRange_algebraMap`.
+The unformalized step is transporting the abstract form to the pin's completion types: matching
+`WithAbs` completions with `adicCompletion` and with `mixedSpace`. This is the one unproved input
+of `PGLDecorated.trivCC_of_det_one_embedded`. -/
+def WeakApproximation (F : Type) [Field F] [NumberField F] : Prop :=
+  ∀ S : Finset (HeightOneSpectrum (𝓞 F)),
+    DenseRange fun a : F => (mixedEmbedding F a, fun v : S => algebraMap F (v.1.adicCompletion F) a)
+
 end PGLDecorated

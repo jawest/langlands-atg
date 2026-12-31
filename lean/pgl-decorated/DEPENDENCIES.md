@@ -22,7 +22,7 @@ The closure sizes count gln source imports (`scripts/closure.py`).
 
 The union of these closures is 392 gln modules (114,977 lines).
 
-**Not imported (heavy, about 67.8k modules each):** `ReciprocityModels.AdicStatement`,
+**Not imported (heavy; exact closures in `BUILD.md`, 67,845–67,874 modules each):** `ReciprocityModels.AdicStatement`,
 `AutomorphicForms.AbstractNumberField.Statement`, `AllFields.WeilDeligne.Statement`,
 `AllFields.NonSemisimple.Statement`, `NumberFields.HasseWeilTransport.Statement` and `Results.Main`.
 Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 textual matches by
@@ -40,6 +40,8 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | `Mirror.Field.GeometricRepresentationsIsobaric rec F` | pinned (mirror) | first conjunct of `Field.GeometricRepresentations` | `Pinned.geomRepsIsobaric_of_pinned` (**G-heavy**), then `Results.galois_to_automorphic` (**G-main**) |
 | `FrobeniusElementsExist F` | pinned, derived | — | **proved** from `ArtinSatoTate.FrobeniusExistsAtEveryPlace` (`frobeniusElementsExist_of_pinned`, compiled) |
 | `FrobeniusDense F` | published | Chebotarev [Neu99, VII.13.4] + profinite passage [Neu99, IV §1–2] | — |
+| `LocalCentralCharacters` | pinned (verbatim type) | `Existence.central.2.2` (`Results/AllFields/Existence/Objects.lean`) | `Pinned.localCentralCharacters_of_existence` (**G-heavy+**) |
+| `WeakApproximation F` | published, **isolated** | Artin–Whaples [Neu99, II.3.4]; mathlib has the abstract `AbsoluteValue.denseRange_algebraMap_pi` | — (transport to the pin's completion types not formalized) |
 | `CuspidalMultiplicityOne F n` | published, **dischargeable** | [Sha74], [PS79] | `Pinned.cuspidalMultiplicityOne_of_dictionary` from pinned `Model.Extensions`, `Model.AutomorphicFormDictionary`, Flath (**G-heavy**; then `Results.words`, **G-main**) |
 
 ## 3. Dossier items → Lean
@@ -50,7 +52,9 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | Lemma 3.3 (finite places) | `rec_WDSL_iff`, `trivCC_fin_WDSL`, `finTrivCC_fin_WDSL` | compiled | `cc`, `IsArt` |
 | Lemma 3.4 local / (D-i) finite places | `rec_WDDetNrm_iff`, `normPow_fin_WDDetNrm`, `WDDetNrm.det_frob` | compiled | `cc`, `IsArt` |
 | Lemma 3.4 (`k = 0`, ⇐) global | `det_eq_one_of_finTrivCC` | compiled* | `cc`, `LocalDataNonempty`, `FrobeniusDense` |
-| Lemma 3.4 (⇒) and `k ≠ 0` global | — | **gate G-cc⇒, G-ε** | |
+| Lemma 3.4 (⇒), `k = 0`, **actual embedded cusp** (`W = ⊥`): `det ρ = 1 ⇒ TrivCC` | `good_places_WDSL`, `exists_bad_finset`, `finite_scalar_formula`, `rt_principal`, `rt_infPart_principal`, `arch_continuous`, `localChars_trivial`, `trivCC_of_embedded`, `trivCC_of_det_one_embedded`, `trivCC_of_det_one_cuspidal` | compiled* | `cc`, `IsArt`, `LocalDataNonempty`, Frobenius (pinned), `LocalCentralCharacters` (= pinned `Existence.central.2.2`), Flath `Factorisation`/`Uniqueness`, **`WeakApproximation` (isolated)** |
+| same, with pinned types | `trivCC_of_det_one_cuspidal_clauses` (`PGLDecoratedCentral`), `trivCC_of_det_one_cuspidal_pinned` (`PGLDecoratedInstantiate`) | **G-heavy+ / G-main** | as above, real `Existence` |
+| Lemma 3.4 (⇒) for a general subquotient (`W ≠ ⊥`), and `k ≠ 0` | — | **gate G-cc⇒, G-ε** | the finite product formula holds for any `W`; the limit step needs §3's finite-dimensional slice |
 | `TrivCC` invariance under `IsoTo` | `FinTrivCC.of_isoTo` (finite part only) | compiled / **gate G-arch** | none |
 | Lemma 3.5 | `WD.iso_SL` | compiled | none |
 | Flath / §4 well-definedness | `isoTo_iff_fam_iso`, `fam_iso_of_rec`, `exists_rec` | compiled | Flath |
@@ -95,10 +99,11 @@ Added in the second pass. None of these is compiled yet; they are gated as marke
 
 | Gate | What is missing | Why it is not closed here |
 |---|---|---|
-| **G-heavy** | Compile `PGLDecoratedPinned` (real statement modules, ≈68k-module closure): mirror ↔ pinned transport, clause-level Prop. 8.1 and fibre, forms-dictionary cusp theorems. Smallest real test: `PGLDecoratedPinned.Probe` (67,869) | Closure of `Results.Main` is about 68k modules (~11.3M lines). The 367-module medium closure took 50m46s wall (226 CPU-min) under shared load, so linear extrapolation by lines (×100) gives ~375 CPU-hours, i.e. ~1.5–3 days wall at 6–12 threads on this machine |
+| **G-heavy** | Compile `PGLDecoratedPinned` (real statement modules; closure 67,874 gln modules / 11.35M lines): mirror ↔ pinned transport, clause-level Prop. 8.1 and fibre, forms-dictionary cusp theorems. Smallest real test: `PGLDecoratedPinned.Probe` (67,869) | That closure is being built now (started 2026-12-31T07:54Z). The 367-module medium closure took 50m46s wall (226 CPU-min) under shared load, so linear extrapolation by lines (×100) gives ~375 CPU-hours, i.e. ~1.5–3 days wall at 6–12 threads |
+| **G-heavy+** | Compile `PGLDecoratedCentral` (`Existence.Objects`; 73,549 modules with the above) | 5,675 modules beyond the running build |
 | **G-main** | Compile `PGLDecoratedInstantiate.lean` (imports `Results.Main`, 125,229-module closure): discharge through `Results.words` and audit upstream `#print axioms` | not started; see `BUILD.md` |
 | **G-arch** | `TrivCC P → P'.IsoTo P.W P.V → TrivCC P'` | `IsoTo` intertwines only `(𝔤, K) × G(𝔸_f)`. Archimedean scalars act by `rt`; their action is determined by `exp(𝔷)` and `Z(ℝ) ∩ K` on `𝔷`-finite vectors, which needs an analytic argument |
-| **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` | needs (i) Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (central character existence); (ii) a character of `𝔸^×/F^×` is determined by almost all local components (weak approximation); (iii) the archimedean central action (G-arch) |
+| **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` for a general subquotient (**embedded case done**, modulo `WeakApproximation`) | needs (i) Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (central character existence); (ii) a character of `𝔸^×/F^×` is determined by almost all local components (weak approximation); (iii) the archimedean central action (G-arch) |
 | **G-WDdet** | `det WD_v(ρ)^{F-ss} = det ρ|_{W_v}` at every `v` | `v ∤ ℓ`: needs surjectivity of `Gal(F̄/F) → Gal(K̄_v/K_v)` against `IsRestriction`. `v ∣ ℓ`: needs `det ∘ D_pst = D_pst ∘ det` (Fontaine) |
 | **G-ε** | the `ℓ`-adic cyclotomic character in pinned light types | no light-closure upstream definition; (D-ii) global statements use it |
 | **G-twist** | Lemma 3.9: `f ↦ |det|^s f` maps pinned `Rep`s to `Rep`s, twisting families | requires `IsAut` preservation (smoothness, `𝔷`-finiteness, growth) for upstream `IsAut` |

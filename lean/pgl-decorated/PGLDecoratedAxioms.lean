@@ -51,3 +51,19 @@ open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
 #print axioms nc5_length_zero_invisible
 #print axioms PGLDecorated.WD.iso_SL
 #print axioms PGLDecorated.CGroup.cParamEquiv
+-- det ρ = 1 ⇒ TrivCC, embedded cusp (CuspCentral)
+#print axioms PGLDecorated.good_places_WDSL
+#print axioms PGLDecorated.exists_bad_finset
+#print axioms PGLDecorated.finite_scalar_formula
+#print axioms PGLDecorated.rt_principal
+#print axioms PGLDecorated.rt_infPart_principal
+#print axioms PGLDecorated.arch_continuous
+#print axioms PGLDecorated.localChars_trivial
+#print axioms PGLDecorated.trivCC_of_embedded
+#print axioms PGLDecorated.trivCC_of_det_one_embedded
+#print axioms PGLDecorated.trivCC_of_det_one_cuspidal
+-- quadratic-character negative control
+#print axioms PGLDecorated.NegativeControls.nc6_abs_one
+#print axioms PGLDecorated.NegativeControls.nc6_quadratic
+#print axioms PGLDecorated.NegativeControls.nc6_nontrivial
+#print axioms PGLDecorated.NegativeControls.nc6_abs_test_insufficient

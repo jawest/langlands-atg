@@ -18,9 +18,9 @@ The semisimple core (A) and the dossier's §11 interface belong to lane A
 `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound` (`AXIOMS.txt`). Pinned
 clauses and published theorems enter only as explicit, typed hypotheses. Several contract gates
 remain open; see `DEPENDENCIES.md` and `BUILD.md`. Two layers are **not compiled**: the
-real-import layer `PGLDecoratedPinned` (about 68k-module closure, gate G-heavy; its build is in
-progress) and the `Results.Main` instantiation `PGLDecoratedInstantiate.lean` (125k modules, gate
-G-main).
+real-import layers `PGLDecoratedPinned` (67,874-module closure, gate G-heavy; its build is in
+progress) and `PGLDecoratedCentral` (73,549, G-heavy+), and the `Results.Main` instantiation
+`PGLDecoratedInstantiate.lean` (125,229, G-main). Exact counts are in `BUILD.md`.
 
 ## Build
 
@@ -50,7 +50,9 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/GaloisBridge.lean` | Lemma 3.4 (`k = 0`, ⇐): `FinTrivCC` + `Matching` ⇒ `det ρ = 1` (Chebotarev) |
 | `PGLDecorated/Fibre.lean` | (B1)–(B2): exact fibre = constituents of a cuspidal datum of `ψ`; decorated `PGL` fibre |
 | `PGLDecorated/Spectral.lean` | cuspidal multiplicity one in pinned terms; Lemma 3.7 (centred strings) |
-| `PGLDecorated/NegativeControls.lean` | NC1–NC5 |
+| `PGLDecorated/CuspCentral.lean` | `det ρ = 1 ⇒ TrivCC` for an embedded cusp (weight 0): finite product formula, principal invariance, weak-approximation elimination |
+| `PGLDecorated/NegativeControls.lean` | NC1–NC6 (NC6: nontrivial quadratic character passing the absolute-value test) |
+| `PGLDecoratedCentral/CuspCentralPinned.lean` | the same with exact pinned types (`Existence`, `Model.Matching`, …) (**G-heavy+**) |
 | `PGLDecoratedAxioms.lean` | axiom audit |
 | `PGLDecoratedTest/ShadowTransport.lean` | generated shadow regression test of the transport proofs, with `Iff.rfl` negative controls (compiled) |
 | `PGLDecoratedPinned/Probe.lean` | smallest real heavy-import test (**G-heavy**) |

@@ -1,6 +1,7 @@
 import Results.Main
 import PGLDecoratedPinned.Transport
 import PGLDecoratedPinned.CuspEq
+import PGLDecoratedCentral.CuspCentralPinned
 
 /-!
 # Pinned instantiation through `Results.words` / `Results.galois_to_automorphic`
@@ -75,6 +76,16 @@ theorem cuspidal_record_eq_pinned (hl : LocalCorrespondence.IsLocalLanglandsData
   obtain ⟨k', hk', ⟨σ⟩⟩ := hExt.1.1 F
   exact cuspidal_record_eq_of_isoTo (hDict a ε rec hl k' F σ).1 ((hFlath.2 F).2 a ε rec hl) hP hP' hiso
 
+/-- **`det ρ = 1 ⇒ TrivCC` for an actual cusp, pinned.** Only the isolated `WeakApproximation F`
+remains. `Existence` is the 14th conjunct of `Results.words`. -/
+theorem trivCC_of_det_one_cuspidal_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)
+    (hWA : WeakApproximation F) (P : Rep F n) (hP : P.Cuspidal) {φ : Fam F n} (hφ : P.Rec rec φ)
+    (ι : PadicAlgCl ℓ ≃+* ℂ) (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ))
+    (hdet : ∀ g, (ρ g).val.det = 1) (hm : Model.Matching ι ρ φ) : TrivCC P := by
+  obtain ⟨_, hLLC, _, _, _, _, hFlath, _, _, _, _, _, _, hEx, hFrob⟩ := Results.words
+  exact trivCC_of_det_one_cuspidal_clauses hl hLLC hFlath hFrob hEx hWA P hP hφ ι ρ hdet hm
+
+#print axioms trivCC_of_det_one_cuspidal_pinned
 #print axioms own_equiv_pinned
 #print axioms pgl_fibre_pinned
 #print axioms cuspidal_record_eq_pinned
