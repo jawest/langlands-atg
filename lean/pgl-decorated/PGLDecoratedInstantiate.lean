@@ -1,0 +1,84 @@
+import Results.Main
+import PGLDecoratedPinned.Transport
+import PGLDecoratedPinned.CuspEq
+
+/-!
+# Pinned instantiation through `Results.words` / `Results.galois_to_automorphic`
+
+Every pinned hypothesis of the clause-level theorems is discharged here by the top-level pinned
+theorems. **Blocked:** `Results.Main` has an import closure of 125,229 gln modules (17.6M lines),
+and that build has not been run (`BUILD.md`). This file is a separate `lean_lib`, outside
+`defaultTargets`.
+
+Conjunct positions are named by destructuring, not by counting `.2`s. Following the source at the
+pin, `Results.words` has fifteen conjuncts. The ones used here are:
+* 2nd `LLC`;
+* 4th `Model.Extensions`;
+* 5th `AutomorphicFormDictionary` (for each `IsLocalLanglandsData` triple);
+* 7th `FlathDecomposition.Result`;
+* 15th `ArtinSatoTate.FrobeniusExistsAtEveryPlace`.
+
+The first conjunct of `Results.galois_to_automorphic a ε rec hl F` is
+`Field.GeometricRepresentations ∧ Place.Compatibility ∧ Gs.Automorphy`; its first and third
+components are used.
+-/
+
+set_option autoImplicit false
+
+open scoped Classical
+
+noncomputable section
+
+namespace PGLDecorated.Pinned
+
+open NumberField
+open MainClauses.ArithmeticGeometry SectionsAndComplements.Close
+open AutomorphicRepresentation (Fam Rep)
+open LocalCorrespondence (lf)
+
+variable {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction}
+  {rec : LocalCorrespondence.Rec} {F : Type} [Field F] [NumberField F] {ℓ n : ℕ} [Fact ℓ.Prime]
+
+/-- **Prop. 8.1, pinned.** No hypothesis beyond the choice of local Langlands data. -/
+theorem own_equiv_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)
+    {ι : PadicAlgCl ℓ ≃+* ℂ} {ρ ρ' : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)}
+    (hρ : Model.Geometric ρ) (hρ' : Model.Geometric ρ') {P P' : Rep F n} {ψ φ ψ' φ' : Fam F n}
+    (hψ : Model.Isobaric rec ψ .univ) (hm : Model.Matching ι ρ ψ) (hPφ : P.Rec rec φ)
+    (hf : Gs.IsFamilyOfRep ι ρ ψ φ)
+    (hψ' : Model.Isobaric rec ψ' .univ) (hm' : Model.Matching ι ρ' ψ') (hPφ' : P'.Rec rec φ')
+    (hf' : Gs.IsFamilyOfRep ι ρ' ψ' φ') :
+    P'.IsoTo P.W P.V ↔ ∀ v, (φ.fin v).Iso (φ'.fin v) := by
+  obtain ⟨_, hLLC, _, _, _, _, hFlath, _, _, _, _, _, _, _, hFrob⟩ := Results.words
+  have hG := (Results.galois_to_automorphic a ε rec hl F).1
+  exact own_equiv_clauses hl hLLC hFlath hFrob hG.1 hG.2.2 hρ hρ' hψ hm hPφ hf hψ' hm' hPφ' hf'
+
+/-- **Decorated `PGL` fibre, pinned.** The one remaining hypothesis is the published Chebotarev
+density `FrobeniusDense F`. -/
+theorem pgl_fibre_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec) (hFD : FrobeniusDense F)
+    {ι : PadicAlgCl ℓ ≃+* ℂ} {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)} (hρ : Model.Geometric ρ)
+    {ψ : Fam F n} (hψ : Model.Isobaric rec ψ .univ) (hm : Model.Matching ι ρ ψ) {Q : Rep F n} (hQ : Q.Rec rec ψ)
+    {P : Rep F n} {φ : Fam F n} (hP : P.Rec rec φ) (hcc : FinTrivCC P) (hPm : Model.Matching ι ρ φ) :
+    (∀ v, WDSL (φ.fin v)) ∧ (∀ g, (ρ g).val.det = 1) ∧
+    (∀ v, (φ.fin v).tr = (ψ.fin v).tr) ∧
+    (∃ (s : ℕ) (m : Fin s → ℕ) (σ : ∀ i, Rep F (m i)) (h : n = ∑ i, m i), ψ.Sum rec σ ∧ (h ▸ P).Constituent σ) ∧
+    (P.IsoTo Q.W Q.V ↔ ψ.Iso φ) ∧
+    (∀ v (σ τ : LocalCorrespondence.Irr (lf v) n), (rec _ _ σ).Iso (φ.fin v) → (rec _ _ τ).Iso (ψ.fin v) →
+      (σ.Iso τ ↔ (φ.fin v).Iso (ψ.fin v))) := by
+  obtain ⟨_, hLLC, _, _, _, _, hFlath, _, _, _, _, _, _, _, _⟩ := Results.words
+  have hG := (Results.galois_to_automorphic a ε rec hl F).1
+  exact pgl_fibre_clauses hl hLLC hFlath hG.2.2 hFD hρ hψ hm hQ hP hcc hPm
+
+/-- **Embedded cuspidal records, pinned.** An `IsoTo` between cuspidal `Rep`s is an equality. -/
+theorem cuspidal_record_eq_pinned (hl : LocalCorrespondence.IsLocalLanglandsData a ε rec)
+    {P P' : Rep F n} (hP : P.Cuspidal) (hP' : P'.Cuspidal) (hiso : P'.IsoTo P.W P.V) : P = P' := by
+  obtain ⟨_, _, _, hExt, hDict, _, hFlath, _, _, _, _, _, _, _, _⟩ := Results.words
+  obtain ⟨k', hk', ⟨σ⟩⟩ := hExt.1.1 F
+  exact cuspidal_record_eq_of_isoTo (hDict a ε rec hl k' F σ).1 ((hFlath.2 F).2 a ε rec hl) hP hP' hiso
+
+#print axioms own_equiv_pinned
+#print axioms pgl_fibre_pinned
+#print axioms cuspidal_record_eq_pinned
+
+end PGLDecorated.Pinned
+
+end

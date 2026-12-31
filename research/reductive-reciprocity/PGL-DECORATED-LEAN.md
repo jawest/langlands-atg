@@ -101,3 +101,41 @@ The pin is gln `9924a35`, Lean `v4.34.1`, mathlib `d13f23b`. `#print axioms` sho
 
 G-heavy, G-arch, G-cc⇒, G-WDdet, G-ε, G-twist, G-arch-Hodge, G-Lan79, G-L2, G-S1, G-Selmer. Each is
 stated precisely in `DEPENDENCIES.md` §4.
+
+## Second pass (2026-12-31): review repairs and the forms dictionary
+
+Responding to [PGL-DECORATED-INTERFACE-REVIEW.md](https://github.com/jawest/langlands-atg/blob/review/dot-pgl-central-bridge/research/reductive-reciprocity/PGL-DECORATED-INTERFACE-REVIEW.md) and
+[PGL-PINNED-CENTRAL-BRIDGE.md](https://github.com/jawest/langlands-atg/blob/review/dot-pgl-central-bridge/research/reductive-reciprocity/PGL-PINNED-CENTRAL-BRIDGE.md)
+on `review/dot-pgl-central-bridge`.
+
+1. **The `ae63b9d` conformance claim was false.** It asserted
+   `Place.IsWeilDeligneAt ρ v V ↔ Mirror.Place.IsWeilDeligneAt ρ v (toMirror V)` by `Iff.rfl`. That
+   fails because the two `IsLocalGaloisReading` structures are distinct inductive propositions.
+   * This is now confirmed in Lean, not only predicted. The generated shadow test
+     `PGLDecoratedTest/ShadowTransport.lean` is compiled with light imports. In it,
+     `fail_if_success exact Iff.rfl` succeeds for both the reading predicate and `IsWeilDeligneAt`.
+   * The repair proves fieldwise equivalences in both directions: `reading_iff → isFontaine_iff →
+     isWeilDeligne_iff → isWeilDeligneAt_iff`, keeping the same restriction witness.
+   * The downstream uses (`isFamilyOfRep_iff`, the `monodromy` projection) now go through these.
+   * The real-import version is `PGLDecoratedPinned/Transport.lean`. The test runs its proof block
+     verbatim against a nominally distinct copy of the upstream source.
+2. **Clause-level and pinned forms.**
+   * `own_equiv_clauses` and `pgl_fibre_clauses` have statements in upstream types only, with the
+     pinned clauses (`LLC`, `FlathDecomposition.Result`, `FrobeniusExistsAtEveryPlace`,
+     `Field.GeometricRepresentations`, `Gs.Automorphy`) as hypotheses.
+   * `own_equiv_pinned`, `pgl_fibre_pinned` and `cuspidal_record_eq_pinned` discharge those
+     hypotheses through `Results.words` / `Results.galois_to_automorphic`.
+3. **Embedded cusp equality from the forms dictionary** (`PGLDecoratedPinned/CuspEq.lean`).
+   * `cuspidal_record_eq`: two actual pinned cuspidal `Rep`s with isomorphic families are *equal
+     records*. It uses `Forms.bijection` in both directions, `OneRepresentation.parameters`,
+     `Forms.unique`, and injectivity of the rank-tagged cusp.
+   * `cuspidal_support_eq`: the multiset of embedded cuspidal inducing records of an isobaric sum
+     is determined, with multiplicity. It uses `Forms.sums`.
+   * `cuspidalMultiplicityOne_of_dictionary` turns the former published hypothesis
+     `CuspidalMultiplicityOne` into a consequence of pinned clauses.
+4. **Build status.**
+   * `PGLDecoratedPinned` needs the real statement modules, about 68k gln modules. That build was
+     started on this machine at about 20 modules/min, i.e. an estimated 2–3 days.
+   * `PGLDecoratedInstantiate` needs `Results.Main`, 125,229 modules, and was not started.
+   * Until these compile, items 2–3 are **source**, not checked Lean. `BUILD.md` has the exact
+     steps, including the smallest real-import probe (`PGLDecoratedPinned.Probe`, 67,869 modules).

@@ -90,7 +90,11 @@ and the upstream isomorphism `IsoTo` express the statement.
 representations have the same central character. A non-unitary central character `ω` is first
 twisted by `|det|^{-x}` with `|ω| = |·|^{nx}`, which preserves cuspidality and isomorphism.
 
-*Hypotheses of the theorem:* `F` a number field; `n ≥ 1` (included in `Rep.Cuspidal`). -/
+*Hypotheses of the theorem:* `F` a number field; `n ≥ 1` (included in `Rep.Cuspidal`).
+
+**Dischargeable by the pin.** `PGLDecorated.Pinned.cuspidalMultiplicityOne_of_dictionary`
+(`PGLDecoratedPinned/CuspEq.lean`, heavy import, not yet compiled) derives it from
+`Model.Extensions`, `Model.AutomorphicFormDictionary` and Flath uniqueness. -/
 def CuspidalMultiplicityOne (F : Type) [Field F] [NumberField F] (n : ℕ) : Prop :=
   ∀ P P' : Rep F n, P.Cuspidal → P'.Cuspidal → P'.IsoTo P.W P.V → P'.V = P.V
 

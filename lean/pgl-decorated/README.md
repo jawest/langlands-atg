@@ -17,9 +17,10 @@ The semisimple core (A) and the dossier's §11 interface belong to lane A
 **Status: not "full Lean".** Every module in the default target compiles at the pin, and
 `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound` (`AXIOMS.txt`). Pinned
 clauses and published theorems enter only as explicit, typed hypotheses. Several contract gates
-remain open; see `DEPENDENCIES.md`. In particular, the conformance module
-`PGLDecoratedConformance.lean` is **not compiled**, because its import closure is about 68k modules
-(gate G-heavy).
+remain open; see `DEPENDENCIES.md` and `BUILD.md`. Two layers are **not compiled**: the
+real-import layer `PGLDecoratedPinned` (about 68k-module closure, gate G-heavy; its build is in
+progress) and the `Results.Main` instantiation `PGLDecoratedInstantiate.lean` (125k modules, gate
+G-main).
 
 ## Build
 
@@ -51,4 +52,10 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/Spectral.lean` | cuspidal multiplicity one in pinned terms; Lemma 3.7 (centred strings) |
 | `PGLDecorated/NegativeControls.lean` | NC1–NC5 |
 | `PGLDecoratedAxioms.lean` | axiom audit |
-| `PGLDecoratedConformance.lean` | **gated**: mirror conformance by `rfl`, pinned instantiation of Prop. 8.1 |
+| `PGLDecoratedTest/ShadowTransport.lean` | generated shadow regression test of the transport proofs, with `Iff.rfl` negative controls (compiled) |
+| `PGLDecoratedPinned/Probe.lean` | smallest real heavy-import test (**G-heavy**) |
+| `PGLDecoratedPinned/Transport.lean` | mirror ↔ pinned transport (fieldwise, through `IsWeilDeligneAt`); `own_equiv_clauses`, `pgl_fibre_clauses` (**G-heavy**) |
+| `PGLDecoratedPinned/CuspEq.lean` | forms dictionary: `cuspidal_record_eq`, `cuspidal_support_eq`, `cuspidalMultiplicityOne_of_dictionary` (**G-heavy**) |
+| `PGLDecoratedPinnedAxioms.lean` | axiom audit of the heavy layer (**G-heavy**) |
+| `PGLDecoratedInstantiate.lean` | `own_equiv_pinned`, `pgl_fibre_pinned`, `cuspidal_record_eq_pinned` through `Results.words` (**G-main**) |
+| `BUILD.md` | reproducible build steps, closure sizes, measured rates |

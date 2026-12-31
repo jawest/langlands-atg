@@ -36,11 +36,11 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | `IsArt a` | pinned | upstream type | `IsLocalLanglandsData` |
 | `LocalDataNonempty` | pinned | upstream type | `LLC.2.1` |
 | `FlathDecomposition.Uniqueness F rec` | pinned | upstream type | `FlathDecomposition.Result` (in `Results.words`) |
-| `Mirror.Gs.GsClauses rec F` | pinned (mirror) | five fields of `Gs.IsAutomorphic`, via `Gs.Automorphy` | `Results.galois_to_automorphic` + `Conformance.gsClauses_of_pinned` (**G-heavy**) |
-| `Mirror.Field.GeometricRepresentationsIsobaric rec F` | pinned (mirror) | first conjunct of `Field.GeometricRepresentations` | `Results.galois_to_automorphic` + `Conformance.geomRepsIsobaric_of_pinned` (**G-heavy**) |
+| `Mirror.Gs.GsClauses rec F` | pinned (mirror) | five fields of `Gs.IsAutomorphic`, via `Gs.Automorphy` | `Pinned.gsClauses_of_automorphy` (real `Gs.Automorphy`; **G-heavy**), then `Results.galois_to_automorphic` (**G-main**) |
+| `Mirror.Field.GeometricRepresentationsIsobaric rec F` | pinned (mirror) | first conjunct of `Field.GeometricRepresentations` | `Pinned.geomRepsIsobaric_of_pinned` (**G-heavy**), then `Results.galois_to_automorphic` (**G-main**) |
 | `FrobeniusElementsExist F` | pinned, derived | — | **proved** from `ArtinSatoTate.FrobeniusExistsAtEveryPlace` (`frobeniusElementsExist_of_pinned`, compiled) |
 | `FrobeniusDense F` | published | Chebotarev [Neu99, VII.13.4] + profinite passage [Neu99, IV §1–2] | — |
-| `CuspidalMultiplicityOne F n` | published | [Sha74], [PS79] | — |
+| `CuspidalMultiplicityOne F n` | published, **dischargeable** | [Sha74], [PS79] | `Pinned.cuspidalMultiplicityOne_of_dictionary` from pinned `Model.Extensions`, `Model.AutomorphicFormDictionary`, Flath (**G-heavy**; then `Results.words`, **G-main**) |
 
 ## 3. Dossier items → Lean
 
@@ -75,14 +75,28 @@ Their definitions are mirrored verbatim in `PGLDecorated/Mirror.lean` (23/23 tex
 | §9 D2/F2 mechanism | `nc4_*` | compiled | none |
 | §9 D4/F4 | `nc3_*` | compiled | none |
 
-`*` marks theorems that compile against the **mirrors**. Their pinned instantiation
-(`PGLDecoratedConformance.lean`, e.g. `own_equiv_pinned`) is gated on **G-heavy**.
+`*` marks theorems that compile against the **mirrors**. Their clause-level forms with real
+upstream statement types are in `PGLDecoratedPinned/Transport.lean` (`own_equiv_clauses`,
+`pgl_fibre_clauses`; **G-heavy**). Their full instantiation (`own_equiv_pinned`,
+`pgl_fibre_pinned`) is in `PGLDecoratedInstantiate.lean` (**G-main**).
+
+Added in the second pass. None of these is compiled yet; they are gated as marked.
+
+| Item | Lean | Status | Inputs |
+|---|---|---|---|
+| mirror ↔ pinned `IsLocalGaloisReading`, `IsFontaine`, `IsWeilDeligne`, `IsWeilDeligneAt` (both directions, same `R`) | `reading_iff`, `isFontaine_iff`, `isWeilDeligne_iff`, `isWeilDeligneAt_iff`, `isWeilDeligneAt_ofMirror_iff` | **G-heavy**. Same proofs compiled against a shadow copy (`PGLDecoratedTest`) | none |
+| `IsFamilyOfRep`, the five `IsAutomorphic` fields | `isFamilyOfRep_iff`, `clauses_of_isAutomorphic`, `gsClauses_of_automorphy` | **G-heavy** (shadow-tested) | none |
+| embedded cuspidal records with `φ ≅ φ'` are equal | `cuspidal_record_eq`, `cuspidal_record_eq_of_isoTo` | **G-heavy** | `Forms.bijection`, `OneRepresentation.parameters`, `Forms.unique`; Flath |
+| embedded cuspidal support of an isobaric sum (with multiplicity) | `cuspidal_support_eq` | **G-heavy** | `Forms.bijection`, `Forms.sums`, `Forms.unique` |
+| (C1) cuspidal multiplicity one without published input | `cuspidalMultiplicityOne_of_dictionary` | **G-heavy** | `Model.Extensions`, `Model.AutomorphicFormDictionary`, Flath |
+| pinned instantiations | `own_equiv_pinned`, `pgl_fibre_pinned`, `cuspidal_record_eq_pinned` | **G-main** | `Results.words`, `Results.galois_to_automorphic` |
 
 ## 4. Open gates (precise)
 
 | Gate | What is missing | Why it is not closed here |
 |---|---|---|
-| **G-heavy** | Compile `PGLDecoratedConformance.lean`: mirror conformance by `rfl` / `Iff.rfl`, pinned instantiation, `#print axioms` through upstream proofs | Closure of `Results.Main` is about 68k modules (~11.3M lines). The 367-module medium closure took 50m46s wall (226 CPU-min) under shared load, so linear extrapolation by lines (×100) gives ~375 CPU-hours, i.e. ~1.5–3 days wall at 6–12 threads on this machine |
+| **G-heavy** | Compile `PGLDecoratedPinned` (real statement modules, ≈68k-module closure): mirror ↔ pinned transport, clause-level Prop. 8.1 and fibre, forms-dictionary cusp theorems. Smallest real test: `PGLDecoratedPinned.Probe` (67,869) | Closure of `Results.Main` is about 68k modules (~11.3M lines). The 367-module medium closure took 50m46s wall (226 CPU-min) under shared load, so linear extrapolation by lines (×100) gives ~375 CPU-hours, i.e. ~1.5–3 days wall at 6–12 threads on this machine |
+| **G-main** | Compile `PGLDecoratedInstantiate.lean` (imports `Results.Main`, 125,229-module closure): discharge through `Results.words` and audit upstream `#print axioms` | not started; see `BUILD.md` |
 | **G-arch** | `TrivCC P → P'.IsoTo P.W P.V → TrivCC P'` | `IsoTo` intertwines only `(𝔤, K) × G(𝔸_f)`. Archimedean scalars act by `rt`; their action is determined by `exp(𝔷)` and `Z(ℝ) ∩ K` on `𝔷`-finite vectors, which needs an analytic argument |
 | **G-cc⇒** | `det ρ = 1 ⇒ TrivCC P` | needs (i) Schur's lemma for irreducible admissible `(𝔤, K) × G(𝔸_f)`-modules (central character existence); (ii) a character of `𝔸^×/F^×` is determined by almost all local components (weak approximation); (iii) the archimedean central action (G-arch) |
 | **G-WDdet** | `det WD_v(ρ)^{F-ss} = det ρ|_{W_v}` at every `v` | `v ∤ ℓ`: needs surjectivity of `Gal(F̄/F) → Gal(K̄_v/K_v)` against `IsRestriction`. `v ∣ ℓ`: needs `det ∘ D_pst = D_pst ∘ det` (Fontaine) |
