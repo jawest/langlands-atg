@@ -1,0 +1,45 @@
+# A fixed centre can lower the maximum from 1,024 to 128
+
+**Research draft for independent review.** This answers a fixed-character question raised in the [spectral referee report, §4.2](https://github.com/jawest/langlands-atg/blob/1f5e824dd3b4c944cbac44148d3009637f1e63c4/research/reductive-reciprocity/NORM-SPECTRUM-REFEREE-REPORT.md). The phenomenon is not just that one can exclude a whole residual length. One can **keep that length and remove its largest multiplicities**. The proof uses classical cyclic base change and induction, not the proposed GL Galois correspondence. The numerical multiplicities use the companion sector calculation. No Lean or novelty claim.
+
+## 1. Fixed-character theorem
+
+Use the [abelian norm notation and discrete multiplicity rule](ABELIAN-NORM-MULTIPLICITY-SPECTRUM.md#1-the-spectrum-in-terms-of-an-alternating-map): $K/F$ abelian of exponent $m$, $[K:F]=mn$, $T$ the norm-one torus, $H=(\mathrm{SL}_n\times T)/\mu_n$ diagonally, $n=kh$. Write $C_L$ for the idèle class group of $L$. Choose a unitary extension $\Psi$ of the prescribed unitary central character $\omega$ to $C_K$ and write $\psi$ for its scalar restriction to $C_F$. Put $s=v_2(k)$.
+
+* Length $h$ occurs **iff** $\psi^{-1}$ has a unitary Hecke $h$-th root $\xi$ on $F$.
+* If it occurs, **every** subspace $X\le (A/2A)^*$ of dimension at most $s$ occurs as the exact group of quadratic self-twists from $A=\mathrm{Gal}(K/F)$ of a rank-$k$ seed, even prescribing any such root $\xi$ as seed central character.
+* Suppose in addition there is a place $v$ split completely in $K$ with $z\in F_v^\times$ satisfying $z^h=-1$ and $\omega_v(z)=-1$. Here $z$ lies diagonally in $T(F_v)$ because $z^{mn}=1$ if $mk$ is even, which we require in this test. Then **only** those subspaces occur. In particular the exact fixed-character list, when nonempty, is
+$$
+ \left\{2^{\dim U-\dim W_R}:R\le A/2A,\quad \mathrm{codim}\,R\le s\right\}.
+$$
+This halves the dimension budget $2s$ of the varying-character result. The general case with no such sign is not classified here.
+
+**A point about choices.** The kernel of $C_K\to C_F$ under norm need not equal the image of $T(\mathbf A_F)$: the quotient is the Hasse norm obstruction. Thus one must not simply factor the ratio of two extensions through the norm on *classes*. Instead, for $\Delta=\Psi'/\Psi$ set $r(a)=\Delta(t)$ for $Nt=a^m$, $a$ an idèle of $F$. These lifts exist everywhere, integrally on good units, and give a continuous character since the ratio kills norm-one idèles and norm is open onto its local images. On $F^\times$, $r$ factors through the rational defect $U$; divide by its [adelic sign representative](ABELIAN-NORM-POWER-DEFECT.md#4-the-central-quotient-and-its-cuspidal-multiplicities) to get a Hecke character $\gamma$. The sign is killed by $n$: if $n$ is odd the 2-Sylow of $A$ is cyclic and $U=0$. Consequently
+$$
+  \psi'(a)/\psi(a)=r(a^n)=\gamma(a)^n
+$$
+by using scalar $a$ as lift. Thus the root test is intrinsic. The [sector description](ABELIAN-NORM-CENTRAL-CHARACTERS.md#2-spectral-proof) and the central character of a Speh string give necessity. The construction in §3 gives sufficiency.
+
+## 2. An odd local determinant forbids the extra twists
+
+Here is the key lemma independently of $H$. Let $\sigma$ be a unitary cusp on $\mathrm{GL}_k$ and $X$ a finite elementary abelian group of quadratic self-twists, all trivial at $v$. If the central character of $\sigma_v$ takes $-1$ to $-1$, then $|X|$ divides $k$.
+
+Indeed, if $X$ is nontrivial choose a nonidentity character cutting out $L/F$. Quadratic base change is $\tau\boxplus\tau^\theta$ for distinct cusps of rank $k/2$ by [Arthur–Clozel, III, Theorem 4.2(b)](https://www.claymath.org/library/cw/arthur/pdf/30.pdf#page=219). Twists from $X$ pulled to $L$ permute these two cusps by isobaric uniqueness. At either place above $v$ the product of their central characters takes $-1$ to $-1$: the product globally is the base change of the original central character by good-place determinants and GL₁ uniqueness. Exactly one factor is odd there. No twist can interchange the factors, since every pulled-back twist is locally trivial there. The odd factor therefore inherits the whole restricted group, of order $|X|/2$ by class field theory. Iterate. This argument does not assume that local base change at an exceptional place has been separately computed.
+
+For the stated sign test every possible seed satisfies $\xi_v(-1)=\xi_v(z)^h=\psi_v(z)^{-1}=-1$. Apply the lemma. In the unrestricted proof it is the possible **interchange** that costs a second bit at each quadratic step.
+
+## 3. Realization at a prescribed determinant
+
+For the desired $X$, let $L\subset K$ be its fixed-field dual, so $[L:F]=|X|$. Enlarge $L$ to an abelian $E/F$ of degree $k$ with $E\cap K=L$: adjoin a cyclic factor of degree $k/|X|$ disjoint from $K$. For a nontrivial factor use a subfield of a rational prime cyclotomic field of the required degree, choosing the conductor prime congruent to 1 modulo that degree and unramified in $K/\mathbf Q$. Total ramification gives disjointness even after composing with $K$.
+
+Let $\epsilon$ be the permutation sign on the embeddings of $E/F$. Choose a fresh finite place split completely in $E K$ where $\xi$ is unramified. Choose a unitary Hecke character $\eta$ of $E$ with scalar restriction $\xi\epsilon^{-1}$ and **distinct** restrictions to the $k$ local unit groups there, all identified with the same group. To see this, prescribe $k$ distinct unit characters of product one: take inverse pairs of arbitrarily high distinct orders and, for odd $k$, the trivial character. The product of the local unit groups embeds compactly in $C_E$ and meets the scalar $C_F$ exactly in the diagonal units: any intervening element of $E^\times$ is scalar by looking at one other completely split place. The scalar image is closed by properness of the modulus map on idèle classes and scaling of the modulus. Its product with the compact group is closed, and the prescriptions agree on the intersection. Apply extension of continuous unitary characters of closed subgroups. No finite-order extension is required.
+
+Induce $\eta$ successively along a prime cyclic tower. Each step is cuspidal by [Arthur–Clozel, III, Theorems 4.2(e) and 6.2](https://www.claymath.org/library/cw/arthur/pdf/30.pdf#page=233): a nontrivial conjugate cannot agree since, on iterated base change back to $E$, it gives a disjoint orbit of the distinct conjugates of $\eta$. This orbit description follows inductively from induction at good places and isobaric uniqueness. The resulting central character is $\epsilon\,\eta|_{C_F}=\xi$: at good places the determinant of each Frobenius cycle of length $f$ contributes $(-1)^{f-1}$ times the corresponding character value on a uniformizer. Multiply the cycles and use GL₁ uniqueness.
+
+All twists in $X$ fix this cusp by induction. Conversely a self-twist from $A$ takes $\eta$ to a conjugate on base change to $E$. At the chosen split place its unit restrictions cannot permute the distinct labels, so the conjugate is $\eta$ itself. The twist thus dies over $E$ and factors through $E\cap K=L$, as required. Taking the length-$h$ string completes the construction.
+
+## 4. The same group and the same residual length
+
+Take the [five-radicand group](TEN-SIGNS-1024-COPIES.md) over $\mathbf Q$ with $n=16$, $h=k=4$. The prime $p=3889$ splits completely: square roots of $37,157,173,197,233$ modulo $p$ are respectively $1241,779,806,1776,769$. Also $427^4=-1\bmod p$; lift to $z^4=-1$ by Hensel. Choose a faithful Dirichlet character modulo $p$ and denote its Hecke character by $\xi$, so $\xi_p(-1)=-1$. Extend $\xi^{-4}$ along $C_{\mathbf Q}\subset C_K$ to any unitary $\Psi$ and restrict to $T$ to get $\omega$. Then $\omega_p(z)=-1$ and the length-four space is nonempty.
+
+Here $U=\bigwedge^2\mathbf F_2^5$. For $r=\dim X$, the multiplicity is $2^{10-\binom{5-r}{2}}$. The **entire** length-four list at this $\omega$ is therefore $1,16,128$ ($r=0,1,2$). At trivial central character the [worked example](TEN-SIGNS-1024-COPIES.md) attains 1,024 at this very length. The rational index remains 1,024 throughout.
