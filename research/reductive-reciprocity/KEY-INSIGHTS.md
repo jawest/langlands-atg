@@ -235,6 +235,10 @@ A change of left sector twists the GL coordinate by local scalar characters whic
 
 Quadratic base change at a self-twist splits a GL cusp into two distinct conjugates. One bit disappears on restriction and a second can permute the two constituents. Repeating gives the bound $2v_2(k)$ on the dimension of quadratic self-twists at rank $k$. Translation and sign matrices on binary strings attain the bound: their commutator pairing realizes every twist, and classical monomial induction supplies the cusp. This turns the left-sector count into a sharp subspace problem. In the single norm-one centre examples with $n=2^{d-1}$, a seed of rank $2^{\lfloor d/2\rfloor}$ already fills all $2^{\binom d2}$ sectors, since the last **one** dimension contributes no wedge. At $n=16$ this gives 1,024 residual copies from rank four, and a different example gives 1,024 cuspidal copies. [Spectrum and proof](ABELIAN-NORM-MULTIPLICITY-SPECTRUM.md). Classical-input draft under review; the group varies with $n$.
 
+### D15. Use ramification to delete one wedge at a time
+
+To make one coordinate pair disappear from the multiplicity count, add two ramified primes with the two chosen labels and mutual Legendre symbol $-1$, split against every other prime. Their decomposition groups kill exactly that wedge. Keeping an initial segment of the pairs in lexicographic order does two things at once: the first few vertices cover as many edges as possible, and every pair among those vertices survives. The second fact allows quaternion seeds with determinant one. An odd factor of the seed rank can then be supplied by inducing a ratio of conjugate characters: transfer kills the ratio. This gives a proposed gap-free range **among powers of two** over varying single-norm centres, already at trivial central character over $\mathbf Q$. [Proof and explicit rank-eight field](ABELIAN-NORM-NO-GAPS.md), awaiting independent review.
+
 ## E. Inner forms and intrinsic monodromy
 
 ### E1. Transfer relevance and preservation of ordinary WD are not the same test
