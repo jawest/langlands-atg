@@ -6,8 +6,8 @@ both fixed by `lake-manifest.json`. All commands run in `lean/pgl-decorated/`.
 
 | Step | Command | gln closure (exact) | Status |
 |---|---|---|---|
-| 1 light library + shadow test | `lake build` | 392 gln modules | **built**: 9,345 Lake jobs (mathlib + gln + project), 0 errors (2026-12-31, branch `review/opus-pgl-weighted-central`) |
-| 2 axiom audit (light) | `lake build PGLDecoratedAxioms` | 392 | **built**: 162 theorems, standard axioms only (`AXIOMS.txt`) |
+| 1 light library + shadow test | `lake build` | 392 gln modules | **built**: 9,347 Lake jobs (mathlib + gln + project), 0 errors (2026-12-31, branch `review/opus-pgl-cyclotomic`) |
+| 2 axiom audit (light) | `lake build PGLDecoratedAxioms` | 392 | **built**: 185 theorems, standard axioms only (`AXIOMS.txt`) |
 | 3 smallest real heavy import | `lake build PGLDecoratedPinned.Probe` | 67,869 | **unbuilt**; covered by the running heavy build |
 | 4a real transport + forms dictionary | `lake build PGLDecoratedPinned PGLDecoratedPinnedAxioms` | 67,874 | **unbuilt**; covered by the running heavy build |
 | 4b real `det ρ = 1 ⇒ TrivCC` (cusp) | `lake build PGLDecoratedCentral` | 73,549 | **unbuilt**; needs 5,675 modules beyond the running build |

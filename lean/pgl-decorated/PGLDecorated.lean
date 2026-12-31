@@ -21,6 +21,8 @@ import PGLDecorated.CapelliSlice
 import PGLDecorated.ScalarTransport
 import PGLDecorated.ScalarTransportControls
 import PGLDecorated.WeightedCentral
+import PGLDecorated.OwnCentral
+import PGLDecorated.Cyclotomic
 import PGLDecorated.Spectral
 import PGLDecorated.NegativeControls
 

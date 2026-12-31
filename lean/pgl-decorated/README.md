@@ -47,7 +47,7 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/Hypotheses.lean` | published theorems as typed hypotheses; pinned discharge of Frobenius existence |
 | `PGLDecorated/Mirror.lean` | verbatim mirrors of heavy-closure pinned definitions (checked by `scripts/check_mirror.py`) |
 | `PGLDecorated/Own.lean` | (B3) existence/uniqueness; **Prop. 8.1**; `π_ρ ≅ Π ⟺` monodromy ranks agree |
-| `PGLDecorated/GaloisBridge.lean` | Lemma 3.4 (`k = 0`, ⇐): `FinTrivCC` + `Matching` ⇒ `det ρ = 1` (rank-one `AdicReciprocity` + Strong Artin; no Chebotarev) |
+| `PGLDecorated/GaloisBridge.lean` | Lemma 3.4 (`k = 0`, ⇐): `FinTrivCC` + `Matching` ⇒ `det ρ = 1` (rank-one `AdicReciprocity` + Strong Artin; no Chebotarev); rank-one uniqueness for `det ρ / χ` (`det_eq_char_of_frob`) |
 | `PGLDecorated/Fibre.lean` | (B1)–(B2): exact fibre = constituents of a cuspidal datum of `ψ`; decorated `PGL` fibre |
 | `PGLDecorated/Spectral.lean` | cuspidal multiplicity one in pinned terms; Lemma 3.7 (centred strings) |
 | `PGLDecorated/WeakApprox.lean` | joint weak approximation at `∞ ∪ S`, proved from mathlib (`weakApproximation`) |
@@ -63,6 +63,8 @@ auxiliaries are `sorry`-valued.
 | `PGLDecorated/CapelliSlice.lean` | N1/N2 for all Lie directions, N3 on `V`, N4; `radialSlice`, `trivCC_of_det_one_subquotient` |
 | `PGLDecorated/ScalarTransport.lean` | finite scalar interpolation: `FinTrivCC ↔ TrivCC`, `TrivCC.of_isoTo`, `CentralBy.of_isoTo` for an arbitrary `Ω` |
 | `PGLDecorated/WeightedCentral.lean` | `PGL-ANCHOR-CHARACTER.md` §2: cofinite `WDDetNrm k` ⇒ `CentralNormPow P k` for every `k : ℤ` and any `W`; pinned principal product formula; upgrade to every finite place |
+| `PGLDecorated/OwnCentral.lean` | (B3) central part: `IsOwnRep.matching → good_places_WDSL → trivCC_of_det_one_subquotient → trivCC_fin_WDSL` (no G-WDdet) |
+| `PGLDecorated/Cyclotomic.lean` | `det ρ = ε_ℓ^k ⟺ CentralNormPow P k` for continuous `ρ` matching `φ`, every `k : ℤ`; mathlib `cyclotomicCharacter`; Frobenius congruence by cancelling before reducing |
 | `PGLDecorated/NegativeControls.lean` | NC1–NC8 (NC6: nontrivial quadratic character passing the absolute-value test; NC7: single-valued-up-to-equivalence is not a graph of an equivalence, so §7A needs record equality; NC8: `GL_2(ℚ)`- but not `SL_2(ℚ)`-conjugate unipotents) |
 | `PGLDecoratedCentral/CuspCentralPinned.lean` | the same with exact pinned types (`Existence`, `Model.Matching`, …) (**G-heavy+**) |
 | `PGLDecoratedAxioms.lean` | axiom audit |

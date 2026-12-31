@@ -187,3 +187,27 @@ open PGLDecorated PGLDecorated.CGroup PGLDecorated.NegativeControls
 #print axioms PGLDecorated.adelicAbs_infPlace
 #print axioms PGLDecorated.adelicAbs_complexPlace
 #print axioms PGLDecorated.rt_local_normPow
+-- B3 central part (OwnCentral) and cyclotomic determinant (GaloisBridge rank-one lemma, Cyclotomic)
+#print axioms PGLDecorated.frob_det_ae
+#print axioms PGLDecorated.rankOne_eq_one
+#print axioms PGLDecorated.ratioRep_continuous
+#print axioms PGLDecorated.det_eq_char_of_frob
+#print axioms PGLDecorated.IsOwnRep.trivCC
+#print axioms PGLDecorated.IsOwnRep.fin_WDSL
+#print axioms PGLDecorated.cycChar_continuous
+#print axioms PGLDecorated.cycPow_continuous
+#print axioms PGLDecorated.frob_pow_root_of_unity
+#print axioms PGLDecorated.cyclotomicCharacter_frob
+#print axioms PGLDecorated.cycChar_frob
+#print axioms PGLDecorated.cycChar_frob_inv
+#print axioms PGLDecorated.cycPow_frob_inv
+#print axioms PGLDecorated.cofinite_not_mem_ell
+#print axioms PGLDecorated.not_mem_of_liesOver
+#print axioms PGLDecorated.wdDetNrm_of_unr
+#print axioms PGLDecorated.cofinite_WDDetNrm_of_det_cycPow
+#print axioms PGLDecorated.det_eq_cycPow_of_WDDetNrm
+#print axioms PGLDecorated.det_eq_cycPow_iff_centralNormPow
+#print axioms PGLDecorated.det_eq_cycPow_iff_WDDetNrm
+#print axioms PGLDecorated.IsOwnRep.det_eq_cycPow_iff
+#print axioms PGLDecorated.det_eq_one_iff_trivCC
+#print axioms PGLDecorated.geom_ne_arith

@@ -28,6 +28,10 @@ hypothesis is eliminated.
    pin) applies to `1, δ`: both are continuous and semisimple, and no geometricity is needed. It
    gives `δ = T · 1 · T⁻¹ = 1`.
 
+Steps 2–4 are factored out as `rankOne_eq_one`, and as the rank-one uniqueness lemma for
+`det ρ / χ` with an arbitrary continuous character `χ` (`det_eq_char_of_frob`). The theorem
+`det_eq_one_of_finTrivCC` is its case `χ = 1`; `Cyclotomic.lean` uses `χ = ε_ℓ^k`.
+
 Inputs: pinned `cc`, `LocalDataNonempty`, `Mirror.Model.AdicReciprocity rec F 1 ι` and
 `Mirror.Model.StrongArtinIsobaric rec F`. The last two are verbatim/projection mirrors, discharged
 in `PGLDecoratedPinned/Transport.lean` from the real `Model.AdicReciprocity` /
@@ -175,9 +179,106 @@ lemma frob_det_one_ae (hLD : LocalDataNonempty) (ι : PadicAlgCl ℓ ≃+* ℂ)
   have hdet : ι (ρ g⁻¹).val.det = 1 := by rw [det_map_eq_prod_roots, hv' 𝔓 h𝔓 hlies g hg, hprod]
   rw [detRep_val, charpoly_scalar_one, hdet]
 
-/-- **Lemma 3.4 (`k = 0`, ⇐): `FinTrivCC ⇒ det ρ = 1`.** Pinned rank-one adic reciprocity
-(`representation_unique`, which needs continuity and semisimplicity, not de Rhamness) and the
-Strong Artin isobaricity projection replace Chebotarev density. -/
+/-- At almost every place, the determinant of `ρ` at **every** inverse arithmetic Frobenius lift
+equals the determinant of the matched family at **every** geometric Frobenius (`deg Φ = -1`). The
+lifts and `Φ` need not come from a common embedding of closures: both sides are the product of the
+same multiset `b v`. -/
+lemma frob_det_ae (ι : PadicAlgCl ℓ ≃+* ℂ) (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ))
+    {φ : Fam F n} (hm : Matching ι ρ φ) :
+    ∀ᶠ v : HeightOneSpectrum (𝓞 F) in cofinite, ∀ Φ : (lf v).W, LF.deg Φ = -1 →
+      ∀ 𝔓 : Ideal (𝓞 (AlgebraicClosure F)), 𝔓.IsMaximal → 𝔓.LiesOver v.asIdeal →
+        ∀ g : Gal(AlgebraicClosure F/F), (∀ x : 𝓞 (AlgebraicClosure F), g • x - x ^ Ideal.absNorm v.asIdeal ∈ 𝔓) →
+          ι (ρ g⁻¹).val.det = ((φ.fin v).ρ Φ).det := by
+  obtain ⟨b, hb, hev⟩ := hm
+  filter_upwards [hb, hev] with v hv hv'
+  intro Φ hΦ 𝔓 h𝔓 hlies g hg
+  rw [det_map_eq_prod_roots, hv' 𝔓 h𝔓 hlies g hg, ← hv.2 Φ hΦ, ← Matrix.det_eq_prod_roots_charpoly]
+
+/-! ### Rank-one uniqueness for `det ρ / χ` -/
+
+/-- **Rank-one uniqueness.** A continuous rank-one `η` whose inverse-Frobenius eigenvalue is `1` at
+almost every place is trivial. The trivial family `oneFam` is isobaric (Strong Artin projection)
+and matches both `1` and `η` with multiset `{1}`; pinned rank-one `representation_unique` gives
+`η = T · 1 · T⁻¹ = 1`. Both are semisimple by dimension one; no geometricity is used. -/
+theorem rankOne_eq_one {rec : Rec} (hSA : StrongArtinIsobaric rec F) (ι : PadicAlgCl ℓ ≃+* ℂ)
+    (hAR1 : AdicReciprocity rec F 1 ι) (η : Gal(AlgebraicClosure F/F) →* GL (Fin 1) (PadicAlgCl ℓ))
+    (hη : Continuous η)
+    (hev : ∀ᶠ v : HeightOneSpectrum (𝓞 F) in cofinite, Eigenvalues ι η v.asIdeal {1}) :
+    ∀ g, η g = 1 := by
+  have hiso : Isobaric rec (oneFam F) .univ :=
+    isobaric_univ (hSA 1 1 continuous_const (oneFam F) oneFam_gal)
+  have hm1 : Matching ι (1 : Gal(AlgebraicClosure F/F) →* GL (Fin 1) (PadicAlgCl ℓ)) (oneFam F) := by
+    refine ⟨fun _ => {1}, oneFam_hasFrob, Filter.Eventually.of_forall fun v 𝔓 _ _ g _ => ?_⟩
+    have : ((1 : Gal(AlgebraicClosure F/F) →* GL (Fin 1) (PadicAlgCl ℓ)) g⁻¹).val = Matrix.scalar (Fin 1) 1 := by simp
+    rw [this, charpoly_scalar_one, map_one]
+  obtain ⟨T, hT⟩ := (hAR1.representation_unique 1 η (oneFam F) hiso continuous_const
+    (isSemisimple_fin_one _) hη (isSemisimple_fin_one _) hm1).1 ⟨fun _ => {1}, oneFam_hasFrob, hev⟩
+  intro g
+  rw [hT g, MonoidHom.one_apply, mul_one, mul_inv_cancel]
+
+/-- The rank-one representation `det ρ · χ⁻¹`, sent to scalar `1 × 1` matrices (not a twist of the
+rank-`n` matrix `ρ`). -/
+def ratioRep (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ))
+    (χ : Gal(AlgebraicClosure F/F) →* (PadicAlgCl ℓ)ˣ) :
+    Gal(AlgebraicClosure F/F) →* GL (Fin 1) (PadicAlgCl ℓ) :=
+  (CGroup.scal (PadicAlgCl ℓ) 1).comp ((Matrix.GeneralLinearGroup.det.comp ρ) / χ)
+
+omit [NumberField F] in
+lemma ratioRep_val (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ))
+    (χ : Gal(AlgebraicClosure F/F) →* (PadicAlgCl ℓ)ˣ) (g : Gal(AlgebraicClosure F/F)) :
+    (ratioRep ρ χ g).val = Matrix.scalar (Fin 1) ((ρ g).val.det * ((χ g)⁻¹ : (PadicAlgCl ℓ)ˣ)) := by
+  simp [ratioRep, div_eq_mul_inv, Matrix.GeneralLinearGroup.val_det_apply]
+
+omit [NumberField F] in
+lemma ratioRep_continuous {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)}
+    {χ : Gal(AlgebraicClosure F/F) →* (PadicAlgCl ℓ)ˣ} (hρ : Continuous ρ) (hχ : Continuous χ) :
+    Continuous (ratioRep ρ χ) := by
+  have hdet : Continuous (Matrix.GeneralLinearGroup.det.comp ρ) := by
+    rw [Units.continuous_iff]
+    constructor
+    · show Continuous fun g => ((Matrix.GeneralLinearGroup.det (ρ g) : (PadicAlgCl ℓ)ˣ) : PadicAlgCl ℓ)
+      simp only [Matrix.GeneralLinearGroup.val_det_apply]
+      exact (Units.continuous_val.comp hρ).matrix_det
+    · have : (fun g => (((Matrix.GeneralLinearGroup.det.comp ρ) g)⁻¹ : (PadicAlgCl ℓ)ˣ).val) =
+          fun g => ((ρ g)⁻¹ : GL (Fin n) (PadicAlgCl ℓ)).val.det := by
+        funext g; rw [MonoidHom.comp_apply, ← map_inv, Matrix.GeneralLinearGroup.val_det_apply]
+      rw [this]
+      exact (Units.continuous_coe_inv.comp hρ).matrix_det
+  have hscal : Continuous (CGroup.scal (PadicAlgCl ℓ) 1) := by
+    refine Continuous.units_map _ ?_
+    have : ((Matrix.scalar (Fin 1) : PadicAlgCl ℓ →+* Matrix (Fin 1) (Fin 1) (PadicAlgCl ℓ)).toMonoidHom :
+        PadicAlgCl ℓ → Matrix (Fin 1) (Fin 1) (PadicAlgCl ℓ)) = fun x => Matrix.diagonal fun _ => x := by
+      funext x; simp [Matrix.scalar_apply]
+    rw [this]
+    exact Continuous.matrix_diagonal (continuous_pi fun _ => continuous_id)
+  exact hscal.comp (hdet.div' hχ)
+
+/-- **`det ρ = χ` from inverse-Frobenius values (rank-one uniqueness for `det ρ / χ`).** Let `χ`
+be any continuous character. If at almost every place `det ρ(g⁻¹) = χ(g⁻¹)` for **every** prime
+`𝔓` above `v` and **every** lift `g` satisfying the pinned Frobenius congruences, then
+`det ρ = χ`. No semisimplicity of `ρ`, de Rham condition or continuity of `ι` is used. -/
+theorem det_eq_char_of_frob {rec : Rec} (hSA : StrongArtinIsobaric rec F) (ι : PadicAlgCl ℓ ≃+* ℂ)
+    (hAR1 : AdicReciprocity rec F 1 ι) (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ))
+    (hρ : Continuous ρ) (χ : Gal(AlgebraicClosure F/F) →* (PadicAlgCl ℓ)ˣ) (hχ : Continuous χ)
+    (h : ∀ᶠ v : HeightOneSpectrum (𝓞 F) in cofinite,
+      ∀ 𝔓 : Ideal (𝓞 (AlgebraicClosure F)), 𝔓.IsMaximal → 𝔓.LiesOver v.asIdeal →
+        ∀ g : Gal(AlgebraicClosure F/F), (∀ x : 𝓞 (AlgebraicClosure F), g • x - x ^ Ideal.absNorm v.asIdeal ∈ 𝔓) →
+          (ρ g⁻¹).val.det = χ g⁻¹) :
+    ∀ g, (ρ g).val.det = χ g := by
+  have hη := rankOne_eq_one hSA ι hAR1 (ratioRep ρ χ) (ratioRep_continuous hρ hχ) (by
+    filter_upwards [h] with v hv
+    intro 𝔓 h𝔓 hlies g hg
+    rw [ratioRep_val, hv 𝔓 h𝔓 hlies g hg, Units.mul_inv, charpoly_scalar_one, map_one])
+  intro g
+  have h1 := congrArg (fun M : GL (Fin 1) (PadicAlgCl ℓ) => M.val 0 0) (hη g)
+  simp only [ratioRep_val, Units.val_one, Matrix.scalar_apply, Matrix.diagonal_apply_eq,
+    Matrix.one_apply_eq] at h1
+  rwa [Units.mul_inv_eq_iff_eq_mul, one_mul] at h1
+
+/-- **Lemma 3.4 (`k = 0`, ⇐): `FinTrivCC ⇒ det ρ = 1`.** The specialization `χ = 1` of
+`det_eq_char_of_frob`. Pinned rank-one adic reciprocity (`representation_unique`, which needs
+continuity and semisimplicity, not de Rhamness) and the Strong Artin isobaricity projection replace
+Chebotarev density. -/
 theorem det_eq_one_of_finTrivCC {a : ArtinMapFamily} {ε : EpsilonFactorFunction} {rec : Rec}
     (hL : IsLocalLanglandsCorrespondence a ε rec) (hLD : LocalDataNonempty)
     (hSA : StrongArtinIsobaric rec F) (ι : PadicAlgCl ℓ ≃+* ℂ) (hAR1 : AdicReciprocity rec F 1 ι)
@@ -185,20 +286,14 @@ theorem det_eq_one_of_finTrivCC {a : ArtinMapFamily} {ε : EpsilonFactorFunction
     (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin n) (PadicAlgCl ℓ)) (hρ : Continuous ρ) (hm : Matching ι ρ φ) :
     ∀ g, (ρ g).val.det = 1 := by
   have hSL : ∀ v, WDSL (φ.fin v) := finTrivCC_fin_WDSL hL P hP φ hφ
-  have hiso : Isobaric rec (oneFam F) .univ :=
-    isobaric_univ (hSA 1 1 continuous_const (oneFam F) oneFam_gal)
-  have hm1 : Matching ι (1 : Gal(AlgebraicClosure F/F) →* GL (Fin 1) (PadicAlgCl ℓ)) (oneFam F) := by
-    refine ⟨fun _ => {1}, oneFam_hasFrob, Filter.Eventually.of_forall fun v 𝔓 _ _ g _ => ?_⟩
-    have : ((1 : Gal(AlgebraicClosure F/F) →* GL (Fin 1) (PadicAlgCl ℓ)) g⁻¹).val = Matrix.scalar (Fin 1) 1 := by simp
-    rw [this, charpoly_scalar_one, map_one]
-  have hmδ : Matching ι (detRep ρ) (oneFam F) := ⟨fun _ => {1}, oneFam_hasFrob, frob_det_one_ae hLD ι ρ hm hSL⟩
-  obtain ⟨T, hT⟩ := (hAR1.representation_unique 1 (detRep ρ) (oneFam F) hiso continuous_const
-    (isSemisimple_fin_one _) (detRep_continuous hρ) (isSemisimple_fin_one _) hm1).1 hmδ
+  have := det_eq_char_of_frob hSA ι hAR1 ρ hρ 1 continuous_const (by
+    filter_upwards [frob_det_ae ι ρ hm] with v hv
+    intro 𝔓 h𝔓 hlies g hg
+    obtain ⟨Φ, hΦ⟩ := (hLD.1 (lf v)).2.2
+    have h1 : ι (ρ g⁻¹).val.det = ι 1 := by rw [hv Φ hΦ 𝔓 h𝔓 hlies g hg, hSL v Φ, map_one]
+    rw [ι.injective h1, MonoidHom.one_apply, Units.val_one])
   intro g
-  have h1 := congrArg (fun M : GL (Fin 1) (PadicAlgCl ℓ) => M.val 0 0) (hT g)
-  simp only [MonoidHom.one_apply, mul_one, mul_inv_cancel, Units.val_one] at h1
-  rw [detRep_val] at h1
-  simpa using h1
+  rw [this g, MonoidHom.one_apply, Units.val_one]
 
 end PGLDecorated
 
