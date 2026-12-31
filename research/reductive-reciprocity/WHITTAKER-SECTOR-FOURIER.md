@@ -78,3 +78,35 @@ $$
 Among these pairs only the pair above 17 contributes $-1$: $5$ is a nonsquare modulo 17, the prime 5 is inert in $L$, 2 is inert as well, and elsewhere we have units at odd unramified places or positive real numbers. Multiplying over pairs contradicts Hilbert reciprocity for $(t,17)$ over $L$. Thus $[25]$ generates the knot of order two.
 
 The two data may therefore be taken with first simple-root coefficients 1 and 25. For a maximal example the two rows are $(1,1)$ and $(1,-1)$. The line missed by the first is precisely the one picked out by the second.
+
+## 6. Three concrete readings in rank nine
+
+The first simple-root coefficients can be taken to be **1, 7, 49**. In the [rank-nine repeated example](REPEATED-BLOCK-MISSING-SECTOR.md#5-examples), write $u,v$ for the coordinates of an embedding in the two contributing sectors. Divide each row by its first entry and let $\zeta$ be the ratio of the second entry to the first in the row for 7. The readings are
+$$
+ \begin{array}{c|c}
+ 1 & u+v\\
+ 7 & u+\zeta v\\
+ 49 & u+\zeta^2 v .
+ \end{array}
+$$
+Here $\zeta$ is a primitive cube root because the two characters are distinct and $[7]$ generates $D$. The difference of any two readings determines $v$ and then either reading determines $u$.
+
+**Why 7?** Put $L=\mathbf Q(\alpha)$ with $\alpha=\zeta_7+\zeta_7^{-1}$ for a primitive seventh root of unity. Let $M$ be the cubic subfield of $\mathbf Q(\zeta_{181})$ and $K=LM$. Each conductor splits in the other cubic: $181\equiv-1\bmod 7$ and $7^{60}\equiv1\bmod181$. All decomposition groups are cyclic, so the knot has order three by [Tate's formula as recalled in Frei–Loughran–Newton, Theorem 6.1](https://arxiv.org/pdf/1508.02518#page=34).
+
+The minimal polynomial $X^3+X^2-2X-1$ gives $N_{L/\mathbf Q}(2-\alpha)=7$. At 7 the other field splits, so this already gives a local norm from $K$. At 181 the unit 7 is a cube by the residue test and Hensel lifting, hence a norm from the local cubic. At all other finite primes it is an unramified unit, and infinity splits.
+
+Suppose now that $7=N_{K/\mathbf Q}x$. For $\theta(\alpha)=\alpha^2-2$, Hilbert 90 gives
+$$
+              N_{K/L}x=(2-\alpha)t/\theta(t),\qquad t\in L^\times .
+$$
+Use additive local Artin symbols $s_w$ for $K/L$, valued in one copy of $\mathbf F_3$. At places above nonsplit rational primes of $L$, the vertical extension splits: the cyclic decomposition subgroup projects onto the order-three group of $L$ and has trivial kernel. For a split triple, order its embeddings by precomposition with $\theta$. If $u_i=s_{w_i}(t)$, the norm equation gives $u_{i+1}-u_i=s_{w_i}(2-\alpha)$ with indices modulo three. Outside 181 the right sides are zero: the only prime dividing $2-\alpha$ lies over 7, and the vertical extension is unramified away from 181. Each such triple contributes zero to the sum of symbols.
+
+Above 181 the completions of $L$ are all $\mathbf Q_{181}$. The vertical cubic is totally tamely ramified, so on units the kernel of its local symbol is exactly the units with cubic residue. Normalize the common symbol by $x^{60}\equiv48^{s_w(x)}\bmod181$ for units. This uses the same generator at the three places because $K/\mathbf Q$ is abelian. The arithmetic is small:
+$$
+ \begin{array}{c|ccc}
+ \alpha\bmod181&37&100&43\\
+ (2-\alpha)^{60}\bmod181&1&48&132
+ \end{array}
+ \qquad 48^2\equiv132,\quad 48^3\equiv1\pmod{181}.
+$$
+The three symbols of $t$ must therefore be $u,u,u+1$. Their sum is one, contradicting global reciprocity for the principal idèle $t$. Hence 7 is not a global norm. This arithmetic computation gives the row labels; the count of contributing columns still uses the separate occurrence argument.
