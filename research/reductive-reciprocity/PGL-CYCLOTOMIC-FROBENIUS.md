@@ -42,6 +42,33 @@ Perform group powers on units before taking values. To match [the pinned complex
 
 **What this buys.** The weighted central-action argument can now be used on paper with the actual cyclotomic sign. The converse is a separate global uniqueness argument in [§1 of the pinned bridge](PGL-PINNED-CENTRAL-BRIDGE.md#1-the-arithmetic-step-via-rank-one). This is not an identification of the determinant of a locally constructed $D_{\rm pst}$, nor an implementation of the global twist.
 
+## 4. The converse needs only a rank-one test
+
+The [all-weight central equivalence](https://github.com/jawest/langlands-atg/blob/049ac912dd2c5bb43d8c51a180fc8116940d89de/lean/pgl-decorated/PGLDecorated/WeightedCentral.lean#L388-L422) now provides the middle of the chain. Its [status note](https://github.com/jawest/langlands-atg/blob/049ac912dd2c5bb43d8c51a180fc8116940d89de/research/reductive-reciprocity/PGL-WEIGHTED-CENTRAL-STATUS.md) lists a local WD determinant comparison as a further requirement. For the **matching-family** assertion this is avoidable in both directions.
+
+Fix a continuous $\rho$ matching $\varphi$ and a pinned $P$ with family $\varphi$. Under the above inputs, those of the weighted central equivalence and the rank-one clauses below,
+$$
+ \det\rho=\varepsilon_\ell^k
+ \quad\Longleftrightarrow\quad
+ \det\varphi_v(w)=q_v^{k\deg w}\ \text{for all }w\text{ at almost every }v
+ \quad\Longleftrightarrow\quad
+ \mathrm{CentralNormPow}(P,k).
+$$
+The middle statement can equally use **every** finite $v$. The statement concerns any matching family, not just the isobaric one. The new composition is a mathematical deduction; it has not yet been compiled in Lean.
+
+**Reusable reverse lemma.** Let $\chi:G_F\to\overline{\mathbf Q}_\ell^\times$ be continuous. If, cofinitely in $v$, for **every** prime above $v$ and every lift $g$ satisfying the pinned Frobenius congruences, $\det\rho(g^{-1})=\chi(g^{-1})$, then $\det\rho=\chi$. Use just isobaricity of the trivial rank-one family and rank-one uniqueness of continuous semisimple representations for that family.
+
+Indeed put $\eta=\det\rho\cdot\chi^{-1}$ in the coefficient field. Send $\eta$ to scalar matrices of size one, **not** a twist of the original rank-$n$ matrix. Its characteristic polynomial at the specified inverse lifts becomes $X-1$, hence the singleton multiset $\{1\}$ proves matching with the trivial family. The trivial representation matches the same family. Both are semisimple by dimension one. Rank-one uniqueness gives conjugacy; conjugation fixes the identity, so $\eta=1$. No de Rham assertion for $\eta$, semisimplicity of $\rho$, or continuity of $\iota$ is used. The exact trivial-family and uniqueness argument is already present in [GaloisBridge](https://github.com/jawest/langlands-atg/blob/049ac912dd2c5bb43d8c51a180fc8116940d89de/lean/pgl-decorated/PGLDecorated/GaloisBridge.lean#L178-L204). Factor out its last step instead of rebuilding it for each character.
+
+Apply this lemma with $\chi=\varepsilon_\ell^k$. Intersect the cofinite sets of Matching, the determinant condition and $v\nmid\ell$. At each such $v$, choose **one local** degree $-1$ element $\Phi$ for the parameter. For **arbitrary global** $\mathfrak P,g$ in the Eigenvalues predicate, take the product of the common multiset to obtain
+$$
+ \iota(\det\rho(g^{-1}))=\det\varphi_v(\Phi)
+   =q_v^{-k}=\iota(\varepsilon_\ell(g^{-1})^k).
+$$
+Injectivity finishes the hypothesis. The global existence of a lift is used in the forward argument, not in this reverse step. Proving only the displayed identity for **one chosen** global lift would not directly fill the pinned universal predicate.
+
+For the distinguished nonsemisimple attachment, [first recover matching of its own family](PGL-OWN-DETERMINANT.md#1-the-order-matters). This also explains why the determinant argument here should not be replaced by an equality of raw Galois and WD characters on inertia above $\ell$.
+
 <details><summary>Reproducible sign check</summary>
 
 Finite congruence checks only. Of 7,791 prime-power/weight/degree combinations, 3,496 distinguish the wrong choice of inverse. In particular $\ell=5$, $q_v=2$, $k=1$, $d=-1$ gives $3$ modulo $5$, not $2$.
