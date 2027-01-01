@@ -1,6 +1,6 @@
 # A bounded Hecke correlation that projects onto the full E₈ system
 
-**Conditional reduction, not an occurrence proof.** In the [compact mixed-cubic test](E8-COMPACT-CUBIC-DETECTOR.md) one can replace exact eigenvalue matches by a single bounded correlation. Its limit is an idempotent, not just a number that might be small. The unresolved step is to show it is nonzero **without first assuming the desired transfer**. We also give an explicit false-positive bound for approximate matches.
+**Conditional reduction, not an occurrence proof.** In the [compact mixed-cubic test](E8-COMPACT-CUBIC-DETECTOR.md) one can replace exact eigenvalue matches by a single bounded correlation. Its limit is an idempotent, not just a number that might be small. The unresolved step is to show it is nonzero **without first assuming the desired transfer**. We also give an explicit false-positive bound for approximate matches. **For the shortest proof and a compactly supported Hecke test, go directly to §4.**
 
 Use the same fixed level, coefficients, degree-120 cohomology $B$ and normalized adjoint Hecke operator $T_v$. Write $c_v$ for the adjoint character of the full bounded target $x$ at a good Frobenius. Write
 $$
@@ -56,6 +56,27 @@ For the Weyl density, the alternating denominator on each translate has exponent
 
 **Checks.** The [root enumeration](RECIPROCITY-STATEMENT-TESTS.md) gives counts $1,56,126,56,1$ at pairings $-2,-1,0,1,2$ with one coroot. Half the absolute-pairing sum over positive roots is 29. The exponent $1/4$ is only a simple uniform bound, not claimed optimal. If $x$ is not full, a graph into a proper subgroup or a shared quotient can invalidate both the independence argument and the projection.
 
-## 4. A precise target for the next proof attempt
+## 4. Removing the truncation with a genuine spherical test
 
-Compute or bound from below the averaged trace of $c_v T_v(1+T_v^2)^{-1}$ on this **one compact quotient**, for example using a geometric calculation of resolvents with an error controlled after prime averaging. Any strictly positive lower limit suffices. A formula that already projects onto the target exterior, assumes a uniform bound for all untruncated spectra, or varies the space with $v$ does not answer the question. This is a concrete reformulation; no such lower bound is established here.
+There is a simpler test for the trace formula. Instead of clipping the **one eigenvalue** of $T_v$, use a second Weyl-invariant polynomial of the **whole Satake class**. With $A=\mathrm{Ad}$ take $U_v$ to have normalized Satake transform
+$$
+ u_v(t)=\mathrm{tr}(A(t))\,\det(1-q_v^{-1}A(t))
+       =\sum_{k=0}^{248}(-q_v^{-1})^k\,
+            \chi_{A\otimes\bigwedge^k A}(t).
+$$
+This gives a compactly supported spherical function by Satake. The list of characters is independent of $v$. In particular the coweight support is bounded independently of $q_v$, by triangularity. This is not a polynomial in the adjoint trace alone.
+
+**Exact cancellation.** At a good place of an index $(r,j)$ the class has the form $r(z_v)j(\mathrm{diag}(q_v^{1/2},q_v^{-1/2}))$ up to convention. If the Arthur homomorphism $j$ is nontrivial, its differential embeds $\mathfrak{sl}_2$. The ordinary part centralizes that subalgebra pointwise. Thus the raising and lowering vectors give eigenvalues $q_v$ and $q_v^{-1}$ in the adjoint action, in some order. The determinant vanishes **exactly** on these contributions. This is a sufficient vanishing condition; it is not a claim about arbitrary nontempered conjugacy classes. It uses the global Arthur factor, not Deligne monodromy at bad places.
+
+**Ordinary part.** For a bounded class all adjoint eigenvalues have modulus one. Hence the determinant differs from one in absolute error by at most $(1+q_v^{-1})^{248}-1=O(q_v^{-1})$. The normalized prime mean of this error vanishes. Since there are only finitely many contributing systems, each with an index outside a finite set of exceptions, it follows that
+$$
+                       \lim_{\sigma\downarrow1}
+                    \mathcal A_\sigma(c_v U_v)=P_x .
+$$
+In fact this proof needs only [VII, the square-mean identity](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L1846-L1872), not equidistribution. On ordinary summands polarize that identity for the two real adjoint characters. The limiting cross term is the multiplicity of the irreducible 248-dimensional target in the rival 248-dimensional representation. It is zero or one. In the latter case an intertwiner normalizes the adjoint E₈ by density and equality of dimensions, and the resulting automorphism is inner. This is exactly the matching summand.
+
+**Sanity checks.** On a root Arthur homomorphism with trivial ordinary part the eigenvalues have multiplicities $1,56,126,56,1$ on $q,q^{1/2},1,q^{-1/2},q^{-1}$, so the determinant contains $1-q^{-1}q$. For the ordinary identity it is $(1-q^{-1})^{248}$, nonzero. For a nonmatching ordinary rival equal to the constant identity the remaining scalar correlation has mean zero. A scalar cutoff on the adjoint trace would not give the algebraic cancellation above.
+
+## 5. A precise target for the next proof attempt
+
+Show that the lower limit of $\mathcal A_\sigma(c_v\,\mathrm{tr}(U_v\mid B))$ is positive by evaluating the geometric side on the **fixed compact quotient**. The expression has no unknown target projector in its definition. First determine what singles out degree 120 rather than the alternating trace: the desired cohomology polynomial $t^{120}(1+t)^8$ vanishes at $-1$, so ordinary Euler characteristic alone erases the signal. Any proposal must also bound the contributions of moving rational classes after prime averaging. No positive lower bound is established here.
