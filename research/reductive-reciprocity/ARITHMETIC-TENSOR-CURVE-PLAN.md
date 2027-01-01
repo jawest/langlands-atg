@@ -6,7 +6,9 @@ This is a working research plan, not a claim of closure. The references below ar
 
 ## 0. Morning priority: get the statement right
 
-**First deliverable: a precise conjecture and a counterexample to any version that overclaims.** Start by writing two statements with the same local data. In one, allow the inner form to vary as in the Weil letter. In the other, fix the group, the inner twist and the packet member. Find the first implication that actually changes. Do not start a proof attempt until we can say what distinguishes the two.
+**Review the [two candidate statements](https://github.com/jawest/langlands-atg/blob/b42867ed6b67501b567380ac04c272df77acd073/research/reductive-reciprocity/RECIPROCITY-SUPPORT-AND-COUNT.md) first.** On the pure, bounded, elliptic locus, A says the tuples arising from arithmetic parameters are exactly those occurring discretely on some coherent inner form. B predicts the multiplicity of each specified member by summing invariant dimensions over the full index fibre. On dense E₈, A asks for a positive count; B predicts one. A third copy could refute B without harming A. Neither conjecture covers the entire project.
+
+**First falsification test.** The [SL₄ calculation](https://github.com/jawest/langlands-atg/blob/b42867ed6b67501b567380ac04c272df77acd073/research/reductive-reciprocity/SL4-EXACT-RECIPROCITY-TEST.md) proposes **28 global classes, one whole local tuple, 28 copies of one generic type**, using classical inputs. The crucial reverse step is to show that every competing GL cusp becomes four copies of one character over the degree-16 splitting field. Its self Rankin–Selberg pole has order 16 there. This draft needs independent review, particularly against Blasius and Lapid. Only the finite calculation has a Lean certificate.
 
 | Decision | What to specify | Test that could expose an error |
 |---|---|---|
@@ -14,6 +16,8 @@ This is a working research plan, not a claim of closure. The references below ar
 | Which group? | Keep the pinned Galois action on the dual root datum separate from the inner twist. Check relevance, local packet labels and their global compatibility against [Kaletha’s local](https://arxiv.org/abs/1304.3292) and [global](https://arxiv.org/abs/1501.01667) formulations. | Repeat with a unique possible form. A discrepancy that survives cannot be explained solely by choosing the wrong inner form. |
 | What counts as a match? | Distinguish almost-everywhere Satake matching, conjugacy of the whole ordinary local map at each place (including monodromy), and one global conjugacy class. | Use the [four-copy example](SLN-COMPONENT-AMBIGUITY.md) before treating a tuple of local classes as a unique global index. |
 | What is the output? | Separate existence of an automorphic subquotient, discrete occurrence of a specified member, and its exact multiplicity. State any cuspidality or genericity requirement separately. | The [XXIV transfer problem](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex#L200-L248) does not require a multiplicity-one assertion. An upper bound may be unnecessary for the theorem we actually want. |
+
+### Form and field controls
 
 **First field comparison.** [Two totally imaginary controls and a period test](https://github.com/jawest/langlands-atg/blob/261ffb3d26e1ef487f1358adcf48bed0cb7a6f43/research/reductive-reciprocity/E8-IMAGINARY-CONTROLS.md) give two quadratic extensions of the same mixed field E, both with just one E₈ form. One contains an imaginary quadratic field; the other has **no CM subfield**. Extra multiplicity, if present over E, would persist over both. For a separate primitive nonnormal transfer test use the quintic K(i)/ℚ(i), starting with a cusp native to ℚ(i).
 
@@ -25,6 +29,8 @@ This is a working research plan, not a claim of closure. The references below ar
 
 **A distinction that disappears for dense E₈.** [The weak-witness argument](https://github.com/jawest/langlands-atg/blob/7460fa1a188c839ba7480de2ae6cd11060f6fb1e/research/reductive-reciprocity/E8-WEAK-WITNESS.md) shows, conditional on the manuscripts, that for a full bounded ordinary E₈ position over any number field, one weak automorphic witness on any form is equivalent to strict occurrence on the split form and to a pinned cuspidal copy with nonzero global Whittaker period. Density excludes the last step of any proper chain. Exact multiplicity remains separate.
 
+### The primitive cubic experiment
+
 **We can separate the two problems on the very same field.** [Yun specializations and the field-of-origin test](https://github.com/jawest/langlands-atg/blob/99df5892bdda01a649e0fac3d5c19a4b54fc02d9/research/reductive-reciprocity/E8-YUN-FIELD-OF-ORIGIN.md) give infinitely many full regular sources over ℚ for the cubic transfer test, conditional on the comparison above. For native reciprocity, specialize instead over K = ℚ(∛2). At one split rational prime force infinite unipotent inertia at one place and good reduction at the others. Each Galois conjugate is singled out by a different inertia group. The resulting parameter **cannot come from any totally real or CM field even after further finite extension**. The argument works over any number field B to make B the smallest field of origin. This is a proposed distinction between inputs, not a failure of automorphy.
 
 **First nonnormal occurrence test.** Take the real cube root field K = ℚ(∛2), its S₃ closure L and quadratic resolvent R = ℚ(√−3). For a full regular input over ℚ, [a sharp trace threshold](https://github.com/jawest/langlands-atg/blob/7460fa1a188c839ba7480de2ae6cd11060f6fb1e/research/reductive-reciprocity/E8-DIHEDRAL-THRESHOLD.md) shows that failure of pinned discrete occurrence over K requires at least **four** copies over L. Bounding the count by three would suffice, as would even dimension of one nontrivial cubic eigenspace. Neither is proved. An explicit trace model realizes the first failure pattern; pairing the two opposite characters does not exclude it. So this tests **strict transfer itself** for these restricted inputs, not all of XXIV(B).
@@ -35,7 +41,7 @@ This is a working research plan, not a claim of closure. The references below ar
 
 **Use the compact quotient directly.** [Smooth trace test](https://github.com/jawest/langlands-atg/blob/e17ace7814f8be100c9b1f6ca929506f99daa598/research/reductive-reciprocity/E8-SMOOTH-CUBIC-TRACE.md) gives a uniform norm bound from both local SL₂ factors. A small fixed archimedean bump now replaces cohomology: the normalized correlation limit is either zero or at least ¼. There is no effective convergence claim. Spherical Plancherel shows that the identity term is **exactly zero**. A viable proof must control the moving rational terms with their signs, not rely on volume.
 
-## 1. First experiment: does the extra sign representation occur?
+## 1. Multiplicity experiment: does the extra sign representation occur?
 
 Take a full (Zariski-dense) geometric E₈ parameter over a totally real number field, with regular Hodge–Tate cocharacters. Fix the comparison and global tower of [XXVI.A §33](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.pdf#page=373). Let K be any totally real finite extension and E/K quadratic. We prescribe the **restriction** of the original parameter. An arbitrary parameter native to E is a different problem.
 
