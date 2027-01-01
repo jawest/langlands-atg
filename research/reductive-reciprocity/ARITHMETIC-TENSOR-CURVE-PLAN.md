@@ -19,6 +19,10 @@ This is a working research plan, not a claim of closure. The references below ar
 
 **Decision rule.** If the proposed repair changes only labels or multiplicities, keep it as a refinement and do not credit it with solving ordinary transfer. If it changes existence, exhibit a field and a parameter for which the two formulations make different predictions. If it changes neither, retain the simpler statement.
 
+**Conditional answer on the first test locus.** [Three statements and their controls](https://github.com/jawest/langlands-atg/blob/500000ce04207fe37401953cc3694bb0fa22a469/research/reductive-reciprocity/RECIPROCITY-STATEMENT-TESTS.md) separate changing the form, local relevance and the global packet condition. For a full regular geometric E₈ parameter restricted from a totally real base along a totally real extension and then a quadratic tower, the cited manuscripts imply **discrete occurrence on every form for every packet member**. Trivial global symmetry makes the enhancement deficit zero. The pinned multiplicity is odd; each member has that multiplicity times its enhancement dimension. Fixing finite pinned members, the three real forms contribute 1, 120 and 135 choices per real place, checked by an explicit finite calculation. These are choices, not copies. No claim of an explicit full input or an independent verification of the series.
+
+**Consequence for effort.** For occurrence alone, move beyond this tower or seek a native parameter. Only try to exclude three copies if exact multiplicity is part of the desired conclusion.
+
 ## 1. First experiment: does the extra sign representation occur?
 
 Take a full (Zariski-dense) geometric E₈ parameter over a totally real number field, with regular Hodge–Tate cocharacters. Fix the comparison and global tower of [XXVI.A §33](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.pdf#page=373). Let K be any totally real finite extension and E/K quadratic. We prescribe the **restriction** of the original parameter. An arbitrary parameter native to E is a different problem.
