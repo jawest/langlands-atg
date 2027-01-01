@@ -49,7 +49,9 @@ The global centralizer is $A=T^{S_k}=Z[2]$. Indeed regularity first puts it in $
 
 ## 2. The corrected global unit condition
 
-Require rational Frobenius a transposition on $R$ and nontrivial on $\sqrt{-3}$, and $p\equiv-1\bmod\ell$ for a prime $\ell>3$ unramified in $M$ larger than every absolute root pairing with the marker $u\in\Lambda\cap X$. Choose $u$ so its only orthogonal roots are within-block differences. Then $p$ splits in $F$, and a chosen prime $v_p$ is inert in $J/F$. Its unique prolongation $\mathfrak p$ to $J$ has residue field $\mathbf F_{p^2}$.
+For the search it suffices that $M\cap\mathbf Q(\zeta_\ell)=\mathbf Q$. This holds if $\ell$ is unramified in $M$, but that stronger condition is **not** required. In the quartic row $\ell=19$ divides $1957=19\cdot103$. The intersection is abelian, hence contained in the biquadratic $J$ by abelianization of $S_4\times C_2$. None of its three quadratic fields has discriminant supported at 19, so disjointness still holds. The direct residue and Frobenius checks at 9689 also stand on their own. See [Arithmetic inverse, §2](FIELD-CUT-E8-EVEN-INVERSE.md#2-algebraic-choices-and-a-correction-to-the-prime-hypothesis).
+
+Require rational Frobenius a transposition on $R$ and nontrivial on $\sqrt{-3}$, and $p\equiv-1\bmod\ell$ for a prime $\ell>3$ larger than every absolute root pairing with the marker $u\in\Lambda\cap X$. Choose $u$ so its only orthogonal roots are within-block differences. Then $p$ splits in $F$, and a chosen prime $v_p$ is inert in $J/F$. Its unique prolongation $\mathfrak p$ to $J$ has residue field $\mathbf F_{p^2}$.
 
 A residue character $\lambda$ of order $\ell$ kills $\mathbf F_p^\times$, but an infinity-trivial ray character supported at $\mathfrak p$ with this restriction exists **if and only if**
 $$
@@ -71,7 +73,7 @@ All three $D$ equal 5 modulo 8. The index of the units of $\mathbf Z[\sqrt D]$ i
 |8|352739|5|121825|274031,102194|2|
 |8|530177|11|222914|383530,522835|2|
 
-In particular the earlier single-prime prescriptions fail as stated. The stronger existence argument in the correction also works. The desired involution on $M(\mu_\ell)$ exists by disjointness at $\ell$. Adjoin $\ell$th roots of a finite generating set of units of $J$ and their conjugates. This Galois extension has $\ell$-group kernel. Raising any lift of the involution to the odd part of its order gives an involution above it. Chebotarev gives infinitely many such primes. The radicals then reduce in $\mathbf F_{p^2}$, which suffices for the test.
+In particular the earlier single-prime prescriptions fail as stated. The stronger existence argument in the correction also works. The desired involution on $M(\mu_\ell)$ exists by cyclotomic disjointness. Adjoin $\ell$th roots of a finite generating set of units of $J$ and their conjugates. This Galois extension has $\ell$-group kernel. Raising any lift of the involution to the odd part of its order gives an involution above it. Chebotarev gives infinitely many such primes. The radicals then reduce in $\mathbf F_{p^2}$, which suffices for the test.
 
 Induce the ray character by the same coset formula over $J/F$ with direction $u$. On inertia the conjugate values subtract, giving coefficient $1-p\equiv2\bmod\ell$ up to choice of reciprocity. The inertia image generates $\langle u/\ell\rangle$. The conjugate prime of $F$ is untouched. This excludes descent by inertia asymmetry. Even cofinite descent as a Weil exterior would give equal adjoint sums of Hecke characters on $W_M$ by residue-degree powering and Hecke character uniqueness, contrary to the same inertia test. The construction permits independent additional such primes.
 
