@@ -46,6 +46,12 @@ Here $v^+\mid S$ means the slots matched to those over S, not a field inclusion 
 
 With $w=\sqrt{D_L}\,w_0$ and $v_i=D_{K_i}u_i/\sqrt{D_L}$ the claim follows. Tests are fixed per index before taking pairings; regular representatives of their contractions may be chosen separately per pair. This is the rescaling in [the columns proof](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex#L39754-L39805). No limiting argument in N occurs.
 
+### Stronger local test: vary the polygon, not the parameter
+
+In fact the above argument suggests a way to test the bad-slot equality **one place at a time**. For a chosen finite ground place v realize just its completion over $F_0$ on a totally real base $B^+$. Compute the finite nonzero-monodromy set of the restricted $q_0$ on that base **before** constructing the polygon. At the matched slot prescribe the actual labelled action; at every other nonzero-monodromy slot prescribe complete splitting. Split at infinity too. The marked placement lemma realizes this with the full group using fresh primes. It works separately for the repeated pair, using a quadratic extension.
+
+On this reference the ratio of the two products is one. All other ratios are one pointwise, including at the other bad slots by the completely split calculation. Therefore at the matched slot itself $C_v=C_v^0$, subject to the same locality check. In particular a referee need examine only a single nonsplit finite slot, for instance the regular unipotent place of a [Yun specialization](E8-YUN-FIELD-OF-ORIGIN.md). This isolates the exact extension being proposed: it applies to local restrictions of the given global $q_0$, not to every possible Weil–Deligne map by an unproved globalization theorem.
+
 ## 4. The three-cycle in the tetrahedral test
 
 For [the quartic test](E8-TETRAHEDRAL-THRESHOLD.md) apply §1 over the totally real cubic resolvent R, with $L/R$ biquadratic. The problem is to control the trace for $L/K$ of degree three. The extra equivariance required to exclude nine copies has a direct test.
