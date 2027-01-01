@@ -86,6 +86,42 @@ The modulus of the right side is bounded below. The pins have nonzero limits by 
 
 The response on each **fixed regular** $r_a$ is continuous along this family under the [holomorphy input](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex#L39282-L39292), dividing by the twisted factor before pullback. If all limiting responses vanished, the bounded finite sum would tend to zero. Consequently one of the chosen regular tests works. This supplies exactly the local input for [the support argument](E8-SUPPORT-WITHOUT-GRAM.md), even at the jump in §1.
 
+## 3. Why the fixed regular response has a limit
+
+There is a direct source check for the continuity used in C. The assertion concerns **only the identity marking**, with the same local labelled polygon, the same orientation character $\eta$ and a fixed regular representative r. Vary Frobenius by a torus centralizing inertia and the Deligne map, not the nilpotent orbit. Write Q for the residue cardinality in this section.
+
+**Hold the test fixed.** Choose its matching auxiliary test b using [XXII, regular matching](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L126255-L126310). That construction uses the geometric output, the central average and orientation; it does not interpolate the varying packet. At the identity marking take the product with the auxiliary split torus and trivial auxiliary quotient as in [XXVI.A](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex#L39234-L39254). The torus character is fixed, as the varying parameter is in the centerless E₈ factor. Thus there is no varying integration over an auxiliary dual quotient in [XXII, local transform](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L130686-L130705). The independent split-torus factors are constant in the E₈ variable. By [fibre invariance](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L130722-L130762) the value at one is unchanged by a new regular lift of the same gauged output with the required central average. This matters if different reference fields required matching to different orders. [Restoration](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L130919-L130948) uses only the value, not derivatives.
+
+**Divide before restricting.** Up to these fixed factors, for the ordinary parameter $z(u)$ the response is
+$$
+ L_v(z(u),\mathrm{Ad},1)\,
+ \left.\frac{b^\eta_v(z(u),s)}
+ {L_v(z(u),\mathrm{Ad}\otimes\eta,s)}\right|_{s=1}.
+$$
+The quotient, **not the uncancelled expression on the infinitesimal torus**, is regular in the ordinary twist variables and the motion variable. Indeed [XXI, Definition 175.3 and Proposition 175.4](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.tex#L89507-L89582) fix inertia and the Deligne triple and prove regularity in the commuting transporter. Apply this with the extra motion torus acting with weight one. Its angular part is fixed, possibly ramified, so the inertia space used in that numerator argument is fixed. [XXII, finite motion calculation](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L103946-L103986) explicitly applies this division for motion unit characters, obtaining Laurent polynomials on the covering tori. One need not extend a statement restricted to trivial angular motion. The covering-torus description [here](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L91373-L91416) allows this check before the finite quotient, even at its branch points.
+
+For the remaining untwisted factor, each inertia-fixed highest line of Deligne highest weight d contributes an inverse factor with denominator $1-Q^{-1-d/2}\xi$ at one, with $|\xi|=1$ at the bounded point. Thus it is a unit on a neighborhood. The same estimate holds in the twisted inertia space. Consequently the displayed expression is continuous along the compact family, indeed holomorphic near the point on the twist cover. This is not a claim of continuity between different Deligne strata.
+
+### A simultaneous pole and packet test
+
+Keep the D₇ Levi in §1. Now take **reflection** Frobenius at an unramified place of the six-edge polygon. Write u for the coordinate on T given by the primitive cocharacter $2e_8$, and choose $u=i$ of order four. The ground centralizer is $C_+$ but on each quadratic edge slot the return $u^2=-1$ is fixed by inversion. Hence the upper centralizer is C and the same two-constituent splitting occurs there. Each vertex field has one degree-one and one degree-two slot. The local orientation is unramified with Frobenius sign $-1$.
+
+This time even the raw adjoint denominator is singular. Before cancelling the numerator, a root of Deligne weight j and T-weight k contributes at one
+$$
+                1-\eta(\mathrm{Fr})Q^{-1-j/2}u^k.
+$$
+Only weight $j=-2$ can vanish at a unitary point. Of the fifteen such roots, eleven have $k=0$, two have $k=2$ and two have $k=-2$. The four nonzero weights come from pairing either coordinate of h equal to 2 with the last coordinate. The raw denominator at $u=i$ therefore has **four vanishing factors**. This is a count of apparent zeros of the denominator, not a pole of the response. The numerator divisibility in XXI removes the non-highest lines before evaluation; no surviving highest line has negative weight. By contrast the rotation example of §1 has orientation $+1$ and eleven such raw factors vanish identically on the ground twist family at motion one. Taking a generic u at fixed motion one does not even define the raw quotient in that example.
+
+The following supplement to the root check above uses the same doubled coordinates.
+
+```python
+from collections import Counter
+rows = Counter(v[7] for v in roots if sum(a*b for a,b in zip(h, v)) == -4)
+assert rows == {0: 11, 2: 2, -2: 2}
+assert sum(n for k,n in rows.items() if k % 4 == 2) == 4
+assert sum(n for k,n in rows.items() if k % 3 == 0) == 11
+```
+
 ## Referee boundary
 
-This reduces rather than removes the analytic hypotheses. In particular check the globalization sequence, the normalization of the pins by stable averaging, and holomorphy of the fixed regular responses on a nonzero-Deligne sheet. The scalar proof does not use the assertion that every relation between generators at a jumping fibre specializes, and it gives no right to divide by a period that might be zero. The example in §1 checks the representation-theoretic failure mode, not the existence of global approximants or the correctness of the comparison manuscripts.
+This reduces rather than removes the analytic hypotheses. In particular check the globalization sequence and the normalization of the pins by stable averaging. Section 3 traces fixed-response holomorphy to the local numerator theorem; it does not independently verify that theorem. The scalar proof does not use the assertion that every relation between generators at a jumping fibre specializes, and it gives no right to divide by a period that might be zero. The example in §1 checks the representation-theoretic failure mode, not the existence of global approximants or the correctness of the comparison manuscripts.
