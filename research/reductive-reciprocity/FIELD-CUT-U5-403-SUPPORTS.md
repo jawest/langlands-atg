@@ -88,7 +88,15 @@ The [integral calculation](FIELD-CUT-U5-DYADIC-AUDIT.md) and the [two-vertex cal
 $
              D^t D=15I+3T_{10}+T_{11}=4\det(1+\Phi) I.
 $
-The first identity holds on the entire class space. The constant line has eigenvalue 225. Under the global inputs of §1, the two levels select different tensors precisely on the kernel, equivalently when $-1$ occurs in $\Phi$. So exactly $403-\mathrm{rank}_{\mathbf Q}D$ of the 402 supports have a second member when level can vary. The global rank has **not** been computed. This test is about linear arithmetic support, not distinctness of the eigenvalues of this one operator.
+The first identity holds on the entire class space. The constant line has eigenvalue 225. Under the global inputs of §1, the two levels select different tensors precisely on the kernel, equivalently when $-1$ occurs in $\Phi$. So exactly $403-\mathrm{rank}_{\mathbf Q}D$ of the 402 supports have a second member when level can vary. **The rank is 402.** Thus exactly one support doubles, and 401 stay single. This test is now evaluated, as follows.
+
+1. The [global trace comparison](FIELD-CUT-U5-403-TRANSFER.md) moves the division unit test to a signed sum of seven matrix-group flag levels. To transfer nullity one first interpolates the zero-eigenspace projector on the union of the spectra. Simply subtracting rank estimates would not justify the result.
+2. The [exact rank certificates and code](FIELD-CUT-U5-403-COMPUTE.md) give the signed sum of nullities $5(1)-5(5)-5(10)+5(27)+5(44)-5(121)+321=1$. An [independent replay](FIELD-CUT-U5-403-REPLAY.md) changes the flag representatives, the choice above 5 and the modular check prime. Neither calculation constructs the division matrix entry by entry. The resulting rank uses the compact trace identity and the dyadic building calculation, not an inverse Galois theorem.
+3. The kernel line has $T_{10}=-11$ and $T_{11}=18$. With the packet and arithmetic inputs above, it is the unique support in this experiment with unitary-normalized WD polynomial
+$
+                    \det(tI-\Phi)=(t-1)(t+1)^2(t^2+3t/2+1).
+$
+The opposite level supplies the second tensor. Between the two levels there are 403 different noncharacter tensors, plus the constant. The count does not identify a global object among arbitrary levels by one Euler polynomial. This test is about linear arithmetic support, not distinctness of the eigenvalues of this one operator.
 
 ## 4. The opposite experiment
 
