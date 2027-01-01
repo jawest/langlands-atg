@@ -77,6 +77,41 @@ The arithmetic application concerns the position of a Hodge filtration, not just
 \end{abstract}
 \maketitle
 
+\section*{Introduction}
+When are two homomorphisms conjugate by a single element of the target?
+For $E_8$, conjugacy on each element separately does not suffice, as
+Larsen showed in \cite[\S3]{Larsen}. Nor does replacing individual
+Frobenius elements by whole decomposition groups remove every ambiguity.
+Our example lets one vary precisely which ambiguities survive, without
+changing the eight global maps.
+
+Here is one way to read the result. Start over the unramified quartic
+extension of $\Q_2$ and then make a quadratic extension. In the example
+of \S\ref{arithmetic}, the eight resulting $2$-adic maps are distinct up to
+conjugacy, but their Weil--Deligne maps give only five classes. All eight
+have the same labelled Hodge type. Keep instead one subspace of the
+adjoint Hodge filtration on the Weil fibre:
+\[
+\begin{array}{c|ccc}
+\text{additional subspace}&\text{none}&\text{top line}&\text{top plane alone}\\ \hline
+\text{number of classes}&5&6&8.
+\end{array}
+\]
+Why does the plane help? A conjugator has to preserve all its translates.
+A line leaves an alternating direction in an eight-cycle. The sum of the
+two weights defining the plane leaves no such direction.
+
+Globally the eight maps fall into four pairs under almost-everywhere
+Frobenius comparison. Over a suitable sextic extension of the quartic
+base, \emph{any prescribed subset} of pairs can be distinguished by the
+finite-place Weil--Deligne tuples (Theorem~\ref{variation}). This sharpens
+the question of local separation, rather than the general criterion for
+elementwise conjugacy. For related questions see Blasius \cite{Bla} for
+$\SL_n$, Chenevier--Gan \cite{CG} for $\mathrm{Spin}(7)$ and the
+torus-normalizer framework in \cite{ATC}. We do not infer automorphy
+or packet multiplicities, and no assertion of the latter manuscripts
+is needed as a theorem.
+
 \section{A line and a plane}
 
 Here is the question in linear algebra. Given two pairs of commuting elements of a simple
@@ -171,10 +206,371 @@ anticommuting case, as $x^2=y^2=-I$. This sign changes with $b$ alone.
 Exactly two pairs therefore merge, giving six classes.
 \end{proof}
 
-\begin{remark}
-For the unmarked count of five and the choice of section, the present draft refers to the
-\href{https://github.com/jawest/langlands-atg/blob/3b24677a07b82de09142203843926370e8ca3ce1/research/reductive-reciprocity/E8-OCTAGON-BASE-CHANGE-REFEREE.md}{finite adjoint calculation}.
-The section, the unmarked argument and the passage to Galois representations
-are to be included in the full version.
-\end{remark}
+\section{Forgetting the mark}\label{unmarked}
+
+Why does removing the line identify one more pair? There are two useful
+rank-one subgroups, attached to $u$ and $r$. The line suppressed the second one.
+Between them they identify three pairs. To see that the fourth really survives,
+we use two small simple ideals of a centralizer.
+
+\subsection{A section}
+We may work in the compact group. The subgroup given by the integer roots
+has type $D_8$ and is the quotient of $\mathrm{Spin}(16)$ by the central
+involution represented by $r$: its cocharacter lattice is obtained by adjoining
+$r$ to $D_8$. The kernel sign for the covering of $\mathrm{SO}(16)$ has image
+$z=e_1\bmod\Lambda$. This is nontrivial and fixed by $\Omega$.
+All operations on the real vector space $\C^8$ below take place \emph{before}
+the quotient. A specified orthogonal matrix here has two possible lifts,
+whose images differ by $z$.
+
+Take the real signed cycle on the complex coordinates with a single negative
+wrap, and simultaneous complex conjugation. They implement $P$ and $s$.
+Their spin lifts commute: the lift of conjugation is, up to sign, the Clifford
+product of the eight imaginary axes, and the cycle has determinant one on
+their span. The product squares to one. In a unitary eigenbasis the cycle has
+angles, in turns,
+\[
+       A=g/16,\qquad g=(1,3,5,7,-1,-3,-5,-7).
+\]
+Choose $X_0$ to have these angles rather than $A+z$. Its eighth power is
+trivial in $G$, since $g/2-r\in D_8$.
+
+In this basis conjugation exchanges the opposite angles antilinearly. In
+each of the four pairs, reverse the complex structure on the second coordinate.
+This is orientation preserving in total. The two rotations in each pair are
+now equal, and conjugation acts by a complex linear involution with one
+negative eigenline. A change of basis in the connected unitary centralizer of
+the rotation puts the negative line first. Undo the reversals. These changes
+within the centralizer lift to changes centralizing $X_0$, by continuity of
+the discrete commutator. Thus we may choose the lift $Y_0$ for which the
+simultaneously toral pair is
+\[
+                  (A,j),\qquad j=(1,1,1,1,0,0,0,0)/2 .
+\]
+The original signed-cycle coordinates, not these toral coordinates, are
+the ones used for the marks in Theorem~\ref{plane}.
+The calculation transfers to algebraically closed fields of characteristic
+zero: the data may be chosen algebraic, and existence of a conjugator is
+nonemptiness of an algebraic transporter.
+
+\begin{lemma}\label{proper}
+The difference between partners with the same $(a,b)$ is a torus
+coboundary on every proper subgroup of $\Omega$.
+\end{lemma}
+\begin{proof}
+Represent the difference at $P,s$ by $D,0$ respectively, with
+\[
+ D=\tfrac14(1,1,-1,-1,1,1,-1,-1)=(1-P)t,\qquad
+ t=\tfrac14(0,1,0,-1,0,1,0,-1).
+\]
+Indeed $2D$ has bits $001$. This settles $\langle P\rangle$.
+On $\langle sP\rangle$ we need $D\in(1+P)T$. The annihilator
+of this subtorus is generated by the primitive character $u$, perpendicular to $D$.
+Finally, with $t'=(e_2+e_6)/2$ one has
+$(1-P^2)t'=(1+P)D$ and $2t'\in\Lambda$, settling $\langle P^2,s\rangle$.
+These are all maximal proper subgroups.
+\end{proof}
+
+\begin{proposition}\label{five}
+The eight sections give exactly five simultaneous conjugacy classes in $G$.
+The pair containing $(X_0,Y_0)$ remains distinct. In each of the other
+three pairs the partners become conjugate.
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{plane} already merges the two pairs in which
+$XY$ acts negatively on $\g_u$. Similarly, whenever $X$ acts negatively
+on $\g_r$, its action on $G_r$ is represented by a diagonal matrix
+$x$ with $x^2=-I$. The action of $Y$ is represented by an antidiagonal
+matrix $y$. Thus $xy=-yx$ and $y$ conjugates $X$ to $r^\vee(-1)X$ while
+fixing $Y$. The latter change toggles $c$ alone, since $r$ pairs with
+$r,u,2e_1$ as $2,0,1$. The two signs are independent, so at most one
+pair remains to be distinguished.
+
+We check the pair containing the section just constructed. In signed-cycle
+coordinates, conjugate $(D X_0,Y_0)$ by $-t$. The first element returns
+to $X_0$; the second becomes $Y'=(-2t)Y_0$. On $\C^8$ this multiplies
+conjugation by alternating signs. Hence it suffices to distinguish $Y_0$
+from $Y'$ inside the \emph{full} centralizer of $X_0$.
+
+Use the eigenbasis with angles $A$. The roots integral on $A$ comprise
+a $D_4$ and two $A_1$ factors. Explicitly the $D_4$ consists of
+$\pm(e_i+e_{i+4})$, $1\le i\le4$, and $(b,b)/2$ for all four-sign
+strings $b$. The other four roots are
+\[
+               \pm(b,-b)/2,\qquad b=(1,1,1,1),\ (1,-1,-1,1).
+\]
+To check the list, among integer roots only opposite angles sum to zero.
+For a half-root with blocks $b,b'$ the condition is
+$(b-b')\cdot(1,3,5,7)\equiv0\bmod32$. The number of differing coordinates
+is even. Two cannot work, and four give exactly the two lines displayed.
+
+The sum of the two simple ideals of dimension three is characteristic in
+the derived centralizer Lie algebra. On it $Y_0$ acts trivially: this
+follows at once by pairing $j$ with the four roots in the display.
+In contrast $Y'$ acts by the negative on each of their coroots.
+Indeed in the eigenbasis, multiplying by alternating signs shifts the
+odd angle numerator by eight modulo sixteen. Conjugation changes its
+sign, so $Y'$ exchanges the indices $(1,4),(2,3),(5,8),(6,7)$
+antilinearly. Its Weyl action is therefore negative blockwise reversal,
+which negates both displayed roots. This calculation of the Weyl
+action does not depend on a choice of lift. No element of the centralizer
+can conjugate the identity action on the characteristic ideal to this
+nonidentity action.
+\end{proof}
+
+\begin{corollary}\label{sign}
+Multiply the values at $P,s$ by $z^\epsilon,z^\delta$ respectively.
+The unique distinguished unmarked pair has label $(\epsilon,\epsilon+\delta)$.
+\end{corollary}
+\begin{proof}
+Changing $X$ by $z$ adds bits $110$, by taking $\lambda=2e_1$.
+Changing $Y$ by $z$ and normalizing again by $e_1/2$ adds $010$, from
+$\lambda=e_1-e_2$. The resulting translation of the pair labels is its own inverse.
+\end{proof}
+
+\section{An arithmetic realization}\label{arithmetic}
+
+Let $\Gamma_H$ denote the absolute Galois group of a field $H$. Take
+\[
+ K=\Q(\alpha),\quad \alpha^4-\alpha+1=0,\qquad C=\Q(\zeta_{32}),\qquad L=KC.
+\]
+The quartic is irreducible modulo two: there is neither a root nor a factor
+$X^2+X+1$. Thus $k=K_2$ is the unramified quartic extension of $\Q_2$.
+Since $C$ is totally ramified at two, $L$ has just one dyadic place,
+with completion $M=k(\zeta_{32})$. Identify $\Gal(L/K)=\Gal(M/k)=\Omega$
+by sending the exponents $5,-1$ modulo 32 to $P,s$, respectively.
+The same identification works over $\Q$ for $C$.
+
+\subsection{The scalar and the angular character}
+The square class of $\alpha$ is independent of $-1,2$ in $k$.
+In fact, the equation of $\alpha$ gives
+\[
+       \alpha^{15}=-3+6\alpha-4\alpha^2\equiv1+2\alpha\pmod4.
+\]
+If either sign of $\alpha$ were square, a square root would have fifteenth
+power congruent to one modulo two, hence thirtieth power one modulo four.
+Neither sign passes this test. Valuation excludes the two remaining classes
+$\pm2$. Thus for $J=M(\sqrt\alpha)$ the group $\Gal(J/k)$ is the direct
+product $\Omega\times C_2$, since the three quadratic subfields of $M/k$
+are obtained from $-1,2,-2$. Denote the global quadratic character for
+$\sqrt\alpha$ by $\xi:\Gamma_K\to\F_2$.
+
+At one conjugate pair of embeddings of $C$ use the angular monomial
+$(w/\bar w)^{32}$ and take trivial factors at the other pairs.
+It defines the infinity type of a Hecke character unramified at every
+finite place: for a unit the ratio is a root of unity by Kronecker's
+theorem and belongs to $\mu_{32}$. The inverse monomial on principal
+ideals therefore extends to the ideal group, by divisibility of
+$\overline{\Q}^{\,\times}$. Fix such an extension. Its smooth local
+component at two is trivial, since $1-\zeta_{32}$ generates the unique
+dyadic prime and the ratio to its conjugate is $-\zeta_{32}$.
+
+\subsection{The eight maps}
+For a coefficient prime $\ell$ choose an embedding into $\overline{\Q}_\ell$
+and take the usual $\ell$-adic avatar $\theta_\ell$ of this algebraic
+character by class field theory. Thus at a place dividing $\ell$ one
+multiplies the smooth local character by its algebraic correction, with
+reciprocity conventions chosen consistently. Inverting both choices has
+no effect on the counts below.
+
+Let $R=\mathbf G_m^\Omega$ with its permutation action. On $\Gamma_\Q$
+use the monomial homomorphism into $R\rtimes\Omega$ induced by $\theta_\ell$.
+Explicitly, if $g_i$ are representatives for $\Gamma_\Q/\Gamma_C$ and
+$g$ has image $\sigma\in\Omega$, the coordinate at $\sigma i$ of its
+torus part $m(g)$ is
+\[
+                         \theta_\ell(g_{\sigma i}^{-1}g g_i).
+\]
+Let $f:R\to T$ send coordinate cocharacter $i$ to $i(v)$, where $v$
+is the vector used in Theorem~\ref{plane}. This is equivariant.
+For each section $n:\Omega\to G$ of Lemma~\ref{bits}, put
+\[
+             \rho_{n,\ell}(g)=f(m(g))\,n(\sigma)\,z^{\xi(g)}
+                          \qquad(g\in\Gamma_K).
+\]
+These are homomorphisms, since $z$ is invariant under the indicated
+Weyl action. In particular we have not declared $z$ central in $G$.
+Changing coset representatives makes one torus conjugation. The maps
+are continuous, defined over finite coefficient extensions and unramified
+outside finitely many places.
+
+\begin{proposition}\label{global}
+For every finite $F/K$ with $F\cap L=K$, the eight restrictions to
+$\Gamma_F$ are pairwise nonconjugate. They give precisely four pairs
+under equality of semisimple Frobenius classes at almost all primes,
+indexed by $(a,b)$. Each pair exhausts its Frobenius class among continuous
+$G$-valued maps unramified outside a finite set with reductive identity
+component of the Zariski closure.
+\end{proposition}
+\begin{proof}
+On $\Gamma_L$ the angular part has algebraic exponents at the embeddings
+above $\ell$ given, up to ordering and sign convention, by
+$\pm64P^i v$ for $0\le i<8$. Indeed each conjugate pair contributes twice:
+both the exponent and the cocharacter change sign. Norm pullback to $L$
+repeats the embedding labels. These vectors span in characteristic zero:
+$2\sum_{i=0}^7(2X)^i$ has no eighth root of unity as a zero.
+Thus the image in $T$ is Zariski dense, also after finite extension.
+Otherwise a nonzero character would have finite image and hence all its
+local exponents zero, by taking logarithms on small open unit subgroups
+and using linear independence of distinct embeddings. The finite signs
+do not change this argument. At $\ell=2$ even the inertia at the one
+dyadic place of $L$ suffices, since all embeddings belong to that place.
+
+A simultaneous conjugator over $F$ must centralize the common dense image
+over $FL$, so is toral. The quotient $\Omega$ is unchanged, hence
+Lemma~\ref{bits} gives distinctness. Lemma~\ref{proper} supplies
+elementwise conjugacy within pairs. On a coset over $P$ or $sP$ the
+toral variation is dense. The two fixed roots found in \S1 contribute a
+nonzero Laurent polynomial to the adjoint trace, negated on changing the
+relevant bit. Chebotarev and continuity thus distinguish different pairs.
+
+For exhaustion take a competitor and form the joint Zariski closure over
+$\Gamma_{FL}$. Its projection to the first factor is $T$. Equality of
+invariant functions at almost all Frobenius elements extends by density
+and continuity to the joint closure. The kernel of that projection is
+therefore unipotent in the second factor, by the adjoint characteristic
+polynomial. It is normal there, and the second image has reductive identity
+component, unchanged by finite-index restriction. The kernel is trivial:
+its connected part vanishes by reductivity and a finite unipotent group
+in characteristic zero is trivial. Consequently the joint closure is the
+graph of an algebraic homomorphism from $T$. Conjugate its image into $T$.
+Pointwise Weyl equivalence is simultaneous here, since finitely many closed
+equalizers cover the irreducible torus. The two maps can therefore be aligned
+on $\Gamma_{FL}$. The quotient of their values centralizes the common
+dense torus image and is a toral cocycle inflated from $\Omega$.
+This returns us to Lemma~\ref{bits}.
+\end{proof}
+
+\section{Changing fields and comparing local maps}
+
+A local tuple permits a different conjugator at each finite place, but
+requires one conjugator for the entire local map. Outside two the Weyl
+projection is cyclic, so Lemma~\ref{proper} identifies partners there.
+For a place $w$ of $F$ above two let $H_w$ denote the image of $\Gamma_{F_w}$
+in $\Gal(J/k)$. This group is abelian; conjugate choices of embeddings
+give the same subgroup. In comparing the restrictions of the eight maps,
+a change of embedding conjugates each by its own value on the changing
+element. Thus the pair labels below are global labels.
+
+\begin{theorem}\label{variation}
+For $\ell\ne2$ the local tuple distinguishes the partners of precisely the
+union over $w\mid2$ of the following subsets:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$H_w$ & Labels distinguished\\
+\midrule
+Proper projection to $\Omega$ & none\\
+Graph of $\chi:\Omega\to\F_2$ & $(\chi(P),\chi(P)+\chi(s))$ only\\
+$\Omega\times C_2$ & all four\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every subset occurs. For a given subset of size $0,1,2,3,4$, the least
+relative degree $[F:K]$ is respectively $2,2,4,6,1$. The least common
+degree allowing all sixteen choices, one field per choice, is six.
+\end{theorem}
+\begin{proof}
+Choose the coset representatives in the dyadic decomposition group, possible
+since the projection is full. The inducing character is trivial there on
+the cyclotomic kernel for $\ell\ne2$, by the smooth calculation above.
+Hence we are comparing the finite sections and the scalar. Proper projection
+is covered by Lemma~\ref{proper}. A subgroup projecting onto $\Omega$ either
+is a graph or contains the independent scalar. Apply Corollary~\ref{sign}
+to the graph, and use all four graphs inside the product in the latter case.
+
+Every non-full local image costs even local degree, because its index
+divides $[F_w:k]$ and is a power of two. In particular odd global degree
+forces all four labels. For $i=1,2,3$ distinguished labels at least $i$
+graph branches are needed. This proves the bounds, including the empty
+subset since $K$ gives all four.
+
+For a chosen graph take the quadratic field $k(\sqrt{\alpha d})$, where
+$d\in\{1,-1,2,-2\}$ cuts out $\chi$ in $M$. For no labels take $k(\sqrt2)$.
+Use one factor per desired label for $i=1,2,3$, repeating a factor if
+necessary to reach degree six. For none repeat the proper factor, and for
+all four use the split algebra $k^6$ or simply $K$ in degree one.
+To globalize these algebras choose a monic separable defining polynomial
+with distinct factors even for repeated isomorphic fields. Approximate
+its coefficients over $K$, prescribing at a fresh prime split in $L$
+irreducible separable reduction of the full degree. Krasner's lemma and
+weak approximation yield the desired completion algebra and a field.
+The auxiliary prime is inert in that field and split in $L$, so the
+intersection with $L$ is trivial over $K$.
+\end{proof}
+
+\subsection{The coefficient prime}
+For $\ell=2$ the raw restriction distinguishes every pair as soon as one
+$H_w$ projects onto $\Omega$: a conjugator must centralize the common
+torus-dense inertia image over $F_wM$, by Proposition~\ref{global}.
+If all projections are proper no pair is distinguished. Yet the dyadic
+Weil--Deligne data still obey Theorem~\ref{variation}.
+
+\begin{proposition}\label{wd}
+At two the Weil--Deligne maps of the $2$-adic realizations have zero
+monodromy and are conjugate to the finite maps
+$(\sigma,e)\mapsto n(\sigma)z^e$ restricted to the local Weil group.
+At a graph branch they give five classes. On the same fibre, marking
+the highest Hodge line in the adjoint gives six, and marking the highest
+Hodge plane alone gives eight.
+\end{proposition}
+\begin{proof}
+First work in $(R\rtimes\Omega)\times C_2$, \emph{before} applying $f$.
+Over $M$ the monomial representation becomes the direct sum of crystalline
+characters with trivial Weil characters. Indeed the smooth factor was
+trivial on the entire multiplicative group, not only on units. Under
+arithmetic reciprocity the algebraic correction at a uniformizer divided
+by the avatar there is therefore one; apply \cite[Prop.~B.4]{Conrad} and
+norm pullback. This proves potential crystallinity, allowing $J$ to kill
+the scalar as well.
+
+Use the tensor construction of filtered modules and the associated Weil
+action \cite[\S2.8 and Lemma~2.6.6]{BG}. After extending coefficients,
+choose a tensor trivialization. The finite quotient retains its original
+action by descent. In $R\rtimes\Omega$ the Weil map is trivial on $W_M$:
+its faithful monomial representation there is the sum just computed.
+The correction is therefore a cocycle on $\Omega$ with values in $R$.
+Shapiro's lemma for the regular permutation torus kills it by one
+$R$-conjugation. This step would be invalid for an arbitrary cocycle
+in $T$, as Lemma~\ref{bits} illustrates. Now push forward by the eight
+homomorphisms $(x,\sigma,e)\mapsto f(x)n(\sigma)z^e$. Compatibility
+with restriction to $F_w$ follows by using the common comparison field
+$JF_w$ and restricting the descent action and compensating Frobenius.
+Density of the Weil group in the finite quotient finishes the unmarked comparison.
+
+For the mark, fix an embedding of the comparison field and take the
+crystalline fibre for its restriction to the maximal unramified subfield.
+Transport the filtration by scalar extension along this embedding.
+Over the comparison field the auxiliary map is toral, so we may choose
+the trivialization respecting its torus reduction. The correction just
+used in $R$ preserves the coordinate filtration. For every section the
+Hodge direction in $T$ is therefore the same: a nonzero multiple of
+$\pm P^i v$ by the angular calculation. Its extreme line and plane are
+the marks of Theorem~\ref{plane}, up to the same shift and sign. These
+changes preserve the counts: the cyclic shifts in that proof run through
+all translates, and inversion interchanges each mark with its opposite.
+The mark and the Weil action must be compared by the same conjugator.
+\end{proof}
+
+For example $F=K(\sqrt\alpha)$ gives one graph branch and is disjoint
+from $L$ over $K$. In this example there is no change of dyadic
+Weil--Deligne conjugacy class with the coefficient prime. The information
+distinguishing the partners is the position of the filtration relative
+to the finite action, not the Hodge type taken separately.
+
+\begin{thebibliography}{99}
+\bibitem[ATC]{ATC} \emph{The arithmetic tensor curve}, preprints,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex\#L861-L953}{XXII, example on two indices}
+and \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex\#L10051-L10099}{XXVI.A, cyclic separation}, December 2026.
+\bibitem[BG]{BG} R. Bellovin and T. Gee, \emph{G-valued local deformation rings and global lifts},
+\href{https://arxiv.org/abs/1708.04885}{arXiv:1708.04885}.
+\bibitem[Bl]{Bla} D. Blasius, \emph{On multiplicities for $\SL(n)$},
+\href{https://doi.org/10.1007/BF02937513}{Israel J. Math. \textbf{88} (1994), 237--251}.
+\bibitem[CG]{CG} G. Chenevier and W. T. Gan, \emph{Spin(7) is unacceptable},
+\href{https://arxiv.org/abs/2303.15897}{arXiv:2303.15897}.
+\bibitem[Co]{Conrad} B. Conrad, \emph{Lifting global representations with local properties},
+\href{https://math.stanford.edu/~conrad/papers/locchar.pdf}{Appendix B}.
+\bibitem[La]{Larsen} M. Larsen, \emph{On the conjugacy of element-conjugate homomorphisms II},
+\href{https://doi.org/10.1093/qmath/47.1.73}{Quart. J. Math. \textbf{47} (1996), 73--85}.
+\end{thebibliography}
 \end{document}
