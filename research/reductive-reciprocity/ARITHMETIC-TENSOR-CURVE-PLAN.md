@@ -121,7 +121,7 @@ The [Lean scope note](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa65
 
 ### II. Test the mixed cubic first, not the full tower
 
-[Real reflection check](https://github.com/jawest/langlands-atg/blob/f8b2b41723051689ee247cc8afb9f26b355ecff6/research/reductive-reciprocity/E8-REAL-REFLECTION-FACTORS.md): the adjoint quotient at one is π⁸ and the response contributes π⁻⁸. They cancel. This still leaves the nonvanishing of the transformed test to prove.
+[Real reflection check](https://github.com/jawest/langlands-atg/blob/f8b2b41723051689ee247cc8afb9f26b355ecff6/research/reductive-reciprocity/E8-REAL-REFLECTION-FACTORS.md): the adjoint quotient at one is π⁸ and the response contributes π⁻⁸. They cancel. [A real reference on the same six edges](https://github.com/jawest/langlands-atg/blob/f4a83c643461d4d684dbf07d982c6884f3471181/research/reductive-reciprocity/E8-REAL-SLOT-REFERENCE.md) uses ℚ(ζ₃₁) as Weyl field. The remaining issue is whether the selected expression reduces to one product of local responses for both the reference and the target.
 
 [Proposed support proof](https://github.com/jawest/langlands-atg/blob/40fb29b4cdb2921038c755249119305a40384020/research/reductive-reciprocity/E8-SUPPORT-WITHOUT-GRAM.md) · [Shorter fixed-cut implication](https://github.com/jawest/langlands-atg/blob/40fb29b4cdb2921038c755249119305a40384020/research/reductive-reciprocity/E8-FIXED-CUT-VANISHING.md) · [Why the odd polygon theorem cannot be used directly](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex#L39117-L39137).
 
