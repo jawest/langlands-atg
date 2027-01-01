@@ -92,8 +92,12 @@ In our quintic example, three real places split and two become complex. Of $3^6=
 
 The [Lean scope note](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md) associates results with 11 papers, not the entire series. The [Galois comparator solution](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/Langlands/Challenges/GaloisReciprocity.lean#L158-L218) and [GL functoriality solution](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/Langlands/Challenges/LanglandsFunctoriality.lean) are the first interfaces to inspect. A comparison of two local isomorphism classes is not automatically the same as a named local correspondence. Lean 4.34.1 and mathlib `d13f23b` match the existing project. Do not replace the pinned GL inputs or promote a completion marker on that basis.
 
-## 4. First deliverables
+## 4. Independent review briefs
 
-1. A dependency table for the E₈ trace and realization claims, with exact hypotheses and a minimal countermodel to any overstatement.
-2. An independent test of the extra sign space in the mixed quadratic extension, keeping field hypotheses distinct from ramification and Hodge restrictions.
-3. A fallback result if the sign problem stalls: eliminate a concrete exceptional comparison by a verified local obstruction, or independently count the strict quaternionic indices. Prefer a sharp small theorem over a broader claim with an unexamined input.
+### I. Try to disprove the proposed count before generalizing it
+
+[Five-place comparison, with the other three notes linked inside](https://github.com/jawest/langlands-atg/blob/12f0b1cfbbf33ca179f8c56c362673e3d758e8ff/research/reductive-reciprocity/CENTRAL-TWIST-FIVE-PLACES.md). This is the quickest test of what a theorem about **individual members** would have to remember. It can run independently of the E₈ work.
+
+> Work in jawest/langlands-atg at 12f0b1cfbbf33ca179f8c56c362673e3d758e8ff, research/reductive-reciprocity. Start with CENTRAL-TWIST-FIVE-PLACES.md and its three central-twist companions. Referee the strongest claim, not just the finite sign computation. Independently derive the cuspidal multiplicity for the neutral group with centre built from ℚ(√2,√3) and the two inducing fields ℚ(√2,√3c), c=1,73. First ignore the December series. Try to break the determinant image at 2 and 3, rational versus adelic lifting, extension by zero of cusp forms, the four-factor Rankin–Selberg exhaustion, or the identification of the separate orbits of lines under the component projector. Then use the cited XXI and XXII passages as hypotheses and independently compute the full arithmetic fibre and the pullback of the five labels. Test the single changes at 2 and 41 and the pair {2,3} before counting all 32 choices. Explain any normalization gap or discrepancy. Distinguish an error in these notes from an error in a source theorem. Return a short referee verdict with precise citations and either a minimal counterexample or a repaired proof; save it on a fresh review branch, leaving main and other branches untouched.
+
+**Decision:** if the two counts disagree, stop at the first failed implication. If they agree, keep the examples as tests, not as evidence that the general formula is proved.
