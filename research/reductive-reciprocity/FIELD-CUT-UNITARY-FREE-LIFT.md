@@ -82,7 +82,11 @@ For $\lambda=\beta^n$ choose a period $y$ in this factor with $\lambda(g)g(y)=y$
 $$
                    (\beta(g)a_g)^n=g(D/y)/(D/y).
 $$
-By construction $v_t(D/y)$ is divisible by $n$. The unit factor has an $n$th root by Hensel's lemma: $B_{\rm dR}^+$ has algebraically closed residue field of characteristic zero. Thus $D/y=u^n$ in $B_{\rm dR}$. The ratio of $\beta(g)a_g$ and $g(u)/u$ is a finite cocycle and disappears on an open subgroup. Now $X/u$ is a comparison basis for $\beta R_0$. This holds in every factor, so finite-extension descent gives de Rhamness. For the period-ring conventions see [Fontaine–Ouyang, §5.2](https://math.stanford.edu/~conrad/252Page/handouts/galoisrep.pdf#page=147).
+By construction $v_t(D/y)$ is divisible by $n$. The unit factor has an $n$th root by Hensel's lemma: $B_{\rm dR}^+$ has algebraically closed residue field of characteristic zero. Thus $D/y=u^n$ in $B_{\rm dR}$. The ratio of $\beta(g)a_g$ and $g(u)/u$ is a cocycle $e_g$ in the coefficient roots of unity. Its continuity merits a check as in the [odd-degree period review, §3](FIELD-CUT-SU3-PERIOD-REFEREE.md). Enlarge the local base to contain the roots. Write $U=X/u$, $m$ for its minimum entry valuation, $U_0\ne0$ for the reduction of $t^{-m}U$. Then
+$
+              e_g U_0=\mathrm{cycl}(g)^m (\beta R_0)(g)g(U_0).
+$
+Reading a nonzero entry proves continuity into $\mathbf C_\ell$ with its ordinary topology. The finite error therefore disappears on an open subgroup; finite range alone would not justify this. Now $X/u$ is a comparison basis for $\beta R_0$. This holds in every factor, so finite-extension descent gives de Rhamness. For the period-ring conventions see [Fontaine–Ouyang, §5.2](https://math.stanford.edu/~conrad/252Page/handouts/galoisrep.pdf#page=147).
 
 The twist extends over the outside involution by assigning scalar one there, since $\beta^c=\beta^{-1}$. The resulting linear section proves the claim. If the projective monodromy is reductive, the restriction of this lift is semisimple: its connected unipotent radical would be scalar and therefore trivial.
 
