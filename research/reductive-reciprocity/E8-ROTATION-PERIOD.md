@@ -33,6 +33,8 @@ $$
 $$
 Here $\sigma$ maps the field $K_i$ to $K_j$. This is not a claim that $x$ is fixed. In the [edge coordinates](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L123508-L123581) the Galois action of the ground acts on the left, whereas the deck symmetry commutes with that action: with embeddings indexed by $g$ it relabels by right multiplication by $\sigma^{-1}$, carrying $g\langle i\rangle$ to $g\sigma^{-1}\langle j\rangle$. In particular the two colors are not to be identified by a left Galois translation. Transport the two chart changes as well. This uses no ratio of probability volumes. A finite label check for $p=3,5,7,11,13,17,19,23$ verified $g i\sigma^{-d}=g\sigma^{-d}(\sigma^d i\sigma^{-d})$ on all 52,820 choices of edge, reflection and nonzero rotation power. This checks orientation of indices only.
 
+**Open support travels.** In the [mixed coordinates](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L131016-L131085) the test is open in the Gauss cell of $x b n_0^{-1}$. The field isomorphism takes the quadratic involution $i$ to $j$ by conjugation. Transport the trace-zero choice and its Cartan lift. The Tits representative and the pinned Gauss cell are defined by the same split data, and the ambiguity in $b$ is central, hence trivial in bare $E_8$. Thus the open set maps onto the open set. The trace character and the quadratic character in the matching law travel with the extension. This does not assert that the later regular representative of a two-period contraction is a translate of a binary representative.
+
 For a smoothing input $a$ let $a^\sigma$ be the pushed density. Then $\pi(a^\sigma)=S_\sigma\pi(a)S_\sigma^{-1}$. With
 $$
  u_i(a)=(1\otimes W\pi(a))\ell_x^*
@@ -68,4 +70,4 @@ $$
 $$
 Thus the excess is equally distributed over the nontrivial characters. Cauchy with $w$ on the invariant projection gives $p h^2\le M(h+(p-1)f)$. No identification of the lower automorphic space with the upper invariant space is used or implied.
 
-**Referee test.** Verify that the transported mixed-chart test really is an admissible open input for the cross polygon with the same identification of the pinned edge isotype. If only independently chosen Gram matrices are known, §3 does not follow. Even if the transport passes, the analytic numerical comparison is still an independent requirement.
+**Referee test.** Verify that the two-period evaluation on those open inputs uses exactly the same identification of the pinned edge isotype as the mixed formula. If only independently chosen Gram matrices are known, §3 does not follow. Even if the transport passes, the analytic numerical comparison is still an independent requirement.
