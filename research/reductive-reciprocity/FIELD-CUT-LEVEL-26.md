@@ -1,8 +1,8 @@
-# A single principal level for every matching in every odd rank
+# A single principal level for every matching in every rank
 
 **Proposed theorem (generic packet inputs).** Let $F=\mathbf Q(\sqrt3)$, $E=F(i)=\mathbf Q(\zeta_{12})$, $G=U_{E/F}(I_n)$ with $n=2m+1\ge3$. Take the prime $v$ above 2 and fix **one** prime $w$ of $F$ above 13. Use the standard integral model. Write $K(vw)$ for the full hyperspecial level away from these primes and the kernel of reduction at each of them. The ideal $vw$ has norm **26**, not the subgroup index.
 
-For every pair of dominant integral compact highest weights and **every matching** between their shifted entries there is an actual cuspidal tensor with these weights and this matching in the three-line or, generally, $n$-line family, **with nonzero $K(vw)$-fixed vectors**. The same level works for every weight and every odd rank. No GL reciprocity hypothesis is needed. The construction avoids regular supercuspidal packets and admits a uniform count.
+For every pair of dominant integral compact highest weights and **every matching** between their shifted entries there is an actual cuspidal tensor with these weights and this matching in the three-line or, generally, $n$-line family, **with nonzero $K(vw)$-fixed vectors**. The same level works for every weight and every odd rank. **Section 5 extends this to even ranks with a different coloring condition.** No GL reciprocity hypothesis is needed. The construction avoids regular supercuspidal packets and admits a uniform count.
 
 In rank three the subfamily defined below contributes **66 distinct automorphic tensors and 876,204 dimensions** at this level for every pair of weights. The dimension is in the multiplicity space of the fixed compact representation, not multiplied by its dimension. These are exact contributions, not an exhaustion of the space of forms.
 
@@ -68,3 +68,17 @@ for n in (3,5,7,9):
 assert 2*21+4*6==66
 assert (2*135+4*18)*14*183==876204
 ~~~
+
+## 5. Even ranks: insist on pairs all the way down
+
+Now let $n=2m\ge2$. Use the fixed self-dual hyperspecial class outside $vw$. Use [the all-ranks normalization, §§2–3](FIELD-CUT-23-REFEREE.md): first subtract $23/2$ from list $A$ and $5/2$ from $B$, then restore the common everywhere finite-unramified character $\mu$ of angular exponents $(23,5)$ after pulling the norm-one characters back to $E$. The residual constraint $r_j$ is unchanged because the correction is 24. Now the local lines at every inert place take a common value $-1$ on a base uniformizer. Each has the required conjugate-symplectic sign.
+
+The even-rank Whittaker convention in the cited calculation makes the required finite bit vector $t=d+\mathbf1$. The key point for **existence** is independent of that constant: both $d$ and its complement have even weight and partition the indices in the same way. If $d$ is constant, choose a scalar color. Otherwise give the two bit classes two distinct colors. In either case each color occurs an **even** number of times. Thus every line can be paired within its color. There is no residual $U(1)$ and §2 applies to the minimal principal series of $U(2m)$ induced from $m$ characters of $E_v^\times$. It sees the required enhancement, not just the generic one. The split prime still absorbs the entire unit constraint. This proves uniform visibility for all even ranks. At rank one the scalar construction works directly by the torus calculation.
+
+For an exact count restrict to the two-color-or-scalar subfamily with **each color size even**. For nonconstant $d$ there are six choices as before. For constant $d$ there are three scalar choices and $3(2^{n-1}-2)$ two-color choices: for each unordered pair of colors choose a nonempty proper even subset for the first color. The total over all matchings at these weights is therefore
+$$
+ 3(2^{n-1}-1)C+6(n!-C),\qquad C=2(m!)^2,
+$$
+since constant bits mean preserving or interchanging the two position parities throughout. For example rank four gives 264 tensors. Fixed hyperspecial level off $vw$ is part of this count; permitting additional inert label changes alters the answer. No dimension formula for the even constituents is needed here.
+
+The norm-26 minimality in §4 already applies to a level intended to serve **all ranks** within its restricted two-color class, by the rank-three obstruction. The assertion does not require a separate optimality claim for each even rank.
