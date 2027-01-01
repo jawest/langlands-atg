@@ -2,6 +2,26 @@
 
 **Working formulation, not a proof of general Langlands.** The question is whether specifying a form, or a member of a packet, alters existence. It sometimes does. Yet in the full-image E₈ experiment below, it provably does not, conditional on the cited manuscripts. Here existence across a quadratic step is easier than determining the number of copies.
 
+## Which question did Langlands ask?
+
+There is a genuine early correction. It changes a **quantifier about representations**, not the definition of the dual group. The questions in the first two rows concern functorial transfer from an automorphic source, not a correspondence starting from an arbitrary Galois representation.
+
+| Source | What is being asked? | What would count against it? |
+|---|---|---|
+| [1967 letter to Weil, second question, p. 5](https://publications.ias.edu/sites/default/files/letter-to-weil-1967-01-xx_rpl.pdf#page=5) | For the indicated map and an automorphic source on an inner form, find **some** automorphic target on **some** allowed inner form matching the transferred conjugacy classes at **almost all** primes. | One must rule out every such target. Failure of one member, or disagreement at finitely many places, is insufficient. |
+| [Problems in the Theory of Automorphic Forms, Question 5, pp. 16–17](https://publications.ias.edu/sites/default/files/problems-in-the-theory-of-automorphic-forms.pdf#page=16) | In the quasi-split setting, choose a transfer locally at each place. Must the resulting restricted tensor occur globally? | An admissible choice with zero automorphic multiplicity defeats the **arbitrary-choice** assertion. [Arthur, p. 73](https://www.math.utoronto.ca/arthur/pdf/arthur-the-work-of-robert-langlands.pdf#page=43) explicitly gives this reading and explains why Langlands moved away from it. The nearby footnote in *Problems* belongs to Question 3. |
+| [Buzzard–Gee, Conjecture 5.3.4](https://www.ma.imperial.ac.uk/~buzzard/maths/research/papers/bgagsvn.pdf#page=33) | Starting with a C-algebraic automorphic representation, ask for a Galois representation with specified target, cyclotomic projection, Hodge data and local conditions. | Check the actual normalization and hypotheses. Neither arbitrary determinant prescription nor uniqueness of every mixed extension is part of that existence statement. |
+
+**An early worked example.** In the type-(a) situation of [Labesse–Langlands, Proposition 6.7](https://publications.ias.edu/sites/default/files/l-indistinguishability-for-sl2_rpl_0.pdf#page=45), the multiplicity is
+$$
+ m(\pi)=\frac{d(\pi)}2\bigl(1+\langle\epsilon,\pi\rangle\bigr).
+$$
+The [global pairing, pp. 48–49](https://publications.ias.edu/sites/default/files/l-indistinguishability-for-sl2_rpl_0.pdf#page=48) multiplies local pairings and realizes the characters of the component quotient. In the nontrivial sign case a negative product erases the entire contribution. No local factor need be invalid. This is a historical example of the missing global condition. Our definite unitary calculations illustrate the same distinction but are not literal quasi-split counterexamples to Question 5.
+
+**Why the field matters.** Langlands himself distinguishes the field sensitivity of the second question on [p. 7 of the letter](https://publications.ias.edu/sites/default/files/letter-to-weil-1967-01-xx_rpl.pdf#page=7), where he explains the rational ground field of that discussion. In the analogous number-field test for type E₈ over a totally imaginary base there is no alternative inner form to try: the diagram and center are trivial, the split group is simply connected, the local first cohomology sets are trivial at finite and complex places, and the [E₈ Hasse principle (Chernousov, 1989)](https://www.mathnet.ru/eng/dan7092) gives global triviality. That collapses the **form** choice, not the **packet** choice. The occurrence problem remains.
+
+For the modern distinction compare the [fixed determinant test](FIELD-CUT-FREE-LIFT-REFEREE.md#5-fixing-a-determinant-is-a-different-problem) and the [Kummer extension test](FIELD-CUT-KUMMER-LOCAL-GLOBAL.md). Neither tests the 1967 existence question.
+
 ## Hold the local maps fixed
 
 Fix a number field $F$, a quasi-split connected reductive group $G^*$, one equipped tower and a **bounded elliptic ordinary** arithmetic position $q:Z_F\to{}^LG^*$ in the conventions of [XXII](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L279-L327). Let $y_v=q\iota_v$ up to a single dual conjugation of the entire map at $v$, including the Deligne factor at finite places. Fix the corresponding unitary split-central prescription. We deliberately start on the arithmetic side; passing from a geometric Galois representation to such a position is **another assertion**. This is a discrete tempered test, not a formulation for arbitrary Arthur parameters.
