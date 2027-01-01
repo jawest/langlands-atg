@@ -1,0 +1,33 @@
+# For a full E₈ position, one weak witness suffices
+
+**Conditional reading of XXII, XXIV and XXVI.A, not an independent proof of those papers.** The questions in [the statement tests](RECIPROCITY-STATEMENT-TESTS.md) differ in general. On one important locus the *existence* questions coincide. The input is a bounded ordinary arithmetic position, not an arbitrary Galois representation. No Hodge condition or signature restriction is needed for this implication.
+
+## Statement
+
+Over a number field $T$ on the fixed equipped tower let $q:Z_T\to E_8(\mathbf C)$ be a bounded ordinary position for split E₈, with the Weil coordinate suppressed, and assume its image is Zariski dense. Write $y$ for the complete tuple of its ordinary localizations and $m_T$ for the discrete multiplicity of the pinned tensor on the split form. The following are equivalent under the cited inputs.
+
+1. **Weak witness, any form.** Some irreducible automorphic subquotient on some inner form has the prescribed Satake classes almost everywhere.
+2. **Strict witness.** An irreducible automorphic subquotient on the split group has tuple $y$, with one conjugator per whole local map.
+3. The tuple $y$ admits a generic presentation in the sense of XXIV.
+4. **Pinned period.** The pinned tensor has an everywhere tempered cuspidal automorphic copy with a nonzero global Whittaker period.
+5. **Positive count.** $m_T>0$.
+
+In fact every subquotient in (1) has tuple $y$. Whenever these conditions hold, each actual member $\pi$ of the prescribed packet on any coherently marked form has discrete multiplicity $m_T\prod_v\dim\rho_{\pi_v}$. This does not give members at irrelevant places, or global genericity for every copy. Nor does it say $m_T=1$.
+
+## Why fullness matters
+
+**From a weak witness to a position.** By [XXII, Theorem 258.2, simultaneous lower occurrence](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L136965-L136981) the witness's own entire ordinary tuple occurs on the quasi-split group. Its spherical exterior is tempered because it agrees almost everywhere with the bounded $q$. It therefore admits a generic presentation. This is a statement about the witness's tuple, before identifying it with $y$.
+
+A generic presentation is a length-zero chain in [XXIV's definition of the class of tuples](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex#L460-L507). The [chain proposition](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex#L517-L550) realizes its endpoint by a bounded ordinary position. [XXVI.A, Lemma 33.2](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex#L38844-L38872) makes the position at this exterior unique up to conjugacy. Consequently the witness's tuple equals $y$, proving (1) ⇒ (2). This is the dense case of the [finite test in XXIV](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex#L1167-L1183) with the change of form made explicit. In particular, no inference from equality of linear traces at a single ramified place was used.
+
+**No proper last step.** (2) ⇔ (3) is the final assertion of the chain proposition. To pass from (3) to (4), we must prove isolation, not just local genericity. If a chain of positive length ends at $y$, the tuple immediately before the last proper projective step is itself in the chain class. It therefore has a bounded position. Composing gives a bounded position with tuple $y$, hence globally conjugate to $q$. But the last step fixes a semisimple element $s$ of the adjoint dual and is proper, so $s\ne1$. Since the target is split, the Weil coordinate acts trivially on its dual. The image in $E_8(\mathbf C)$ would centralize $s$, contrary to density and the trivial centre. This also excludes a proper Levi presentation. Thus $y$ is isolated, and [the same proposition](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex#L517-L528) supplies the cuspidal copy with nonzero global period. The proof does **not** equate independent local Whittaker data with one global period.
+
+**Return to the count.** (4) ⇒ (5) ⇒ (1) is immediate. Uniqueness and trivial symmetry annihilate every term in the [XXII enhancement deficit](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L121750-L121811), giving the member formula. These are claims about existence and the dimension of a multiplicity space, not a canonical basis for it.
+
+## Consequences for the primitive cubic
+
+Take a full regular input over a totally real field as in [XXVI.A, Proposition 33.4](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex#L38910-L38929). Its pinned count is one, so (4) supplies an actual source of the kind required by [XXIV, Theorem 1.1(B)](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex#L219-L241). After any finite extension the position stays full by finite index. On that restricted input, **test (B) for a primitive nonnormal field is exactly positivity of the upper pinned count**. The target need not be constructed with its ramified maps already identified. One weak automorphic witness suffices, even if first found on an inner form.
+
+For $T=\mathbf Q(\sqrt[3]{2})$ and normal closure $L$, the [four-copy threshold](E8-DIHEDRAL-THRESHOLD.md) therefore concerns strict transfer itself on this locus. A failure would require $m_L\ge4$; a bound of three suffices. The proof supplies neither that bound nor an actual counterexample. It also does not produce a full geometric parameter over $\mathbf Q$.
+
+**Native variant.** Start instead over *any* number field with a full bounded ordinary position having odd pinned count $m_F$. For a dihedral extension with odd prime rotation order $p$ and quadratic resolvent $R$, the identical calculation gives $m_R=m_F+2u$ and, if the degree-$p$ restriction fails, $m_L\ge m_R+p\ge m_F+p$. The price for removing the totally real hypothesis is the odd starting count. Mere occurrence is not the same as odd multiplicity.
