@@ -1,0 +1,180 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={Local conjugacy in type E8}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\WD}{WD}
+\newcommand{\g}{\mathfrak g}
+\title[Local conjugacy in type E8]{When one Hodge plane distinguishes eight $E_8$ parameters}
+\author{Working research note}
+\date{Draft for review, 2 January 2027}
+\begin{document}
+\begin{abstract}
+Eight homomorphisms into a group of type $E_8$ give five conjugacy classes.
+Remembering a line in the adjoint representation increases the count to six.
+Remembering a plane instead, without specifying the line inside it, gives eight.
+We explain the last two counts by a calculation in a root $\SL_2$ and a circulant of order eight.
+The arithmetic application concerns the position of a Hodge filtration, not just a multiset of weights.
+\end{abstract}
+\maketitle
+
+\section{A line and a plane}
+
+Here is the question in linear algebra. Given two pairs of commuting elements of a simple
+group $G$, we seek a single conjugation taking one pair to the other, subject to preserving
+a specified subspace of $\g=\mathrm{Lie}(G)$. There is no requirement to preserve a basis.
+
+Work over an algebraically closed field of characteristic zero. Take $G$ of type $E_8$
+and a maximal torus $T$ with cocharacter lattice
+\[
+ \Lambda=D_8\cup(r+D_8),\qquad
+ D_8=\{m\in\Z^8:\textstyle\sum m_i\equiv0\bmod 2\},
+ \qquad r=\tfrac12(1,\ldots,1).
+\]
+Identify characters and cocharacters by the dot product. The roots are
+$\pm e_i\pm e_j$ for $i<j$ and the half-sign vectors with an even number of minus signs.
+Write $P$ for cyclic shift by one coordinate, $s=-1$, and
+$\Omega=\langle P,s\rangle=C_8\times C_2$.
+For now fix a section of this subgroup in the torus normalizer with images $X_0,Y_0$.
+Use additive notation for torsion points of $T$, fixing compatible roots of unity.
+
+\begin{lemma}\label{bits}
+Up to torus conjugacy the lifts of $\Omega$ are given by
+\[
+ X=(\lambda/2) X_0,\quad Y=Y_0,\qquad
+ (a,b,c)=(\lambda\cdot r,\lambda\cdot u,\lambda\cdot 2e_1)\pmod 2,
+ \quad u=\tfrac12(1,-1,1,-1,1,-1,1,-1).
+\]
+There is exactly one class per bit string.
+\end{lemma}
+\begin{proof}
+Surjectivity of squaring on $T$ lets us normalize $Y$.
+Commutation then forces the correction to $X$ to lie in $T[2]$.
+The order relation holds because the sum of the coordinates of $\lambda$ is even.
+The residual quotient is the space of $P$-coinvariants of $\Lambda/2\Lambda$.
+By unimodularity its dual is the space of invariants.
+For a representative $m+\epsilon r$ with $m\in D_8$, invariance means that the successive
+differences of $m$ have uniform parity: their sum is already zero.
+Thus the parities of $m$ are constant or alternating, modulo simultaneous complementation.
+For each pattern and each $\epsilon=0,1$, there are two possibilities for
+$\sum m_i$ modulo four. These data determine the class since $2\Lambda$ consists of the
+integer vectors of uniform parity and sum divisible by four. The three test vectors in the
+statement pair as the identity matrix modulo two with
+$e_1+e_2,e_1-e_2,(1,1,-1,-1,1,1,-1,-1)/2$.
+\end{proof}
+
+The bits $a,b$ survive even unrestricted simultaneous conjugation. The only roots
+fixed by $P$ are $\pm r$; for $sP$ they are $\pm u$.
+The Cartan traces vanish. On each opposite pair the two eigenvalues are reciprocal
+and equal to signs: $Y$ interchanges the lines and commutes with $X$ and $XY$.
+Thus the adjoint traces of $X$ and $XY$ detect the two bits, up to fixed signs.
+
+Order the roots by pairing with $v=(2,4,8,16,32,64,128,256)$.
+The two largest values are $384,320$, attained at
+$\beta=e_8+e_7$ and $\gamma=e_8+e_6$; the half-roots have value at most $255$.
+Set $U_1=\g_\beta$ and $U_2=\g_\beta\oplus\g_\gamma$.
+
+\begin{theorem}\label{plane}
+Among the eight sections of Lemma~\ref{bits}, conjugation preserving $U_1$ gives six
+classes. Conjugation preserving $U_2$ gives eight, without marking $U_1$.
+\end{theorem}
+\begin{proof}
+An intertwiner preserving the mark also preserves every translate by $X$ and its opposite
+under $Y$, since these subspaces depend only on the Weyl action. From opposite subspaces
+take the sum of brackets of dual bases for the Killing form. This is independent of the
+bases and therefore fixed by the intertwiner. For the plane, the sum is proportional
+to $\beta+\gamma$ under the identification of the Cartan with its dual.
+Its translates span the Cartan, since $2+x+x^2$ has no unit-circle root.
+Thus the intertwiner is toral and the eight classes remain distinct.
+
+For the line, the translates of $\beta$ span just $u^\perp$, by the polynomial $1+x$.
+The pointwise centralizer is $TG_u$, where $G_u$ is the root $\SL_2$: the only
+roots perpendicular to the span are $\pm u$. Conversely $TG_u$ preserves the line,
+as neither $\beta+u$ nor $\beta-u$ is a root. Here we use the usual description
+of the centralizer of a subtorus by its roots.
+
+Fix $a,b$. To change $c$ we can replace $X$ by $z_uX$, keeping $Y$ fixed, where
+$z_u=u^\vee(-1)$ is the central involution of $G_u$. Indeed $u$ has pairings $0,2,1$
+with the three test vectors. Both $P$ and $s$ negate $u$, so the actions of $X,Y$
+on $G_u$ are represented by antidiagonal matrices $x,y$ of determinant one.
+They commute modulo the centre. If $xy=-yx$, the element $y$ itself intertwines
+the partners and preserves the line.
+
+If $xy=yx$, then $x=\pm y$, so the actions on $G_u$ coincide. Suppose $th$ intertwines,
+with $t\in T$, $h\in G_u$. Write $X(h)=XhX^{-1}$ and likewise for $Y$.
+The equations imply that $X(h)h^{-1}=Y(h)h^{-1}$ belongs to $T\cap G_u$.
+Replace $h$ by an element of this one-dimensional torus whose inverse square is
+that common value. Both actions invert the torus, so the replacement gives a toral
+intertwiner, contradicting Lemma~\ref{bits}.
+
+Finally $XY$ acts on $\g_u$ by $+1$ in the commuting case and $-1$ in the
+anticommuting case, as $x^2=y^2=-I$. This sign changes with $b$ alone.
+Exactly two pairs therefore merge, giving six classes.
+\end{proof}
+
+\begin{remark}
+For the unmarked count of five and the choice of section, the present draft refers to the
+\href{https://github.com/jawest/langlands-atg/blob/3b24677a07b82de09142203843926370e8ca3ce1/research/reductive-reciprocity/E8-OCTAGON-BASE-CHANGE-REFEREE.md}{finite adjoint calculation}.
+The section, the unmarked argument and the passage to Galois representations
+are to be included in the full version.
+\end{remark}
+\end{document}

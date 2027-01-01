@@ -1,0 +1,216 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={Realizing monodromy after Jacquet--Langlands transfer}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\WD}{WD}
+\DeclareMathOperator{\Fil}{Fil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GQ}{G_{\Q,S}}
+\title[Realizing monodromy after Jacquet--Langlands transfer]{Realizing monodromy after Jacquet--Langlands transfer}
+\author{Working research note}
+\date{Draft for review, 2 January 2027}
+\begin{document}
+\begin{abstract}
+Two length-$k$ monodromy blocks need not arise by tensoring a given length-two block
+with a $k$-dimensional representation. We study the problem of realizing such blocks
+simultaneously at the ramified places of an inner form of $\GL_{2k}$.
+The arithmetic input developed here is a single four-dimensional localization
+calculation at $3$. It controls all higher even twists of an adjoint representation,
+although the residual obstruction group is nonzero in every one of them.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+At a finite place, a Frobenius-semisimplified Weil--Deligne representation still
+remembers its nilpotent operator. Passing to the semisimplification of a global
+Galois representation can lose precisely this information. We want to go in the
+other direction: fix the global constituents and ask for extensions with the
+\emph{specified} local monodromy.
+
+The example we have in mind starts with a two-dimensional modular representation
+$R_0$ which is special at $5$ and $17$. Write $\eps$ for the $3$-adic cyclotomic character.
+The desired representation has semisimplification
+\[
+               R_0\oplus R_0(1)\oplus\cdots\oplus R_0(k-1).
+\]
+For an inner form $\GL_2(D)$, with $D/\Q$ a division algebra of degree $k$
+of full index at $5$ and $17$ and split elsewhere, the local target we study at
+both nonsplit places has Jordan partition $(k,k)$ instead of $(2,\ldots,2)$.
+We take $k\ge3$.
+
+\begin{lemma}
+No tensor product $R_0\otimes T$ with $\dim T=k$ can have the desired monodromy,
+even at one of these two places.
+\end{lemma}
+\begin{proof}
+Each Jordan block of length $b$ on $T$ contributes blocks of lengths $b+1,b-1$,
+omitting zero, by Clebsch--Gordan applied to the monodromy $\SL_2$.
+For $b>1$ these are different; for $b=1$ the sole length is two.
+\end{proof}
+
+This leaves open the possibility of corrections acting on the two-dimensional
+factor itself. The distinction between the first correction and the subsequent
+obstructions is essential. The former needs a global class with prescribed
+localizations, not the vanishing of an obstruction group.
+
+\section{One calculation for every even twist}
+
+Put $S=\{2,3,5,17,\infty\}$ and let $\GQ$ denote the Galois group of the
+maximal extension of $\Q$ unramified outside $S$. All cohomology is continuous.
+Let $R_0$ be a two-dimensional representation of $\GQ$ over a finite extension
+$E/\Q_3$, crystalline of Hodge--Tate weights $0,1$ (with $\eps$ of weight $1$).
+Write $W=\Ad^0 R_0$ and $\omega=\bar\eps$. Assume the following:
+\begin{enumerate}
+\item The residual trace-zero adjoint is the sum of the quadratic characters
+$\eta_i$ of $K_i=\Q(\sqrt{d_i})$, with $(d_1,d_2,d_3)=(3,-2,-6)$.
+\item Wild inertia at $2$ acts absolutely irreducibly on $R_0$, and the
+local representations at $5,17$ are unramified twists of special representations
+with nonzero monodromy.
+\end{enumerate}
+
+\begin{proposition}\label{van}
+For all $j\ge1$, localization at $3$ on $H^1(\GQ,W(1-2j))$ is injective and
+$H^1_f(\Q,W(1-2j))=0$. Moreover
+\[
+ \dim_E H^2(\GQ,W(2j))=
+ \begin{cases}
+ 2 & j=1,\\
+ 0 & j\ge2.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\omega^2=1$, the reduction of every dual twist $W(1-2j)$ is obtained
+by extending scalars from the same module $M=\bigoplus_i\F_3(1)\eta_i$.
+None of its three characters, of discriminants $-4,24,8$, is trivial at $3$.
+
+By restriction to $K_i$ and Kummer theory, $H^1(\GQ,\F_3(1)\eta_i)$
+is the anti-invariant part of the $S$-units modulo cubes: the class numbers
+are $1,1,2$, so the class-group term vanishes. For the real field use the
+Minkowski bound $\sqrt{12}/2<2$; the reduced positive forms of discriminants
+$-8$ and $-24$ are respectively $[1,0,2]$ and $[1,0,6],[2,0,3]$.
+In the table a bar means the nonidentity quadratic automorphism, and
+$[x]$ denotes $x/\bar x$.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+$d_i$ & Split finite primes in $S$ & Representatives & Dimension\\
+\midrule
+$3$ & none & $2+\sqrt3$ & 1\\
+$-2$ & $3,17$ & $[1+\sqrt{-2}],\ [3+2\sqrt{-2}]$ & 2\\
+$-6$ & $5$ & $[1+2\sqrt{-6}]$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each split prime contributes one anti-invariant divisor direction; the others
+contribute none. The norms in the second and third rows are $3,17,25$
+before taking ratios, so the valuation differences generate modulo three.
+The first row uses the fundamental unit of $\Q(\sqrt3)$.
+
+In either ramified quadratic completion at $3$, put $\pi=\sqrt{d_i}$.
+In the quotient modulo $\pi^2$ all cubes have zero linear term; the indicated
+unit has nonzero linear term. In the split row choose $\sqrt{-2}\equiv5\bmod9$.
+The first ratio has valuation one, the second is a unit congruent to $2\bmod9$,
+whereas unit cubes are $\pm1\bmod9$. This proves injectivity of
+$H^1(\GQ,M)\to H^1(\Q_3,M)$.
+
+Let $T$ be the lattice in $W(1-2j)$ induced by a stable lattice of $R_0$,
+and $\varpi$ a uniformizer of $E$. Both global and local $H^1$ with
+coefficients in $T$ are torsion-free by residual $H^0$ vanishing.
+If a nonzero global class dies locally, divide it by the highest possible
+power of $\varpi$ in the finitely generated global group. The result still
+dies locally, but reduces to a nonzero class, a contradiction. Inverting
+$\varpi$ proves the claimed rational injection.
+
+Write $V=W(1-2j)$. Its filtration jumps at $3$ are
+$2j-2,2j-1,2j$. Thus $D_{\mathrm{dR}}(V)/\Fil^0=0$; also
+$H^0(\Q_3,V)=0$. The Bloch--Kato dimension formula gives
+$H^1_f(\Q_3,V)=0$, hence global finite Selmer vanishing by injectivity.
+
+Finally the trace pairing identifies $V$ with the Tate dual of $W(2j)$.
+The kernel of localization in $H^1(\GQ,V)$ is zero and so is global $H^0$.
+Poitou--Tate and local duality therefore give
+\[
+ \dim_E H^2(\GQ,W(2j))
+       =\sum_{v=2,3,5,17}\dim_E H^0(\Q_v,V).
+\]
+The modified term at infinity is zero. At $2$ use Schur's lemma on wild inertia.
+At $5,17$ the trace-zero endomorphisms commuting with monodromy form the
+line spanned by the nilpotent operator; conjugation on this line is $\eps$.
+After twisting, its character is $\eps^{2-2j}$, trivial exactly at $j=1$.
+\end{proof}
+
+\begin{remark}
+This is a characteristic-zero conclusion. With residual coefficients the
+same dual injection shows that the obstruction space has dimension four:
+the character of discriminant $-4$ is trivial at both $5,17$, that of
+discriminant $24$ at $5$, and that of discriminant $8$ at $17$.
+\end{remark}
+
+\noindent\textit{Scope of this draft.}
+The construction of the modular input, the local transfer calculation and the
+global extension argument are treated separately in the
+\href{https://github.com/jawest/langlands-atg/blob/96f3e918e02cf157de01e98490de0dbfaf4c0814/research/reductive-reciprocity/INNER-SPEH-ALL-DEGREES.md}{supporting research note}.
+\end{document}
