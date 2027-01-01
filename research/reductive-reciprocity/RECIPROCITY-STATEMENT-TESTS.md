@@ -26,7 +26,7 @@ Then $m_\xi(\pi)=d\,n(y)-\Delta_\xi(\pi)$. Variable-form existence is equivalent
 
 | Simplification | Control | What fails |
 |---|---|---|
-| All inner forms can receive a given tuple. | Take the unitary normalization of the level-one cusp Δ on GL₂ over ℚ and the Hamilton quaternion algebra ramified at 2 and infinity. At 2 the parameter is unramified with two one-dimensional summands and zero monodromy. | It is present on split GL₂ but not even locally relevant on the division group: [local Jacquet–Langlands](https://arxiv.org/abs/0906.0421) requires an essentially square-integrable transfer there. This tests the automorphic formulation without assuming the construction of $Z_F$. |
+| All inner forms can receive a given tuple. | Take the unitary normalization of the level-one cusp Δ on GL₂ over ℚ and the Hamilton quaternion algebra ramified at 2 and infinity. At 2 the parameter is unramified with two one-dimensional summands and zero monodromy. | It is present on split GL₂ but not even locally relevant on the division group: [local Jacquet–Langlands, Theorem 2.2](https://arxiv.org/pdf/0704.2920#page=7) requires an essentially square-integrable transfer there. This tests the automorphic formulation without assuming the construction of $Z_F$. |
 | Relevance at every place suffices. | [Compact U(4), §6](https://github.com/jawest/langlands-atg/blob/90c68ec3674281389f45c8d93b9b6b09cd09074b/research/reductive-reciprocity/pure-inner-unitary.md) on the stated generic discrete packet, with its specified normalization and packet inputs. | Possible finite aggregate signs are constant; the compact real label alternates. The mismatch survives on the product of the first two generators, although the central test alone does not see it. |
 | An entire tuple determines one global class. | [Locally cyclic quaternionic example, Theorems 3–4](https://github.com/jawest/langlands-atg/blob/90c68ec3674281389f45c8d93b9b6b09cd09074b/research/reductive-reciprocity/SLN-COMPONENT-AMBIGUITY.md). | Four distinct global parameters agree locally. Distinguish the classical lower bound from the conditional exact count. |
 
@@ -53,3 +53,38 @@ In particular every member with one-dimensional enhancements has the same odd mu
 Thus with $r_1$ real places there are $256^{r_1}$ choices across the forms, each of multiplicity $n_T$, and $135^{r_1}$ on the split form. These count **distinct archimedean choices**; they do not multiply the multiplicity of one representation. Over [the mixed test field](E8-IMAGINARY-CONTROLS.md) $r_1=6$; on either totally imaginary overfield it is zero. A count of one possible tuple of members there still allows many copies.
 
 **Decision.** On this locus the choice of inner form cannot be the missing obstruction. If the intended theorem is occurrence, do not spend a proof attempt excluding multiplicity three. If the intended theorem is multiplicity one, say so explicitly. For a fresh occurrence problem use a native parameter or leave the tower above, after checking what the manuscripts already cover. The argument here does not establish a nonempty family of full geometric parameters over any particular prescribed base, arbitrary nonnormal base change, or general reciprocity.
+
+### Replaying the finite count
+
+Here is a check independent of the Weyl order divisions. Number the E₈ diagram from its branch vertex, with arms of lengths 1, 2 and 4. Generate the roots by reflection in simple roots, and separately act on the 256 sign functions on the simple roots. For a torus involution in the compact group, its fixed roots are the ones of even parity. Their counts 240, 128 and 112 correspond to E₈, E₇ + A₁ and D₈. This checks only the finite root calculation.
+
+```js
+const edges = [[0,1],[0,2],[2,3],[0,4],[4,5],[5,6],[6,7]];
+const A = Array.from({length:8}, (_,i) => Array.from({length:8}, (_,j) =>
+  i === j ? 2 : edges.some(([u,v]) => (i===u && j===v)||(i===v && j===u)) ? -1 : 0));
+const dot = (x,y) => x.reduce((t,c,j) => t + c*y[j],0);
+const roots = new Map(), seen = new Set(), out = [];
+for (const row of A) {
+  const v = row.map(x => +(x===2));
+  roots.set(String(v),v);
+}
+for (const v of roots.values()) for (let i=0; i<8; i++) {
+  const t = v.slice();
+  t[i] -= dot(v,A[i]);
+  roots.set(String(t),t);
+}
+for (let x=0; x<256; x++) {
+  if (seen.has(x)) continue;
+  const orbit = new Set([x]);
+  for (const y of orbit) {
+    seen.add(y);
+    for (let i=0; i<8; i++) if ((y>>i)&1)
+      orbit.add(y ^ A[i].reduce((s,c,k) => s+(c===-1 ? 1<<k : 0),0));
+  }
+  const v = A[0].map((_,j) => (x>>j)&1);
+  const fixed = [...roots.values()].filter(t => dot(t,v)%2===0).length;
+  out.push([orbit.size,fixed]);
+}
+if (roots.size!==240 || JSON.stringify(out)!=="[[1,240],[120,128],[135,112]]")
+  throw Error("unexpected E8 orbit data");
+```
