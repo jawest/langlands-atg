@@ -11,7 +11,7 @@
 **Referee decision: short expository note**, with an option to **pivot to the non-scalar result**. The scalar theorem does not merit a standalone paper.
 
 - **Local part of the scalar theorem: routine.** The three-case criterion is not stated anywhere I could locate. It follows in about a page from Badulescu's (3.9), already written in parameter form in XIX Lemma 21.2 / (21.4), plus Clebsch–Gordan and one maximal-length argument (§3).
-- **Global part of the scalar theorem: routine.** Simultaneous global realization of arbitrary prescribed cuts, crystalline above ℓ, is a corollary of Hain–Matsumoto's freeness theorem for ℓ-adic mixed Tate modules (HM Prop. 9.6). Two further facts are needed: the Deligne–Goncharov inertia lemma (DG Lemma 1.8, argument) and Kummer valuations (§4). The note's own Soulé + Bloch–Kato induction is correct, but it is a reproof of a special case.
+- **Global part of the scalar theorem: routine.** Simultaneous global realization of arbitrary prescribed cuts, crystalline above ℓ, is a corollary of Hain–Matsumoto's freeness theorem for ℓ-adic mixed Tate modules (HM Prop. 9.6). Two further facts are needed: the Deligne–Goncharov inertia lemma (DG Lemma 1.8, argument) and Kummer valuations (§4). The note's own Soulé + Bloch–Kato induction is correct, but it is a reproof of a special case. Chatzistamatiou–Ünver (Prop. 1.3.8, Ex. 1.3.13) also remove the hypothesis that D splits above ℓ, provided the seed has full local compatibility there. This is a deduction, not a new technique (§4.1).
 - **The non-scalar direction has a real but narrow additional argument (§5).** It shows every-twist vanishing of H²(G_S, Ad⁰R₀(2j)) for one explicit mod-3 dihedral seed via residual periodicity, together with an explicit local Jordan computation. The first of these is a case of Jannsen's Conjecture 1 for one adjoint motive. Its novelty has to be judged against that literature, not the JL literature.
 
 **Strongest defensible one-sentence abstract claim.**
@@ -121,7 +121,8 @@ For each seed it compares the full multiset of (type, length, center) of R₀ �
 | Vanishing of higher obstructions | H²(G_{F,S}, ℚ_ℓ(n)) = 0 for n ≥ 2 | Soulé, Invent. Math. 55 (1979), Thm 5 (rational); ℓ = 2 by Rognes–Weibel, as cited by HM §1 |
 | Freeness, motivic | Ext² = 0 in MT(O_S) (Prop. 1.9); u^gr_ω free (Prop. 2.3); MT(O_S) ≃ graded u^gr-modules (Prop. 2.2(ii)) | Deligne–Goncharov, [math/0302267](https://arxiv.org/abs/math/0302267), ASENS 38 (2005); first public 2003-02 |
 | Unramified outside S | M ∈ MT(O_v) ⇔ M_ℓ unramified at v (Prop. 1.7), via Lemma 1.8 | DG §1.7–1.8 |
-| Crystalline above ℓ | DG explicitly excludes the crystalline aspect (§1.6: "aspect cristallin exclus") | DG |
+| Crystalline above ℓ | DG explicitly excludes the crystalline aspect (§1.6: "aspect cristallin exclus"). The gap is filled by Chatzistamatiou–Ünver Thm 2.2.3: the p-adic realization of M ∈ MT(E) at x \| p is crystalline iff M is unramified at x | DG; [CU, arXiv:1110.0923](https://arxiv.org/abs/1110.0923) v1 (2011-10-05, only version, no journal ref on arXiv) |
+| Semistable above ℓ, for any mixed Tate local representation | Every p-adic representation of G_K with an even weight filtration and Tate graded pieces is semistable (Prop. 1.3.8, via Nekovář 1993 Prop. 1.28). For the Kummer class of q ∈ K^×: φ(e_i) = p^{−i}e_i, N e₀ = −ν_K(q) e₁ (Ex. 1.3.13) | [CU p.12–13](https://arxiv.org/pdf/1110.0923#page=12) |
 | Freeness, ℓ-adic crystalline | MTM_ℓ(O_{F,S}) for S ∌ [ℓ]: modules unramified outside S ∪ [ℓ], crystalline at [ℓ] ∖ S. Gr^W k_{F,S} is free, with H¹ = ⊕_n H¹_f(G_{F,S}, ℚ_ℓ(n)) ⊗ ℚ_ℓ(−n), in degree 1 equal to O_{F,S}^× ⊗ ℚ_ℓ (Prop. 9.6; exactness of H¹_f on crystalline sequences via BK Cor. 3.8.4) | Hain–Matsumoto, [math/0006158](https://arxiv.org/abs/math/0006158) v2 §9.4, Prop. 9.6; Compositio 139 (2003); first public 2000-06 |
 | Local finite parts | H¹_f(K, ℚ_ℓ(1)) = units; H¹_f = H¹ for n ≥ 2 | Bloch–Kato, Grothendieck Festschrift I, Ex. 3.9 (p. 359), Cor. 3.8.4 |
 
@@ -142,6 +143,32 @@ For each seed it compares the full multiset of (type, length, center) of R₀ �
 **Where mixed Tate freeness is genuinely needed.** Suppose every changed nonsplit place uses the same step s. Then the explicit T = ⊕_{y<k/s} Sym^{s−1}(E_a)(sy), with one Kummer element a, already works, and no H² is needed. Compare PGL-FULL-CLOSURE Cor. 8.5 for s = k. Freeness is needed only when different places need different steps. Example: s = 2 at v₁ and s = 3 at v₂ with k = 6 need arrow sets {0,2,4} and {0,1,3,4}. That is the only point where the scalar global theorem exceeds the symmetric-power construction, and it is a corollary of HM.
 
 **Verdict on item 3:** standard. The note's §3 should cite HM Prop. 9.6 and DG Lemma 1.8, not present its induction as new.
+
+### 4.1 Dropping the hypothesis that D splits above ℓ
+
+**Answer: yes, provided the seed has full local compatibility at every v | ℓ**, i.e. ι WD(D_pst(R₀|G_v))^{F-ss} ≃ rec(A_v) including N. This is a **deduction from existing theory** (Chatzistamatiou–Ünver plus Fontaine's ⊗-functor WD), **not a new technique**. The odd-ℓ restriction is kept, as in the note.
+
+*Local structure of T at v | ℓ (necessity and sufficiency).*
+1. T is a global extension of Tate twists, so T|G_{F_v} lies in CU's category MTG_K (Def. 1.3.7). By CU Prop. 1.3.8 it is semistable. This needs no crystalline choice and no Bloch–Kato computation.
+2. On D_st(T), the linearized φ^{f} has eigenvalue q_v^{−j} on slot j, so the eigenvalues are distinct. Nφ = pφN forces N to map slot j to slot j+1 only; this is the same adjacency as at v ∤ ℓ.
+3. Exactness of D_st means the (j, j+1) entry is the N of the adjacent two-dimensional subquotient, which is the Kummer class of a_j at v. By CU Ex. 1.3.13, that N is −ν_v(a_j) ≠ 0 iff ν_v(a_j) ≠ 0.
+4. Hence WD_v(T) is F-semisimple and is exactly a contiguous cut pattern, as at finite places v ∤ ℓ. It is crystalline iff every adjacent valuation at v vanishes.
+
+*Tensor step.*
+- R₀ is potentially semistable at v and T is semistable, so D_pst is a ⊗-functor compatible with φ, N and the Weil action, and WD(R₀ ⊗ T) = WD(R₀) ⊗ WD(T).
+- Frobenius semisimplification commutes with ⊗: the semisimple part of Φ_A ⊗ Φ_B is (Φ_A)_s ⊗ (Φ_B)_s.
+- With the seed's full compatibility at v, the purely local analysis of the scalar note §§1–2 (formula (6) and Clebsch–Gordan) applies verbatim at v | ℓ. The three-case criterion therefore extends to nonsplit places above ℓ.
+
+*Global existence.*
+- Let S₀ be the finite places (now possibly above ℓ) where cuts are prescribed, and choose a_j ∈ O_{S₀}^× ⊗ ℚ with the prescribed support (class group finite).
+- Realize the adjacent data with HM Thm 7.2 (S ⊇ [ℓ], free weighted completion, no crystalline constraint) or with the note's Soulé induction. Either way T is unramified outside S₀ ∪ [ℓ].
+- T is semistable at every v | ℓ by CU 1.3.8, hence de Rham, hence geometric. It is crystalline at each v | ℓ where all ν_v(a_j) = 0 (step 4). This includes the split places above ℓ, where the target requires N = 0.
+- The HM §9.4 constraint and the note's Bloch–Kato crystallinity computation both become unnecessary. If ℓ ∉ S₀, the motivic route MT(O_{S₀}) also works: DG Props 1.9 and 2.3 give existence, and CU Thm 2.2.3 gives crystallinity.
+
+*What is not removed.*
+- The burden moves to the seed hypothesis. Full WD comparison at a *nonsplit* v | ℓ is needed exactly where A_v may be ramified. It is unconditional only in known cases, such as Saito's theorem for modular forms and the BLGGT/Caraiani-type comparisons in the polarized case. It remains a named input otherwise.
+- For the D₄ all-degree seed, 3 is split, so nothing changes there.
+- The non-scalar constructions (Ad⁰-corrections) are *not* mixed Tate. CU 1.3.8 does not apply to them, and their behaviour at a nonsplit v | ℓ would need a separate semistability argument (e.g. Nekovář's Prop. 1.28 gluing with a Hodge-weight check). That is not claimed here.
 
 ## 5. Audit 4: the non-scalar result with one fixed seed and unbounded degree
 
@@ -197,6 +224,7 @@ I did not re-audit the level-465 §4 construction that the all-degree note impor
 2. **Cite XIX §21 alongside Badulescu** for (6) and the endpoint rule. XIX (public 2026-12-31) and the note (first commit 2026-12-30) are essentially simultaneous and both unrefereed, so neither is evidence of priority for the other.
 3. **(7a)/(7b)** should be labelled an immediate consequence of (6). XIX Prop. 21.5 already gives the inequality direction.
 4. **The (3.10) misprint** is confirmed independently here (d = s = k = 3, p = b = 1). XIX and the notes correctly avoid (3.10).
+5. **Splitting above ℓ.** The scalar note's hypothesis that D splits at every v | ℓ can be replaced by full seed compatibility at the nonsplit v | ℓ, citing CU Prop. 1.3.8 and Ex. 1.3.13 (§4.1). Keep the odd-ℓ restriction.
 
 ## 8. Searches, inaccessible items, failures
 
@@ -205,6 +233,7 @@ I did not re-audit the level-465 §4 construction that the all-degree note impor
 - BR 0905.4143 v1;
 - DG math/0302267;
 - HM math/0006158 v2;
+- Chatzistamatiou–Ünver arXiv:1110.0923 v1 (Prop. 1.3.8, Ex. 1.3.13, Thm 2.2.3);
 - Grbac–Grobner 2602.23936 (homepage PDF);
 - Grobner–Raghuram "Arithmetic properties of automorphic forms of GL_m over a division algebra" (homepage PDF; no Galois or WD content);
 - XIX and XXIII at the pin, plus a keyword scan of all 39 paper.tex files.
