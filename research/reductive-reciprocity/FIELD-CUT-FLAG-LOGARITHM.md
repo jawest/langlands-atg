@@ -1,8 +1,10 @@
 # A flag logarithm and the odd-prime division case
 
-**Research draft for independent review.** The [compact cubic argument](FIELD-CUT-UNITARY-BOUNDARY.md) suggests a reduction in every **odd prime degree**. The apparent obstacle is the repeated-eigenvalue orbital integral at the split test place. There is a short elementary way around it: take the logarithm of the generating series of finite flag representations. Its proper constant terms vanish, including on singular elements. No auxiliary lattice in a centralizer is needed.
+**Research draft.** See the [local review](FIELD-CUT-DIVISION-LOCAL-REFEREE.md), [rational-orbit proof](FIELD-CUT-DIVISION-GLOBAL-REFEREE.md) and [spectral hypotheses](FIELD-CUT-DIVISION-SPECTRAL-REFEREE.md). The flag function and its division-unit transfer are already in [J. Cohen, §8, particularly Propositions 8.9, 8.11 and 8.12](https://doi.org/10.4153/CJM-2017-017-5). The formal logarithm below is an alternative way to see the proper constant-term vanishing.
 
-We give the local calculation first. The proposed global deduction below uses compact trace comparison, the cited classification and local transfer theorems, not an assertion that those inputs are newly proved here. No novelty or priority claim is intended.
+ The [compact cubic argument](FIELD-CUT-UNITARY-BOUNDARY.md) suggests a reduction in every **odd prime degree**. The apparent obstacle is the repeated-eigenvalue orbital integral at the split test place. There is a short elementary way around it: take the logarithm of the generating series of finite flag representations. Its proper constant terms vanish, including on singular elements. No auxiliary lattice in a centralizer is needed.
+
+We give the local calculation first. The global deduction below uses compact trace comparison, the cited classification and local transfer theorems, not an assertion that those inputs are newly proved here. No novelty or priority claim is intended.
 
 ## 1. A test function independent of the residue characteristic
 
@@ -41,7 +43,7 @@ For the degree-$n$ division algebra the mass-one unit test has precisely this el
 
 Now let $n$ be an odd prime. Every noncentral element of a local division algebra of degree $n$ generates a degree-$n$ field. On the matrix side, any semisimple element not scalar or regular elliptic has at least two coprime primary factors. Indeed if the polynomial is $Q^m$, primality forces $Q$ linear or $m=1$. Section 1 gives the needed vanishing at **all** nonmatching noncentral semisimple classes.
 
-To transfer an arbitrary compactly supported locally constant division test, first cover its central part by central translates of the unit test cut by compact open sets in characteristic-polynomial space and multiplied by constants. This works because a scalar polynomial has a unique division preimage, the coefficient map is proper on the compact slices of fixed reduced valuation, and trace divided by $n$ recovers the scalar. Use the identical cuts and translates of $f_n$ on the matrix side. The residual compact support is regular, and the ordinary regular transfer of [Badulescu §4.6](https://arxiv.org/pdf/0704.2920#page=26) can be taken inside the regular elliptic locus. No prescribed value at a scalar on the matrix side is required.
+To transfer an arbitrary compactly supported locally constant division test, first cover its central part by central translates of the unit test cut by compact open sets in characteristic-polynomial space and multiplied by constants. This works because a scalar polynomial has a unique division preimage, the coefficient map is proper on the compact slices of fixed reduced valuation, and trace divided by $n$ recovers the scalar. Use the identical cuts and translates of $f_n$ on the matrix side. The residual compact support is regular, and the ordinary regular transfer of [Badulescu §4.6](https://arxiv.org/pdf/0704.2920#page=26) can be taken inside the regular elliptic locus: cut the transfer by the inverse image of a compact open neighborhood of the residual polynomial image inside the separable irreducible locus. The compact division support and openness of that locus ensure such a cut exists. No prescribed value at a scalar on the matrix side is required.
 
 ## 3. Proposed global consequence
 
