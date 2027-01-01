@@ -23,6 +23,8 @@ This is a working research plan, not a claim of closure. The references below ar
 
 **Consequence for effort.** For occurrence alone, move beyond this tower or seek a native parameter. Only try to exclude three copies if exact multiplicity is part of the desired conclusion.
 
+**First nonnormal occurrence test.** Take the real cube root field K = ℚ(∛2), its S₃ closure L and quadratic resolvent R = ℚ(√−3). For a full regular input over ℚ, [a sharp trace threshold](https://github.com/jawest/langlands-atg/blob/528197b4b679aaa66f2d659ff89528d3152823ee/research/reductive-reciprocity/E8-DIHEDRAL-THRESHOLD.md) shows that failure of pinned discrete occurrence over K requires at least **four** copies over L. Bounding the count by three would suffice, as would even dimension of one nontrivial cubic eigenspace. Neither is proved. An explicit trace model realizes the first failure pattern; pairing the two opposite characters does not exclude it. This tests restricted inputs, not all of XXIV(B).
+
 ## 1. First experiment: does the extra sign representation occur?
 
 Take a full (Zariski-dense) geometric E₈ parameter over a totally real number field, with regular Hodge–Tate cocharacters. Fix the comparison and global tower of [XXVI.A §33](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.pdf#page=373). Let K be any totally real finite extension and E/K quadratic. We prescribe the **restriction** of the original parameter. An arbitrary parameter native to E is a different problem.
