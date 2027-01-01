@@ -1,6 +1,6 @@
 # A cycle formula for tempered multiplicities on definite SU(n), n odd
 
-**Research draft.** This combines the [determinant Fourier argument](FIELD-CUT-SU3-LOWER-REFEREE.md) and [trivial-infinity construction and twisted pole test](FIELD-CUT-SU3-PRIOR.md) in every odd dimension. The lower bound needs fewer inputs than the exact formula. Independent review of the all-ranks extension is pending.
+**Research draft.** This combines the [determinant Fourier argument](FIELD-CUT-SU3-LOWER-REFEREE.md) and [trivial-infinity construction and twisted pole test](FIELD-CUT-SU3-PRIOR.md) in every odd dimension. The lower bound needs fewer inputs than the exact formula. The [all-ranks review and periodic-label extension](FIELD-CUT-SU-ODD-REFEREE.md) gives a one-pole exhaustion argument, incorporated in §4 here.
 
 ## 1. Statement
 
@@ -20,7 +20,7 @@ Here multiplicity counts orthogonal copies in the automorphic space, not the dim
 | 9 | 120 | 184,464 | 1,153,484,904 |
 | 11 | 120 | 141,120 | 2,722,674,240 |
 
-**Inputs.** For the lower bound use [Chen–Zou, JEMS 27, Case U1, §§2.1–2.3 and Theorem 2.6](https://ems.press/content/serial-article-files/51452?nt=1#page=12) on generic elliptic parameters, with the stated quasi-split dependencies, [their local Theorem 2.5.1, especially (9), and Theorem 2.5.5](https://arxiv.org/pdf/2008.01771#page=6) on determinant twists and packet labels, the compact real convention of [Ichino §5.3.1](https://arxiv.org/pdf/2002.09148#page=13), and ordinary split GL correspondence. For equality also use Chen–Zou Theorem 2.1 on weak supports, the [Rankin–Selberg pole theorem](https://www.math.columbia.edu/~hj/Rankin%20Selberg%20convolutions.pdf) and nonvanishing at one for nontrivial unitary Hecke characters. These are applications at the level of the cited results, not an independent proof of their trace formula foundations. No arithmetic GL reciprocity or multiplicity conjecture for $H$ is assumed.
+**Inputs.** For the lower bound use [Chen–Zou, JEMS 27, Case U1, §§2.1–2.3 and Theorem 2.6](https://ems.press/content/serial-article-files/51452?nt=1#page=12) on generic elliptic parameters, with the stated quasi-split dependencies, [their local Theorem 2.5.1, especially (9), and Theorem 2.5.5](https://arxiv.org/pdf/2008.01771#page=6) on determinant twists and packet labels, the compact real convention of [Ichino §5.3.1](https://arxiv.org/pdf/2002.09148#page=13), and ordinary split GL correspondence. For equality also use Chen–Zou Theorem 2.1 on weak supports, the [Rankin–Selberg pole theorem, Cogdell, Lecture 4, Theorem 4.2](https://people.math.osu.edu/cogdell.1/pcmi-www.pdf#page=48) and nonvanishing at one for nontrivial unitary Hecke characters. These are applications at the level of the cited results, not an independent proof of their trace formula foundations. No arithmetic GL reciprocity or multiplicity conjecture for $H$ is assumed.
 
 ## 2. The upstairs packet
 
@@ -66,11 +66,18 @@ Restriction from continuous finite-level, real-type-finite functions is dense in
 
 On **each** irreducible upstairs copy restriction extends to a bounded map. The same Fourier formula with $f=g$ bounds its squared norm by the number of automorphic determinant self-twists. These are of exponent dividing $n$, unramified off a fixed finite set by unramified LLC, and finite in number: pull back by $Q$ and use finiteness of local bounded-exponent character groups and ray class groups. This bound need not be uniform across copies. A nonzero projection of a restriction to the $\sigma_S$-isotypic space therefore implies local overlap everywhere, by taking matrix coefficients on the complementary tensor factors. Local overlap implies determinant equivalence: take the nonzero space of bounded derived-group intertwiners. Scalar characters agree on the center of the derived group, so their ratio factors through $T_v^n$ under the power map and extends to $T_v$ by character extension. Twist to align them. The finite quotient argument of §3 now gives a nonzero determinant intertwiner.
 
-Write $\Sigma$ for a competitor's weak GL support. Almost everywhere its Satake multiset over $E$ differs from ours by a scalar, since the local twist is unramified there. A string of length greater than one would supply two eigenvalues differing in absolute value at a good split place, impossible. Thus $\Sigma$ consists of distinct unitary cusps. For each unitary Hecke character $\chi$, outside a common finite bad set the products
+Write $\Sigma$ for a competitor's weak GL support. Almost everywhere its Satake multiset over $E$ differs from ours by a scalar, since the local twist is unramified there. A string of length greater than one would supply two eigenvalues differing in absolute value at a good split place, impossible. Thus $\Sigma$ consists of distinct unitary cusps. Write $r$ for their number and $n_i$ for their degrees. Use a single twist. Outside a common finite bad set $D$,
 $$
- L^S(s,\Sigma\times(\Sigma^\vee\otimes\chi))
+ \prod_{i,j} L^D(s,\Pi_i\times(\Pi_j^\vee\otimes\lambda^{-1}))
+     = \prod_{a,b=-m}^m L^D(s,\lambda^{a-b-1}).
 $$
-agree with those for the indicated $n$ lines, because the scalars cancel. At $\chi=1$ our pole order is $n$; the competing order is at most the number of its cuspidal blocks. Hence every competitor is also a sum of $n$ lines. At $\chi=\lambda^{-1}$ the pole order is $n-1$. Nonvanishing for the character factors gives exactly $n-1$ directed edges for multiplication by $\lambda$ among those $n$ lines. In- and out-degrees are at most one and there are no cycles. The competitor is therefore a **single path**, a common translate of the original list.
+The local scalars cancel in a right half-plane, giving equality by continuation. The right side has pole order $n-1$ at one: exactly that many pairs have $a=b+1$, and all other factors are nonzero and regular there.
+
+A left factor can contribute at most a simple pole, and then only if $\Pi_i\simeq\Pi_j\otimes\lambda$. Draw an edge from $j$ to $i$ for each such pair. In- and out-degrees are at most one by distinctness. A cycle of length $l$ would force $\lambda^{l n_i}=1$ by comparing central characters, impossible at infinity. Thus
+$$
+             n-1\le \#\{\text{edges}\}\le r-1\le n-1.
+$$
+Every cusp has degree one. There is exactly one path, so the support is a common translate of our list. No nonvanishing hypothesis for the higher-rank factors is necessary.
 
 The translating character is the middle line, trivial on base idèles by the generic parity condition. It descends via $Q$ to an automorphic character of $T$ by Hilbert 90. Untwisting globally does not change the restricted functions. In this aligned packet local equivalence allows only the selected edge orbit at each prime in $S$ and the same members elsewhere, by the stabilizer calculations. Each word occurs once upstairs, and automorphic twists have identical images. Density proves exhaustion of the multiplicity space.
 
