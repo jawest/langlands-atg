@@ -13,7 +13,7 @@ $$
  p(\ell-2)^2 & p\ge11.
  \end{cases}
 $$
-The minima are sharp for these finite tests. In particular **$R=1$ and alignment imply occurrence without any bound on $M$**. For $p=7$ even $R\equiv3\bmod7$ works. Neither alignment nor the required cyclotomic count is asserted for an actual source here.
+The minima are sharp for these finite tests. In fact **alignment and $R<p-2$ imply occurrence without any bound on $M$**. For $p=7$ even $R\equiv3\bmod7$ works. Neither alignment nor the required cyclotomic count is asserted for an actual source here.
 
 ## Proof
 
@@ -35,9 +35,18 @@ If $r$ is odd, $r+2$ is prime to $r^2$, so it divides $p\ell$. If $r=2u$, then $
 
 Reduction modulo $p$ gives the five residues since $2\ell\equiv-1$. These are candidates, not a claim of realizability at every fixed $R$. For $\ell=3$ the first odd entry $M=7$ is impossible since $R>0$ and $b\ge1$. The next smallest is $56$. For $\ell\ge5$ the first odd entry is smallest by monotonicity in $r$.
 
+## A sharp bound in the cyclotomic field alone
+
+**Under absence and alignment the least possible $R$ is $p-2$.** The residues $0,-2,-1$ force this immediately for positive odd $R$. The residues $2,4$ do too, because neither representative is odd. For equality choose
+$
+ r=p-2,\quad M=\ell(p-2)^2,\quad R=p-2,\quad
+ b=(p-2)(\ell-1).
+$
+Then $R+b=x=\ell r$ and $M=R+pb$. Take $d=0$ in the construction below, allowing the separate space of dimension $y=0$ to be zero. The pairings and all named cyclic traces hold. At seven this gives $M=75,R=5$, the other extremum in [the two-period test](E8-FIXED-LINE.md). Minimizing the upper count and minimizing the cyclotomic count are different problems.
+
 ## Equality with extra invariant lines
 
-For $p=7$ take $r=4$, $M=56$, $b=1$. For $p\ge11$ take $r=\ell-2$, $M=pr^2$, $b=2$. Put
+For the minimum of $M$ at $p=7$ take $r=4$, $M=56$, $b=1$. For $p\ge11$ take $r=\ell-2$, $M=pr^2$, $b=2$. Put
 $$
  R=M-pb,\qquad d=(M-2\ell b-\ell r)/2 .
 $$
