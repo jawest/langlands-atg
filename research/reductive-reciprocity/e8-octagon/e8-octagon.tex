@@ -73,6 +73,8 @@ Eight homomorphisms into a group of type $E_8$ give five conjugacy classes.
 Remembering a line in the adjoint representation increases the count to six.
 Remembering a plane instead, without specifying the line inside it, gives eight.
 We explain the last two counts by a calculation in a root $\SL_2$ and a circulant of order eight.
+We also realize every pattern of local separation of the four Frobenius
+pairs by varying the number field inside one solvable extension.
 The arithmetic application concerns the position of a Hodge filtration, not just a multiset of weights.
 \end{abstract}
 \maketitle
@@ -86,8 +88,8 @@ Our example lets one vary precisely which ambiguities survive, without
 changing the eight global maps.
 
 Here is one way to read the result. Start over the unramified quartic
-extension of $\Q_2$ and then make a quadratic extension. In the example
-of \S\ref{arithmetic}, the eight resulting $2$-adic maps are distinct up to
+extension of $\Q_2$ and adjoin $\sqrt\alpha$, with $\alpha$ as in \S\ref{arithmetic}.
+The eight resulting $2$-adic maps are distinct up to
 conjugacy, but their Weil--Deligne maps give only five classes. All eight
 have the same labelled Hodge type. Keep instead one subspace of the
 adjoint Hodge filtration on the Weil fibre:
@@ -104,7 +106,8 @@ two weights defining the plane leaves no such direction.
 Globally the eight maps fall into four pairs under almost-everywhere
 Frobenius comparison. Over a suitable sextic extension of the quartic
 base, \emph{any prescribed subset} of pairs can be distinguished by the
-finite-place Weil--Deligne tuples (Theorem~\ref{variation}). This sharpens
+finite-place Weil--Deligne tuples (Theorem~\ref{variation}). Section~\ref{costs} fits all sixteen patterns inside a single solvable extension.
+This concerns
 the question of local separation, rather than the general criterion for
 elementwise conjugacy. For related questions see Blasius \cite{Bla} for
 $\SL_n$, Chenevier--Gan \cite{CG} for $\mathrm{Spin}(7)$ and the
@@ -557,6 +560,165 @@ from $L$ over $K$. In this example there is no change of dyadic
 Weil--Deligne conjugacy class with the coefficient prime. The information
 distinguishing the partners is the position of the filtration relative
 to the finite action, not the Hodge type taken separately.
+
+
+\section{Two costs of changing fields}\label{costs}
+
+Six is the smallest common degree of the fields in Theorem~\ref{variation}.
+One can also ask how far one needs to go to make the fields normal, or to
+fit all the examples inside a single normal extension. These are different
+optimization problems. We continue to compare the same eight maps and use
+the unmarked rule of Theorem~\ref{variation}. The changes of field below
+take place over $K$, not over $\Q$.
+
+\subsection{Normal closure of a single field}
+Write $N$ for the normal closure of $F/K$. If $F/K$ is Galois, all the
+dyadic images $H_w$ coincide since the test quotient is abelian.
+Only four, five or eight local tuples can occur. In fact we have the following.
+
+\begin{proposition}\label{minima}
+For each subset of labels the two minima in the table can be achieved
+simultaneously. The normal closure can be chosen disjoint over $K$ from
+any prescribed finite Galois extension $A/K$ containing $L$.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Number of local tuples &4&5&6&7&8\\
+\midrule
+Minimum $[F:K]$ &2&2&4&6&1\\
+Minimum $[N:K]$ &2&2&8&24&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+If there are six or seven tuples over $F$ and $N\cap L=K$, there
+are just four over $N$, still with eight distinct global classes.
+\end{proposition}
+\begin{proof}
+Suppose $i=1,2,3$ labels are distinguished. Choose one graph place for
+each. The $i$ corresponding quadratic classes $[\alpha d]$ are independent
+in $k^\times/k^{\times2}$: an odd product retains the $[\alpha]$ coordinate
+and two different classes have nonsquare ratio. The completion of $N$ at
+one dyadic place contains all these quadratic fields, since every embedding
+of $F$ into $\bar k$ over $K$ lands in that completion. Its local degree
+is at least $2^i$, and $N$ has at least $i$ dyadic places. Thus
+$[N:K]\ge i2^i$. For $i=2,3$ this same completion contains a square root
+of a ratio of two distinct $d$'s. Hence the projection to $\Omega$ is
+proper at every dyadic place of $N$. This proves the last assertion.
+
+Choose $E/K$ cyclic of degree $i$, split at two and disjoint from $A$.
+For $i>1$ take the degree-$i$ subfield of $\Q(\zeta_q)$ composed with $K$,
+where $q$ is a fresh odd prime unramified in $A$, split completely in
+$\Q(\zeta_i,\sqrt[i]{2})$. Such primes exist by Chebotarev.
+Total ramification at $q$ gives disjointness and the degree; the $i$-th
+power condition on $2$ gives splitting.
+
+Prescribe the $i$ selected quadratic classes at the $i$ dyadic places
+of $E$. At one fresh odd prime of $K$ split completely in $AE$, prescribe
+valuation one at one prolongation to $E$ and zero at all the others.
+By weak approximation there is a $b\in E^\times$ with these data.
+Take $F=E(\sqrt b)$. The normal closure is obtained over $E$ by adjoining
+the square roots of the $i$ conjugates of $b$. Their valuation parities
+are independent even over $AE$, by the auxiliary prime, so the degree
+is exactly $i2^i$ and $N\cap A=K$. For zero labels take a quadratic
+extension locally $k(\sqrt2)$, ramified at a fresh split prime for
+disjointness. For four take $K$.
+\end{proof}
+
+\subsection{A common solvable extension}
+Now choose one cyclic cubic $E/K$ as above. We ask for one Galois extension
+$N/K$ containing $E$ in which all sixteen patterns occur among the fields
+$F$ quadratic over $E$. These are embedded subfields, not sixteen
+different patterns on the same field.
+
+\begin{theorem}\label{tower}
+With this common cubic requirement the least $[N:K]$ is $384$.
+If the realizing fields must each have exactly three dyadic places,
+all of relative local degree two over $k$, the minimum is $768$.
+In either case $N/K$ may be chosen solvable and disjoint from $A$.
+\end{theorem}
+\begin{proof}
+In additive square-class notation set
+\[
+       U=\langle[-1],[2]\rangle,\quad a_0=[\alpha],\quad
+       B=U\oplus\langle a_0\rangle\subset k^\times/k^{\times2}.
+\]
+At one of the three places of $E$, a class in $a_0+U$ singles out the
+corresponding pair. A nonzero class in $U$ contributes nothing. The zero
+class gives a split quadratic algebra and hence all four pairs. A class
+outside $B$ also gives all four, since its quadratic field is disjoint
+from $J$. This is the entire local rule.
+
+Consider the seven-dimensional space of triples
+\[
+                W=U^3+\langle(a_0,a_0,a_0)\rangle.
+\]
+Realize it as follows. Choose elements of $E$ with triples $([-1],0,0)$
+and $([2],0,0)$ and take all three conjugates of each. Take one element of
+$K$ with dyadic class $a_0$. In making these choices by weak approximation,
+use a different fresh odd prime of $K$ split in $AE$ for each of the three
+initial elements. For an element of $E$ require valuation one at exactly
+one place over its prime and zero at the others, as in
+Proposition~\ref{minima}; for the element of $K$ require valuation one
+at its prime. Impose zero valuations on each element over the other two
+primes. The seven classes are independent over $AE$ and stable as a set
+under $\Gal(E/K)$. Their square roots generate a Galois extension $N/K$
+of degree $3\cdot2^7$, disjoint from $A$.
+
+Triples in $(a_0+U)^3$ give every nonempty subset of size at most three,
+using repetition. A nonzero triple in $U^3$ gives the empty subset if
+all entries are nonzero and all four labels otherwise. The resulting
+numbers of quadratic subfields of $N/E$ for subset sizes zero through
+four are $27,4,36,24,36$, summing to $127$. To avoid split branches,
+add an eighth class from $K$ with its own auxiliary prime, locally a class
+$h$ outside $B$. Such a class exists since $k^\times/k^{\times2}$ has
+dimension $[k:\Q_2]+2=6$. Use $(h,h,h)$ for the full subset.
+In this construction all fifteen nonempty patterns can be obtained with
+full Weyl projection at all three places.
+
+For the lower bound, in any candidate $N$ localize the square classes of
+$E$ whose square roots are in $N$. The image $V$ is a rotation-stable
+binary space of triples, and Kummer theory gives $[N:E]\ge2^{\dim V}$.
+Let $V_0$ be generated by the triples giving two or three labels and
+their rotations. It lies in $B^3$. If $R_3$ denotes rotation, the
+projector $1+R_3+R_3^2$ takes each triple to the diagonal of its sum.
+A triple of three different labels has as sum the missing point of the
+affine plane $a_0+U$. All four omissions occur, so the image has dimension
+three.
+
+The kernel on $V_0$ has even dimension, since $R_3$ satisfies the irreducible
+polynomial $X^2+X+1$ there. Subtracting the diagonal sum from a three-label
+triple gives a kernel vector listing the three nonzero elements of $U$.
+If the kernel had dimension two its nonzero vectors would be precisely
+the three rotations of this vector. Every triple in $V_0$ would be constant
+or a common translate of three different points of $U$. Neither possibility
+can give exactly two labels. Hence $\dim V_0\ge3+4=7$.
+If split branches are excluded, a triple giving all four labels must
+have some entry outside $B$, yielding one additional independent vector.
+\end{proof}
+
+\subsection*{A reproducibility check}
+The following Python checks the centralizer roots in \S\ref{unmarked} (in doubled coordinates), the top two weights and the 127 triples in Theorem~\ref{tower}. It does not test the group-theoretic or arithmetic arguments.
+\begingroup\footnotesize\linespread{0.9}\selectfont
+\begin{verbatim}
+from itertools import product; from collections import Counter
+def dot(x,y): return sum(a*b for a,b in zip(x,y))
+def unit(i): return tuple(int(j==i) for j in range(8))
+R = {b for b in product((-1,1), repeat=8) if sum(b)%4 == 0}
+R.update(tuple(2*(a*x+b*y) for x,y in zip(unit(i),unit(j)))
+         for i in range(8) for j in range(i) for a,b in product((-1,1),repeat=2))
+A = (1,3,5,7,-1,-3,-5,-7)
+Z = {b for b in R if dot(b,A)%32 == 0}
+D = {b for b in R if b[:4] == b[4:]}
+B = {(1,1,1,1),(1,-1,-1,1)}
+H = {tuple(s*x for x in b) for b in B for s in (-1,1)}
+assert len(R)==240 and len(D)==24 and Z==D|{b+tuple(-x for x in b) for b in H}
+assert sorted(dot(b,[2**j for j in range(8)]) for b in R)[-3:] == [288,320,384]
+def count(t): return 4 if 0 in t else len({x for x in t if x>=4})
+T = [tuple(a+x for x in t) for a in (0,4) for t in product(range(4),repeat=3)
+     if a or any(t)]
+assert Counter(map(count,T)) == {0:27,1:4,2:36,3:24,4:36}
+\end{verbatim}
+\endgroup
 
 \begin{thebibliography}{99}
 \bibitem[ATC]{ATC} \emph{The arithmetic tensor curve}, preprints,
