@@ -54,6 +54,7 @@ Each row points to a stand-alone proof module. Its matching test file is one dir
 
 | Proof module | Scope |
 |---|---|
+| [JLJetIntertwiner](../../lean/reductive-reciprocity/ReductiveReciprocity/JLJetIntertwiner.lean) | Full-chain rigidity: lower triangularity, diagonal recursion, exact discrepancy and inverse pivot in arbitrary length. Does not assume an intertwiner preserves the filtration. |
 | [JLDihedralProjection](../../lean/reductive-reciprocity/ReductiveReciprocity/JLDihedralProjection.lean) | Averaging eight matrices proves the integral projection and fibre-product identity under explicit image stability, trace and scalar-closure hypotheses. |
 | [JLProjectiveKernel](../../lean/reductive-reciprocity/ReductiveReciprocity/JLProjectiveKernel.lean) | From the length-three block formula and trace-freeness, the two exceptional kernel tests and their intersection. Distinct fields and their ranks require the separate arithmetic argument. |
 | [JLJordan](../../lean/reductive-reciprocity/ReductiveReciprocity/JLJordan.lean) and [JLSparse](../../lean/reductive-reciprocity/ReductiveReciprocity/JLSparse.lean) | Graded Jordan and sparse chain calculations |
