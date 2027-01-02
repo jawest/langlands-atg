@@ -110,3 +110,5 @@ Choose $h\ge0$ with $3^h Z_x,3^h Z_y$ integral everywhere by compactness. On bot
 [JLMixedConjugator.lean](../../lean/reductive-reciprocity/ReductiveReciprocity/JLMixedConjugator.lean) verifies the two equations for the displayed shape in both directions with the stated scalar-action hypotheses, and constructs the inverse for unit $u$. Its [noncommuting regression](../../lean/reductive-reciprocity/TestJLMixedConjugator.lean) distinguishes the two signs on the $X$ term. The arithmetic choice of $X$, the primitives, and the bounded-solution argument above remain separate.
 
 This proof loses transversality when the first trace-free derivative vanishes. It does not classify arbitrary unions at greater seed depth. It is a paper proof conditional on the identified arithmetic inputs, not an end-to-end Lean verification.
+
+**Beyond the first derivative.** [A positive four-slot test](INNER-SPEH-DEEP-MIXED.md) uses an actual nontrivial unipotent congruent to the identity modulo nine together with the negative scalar class. Its modulo-27 example is a different class, not a refinement of the nontrivial modulo-nine class above.
