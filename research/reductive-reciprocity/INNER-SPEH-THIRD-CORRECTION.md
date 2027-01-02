@@ -396,12 +396,11 @@ $$
 $$
 as appropriate for the normalized primitive of the residual difference.
 
-If the scalar and matrix normalizations are made in the opposite order, the two resulting comparisons differ by the residual coboundary of a constant matrix times $e$. Indeed, with $L=\bar D_0-\bar A$, the discrepancy is
+For clarity, apply the **matrix change first**, then normalize the Kummer representative and subtract the compensating term using the final $p$. If one interchanges the two full changes and still subtracts using the final $p$, their residual difference (matrix-first minus scalar-first) is
 $$
-(dL)(g)\varepsilon(g)e+L(d_1e)(g)
-=d_7(Le)(g).
+ (d\bar D_0)(g)\varepsilon(g)e+\bar D_0(d_1e)(g)=d_7(\bar D_0e)(g).
 $$
-This coboundary does not alter the readings used below.
+Indeed in the scalar-first order the $2\bar A\bar U$ term of (8) still uses the original $\bar c$, whereas $-\bar D_0\bar c$ uses the new $\bar c'$. The discrepancy is a coboundary and has no effect on the readings below.
 
 ## 6. The divided tame calculation
 
