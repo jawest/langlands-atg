@@ -14,6 +14,10 @@ The draft studies a specified modular seed over $\mathbf Q$, division algebras o
 * **See what makes it global:** §§3–5 and 9. The adjoint cohomology calculation is what allows prescribed local changes to be made together. The fixed-field construction in §9 does **not** need the later claim that all higher rational obstruction groups vanish.
 * **See why uniqueness fails:** §10. A change of basis can split an extension at every place without any one global change of basis splitting it. In one direction the chain correction is a partial sum with no final condition. In the other direction the sum has to return to zero.
 
+## One application that needs only the first two corrections
+
+Start with [a projective line of twelve-dimensional representations](INNER-SPEH-SAME-FIELD.md). The points are locally isomorphic everywhere and remain globally distinct after every finite restriction. Yet outside two exceptional points they have exactly the same kernel. The [three-field calculation](INNER-SPEH-THREE-FIELDS.md) gives ranks 5, 7 and 8 over the field of the split sum, conditionally on the signed hypotheses. It uses only the first two relative cup tests, not the long periodic argument. The key identity is $[A,[A,[A,B]]]=4x[A,B]$ when $A^2=xI$.
+
 ## Two follow-up questions, logically separate
 
 ### How many independent globally different gluings can be invisible locally?
@@ -25,6 +29,8 @@ $$
  t(s_i-s_{i+3})=s_{i+1}-s_{i+2}.
 $$
 At $t=1/3$ these are quadratic lists. At $t=1$ the next obstruction cannot be adjusted. The [order-four argument](INNER-SPEH-ORDER-FOUR.md) gives the conditional dimension sequence $1,2,3,3,2,1,1,\ldots$ using [the third correction](INNER-SPEH-THIRD-CORRECTION.md) and [a scalar cancellation](INNER-SPEH-SCALAR-POLE.md). The [periodic tests](INNER-SPEH-PERIODIC-TESTS.md) and [integral transport argument](INNER-SPEH-PERIODIC-GAUGES.md) give a conditional exclusion for the other seven parameters too. One point requires care: the order-six defect vanishes in the residue field. Keeping the full ring modulo three retains a nonzero nilpotent and detects the failure. This gives an exact list-space classification under the signed arithmetic hypotheses, not a proof for arbitrary modular seeds.
+
+If maximality is lost early, [the full list-space classification](INNER-SPEH-ALL-WINDOWS.md) explains why a drop from three dimensions to two usually leaves only constants one step later.
 
 ### Do the rational obstruction groups themselves vanish?
 
@@ -44,7 +50,9 @@ Each row points to a stand-alone proof module. Its matching test file is one dir
 | [JLResidual](../../lean/reductive-reciprocity/ReductiveReciprocity/JLResidual.lean) | Finite ring calculations for the signed seed |
 | [JLUnitDepth](../../lean/reductive-reciprocity/ReductiveReciprocity/JLUnitDepth.lean) and [JLNonunitDigits](../../lean/reductive-reciprocity/ReductiveReciprocity/JLNonunitDigits.lean) | Finite contradictions given the Hecke readings and matching conditions |
 | [JLMixedFive](../../lean/reductive-reciprocity/ReductiveReciprocity/JLMixedFive.lean) | Factor of two in the gauge, mixed projection at five from its local inputs, and the coboundary test |
-| [JLPeriodicFive](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicFive.lean) | Orders five and ten: finite defects assuming the row-reduced coefficient rule |
+| [JLPeriodicFive](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicFive.lean) and [JLPeriodicEight](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicEight.lean) | Orders 4, 5, 8 and 10: finite defects under the two first-difference equations |
+| [JLPeriodicTriangular](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicTriangular.lean) | Derives the first-difference law in a general characteristic-three ring; its identification with the finite encoding remains external |
+| [JLTwoWeightDigits](../../lean/reductive-reciprocity/ReductiveReciprocity/JLTwoWeightDigits.lean) and [JLQuadraticCancellation](../../lean/reductive-reciprocity/ReductiveReciprocity/JLQuadraticCancellation.lean) | Lower-weight digit comparison, quadratic cancellation and changes of basis under explicit inputs |
 | [JLScalarPole](../../lean/reductive-reciprocity/ReductiveReciprocity/JLScalarPole.lean) | Denominator-cleared cancellation from the normalized congruence, not the Kummer argument supplying it |
 
 For example, from `lean/reductive-reciprocity` with the pinned dependencies:
