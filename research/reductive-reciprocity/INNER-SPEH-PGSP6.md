@@ -2,7 +2,7 @@
 
 **Research draft for independent review.** This is the automorphic counterpart of the [Spin₇ construction](INNER-SPEH-SPIN-TWINS.md), for $k=4$ in [Realizing monodromy after Jacquet–Langlands transfer](jl-monodromy/jl-monodromy.pdf). It concerns one example of **automorphic constituents**, not a cuspidal lift to the symplectic group, and not a Galois parametrization by isomorphism classes of nonsemisimple representations.
 
-The issue is at five and seventeen. At each of those primes the ordinary quotient for the global inducing data gives the wrong monodromy. A different constituent of that same induction joins a length-three string and two singletons into a length-five string. In the spin representation this is exactly the correction from four length-two strings to two length-four strings in the inner-form problem.
+There are **exactly nine possible pairs of local parameters at five and seventeen** for geometric lifts with the prescribed almost-everywhere classes, and we realize all nine on both sides (§4). One pair also solves the inner-form matching problem. At each of those primes the ordinary quotient for the global inducing data gives the wrong monodromy. A different constituent of that same induction joins a length-three string and two singletons into a length-five string. In the spin representation this is exactly the correction from four length-two strings to two length-four strings in the inner-form problem.
 
 ## Statement and conventions
 
@@ -24,7 +24,7 @@ $$
 on $\mathrm{GL}_2(D)$, where $\pi'_4$ is from Theorem 2 of the paper. This inner representation is essentially cuspidal.
 3. The archimedean infinitesimal cocharacter of $\Pi$ is $(2,1,1)$ in the standard orthogonal coordinates. This agrees with the Hodge cocharacter, including the spin normalization. There is no assertion about a canonical extension or a comparison of complete archimedean packets.
 
-Here a standard-module parameter means the tempered inducing parameter with its positive twist included into the dual group, assigned to the **Langlands quotient**. We need only the parameters of $\mathrm{GL}_2$ and twisted Steinberg representations of $\mathrm{GSp}_4$. This specifies the comparison directly; it does not assume or construct a general tempered correspondence for $\mathrm{GSp}_6$. For the distinction between the representation and parameter classifications see [Silberger–Zink, Theorem 1.4 and §§4–5](https://arxiv.org/pdf/1407.6494). The automorphic existence assertion below is independent of the terminology for these parameters.
+Here a standard-module parameter means the tempered inducing parameter with its positive twist included into the dual group, assigned to the **Langlands quotient**. We need only characters, parameters of $\mathrm{GL}_2$ and twisted Steinberg representations of $\mathrm{GSp}_4$. This specifies the comparison directly; it does not assume or construct a general tempered correspondence for $\mathrm{GSp}_6$. For the distinction between the representation and parameter classifications see [Silberger–Zink, Theorem 1.4 and §§4–5](https://arxiv.org/pdf/1407.6494). The automorphic existence assertion below is independent of the terminology for these parameters.
 
 ## 1. The global constituent
 
@@ -79,7 +79,7 @@ $$
           \mathrm{vec}=S_5\oplus\nu^{\pm1},\qquad
           \mathrm{spin}=\sigma_q S_4\otimes(\nu^{-1/2}\oplus\nu^{1/2}).
 $$
-The similitude is one in both calculations. The first pair, if used at $q$, would have Deligne lengths $3,1,1,1,1$ and $2,2,2,2$. The two pairs have identical underlying Weil actions in Weil–Deligne coordinates, but different nilpotents.
+The similitude is one in both calculations. The original pair, if used at $q$, would have Deligne lengths $3,1,1,1,1$ and $2,2,2,2$. The two pairs have identical underlying Weil actions in Weil–Deligne coordinates, but different nilpotents.
 
 ## 3. Checking the lift, not just the vector
 
@@ -95,18 +95,77 @@ At $q=5,17$ remove the shear by the local conjugation of §5 of the Spin note. T
 
 At infinity the plane has infinitesimal exponents $\pm1/2$ before the inducing twist. The vector weights are therefore $0,\pm1,\pm1,\pm2$, the same as those of the seven-dimensional Galois representation; the spin weights are $-2,-1,-1,0,0,1,1,2$. The sum $2+1+1$ is even, as required in the cocharacter lattice of $\mathrm{Spin}_7$.
 
-## 4. A four-member comparison
+## 4. Three local choices, nine global profiles
 
-In fact one can switch the two primes independently. For each subset $J\subseteq\{5,17\}$ take the second quotient precisely on $J$, using the original Langlands quotient everywhere else. The same argument gives four pairwise distinct automorphic constituents of a single induction: at a switched place the two standard triples have different Levis and are both in the open positive chamber for their respective parabolics, so uniqueness in the Langlands classification distinguishes them.
+There is a third possibility between the extremes of §§1–3. At either special prime put $\sigma=\sigma_q$. The vector and spin columns give the **full** parameters after applying the two representations. The letters distinguish the original quotient, a middle quotient and the joined quotient.
 
-All four have geometric realizations. For this assertion take **no scalar shear** and choose the first correction $F_1$ of the even tower in length four to have local coordinates
+| Type | Vector | Spin, with common factor $\sigma$ suppressed |
+|---|---|---|
+| O | $S_3\oplus\nu^{\pm1}\oplus\nu^{\pm2}$ | $(\nu^{\pm3/2}\oplus\nu^{\pm1/2})\otimes S_2$ |
+| M | $S_3\oplus(\nu^{\pm3/2}\otimes S_2)$ | $S_3\oplus S_1\oplus(\nu^{\pm1}\otimes S_2)$ |
+| J | $S_5\oplus\nu^{\pm1}$ | $\nu^{\pm1/2}\otimes S_4$ |
+
+**Profile theorem.** Each of the nine ordered pairs of rows at $5,17$ occurs for an automorphic constituent of $I$, with the same local choices as before everywhere else. Each admits a geometric $\mathrm{Spin}_7$ realization, crystalline at three. Conversely, no other pair of Frobenius-semisimplified parameters there can occur for a continuous $\mathrm{Spin}_7$ representation of $G_{\mathbf Q}$ over a finite extension of $\mathbf Q_3$, unramified almost everywhere, with the given almost-everywhere Frobenius classes. This counts parameter pairs, not all automorphic representations or enhancements. Only J,J matches the specified inner form everywhere.
+
+### 4.1. The middle quotient
+
+In the first two line factors of $I_q$ take the Steinberg constituent of $\nu^2\times\nu$. The resulting induction is
 $$
-                      (\mathbf 1_{5\in J},\mathbf 1_{17\in J}).
+      (\mathrm{St}_2\nu^{3/2})\ \rtimes\ (\eta_q\nu^{-3/2}).
 $$
-These values can be prescribed independently by §5 of the paper. There is no subsequent correction in this length. The local action on $L$ is then one string at each switched prime and the direct sum of the original two seed strings at each unswitched prime. The same determinant pairing, fixed spinor and Clifford lift apply unchanged. At an unswitched prime the whole parameter, including the original Deligne group, factors through the $\mathrm{GL}_2$ map of §3 above. This proves the four matches. Only for $J=\{5,17\}$ are we asserting the uncountable locally indistinguishable family and the match with the given inner form.
+This is a standard module for the two-plane parabolic, with positive exponent $3/2$ and trivial total central character. Its Langlands quotient is a subquotient of $I_q$ by exactness. Its Levi differs from those for O and J: the parabolics stabilize respectively a two-plane, a line inside a two-plane, and a line. Thus the three standard triples are distinct by Langlands classification.
+
+For the dual Levi with two-dimensional parameters $B,C$ in that order the torus calculation of §2 reads
+$$
+   \mathrm{vec}=B\oplus B^\vee\oplus\mathrm{Ad}^0 C,\qquad
+   \mathrm{spin}=(1\oplus B\oplus\det B)\otimes C.
+$$
+Substitute $B=\nu^{3/2}S_2$, $C=\sigma\nu^{-3/2}S_2$ and use $S_2\otimes S_2=S_3\oplus S_1$. This proves the M row. Langlands's result in §1 now gives all nine distinct automorphic constituents.
+
+### 4.2. Simultaneous geometric realization
+
+There are two independent adjustments. Write $y_q$ for the coefficient of $x^2E_{10}$ in the even correction to the local logarithm in §4 of the paper, using the seed-normalized tame coordinate. Choose $y_q=1$ for J and zero otherwise. Section 5 of the paper supplies one global first correction with these restrictions and the crystalline condition. There is no higher equation in length four. Independently put $c=d_5\kappa_5+d_{17}\kappa_{17}$ in the shear of the Spin note, with $d_q=1$ for M and zero otherwise. The determinant pairing, fixed spinor, Clifford lift and crystallinity arguments use neither the nonvanishing of $y_q$ nor the affine constraint on $c$.
+
+For O we recover the Levi map of §3. For J we have the joined string there. For M the local correction is split, so that $L=P\oplus R$ with $P=H(-2)$ and $R=H$. The shear on $L\oplus L^*$ joins the two middle twists $H(-1),H$ by a nonzero scalar Kummer extension. Thus the middle two strings give $\sigma(S_3\oplus S_1)$ and the outer two stay unchanged. In vector dimension seven the bivector in $\bigwedge^2 R$ acts from exponent $-2$ to $-1$ and from $1$ to $2$ by nonzero maps, and kills the adjoint summand. Indeed it wedges the scalar into $\bigwedge^2 R$, and $\bigwedge^2 P$ into top degree; mixed wedges already use a vector of $R$. This gives M. As in §3 the vector isometry lifts and the spin trace at Frobenius rules out a central sign: the displayed M expression after removing $\sigma$ has strictly positive trace there.
+
+Here is an elementary rank check. Order a basis of $L$ so the logarithm sends successive basis vectors forward with coefficients $1,y_q,1$. Add exterior multiplication by $d_q e_2\wedge e_3$ on spinors (zero-based indices, up to the nonzero normalization of the bivector). On $L\oplus L^*$ use the dual negative transpose on the second block and the corresponding skew shear from the second block to the first. The ranks of successive powers, stopping at the first zero, are:
+
+| $(y_q,d_q)$ | $L\oplus L^*$ | Even exterior algebra including the fixed line |
+|---|---|---|
+| $(0,0)$ | $4,0$ | $2,1,0$ |
+| $(0,1)$ | $4,1,0$ | $4,1,0$ |
+| $(1,0)$ or $(1,1)$ | $6,4,2,0$ | $4,3,2,1,0$ |
+
+### 4.3. Why this exhausts the possibilities at the two primes
+
+By Chebotarev density and Brauer–Nesbitt in each of the vector and spin representations, the global semisimplifications are fixed. In particular the vector has the irreducible **global** subquotient $\mathrm{Ad}^0 H$ by the density argument in §6 of the Spin note. At $q$ this subquotient contributes a length-three string. Restriction and the Weil–Deligne construction preserve the subquotient, without discarding its nilpotent: take a common open inertia subgroup, use the logarithm there and remove its exponential to obtain the Weil action. Passing to the semisimple part of Frobenius respects the filtration. The Weil inertia acts through a finite group and trivially on the graded pieces, hence trivially. These observations apply also to spin.
+
+In the vector space write $V_i$ for the Weil weight $\nu^i$. The dimensions at $-2,-1,0,1,2$ are $1,2,1,2,1$; opposite weights are perfectly paired. The operator $N$ raises weight by one. It is specified by
+$$
+               V_0\xrightarrow{A}V_1\xrightarrow{B}V_2
+$$
+and their negative adjoints. We have $A\ne0$ by the length-three subquotient. Over the algebraic closure, changes of basis on $V_1,V_2$, with contragredient changes on the opposite spaces and identity on $V_0$, are special orthogonal. They have precisely three orbits here:
+
+* $B=0$: O;
+* $B\ne0,\ BA=0$: M;
+* $BA\ne0$: J.
+
+Indeed take the first basis vector to be the image of a fixed generator under $A$. If $BA\ne0$, choose the second vector in $\ker B$ and the image of the first as basis of $V_2$. If $BA=0$ but $B\ne0$, choose the second vector outside $\ker B$ and use its image instead. This leaves no scalar invariant. The negative arrows are then forced. In particular the third case has a length-five string because the composite from $V_{-2}$ to $V_2$ is, up to sign, the product of $BA$ and its adjoint through a nondegenerate line.
+
+Finally, lift a vector conjugator. The only possible discrepancy is an unramified central quadratic twist. The **Weil** Frobenius trace in spin is already determined by the global spin semisimplification: it is
+$$
+      \sigma(\mathrm{Frob}_q)\left(q^2+2q+2+2q^{-1}+q^{-2}\right)\ne0 .
+$$
+This uses the underlying Weil action of the WD pair, not the trivial Deligne coordinate in the product convention of §3. Thus the twist is trivial. This proves the converse.
+
+### 4.4. Four profiles with entire families
+
+When neither prime has type O, allow $c=a\kappa_5+b\kappa_{17}$ with $a\log_3(5)+b\log_3(17)=1$, omitting both coordinate-zero points. Keep the even correction fixed for the given pair. The kernel argument of §4 of the Spin note still applies: it uses only the even correction group and the seed at two. At three differences are coboundaries; at J they are absorbed by the complementary chains. At M first scale $L,L^*$ by $t,t^{-1}$ with $t^2=d'_q/d_q$, then remove a coboundary. The scalar lift uses determinant square root $t^2$ on $L$ and therefore fixes the middle spinor. One finite coefficient extension suffices for all scalings, since $\mathbf Q_3^\times$ has finitely many square classes. Local coboundaries use the primitive shears of the Spin note.
+
+Hence for each of M,M; M,J; J,M; J,J we have uncountably many realizations locally conjugate on **actual** decomposition groups with distinct kernels even on every finite restriction. We do not assert indecomposability when the even correction vanishes globally.
 
 ## What this buys
 
 One fixed, explicitly specified automorphic constituent accounts for the finite-place data of all the examples at once. The global ambiguity concerns the choice of a nonsemisimple geometric realization, **not** distinct automorphic multiplicities. The global input is classical cuspidal induction. There is no use here of a general transfer from a symplectic group to an inner form, or of the proposed general arithmetic Langlands results.
 
-The most useful independent checks would be the twist in the rank-four Steinberg inclusion, the passage from the two local choices to an automorphic constituent, and the central sign at the nonsplit primes. The modular seed and the compatible even corrections remain inputs from the companion draft.
+The most useful independent checks would be the twist in the rank-four Steinberg inclusion, the passage from the three local choices to an automorphic constituent, and the central sign at the nonsplit primes. The modular seed and the compatible even corrections remain inputs from the companion draft.
