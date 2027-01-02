@@ -22,6 +22,8 @@ For the idea, read **Lemma 3** on p. 2 and **Lemma 4** on p. 3. Let the shorter 
 
 **Why a union needs its own example.** Two separate failures need not have the same witness. [Modulo nine](INNER-SPEH-MIXED-NINE.md), a single pair for the signed seed passes both the negative cyclotomic scalar class and a positive unipotent class but is not a companion pair. The outer steps provide the needed change of basis.
 
+**What changes at the next digit?** [The four-slot depth test](INNER-SPEH-DEEP-MIXED.md) gives a positive result on the original lattices. Keep the negative scalar class and test a nonzero unipotent starting at the second digit instead of the first. The concrete test modulo 27 reduces to the identity on its positive branch modulo nine, so it is not a refinement of the failed test. The proof uses the signed arithmetic inputs and an actual unipotent lift.
+
 **What would recover the missing information?** [Three marked Frobenius lifts](INNER-SPEH-MARKED-TRIPLES.md) give an affine-line test. Even three lifts at 11 can suffice: each pair admits a simultaneous integral change of basis on the same fixed lattices, but the whole triple can fail even over an algebraic closure. This requires relative markings, not just ordinary Frobenius classes.
 
 **How often do two elements suffice?** [The half-trace test](INNER-SPEH-PAIR-PROBABILITY.md) shows why even a pair that works over the field can fail over the integers. For the slopes $j,-j$ with $j^2=-1$ and the indicated split lattice, the failure probability is $9/52$ for independent Haar elements. This is lattice dependent, not a density of unmarked prime pairs. Includes a finite check and an exact first detecting precision.
