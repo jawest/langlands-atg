@@ -1,6 +1,6 @@
 # Can the locally split extension space grow beyond three?
 
-**Research draft for scrutiny, 2 January 2027.** The following is a proposed sharp bound for the signed seed, not a statement for all seeds. The arithmetic calculation in §§2–5 needs independent review, especially the passage from rational to integral cochains and the two local gauges. The separate [Lean development](../../lean/reductive-reciprocity/ReductiveReciprocity/JLListRigidity.lean) proves the linear implication from one proper window and the sharpness of the quadratic *list model*. It does not prove the arithmetic obstruction or construct a Galois tower.
+**Research draft for scrutiny, 2 January 2027.** The following is a proposed sharp bound for the signed seed, not a statement for all seeds. The corrected calculation in §§2–5 has been independently reconstructed subject to the signed seed, residual localization and relative cup inputs. The [rank argument](INNER-SPEH-RELATIVE-RANK.md) now explains why seven divides a polynomial discriminant without ramifying in the cubic field. The separate [Lean development](../../lean/reductive-reciprocity/ReductiveReciprocity/JLListRigidity.lean) proves the linear implication from one proper window and the sharpness of the quadratic *list model*. It does not prove the arithmetic obstruction or construct a Galois tower.
 
 **Correction to the first draft.** At five the gauge $-H_5/3$ gives $dV(\tau)=2T$, not $T$. This changes the residual second correction and moves the final nonzero test from 17 to **5**. The old matrix table at 17 did not arise from this gauge. The proposed bound is unchanged, but now relies on the calculation at five below.
 
@@ -140,7 +140,7 @@ For clarity, normalize $c$ **first** locally. Replacing $c$ by $c+de$ adds
 $$
  \varepsilon(g)e F_g(X)F_g(Y)^{-1}-eI
 $$
-to the full cochain (1), with $e$ integral. In particular the increments to $z,w,u$ are $p_g,K_g,p_g^2/2$ times $\varepsilon(g)e$. As in the rank note, compare the off-diagonal reading on the Frobenius square and only then divide by two. Here $Q$ reduces to a cocycle, so $Q(\Phi^2)$ is zero off diagonal and $Q(\tau)$ is zero on the diagonal at five. The mixed increment is $-(K_g+p_g^2/2)p_g\varepsilon(g)e$. Multiplying it by three makes it integral, hence in §5 the change of scaled obstruction is an integral coboundary and has zero residual tame diagonal test.
+to the full cochain (1), with $e$ integral. In particular the increments to $z,w,u$ are $p_g,K_g,p_g^2/2$ times $\varepsilon(g)e$. As in the rank note, compare the off-diagonal reading on the Frobenius **square**. For the reduced even-twist cocycles $D=p,Q$ one has $D(\Phi^2)_{\rm off}=(1-1)D(\Phi)_{\rm off}=0$, so the increments to $z,W'$ on the square are harmless. Once $c(\Phi)=0$, the differentials of $z,W'$ on $(\Phi,\Phi)$ vanish modulo three, and the output odd-twist action on the off-diagonal part is trivial. Only now may we divide those square readings by two. Here $Q$ reduces to a cocycle, so $Q(\Phi^2)$ is zero off diagonal and $Q(\tau)$ is zero on the diagonal at five. The mixed increment is $-(K_g+p_g^2/2)p_g\varepsilon(g)e$. Multiplying it by three makes it integral, hence in §5 the change of scaled obstruction is an integral coboundary and has zero residual tame diagonal test.
 
 At five write $U=L_5-T_5=jS_0$, so $[T_5,U]=H_5$. The rank table and the new base term give
 $$
@@ -167,7 +167,7 @@ No integral index assertion for the relative cup map has been used.
 
 ## 5. The mixed test at five
 
-We need $U'=9u$ integral. The right side of the scalar equation of (2) is integral. Its local degree-two obstructions away from three at $2,5,17$ are killed by nine by duality, since the valuations of $q^4-1$ are respectively $1,1,2$. For nine times the equation subtract local integral primitives at those primes. The remaining local differences are rational coboundaries since the local rational first cohomology of the scalar twist five is zero. In a minimal-denominator reduction the residual class is therefore locally zero there (residual scalar invariants vanish). At three use $u_3=0$. The residual scalar injection at all four primes from the list note kills the resulting class. Its coboundary primitive must be invariant at three, hence zero. This proves the required bound.
+We need $U'=9u$ integral. The right side of the scalar equation of (2) is integral. Its local degree-two obstructions away from three at $2,5,17$ are killed by nine by duality, since the valuations of $q^4-1$ are respectively $1,1,2$. For nine times the equation subtract local integral primitives at those primes. The remaining local differences are rational coboundaries since the local rational first cohomology of the scalar twist five is zero. If a further factor $3^r$ with $r>0$ were needed to make $9u$ integral globally, the scaled integral local primitives of $9du$ would disappear modulo three. The remaining scaled local coboundaries have integral zero-cochain primitives: a denominator in such a primitive would, after minimal scaling, give a nonzero residual scalar invariant, impossible at each of these primes. Thus the residual class is locally zero there. At three use $u_3=0$. The residual scalar injection at all four primes from the list note kills the resulting class. Its coboundary primitive must be invariant at three, hence zero. This proves the required bound.
 
 At five we have the stronger local equality $\mathscr E_5(du)=(5^5-5)u(\tau_5)$ since scalar inertia is trivial. The left side is integral and the multiplier has valuation one. Hence $3u(\tau_5)$ is integral and $\bar U'(\tau_5)=0$. Local normalization of $c$ as above only adds an integral scalar term to $u$.
 
@@ -242,4 +242,4 @@ for a, b, c, d, v in product(range(3), repeat=5):
 print("243 independent mixed readings checked")
 ~~~
 
-**Referee priorities.** Check the scaled gauges in §4 and the diagonal projection in §5 before using this as an arithmetic theorem. The Lean list result certifies neither step.
+**Scope.** The scaled gauges in §4 and the diagonal projection in §5 are separate steps; checking the final table alone cannot justify the gauges. For a conditional classification beyond the quadratic example see [maximal towers](INNER-SPEH-MAXIMAL-TOWERS.md).
