@@ -18,6 +18,8 @@ The draft studies a specified modular seed over $\mathbf Q$, division algebras o
 
 Start with [a projective line of twelve-dimensional representations](INNER-SPEH-SAME-FIELD.md). The points are locally isomorphic everywhere and remain globally distinct after every finite restriction. Yet outside two exceptional points they have exactly the same kernel. The [three-field calculation](INNER-SPEH-THREE-FIELDS.md) gives ranks 5, 7 and 8 over the field of the split sum, conditionally on the signed hypotheses. It uses only the first two relative cup tests, not the long periodic argument. The key identity is $[A,[A,[A,B]]]=4x[A,B]$ when $A^2=xI$.
 
+For [arbitrary fixed maximal blocks](INNER-SPEH-KERNEL-FIELDS.md#7-exact-field-counts-and-fibres), count both nonsplit extension directions together. At block indices 2 and 3 there are respectively two and five kernel fields; **at every index from 4 on there are exactly seven**. The short proof in §7 only assumes a given maximal tower and the structural image inputs. Showing which towers exist is a different question. For integral intersections see [the repeated-root bound](INNER-SPEH-INTERSECTION-BOUND.md).
+
 ## Two follow-up questions, logically separate
 
 ### How many independent globally different gluings can be invisible locally?
@@ -51,7 +53,8 @@ Each row points to a stand-alone proof module. Its matching test file is one dir
 | [JLUnitDepth](../../lean/reductive-reciprocity/ReductiveReciprocity/JLUnitDepth.lean) and [JLNonunitDigits](../../lean/reductive-reciprocity/ReductiveReciprocity/JLNonunitDigits.lean) | Finite contradictions given the Hecke readings and matching conditions |
 | [JLMixedFive](../../lean/reductive-reciprocity/ReductiveReciprocity/JLMixedFive.lean) | Factor of two in the gauge, mixed projection at five from its local inputs, and the coboundary test |
 | [JLPeriodicFive](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicFive.lean) and [JLPeriodicEight](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicEight.lean) | Orders 4, 5, 8 and 10: finite defects under the two first-difference equations |
-| [JLPeriodicTriangular](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicTriangular.lean) | Derives the first-difference law in a general characteristic-three ring; its identification with the finite encoding remains external |
+| [JLPeriodicTriangular](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicTriangular.lean) and [JLPeriodicRing](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicRing.lean) | First-difference law and its interpretation in the 81-element ring. No normalized series solution for the enumerated roots of orders 4, 5, 8 and 10. |
+| [JLPeriodicSix](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicSix.lean) | Over dual numbers, the lower equations force a nonzero degree-six defect for base-valued coefficients. The defect disappears on reduction to the residue field. |
 | [JLTwoWeightDigits](../../lean/reductive-reciprocity/ReductiveReciprocity/JLTwoWeightDigits.lean) and [JLQuadraticCancellation](../../lean/reductive-reciprocity/ReductiveReciprocity/JLQuadraticCancellation.lean) | Lower-weight digit comparison, quadratic cancellation and changes of basis under explicit inputs |
 | [JLScalarPole](../../lean/reductive-reciprocity/ReductiveReciprocity/JLScalarPole.lean) | Denominator-cleared cancellation from the normalized congruence, not the Kummer argument supplying it |
 
