@@ -16,6 +16,8 @@ At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target in
 
 For the idea, read **Lemma 3** on p. 2 and **Lemma 4** on p. 3. Let the shorter arrows decay faster to see all distances through one change of basis. Then three consecutive steps suffice to force a change to repeat every other step. The final page gives the explicit norm test over the unramified quadratic field and explains how two elements compared together recover what every place misses. This is a paper proof; the Lean checks below cover individual steps.
 
+**[How many lattices have the same Frobenius matrices?](jl-lattice-count/jl-lattice-count.pdf)** ([TeX](jl-lattice-count/jl-lattice-count.tex), eight pages) gives the sharp count, the attaining construction and the two-element test in one place. Start with the diagram on page 1: the extra arrow jumps over the slot which supplies the projector.
+
 **The exact integral count.** Within a family agreeing element by element on fixed lattices, the two parities behave in opposite ways:
 
 * [Odd length](INNER-SPEH-SHARP-LATTICES.md): just one rational class, but potentially many integral classes. For the signed seed over $\mathbf Q_3(i)$ the exact maxima at lengths 5, 13, 15 and 37 are **9, 81, 9 and 729** respectively. A hidden denominator needs room on both sides of an unused slot.
@@ -99,6 +101,7 @@ Each row links to proof modules; some import earlier results in this table. Its 
 |---|---|
 | [JLRectangle](../../lean/reductive-reciprocity/ReductiveReciprocity/JLRectangle.lean) | The correcting rectangle is square-zero. The commutator iterates have the stated binomial formula and are linearly independent through degree $n-2$. This checks the polynomial basis, not the global lifting theorem. |
 | [JLGradedCorner](../../lean/reductive-reciprocity/ReductiveReciprocity/JLGradedCorner.lean) | The integer divisibility for the moving corner, including the extra factor from the 3-adic valuation of the step multiplier. |
+| [JLTwoDenominators](../../lean/reductive-reciprocity/ReductiveReciprocity/JLTwoDenominators.lean) | Derives the two grading differences and the parameter ideal bound from the mixed integral operator. The base lattice and the relations identifying equal classes remain inputs. |
 | [JLParameterIdeal](../../lean/reductive-reciprocity/ReductiveReciprocity/JLParameterIdeal.lean) | Bounds the number of distinct classes by cancellation modulo a principal ideal, allowing repeated representatives. The two operator bounds are inputs. |
 | [JLScalarExtension](../../lean/reductive-reciprocity/ReductiveReciprocity/JLScalarExtension.lean) | Constructs the witnesses over the coordinate ring and transports their values along an arbitrary unital ring map. Derives the class count from the stated reduction data, without assuming the coefficient map is onto. |
 | [JLAverageDet](../../lean/reductive-reciprocity/ReductiveReciprocity/JLAverageDet.lean) | Block determinant in arbitrary length, flattened four-slot example, and transfer of invertibility from equal determinants in lattice coordinates. Does not construct the average. |
