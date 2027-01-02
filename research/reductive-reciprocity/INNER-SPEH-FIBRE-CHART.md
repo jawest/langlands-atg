@@ -6,7 +6,7 @@ There is much more freedom than the sparse example suggests. At **each** of the 
 
 ## The chart
 
-Fix the signed seed $R_0$ of §9, $E_0=\mathbf Q_3(i)$, and any finite extension $E/E_0$. Write $G=G_{\mathbf Q,S}$ for $S=\{2,3,5,17,\infty\}$, $W=\mathrm{Ad}^0 R_0$. Use exactly the realizations in Theorem 1 of the paper: crystalline at three, unramified outside $S$, constituents $R_0(j)$ for $0\le j<k$, $k\ge3$, and the indicated finite-place parameters. In particular at five and seventeen we require the two strings of length $k$ starting in consecutive degrees.
+Fix the signed seed $R_0$ of §9, $E_0=\mathbf Q_3(i)$, and any finite extension $E/E_0$. Write $G=G_{\mathbf Q,S}$ for $S=\{2,3,5,17,\infty\}$, $W=\mathrm{Ad}^0 R_0$. Use exactly the realizations in Theorem 2 of the paper: crystalline at three, unramified outside $S$, constituents $R_0(j)$ for $0\le j<k$, $k\ge3$, and the indicated finite-place parameters. In particular at five and seventeen we require the two strings of length $k$ starting in consecutive degrees.
 
 Write $\kappa_q$ for the Kummer class of $q$. Restrict to the chart on which, after identifying the graded factors, the adjacent extensions from slot $i$ to slot $i+1$ are
 $$
