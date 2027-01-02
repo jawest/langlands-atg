@@ -93,7 +93,7 @@ Importantly, **we do not need the higher correction coordinates of $s$ to vanish
 
 ## 3. The lower-jet cohomology lemma
 
-This is the essential new step.
+The key point is that a cocycle in the new weight cannot hide in a lower weight.
 
 Put
 $$
@@ -119,6 +119,12 @@ $$
                    h\longmapsto [X^{2j}]F(h,X)
 $$
 identifies $P_{j-1}/P_j$ with a compact additive subgroup of $W(E)$. The cocycle law on $P$ gives additivity, and determinant one gives trace zero.
+
+For $g\in G$ and $h\in P$ the cocycle law gives
+$$
+ F(ghg^{-1},X)=F(g,X)R(g)F(h,\varepsilon(g)X)R(g)^{-1}F(g,X)^{-1}.
+$$
+Thus $P_j$ is normal and conjugation on the degree-$2j$ quotient acts by $\varepsilon(g)^{2j}\mathrm{Ad}(R(g))$.
 
 Conjugation by $s$ on this quotient is multiplication by $\alpha^{2j}$. Indeed, the seed matrix is scalar, polynomial substitution multiplies the degree-$2j$ term by $\alpha^{2j}$, and conjugation by the positive-degree correction $F(s,X)$ cannot change a first nonzero coefficient.
 
@@ -152,7 +158,7 @@ $$
  \{g:\exists Q\in\mathrm{GL}_{2k}(\mathcal O),\
                    QV(g)=V'(g)Q\}
 $$
-is closed and conjugacy invariant. Chebotarev implies that it is all of $G$.
+is closed: in bases of the two fixed lattices it is the projection of a closed subset of the compact product $G\times\mathrm{GL}_{2k}(\mathcal O)$. It is conjugacy invariant by stability of both lattices. If its complement were nonempty, it would contain the preimage of a nonempty union of conjugacy classes in a finite quotient. Chebotarev would then give a positive-density set of exceptions. Thus the locus is all of $G$.
 
 The fixed rational normalizations only replace $\mathrm{GL}_{2k}(\mathcal O)$ by another compact subset of $\mathrm{GL}_{2k}(E)$. In particular the conjugators and their inverses remain uniformly bounded.
 
@@ -169,13 +175,11 @@ $$
 $$
 Here $Y,Y'$ are trace-free. Their difference is $Z(h)$.
 
-Using (1), first cancel the Kummer coordinates of $h$ without changing either polynomial matrix. Multiply on the right by a wild element with seed matrix $\delta$ one of
+Choose a wild lift $w_\delta$ of a dihedral axis $\delta\in\{r,s_0,rs_0\}$, where $s_0$ denotes the reflection, not the element $s$ of (2). For $a,b\in\mathbf Z_3$, choose $n_j\in\ker T\cap\ker T'$ by (1) with
 $$
-                                r,\ s_0,\ rs_0,
+ (c_5,c_{17})(n_j)=3^j(a,b)-(c_5,c_{17})(hw_\delta).
 $$
-where $s_0$ denotes the dihedral reflection, distinct from our scalar element $s$.
-
-Finally use (1) again to vary the two Kummer coordinates to $3^n(a,b)$. The resulting comparison is between
+As $\varepsilon(hw_\delta)=1$, the Kummer coordinates of $hw_\delta n_j$ are precisely $3^j(a,b)$. Right multiplication by $n_j$ has changed neither auxiliary matrix. Write $n=j$ for the sequence index below. The resulting comparison is between
 $$
  \exp(u_nX)F(h,X)\delta,\qquad
  \exp(u'_nX)F'(h,X)\delta,
@@ -206,19 +210,18 @@ $$
  p_{2d}^{(n)}y-p_0^{(n)}y'
   =u'_n (Q_n)_{2d-1,0}-u_n (Q_n)_{2d,1}.
 $$
-Thus
+No order above $2d$ contributes, by triangularity. For the nonarchimedean maximum entry norm we have $|p_0^{(n)}|^{-1}\le\|Q_n^{-1}\|$, hence
 $$
-               p_{2d}^{(n)}y-p_0^{(n)}y'
-                                =O(u_n)+O(u'_n).
+ |\rho^{2d}y-y'|\le
+ \max(|u_n|,|u'_n|)\,\|Q_n\|\,\|Q_n^{-1}\|.
 $$
-The error terms are bounded entries of the intertwiner multiplied by $u_n$ or $u'_n$. Higher-order logarithm coefficients cannot contribute to this matrix entry.
-
-Taking a compact subsequence gives an invertible triangular limit, hence
+Both matrix norms are uniformly bounded: the two changes of basis used to separate the eigenvalues are fixed independently of $n$. The right side tends to zero, so
 $$
                            \boxed{y'=\rho^{2d}y.} \tag{3}
 $$
+Equivalently, a nonzero discrepancy forces the product of the two norms to grow at least as a positive constant times $3^n$ for $|3|=1/3$.
 
-This is the all-length form of the limiting filtration calculation.
+[JLJetIntertwiner](../../lean/reductive-reciprocity/ReductiveReciprocity/JLJetIntertwiner.lean) verifies triangularity, the diagonal recursion, the exact corner identity and the inverse pivot calculation over an arbitrary field. The norm argument and the arithmetic remain separate.
 
 ## 5. Base case and recovery of $t$
 
@@ -280,7 +283,7 @@ The hypotheses doing real work are:
 
 The argument does not require equality of global kernel fields. It forbids the stronger integral local comparison even for pairs whose characteristic-zero kernel fields already agree.
 
-For any globally nonisomorphic pair in this construction and any fixed lattices, some finite precision therefore distinguishes the Frobenius conjugacy classes on a positive-density set of good primes. Indeed if every finite precision admitted conjugacies at every group element, compactness would give integral conjugacy everywhere. Once a finite-precision failure exists, finite-image Chebotarev gives positive density.
+For any globally nonisomorphic pair in this construction and any fixed lattices, some finite precision therefore distinguishes the Frobenius conjugacy classes on a positive-density set of good primes. Indeed if every finite precision admitted conjugacies at every group element, the nested nonempty closed sets of integral conjugators at that element, one for each precision, would have nonempty intersection by compactness. This would give integral conjugacy everywhere. Once a finite-precision failure exists, finite-image Chebotarev gives positive density.
 
 There is no contradiction with the parity-shear examples. Their scalar perturbation does not provide the single full Jordan chain on each separated seed-eigenvalue block used in (3). In particular the argument cannot be extended merely by calling an arbitrary nonzero adjacent shear an exponential correction.
 
