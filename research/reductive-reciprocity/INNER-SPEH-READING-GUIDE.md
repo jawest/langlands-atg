@@ -6,7 +6,11 @@
 
 At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target instead has two chains, each $k$ dots long. Both pictures use the same $2k$ dots with the same graded dimensions. Reading off the Frobenius eigenvalues alone cannot tell which arrows connect them. The challenge is to change the arrows with **one global representation**, not to draw a different picture separately at each prime.
 
-## Read the paper first
+## A two-page starting point
+
+[One kernel at every precision (PDF)](jl-integral-companions/jl-integral-companions.pdf) · [TeX](jl-integral-companions/jl-integral-companions.tex). Two group elements separately admit changes of basis, but comparing both in one basis recovers the parameter. This gives an exact count of globally distinct scalar shears with the same congruence kernels and integrally isomorphic local restrictions. With residue field of size nine the first three counts are **6, 54, 486**. The application uses the even construction and Kummer independence below, not the signed higher corrections. Local isomorphism to one another is not local splitting against a fixed reference.
+
+## Where to look in the main paper
 
 The draft studies a specified modular seed over $\mathbf Q$, division algebras of degree $k\ge3$ with full index at 5 and 17 and split elsewhere, and a specified transfer to $\mathrm{GL}_2(D)$. This is not a theorem for arbitrary inner forms or arbitrary automorphic input.
 
@@ -46,6 +50,7 @@ Each row points to a stand-alone proof module. Its matching test file is one dir
 
 | Proof module | Scope |
 |---|---|
+| [JLDihedralProjection](../../lean/reductive-reciprocity/ReductiveReciprocity/JLDihedralProjection.lean) | Averaging eight matrices proves the integral projection and fibre-product identity under explicit image stability, trace and scalar-closure hypotheses. |
 | [JLProjectiveKernel](../../lean/reductive-reciprocity/ReductiveReciprocity/JLProjectiveKernel.lean) | From the length-three block formula and trace-freeness, the two exceptional kernel tests and their intersection. Distinct fields and their ranks require the separate arithmetic argument. |
 | [JLJordan](../../lean/reductive-reciprocity/ReductiveReciprocity/JLJordan.lean) and [JLSparse](../../lean/reductive-reciprocity/ReductiveReciprocity/JLSparse.lean) | Graded Jordan and sparse chain calculations |
 | [JLShear](../../lean/reductive-reciprocity/ReductiveReciprocity/JLShear.lean) and [JLVariableShear](../../lean/reductive-reciprocity/ReductiveReciprocity/JLVariableShear.lean) | Local basis changes and the reverse sum criterion |
