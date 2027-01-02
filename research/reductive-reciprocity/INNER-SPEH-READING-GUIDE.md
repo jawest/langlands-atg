@@ -10,6 +10,8 @@ At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target in
 
 [One kernel at every precision (PDF)](jl-integral-companions/jl-integral-companions.pdf) · [TeX](jl-integral-companions/jl-integral-companions.tex). Two group elements separately admit changes of basis, but comparing both in one basis recovers the parameter. This gives an exact count of globally distinct scalar shears with the same congruence kernels and integrally isomorphic local restrictions. With residue field of size nine the first three counts are **6, 54, 486**. The application uses the even construction and Kummer independence below, not the signed higher corrections. Local isomorphism to one another is not local splitting against a fixed reference.
 
+[One matrix group, many local identifications](INNER-SPEH-COMMON-IMAGE.md) strengthens this over the unramified quadratic coefficient field. The images are identical as matrix subgroups at every precision. Fixing the diagonal blocks gives an exact classification. Conjugacy in the ambient matrix group is crucial: conjugacy inside the common image is a different relation.
+
 ## Where to look in the main paper
 
 The draft studies a specified modular seed over $\mathbf Q$, division algebras of degree $k\ge3$ with full index at 5 and 17 and split elsewhere, and a specified transfer to $\mathrm{GL}_2(D)$. This is not a theorem for arbitrary inner forms or arbitrary automorphic input.
