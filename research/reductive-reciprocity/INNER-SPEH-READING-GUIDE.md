@@ -14,6 +14,8 @@ At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target in
 
 **Where the integral phenomenon stops.** In the [full exponential construction](INNER-SPEH-INTEGRAL-RIGIDITY.md) of §§4–7, a different argument applies. For fixed lattices, integral conjugacy of good Frobenius matrices on a density-one set forces a global characteristic-zero isomorphism. The proof varies the Kummer coefficient towards zero without changing the matrix correction. The full Jordan chain remembers its filtration along this limit; the parity shear lacks that chain. This does not rule out rational local isomorphism everywhere.
 
+**What changes in small dimensions?** In [dimension six](INNER-SPEH-SIX-DIMENSIONAL-RIGIDITY.md), the rigidity conclusion holds for **every** realization under the main paper’s fixed-seed hypotheses. A chain test recovers a product and a commutator recovers a difference. In [dimension eight at precision one](INNER-SPEH-RESIDUAL-24.md), the specified signed example over $\mathbf F_9$ has **24** global classes with the same image, kernel and local restrictions. These are four diagonal types with six choices apiece, not 24 characteristic-zero lifts. The restriction to a fixed diagonal really matters.
+
 ## Where to look in the main paper
 
 The draft studies a specified modular seed over $\mathbf Q$, division algebras of degree $k\ge3$ with full index at 5 and 17 and split elsewhere, and a specified transfer to $\mathrm{GL}_2(D)$. This is not a theorem for arbitrary inner forms or arbitrary automorphic input.
