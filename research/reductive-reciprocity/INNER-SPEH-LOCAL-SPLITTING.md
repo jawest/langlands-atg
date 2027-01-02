@@ -74,3 +74,41 @@ $$
 The class in this quotient is independent of the primitive. This is a two-dimensional target: local dimension three by duality and weights, global dimension one by global Euler characteristic and the signed vanishing, with injective restriction. In particular **ordinary cup vanishing is insufficient to conclude that the test passes**. What matters is whether the primitive can be made locally trivial.
 
 This last class is linear in $y$. A nonzero value even once forces the constant-line answer at every length for that compatible tower. A zero value gives a second independent everywhere locally split class in length six in the first direction and one in length four in the reverse direction; it does not by itself decide all higher lengths.
+
+## Growth law and the two types of pairing
+
+There is a constraint on the whole sequence, even without evaluating the first test. Write $C_n^+$ and $C_n^-$ for the spaces of palindromic and antipalindromic vectors in $C_n$ respectively. Put $C_0=0$.
+
+**Claim.** Reversal preserves $C_n$, and
+$$
+                 \dim C_n^+ = 1+\dim C_{n-1}^- \qquad(n\ge1).
+$$
+Either $C_n=E^n$ for every $n$, or $\dim C_n$ is eventually constant. If the first proper subspace occurs at $n=r$, the dimensions are at most $r-1$ thereafter. In particular if the first relative cup vanishes, $C_3$ contains **every** vector $(a,b,a)$, even before any higher cup is examined.
+
+Here is the reason the symmetry matters. Put $z=x^2$. On $U_n$ take the coefficient of $z^{n-1}$ in the determinant pairing of two polynomial vectors. This is perfect alternating with multiplier $\det(R_0)\varepsilon^{2n-2}$ since the correction has determinant one. On $P_n\subset\mathrm{End}(U_n)(1)$ the resulting adjoint is equivariant, preserves the distance filtration, and reflects matrix entries about the antidiagonal, taking the symplectic adjoint on the seed. In distance one it reverses the scalar list. On the single farthest entry it is $+1$ on scalars and $-1$ on trace-zero matrices. This proves reversal invariance.
+
+For $n\ge2$, let $M_n$ be the lists for which both length-$(n-1)$ windows belong to $C_{n-1}$. Then
+$$
+                         C_n^+=M_n^+ .
+$$
+Indeed quotient $P_n$ by its farthest entry $B_{2n-1}$. The result is the fibre product of the two window modules over their overlap, using the zero module for an empty overlap. Window classes agree on the overlap by injectivity of the list coordinates. The exact sequence for this fibre product gives a unique glued class since the overlap has no global invariants. Its restrictions at two and three vanish for the same reason with local invariants. A palindromic list therefore gives an adjoint-fixed class.
+
+It remains to lift just this fixed part. Taking fixed parts is exact in characteristic zero. Its omitted entry is **only** $E(d)$ with $d=2n-1\ge3$. We have $H^2(G,E(d))=0$ by [the scalar calculation, §1](INNER-SPEH-TWO-COORDINATES.md); restriction on $H^1$ at three is an isomorphism by the injection above and the two Euler characteristics (both dimensions one). Hence there is a global lift and we may cancel its restriction at three: that restriction comes from the omitted entry by exactness. At two the corresponding local $H^1$ is zero. This proves the equality. At no point is a higher trace-zero obstruction assumed to vanish.
+
+For the dimension assertions take $R=E[X,Y]$ and identify the dual of a length-$n$ list space with $R_{n-1}$ by reading coefficients in the order $X^{n-1-j}Y^j$. Put $I_{n-1}=C_n^\perp$. The endpoint maps make $I$ a homogeneous ideal. Multiplying the preceding relations by $X,Y$ gives exactly $M_n^\perp$, so the equality for palindromes shows that all **new** generators can be taken antisymmetric. Each is $X-Y$ times a symmetric polynomial. Thus
+$$
+ I=(X-Y)JR,\qquad J\subset A=E[X+Y,XY],
+$$
+for a homogeneous ideal $J$ of the symmetric ring. With $h_j=\dim(A/J)_j$ in the grading of weights one and two, and $h_j=0$ for negative indices, $R=A\oplus(X-Y)A$ gives
+$$
+                  \dim C_n^-=h_{n-2},\qquad
+                  \dim C_n^+=1+h_{n-3}.
+$$
+For the second formula use $A/(X-Y)^2 A\simeq E[X+Y]$. This gives the stated identity. A first nonzero relation in degree $r-1$ and its multiples already give the bound $r-1$. More precisely if $I\ne0$, let $g$ be the homogeneous greatest common divisor of its generators. After division by $g$ the remaining forms have no common projective zero over an algebraic closure, hence generate all sufficiently high degrees. Consequently $\dim C_n=\deg g$ for large $n$.
+
+**Meaning for extensions.** Use the cross pairing of the two blocks $U_m,U_m(1)$, with multiplier $\det(R_0)\varepsilon^{2m-1}$. For either direction, a palindromic class admits a perfect symmetric form and an antipalindromic class a perfect alternating one. In fact use an adjoint eigen-cocycle by averaging. For the alternating seed-block pairing $B$ above and the subobject written first, take the form
+$$
+       B(u,v')\ \pm\ B(v,u')
+          \quad\text{on }(u,v),(u',v').
+$$
+The minus sign makes this symmetric and is preserved by shears with self-adjoint entry; the plus sign makes it alternating and requires skew-adjoint entry. In the odd-to-even direction deleting the unused end slots still pairs the remaining entries in reversed order. In the even-to-odd direction the extra trace constraint removes one symmetric direction, since constants have nonzero sum and antipalindromes sum to zero. The dimension identity therefore identifies the **number of independent orthogonal extension classes** in the even-to-odd direction with the number of symplectic ones in the other direction at the very same length. It is an equality of dimensions, not a canonical pairing of the classes.
