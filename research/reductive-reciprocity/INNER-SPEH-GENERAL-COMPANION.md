@@ -16,6 +16,8 @@ Let $F$ be a number field, $D/F$ a central division algebra of degree $d$, $H=\m
 
 In particular, over any totally imaginary number field, or more generally whenever $D$ is split at infinity, the pointwise operation $\bigotimes'_v Q_v$ carries **all** automorphic irreducibles to automorphic irreducibles. In that situation it gives an injection on isomorphism classes by local injectivity. It says nothing about occurrence multiplicities. The result is independent of a conjectural arithmetic correspondence. It does not attach a global Galois representation, even when the infinity type is algebraic.
 
+**Proposed strengthening.** [A middle-wall argument](INNER-SPEH-REAL-WALL.md) gives a separate proof candidate for exact matching at quaternionic places even for nondiscrete constituents. It requires an additional check of real translation functors. We keep the preceding proposition independent of it.
+
 ## 2. A finite-place support lemma
 
 Fix a nonarchimedean place. Use $L(S)$ for the irreducible Langlands quotient of a standard module, and $S(\tau)$ for the standard module with quotient $\tau$. Use primes for inner modules. We work in Grothendieck groups. All references in the following list are to [Badulescu, *Global Jacquet–Langlands correspondence*, §§2.3–2.7](https://arxiv.org/pdf/0704.2920#page=7), with the preprint numbering.
