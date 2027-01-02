@@ -77,8 +77,8 @@ a geometric extension of $k$ consecutive Tate twists of one fixed modular
 representation. At every finite place it realizes the intrinsic parameter
 of an essentially cuspidal representation of $\GL_2(D)$, for $D/\Q$ of
 degree $k$ and full index at $5,17$, split elsewhere.
-For fixed $k$ we count successive two-dimensional families of extensions
-that are pairwise isomorphic locally away from three. For even $k$ a
+For every $k$ we find pairs isomorphic as actual Galois representations
+at every place, including $3$, but not globally over any finite extension. For even $k$ a
 single coefficient field suffices; for odd $k$ we give a sharp field
 criterion in the presence of a Tate shift.
 The arithmetic input is a single four-dimensional localization
@@ -161,7 +161,8 @@ at $v=5,17$, the right side there is
 
 We allow a finite coefficient extension depending on $k$. The theorem
 concerns existence, not a canonical extension or a realization in the
-cohomology of a specified variety. Theorem~\ref{many} below distinguishes the resulting extensions and
+cohomology of a specified variety. Theorem~\ref{twins} gives the all-place comparison, while
+Theorem~\ref{many} distinguishes the resulting extensions and
 determines their minimal coefficient fields relative to the seed.
 Section~\ref{even} gives a second construction over the seed field in
 every even length and a linear criterion for a possible extension to odd lengths.
@@ -601,13 +602,13 @@ only identification. Primitivity was not used in Lemma~\ref{Jordan}.
 
 \begin{theorem}\label{many}
 Fix $k$ and $D$ as in Theorem~\ref{main}. For every
-$t\in\Q_3^\times$ and $z_5,z_{17}\in\mathcal{Z}_k$ there is a realization
-as in that theorem, defined over $E_0(z_5,z_{17})$. Realizations associated
+$t\in\overline{\Q}_3^{\,\times}$ and $z_5,z_{17}\in\mathcal{Z}_k$ there is a realization
+as in that theorem, defined over $E_0(t,z_5,z_{17})$. Realizations associated
 with different triples are nonisomorphic even over $\overline{\Q}_3$.
 They have the same restrictions up to isomorphism at all finite primes
 other than $3$, and the same Frobenius-semisimplified Weil--Deligne
 parameter at $3$. For these realizations every field of definition
-containing $E_0$ contains both $z_5$ and $z_{17}$.
+containing $E_0$ contains $t,z_5,z_{17}$.
 \end{theorem}
 
 \begin{proof}
@@ -638,7 +639,7 @@ the good Frobenius eigenvalues on distinct graded pieces have different
 complex absolute values by purity. The unramified representation is
 therefore the sum of the graded representations: the generalized
 eigenspaces split the filtration across the disjoint spectra.
-At three we claim only the comparison of Theorem~\ref{main}.
+For arbitrary triples we claim only the comparison of Theorem~\ref{main} at three.
 
 For global distinctness, let $V,V'$ be two realizations. Any global
 isomorphism preserves the descending polynomial filtrations. Indeed the
@@ -669,8 +670,8 @@ $z_q a_q^2=z'_q a_q^2$ since $k\ge3$. This proves the assertion even
 when the two constructions used different higher lifts.
 
 Finally a coefficient automorphism fixing a field of definition containing
-$E_0$ gives an isomorphic realization. It fixes $t$ and takes each $z_q$
-to its conjugate, so the preceding argument forces both $z_q$ to be fixed.
+$E_0$ gives an isomorphic realization. It takes the triple to its conjugate, so the preceding
+argument forces all three entries to be fixed.
 This proves the field assertion.
 \end{proof}
 
@@ -681,7 +682,7 @@ parameters. On the other hand no fixed finite extension of $E_0$
 suffices for this family for all odd prime lengths.
 \end{corollary}
 \begin{proof}
-For the first assertion vary $t$ alone. For an odd prime length $k$,
+For the first assertion vary $t$ in $\Q_3^\times$ alone. For an odd prime length $k$,
 a value $z\in\mathcal{Z}_k$ determines
 $\zeta+\zeta^{-1}=2(1+z)/(1-z)$ for a primitive $k$th root.
 Over a fixed $3$-adic field this would put such roots, for infinitely
@@ -702,7 +703,7 @@ the automorphic spectrum.
 Even at a fixed triple there is a further ambiguity. We count actual
 isomorphism classes of representations, not classes with a preferred
 basis or a preferred operator. Fix $t,z_5,z_{17}$ as in Theorem~\ref{many}
-over a finite extension $E$ of $E_0$ containing the two $z_q$.
+over a finite extension $E$ of $E_0$ containing $t$ and the two $z_q$.
 Use only the even determinant-one correction group of \S\ref{glue}
 and the specified scalar Kummer cocycle. Set $h=\lfloor(k-1)/2\rfloor$.
 
@@ -763,6 +764,144 @@ adds no quotient. Every choice works by the local uniqueness and
 crystalline induction of \S\ref{glue}. This is a count by successive
 fibres, not a canonical system of affine coordinates.
 \end{proof}
+
+\section{The same representation at every place}\label{alllocal}
+
+So far we have kept the full local representations away from $3$ and
+only their Frobenius-semisimplified Weil--Deligne data at $3$.
+One can do better. We emphasize that in the following assertion the
+conjugating matrix may depend on the place.
+
+\begin{theorem}\label{twins}
+For every $k\ge3$ and each $D$ in Theorem~\ref{main}, there are
+uncountably many disjoint pairs of realizations of the same $\pi'_k$,
+all over one finite extension $E/E_0$ depending on $k$. The two members
+of each pair are isomorphic as Galois representations at \emph{every}
+place of $\Q$, including $3$. All members of the collection are
+absolutely indecomposable and pairwise nonisomorphic globally, even
+after restriction to any finite extension of $\Q$.
+\end{theorem}
+
+The elementary analogue is worth keeping in mind. Kummer extensions of
+$1$ by $\eps$ attached to $5\cdot17$ and $5\cdot17^2$ are not globally
+isomorphic: their valuation vectors are not proportional. At each of
+$5,17$ both local extension classes are nonzero in a line. At $3$ both
+are nonzero in the finite line, and at every other place both extensions
+split. Thus they are locally isomorphic everywhere. The issue here is
+that an arbitrary change of these valuations can destroy the two long
+monodromy strings. We have to preserve the second correction as well.
+
+\begin{proof}
+Write
+\[
+             L=\log_3(5),\qquad M=\log_3(17)
+\]
+for the $3$-adic logarithms. They are nonzero since neither unit is a
+root of unity. In the finite Kummer line at three the classes $[c_5]$
+and $[c_{17}]$ therefore have coordinates $L$ and $M$.
+We may work with any two nonzero valuation coefficients $a_5,a_{17}$
+in $E$ rather than normalizing $a_5=1$. The change $x\mapsto\lambda x$
+multiplies the Kummer class by $\lambda$ and the first correction by
+$\lambda^2$. At $q=5,17$ the required first correction in the local
+line is $z_q a_q^2$ times a fixed generator, by \eqref{localcurve}.
+The action on the correction groups is independent of the Kummer class.
+If two scalar classes differ by a coboundary locally, conjugation by a
+scalar exponential $\exp(bx)$ adjusts them without changing the correction.
+
+\smallskip\noindent\textit{Lengths at least five.}
+Choose distinct $z,z'\in\mathcal Z_k$ and enlarge $E$ to contain
+them and a square root $b$ of $z/z'$. Use the following two prescriptions:
+\[
+\begin{array}{c|cc|cc}
+     & a_5 & a_{17} & z_5 & z_{17}\\ \hline
+  V  & 1/L & b/M & z & z'\\
+  V' & b/L & 1/M & z' & z
+\end{array}
+\]
+The two Kummer coordinates at three are both $1+b$. The ordered pairs
+of local correction coefficients at $5,17$ are also identical, namely
+$(z/L^2,z/M^2)$. We can therefore take \emph{the same entire cocycle}
+$F$ in the two constructions. At three the scalar exponential just
+described gives an isomorphism of the actual local representations.
+The comparison elsewhere is that of Theorem~\ref{many}; the real
+restriction is determined by its semisimplification since complex
+conjugation has order two.
+
+The valuation vectors are not proportional since $b^2\ne1$. Thus no
+member of the first row is globally isomorphic to any member of the
+second. Varying the common correction through the first affine plane
+of Proposition~\ref{torsors} gives uncountably many pairs. Indeed within
+either row normalization of $a_5$ is fixed, so distinct first classes
+remain distinct after normalization.
+
+\smallskip\noindent\textit{Lengths three and four.}
+Now $\mathcal Z_k$ has just one element, $-3$ or $-1$, respectively.
+But $x^4=0$, so there is only the first correction. Put
+\[
+ H=H^1(\GQ,W(2)),\qquad
+ B=\ker\left(H\longrightarrow
+            \bigoplus_{q=5,17}H^1(\Q_q,W(2))\right),\qquad
+ D_3=H^1_f(\Q_3,W(2)).
+\]
+Their dimensions are $4,2,3$ by Proposition~\ref{torsors} and the
+local dimension formula. Write $r:H\to D_3$ for restriction.
+For the normalized Kummer class $c_5+t c_{17}$, $t\in E^\times$, the
+allowed first classes are precisely
+\[
+                         y_5+t^2 y_{17}+B ,
+\]
+where $y_5,y_{17}$ lift the prescribed two individual local coordinates
+with the other coordinate set to zero.
+If $r|_B$ has a nonzero kernel, vary a solution along this kernel
+at fixed $t$. The local representations at three are then isomorphic
+since equality of the correction classes gives an actual change of basis
+in the square-zero correction group. This gives an entire line of
+distinct realizations in a single local fibre.
+
+Otherwise $D_3/r(B)$ is a line. Fix a coordinate on it and let $A,C$
+be the images of $r(y_5),r(y_{17})$. For $t\ne t_0=-L/M$ normalize the
+local Kummer class to one by rescaling $x$. The possible normalized
+corrections fill the entire coset of $r(B)$ with coordinate
+\[
+    \frac{A+Ct^2}{(L+Mt)^2}
+           =A w^2+\frac{C}{M^2}(1-Lw)^2,\qquad w=\frac1{L+Mt}.
+\]
+If $A+Ct_0^2\ne0$, the expression on the right is a genuine quadratic
+in $w$. Reflection about its vertex over $E$ gives uncountably many
+disjoint pairs of distinct points with equal value, after omitting
+the vertex, $0,1/L$ and their reflections. The identical cosets allow
+us to choose global corrections with \emph{equal} normalized local
+classes, which suffices as above. The different $t$ distinguish the
+global representations.
+
+If $A+Ct_0^2=0$, use $t=t_0$ itself. The Kummer class is zero locally
+at three and the possible local corrections fill $r(B)$. Fix a nonzero
+vector therein and take all its nonzero square multiples. Rescaling
+$x$ identifies all these local representations; the distinct global
+classes remain distinct by Proposition~\ref{torsors}. In both cases
+where we obtain a whole line or a square orbit, it suffices to partition
+an uncountable subset into pairs.
+
+\smallskip\noindent\textit{Persistence after finite extension.}
+The seed stays absolutely irreducible on every open subgroup. Indeed an
+open normal subgroup still contains an element acting by a nontrivial
+unipotent, by the special inertia at five. An invariant line would be
+unique and hence invariant under the whole group. Pass to the normal
+core for the general case. The twists remain distinct by determinants.
+The adjacent classes remain nonzero by restriction and corestriction
+in characteristic zero. Thus the endomorphism calculation \eqref{hom}
+still holds. If two realizations became isomorphic on an open normal
+subgroup, the one-dimensional space of intertwiners there would carry
+a character of the quotient. But passage to the first graded piece
+maps it nontrivially and equivariantly into the scalar endomorphisms
+of the restricted seed, with trivial action. Hence the isomorphism
+was global already. Passing again to the core proves the assertion.
+\end{proof}
+
+This is a failure of determination by local restrictions for
+\emph{nonsemisimple} representations with prescribed monodromy.
+It concerns neither a failure of semisimple reconstruction by
+Frobenius classes nor distinct copies in the automorphic spectrum.
 
 \section{A uniform even tower and the cost of a shift}\label{even}
 
@@ -958,7 +1097,6 @@ calculation excludes $1$, the binomial coefficient at $z_q=0$ is $k$,
 and otherwise the vanishing in Lemma~\ref{Jordan} is exactly the
 root-of-unity equation. Conversely all the choices in the statement
 give realizations by the construction, with the displayed pairing.
-Nothing in the construction uses $t\in\Q_3$ rather than $t\in E$.
 
 Finally, for odd $m\ge3$ reduction of a lattice in $E(m)$ gives
 the residual cyclotomic character over the residue field. Modulo a
