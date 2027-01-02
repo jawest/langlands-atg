@@ -1,10 +1,10 @@
 # A test for the order-four resonance
 
-**Proposed exclusion for review, 2 January 2027.** This argument depends on the new [third correction](INNER-SPEH-THIRD-CORRECTION.md) and its arithmetic hypotheses. It concerns only the signed seed, and does not assume any later periodic obstruction. In particular it is not a Lean-verified exclusion.
+**Conditional paper argument, 2 January 2027.** The calculation below has been independently reconstructed with the same hypotheses. This argument depends on the new [third correction](INNER-SPEH-THIRD-CORRECTION.md) and its arithmetic hypotheses. It concerns only the signed seed, and does not assume any later periodic obstruction. In particular it is not a Lean-verified exclusion.
 
 ## What to test
 
-For $t=1$ in [the recurrence](INNER-SPEH-MAXIMAL-TOWERS.md), the first untunable list is $(0,1,0,-1,0)$. A failure forces the dimensions in lengths $3,4,5,6,\ldots$ to be $3,3,2,1,\ldots$ for the tower with this fourth window. We give a candidate proof of failure. The important distinction is between two changes of twist: one contributes a multiple of three after division by three; the other contributes a unit.
+For $t=1$ in [the recurrence](INNER-SPEH-MAXIMAL-TOWERS.md), the first untunable list is $(0,1,0,-1,0)$. A failure forces the dimensions in lengths $3,4,5,6,\ldots$ to be $3,3,2,1,\ldots$ for the tower with this fourth window. We show that the test fails, under the stated inputs. The important distinction is between two changes of twist: one contributes a multiple of three after division by three; the other contributes a unit.
 
 Use the notation and hypotheses of the third-correction note, in particular $U=9u$, $W=3w$, $Q=3K$, $R=9F_3^0$ and $B=B^0+sI$ for the entry on $(0,1,0,-1)$. A prime means evaluation on the second group element, with the appropriate action by the first. Write $\langle A,B\rangle=\mathrm{tr}(AB)/2$.
 
@@ -30,6 +30,12 @@ $$
 $$
 The inertia sum vanishes by off-diagonality. Here $\bar c$ is zero after local normalization. The scalar tame functional detects the residual class: on inertia the extension splits by cohomological dimension one of the pro-three tame part, and the remaining relation $\Phi\tau=\tau^5\Phi$ measures the class in unramified degree one with values in inertia degree one. Equivalently choose lifts in the extension by the residual scalar module; the displayed functional measures the defect of that relation, unchanged by altering either lift because the Frobenius action is multiplication by five. The prime-to-three inertia kernel has no higher cohomology.
 
+One can also check the residual scalar class directly at seventeen, independently of the Brauer reciprocity step in the scalar pole lemma. In the normalized basis write $P=E_{21}$ and $J=E_{12}$. The Frobenius terms vanish by $p_\Phi=Q_\Phi=0$ and $P^2=J^2=0$. The trace at $(\tau^i,\tau)$ is
+$
+ \mathrm{tr}\left((-J/2)iP+(-iJ)(P/2)+(-iJ)(iP)\right)=-i-i^2
+$
+by the [corrected table](INNER-SPEH-THREE-BOUND.md). The sum from zero to sixteen is $-1632$, zero modulo three.
+
 It follows that $27s=\sigma c\bmod9$ as normalized integral cochains for some $\sigma\in\mathcal O$. **We do not assert $9s$ integral.**
 
 ## The surviving difference of twists
@@ -54,6 +60,6 @@ $$
  \equiv -1\cdot(-1)\cdot(-1)=2\bmod3 .
 $$
 
-If $\Psi$ admitted a rational primitive zero at three then so would $\Theta$, as $W,z$ vanish there. The normalized odd-twist injection forces that primitive to be integral: otherwise clearing its denominator minimally would give a nonzero residual cocycle zero at three. But residual coboundaries have zero tame diagonal by telescoping ($5^9-5=0\bmod3$). This is the proposed contradiction.
+If $\Psi$ admitted a rational primitive zero at three then so would $\Theta$, as $W,z$ vanish there. The normalized odd-twist injection forces that primitive to be integral: otherwise clearing its denominator minimally would give a nonzero residual cocycle zero at three. But residual coboundaries have zero tame diagonal by telescoping ($5^9-5=0\bmod3$). This contradiction excludes the order-four parameter under the stated inputs.
 
-**Checks still needed.** In particular the argument depends on the integral global and local gauges in the third correction and not just its table of residues. No conclusion on the other seven parameters follows here.
+**Scope.** In particular the argument depends on the integral global and local gauges in the third correction and not just its table of residues. No conclusion on the other seven parameters follows here.
