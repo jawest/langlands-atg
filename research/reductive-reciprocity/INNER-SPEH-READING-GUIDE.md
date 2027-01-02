@@ -24,7 +24,7 @@ The [bound of three](INNER-SPEH-THREE-BOUND.md) turns on one missing list, $(0,1
 $$
  t(s_i-s_{i+3})=s_{i+1}-s_{i+2}.
 $$
-At $t=1/3$ these are quadratic lists. At $t=1$ the next obstruction cannot be adjusted. The [order-four argument](INNER-SPEH-ORDER-FOUR.md) gives the conditional dimension sequence $1,2,3,3,2,1,1,\ldots$ using [the third correction](INNER-SPEH-THIRD-CORRECTION.md) and [a scalar cancellation](INNER-SPEH-SCALAR-POLE.md). Seven other parameters over $\mathbf Q_3(i)$ remain under review. The [periodic tests](INNER-SPEH-PERIODIC-TESTS.md) give nonzero finite defects for all seven; the question is whether the arithmetic induction forces the displayed recurrence.
+At $t=1/3$ these are quadratic lists. At $t=1$ the next obstruction cannot be adjusted. The [order-four argument](INNER-SPEH-ORDER-FOUR.md) gives the conditional dimension sequence $1,2,3,3,2,1,1,\ldots$ using [the third correction](INNER-SPEH-THIRD-CORRECTION.md) and [a scalar cancellation](INNER-SPEH-SCALAR-POLE.md). The [periodic tests](INNER-SPEH-PERIODIC-TESTS.md) and [integral transport argument](INNER-SPEH-PERIODIC-GAUGES.md) give a conditional exclusion for the other seven parameters too. One point requires care: the order-six defect vanishes in the residue field. Keeping the full ring modulo three retains a nonzero nilpotent and detects the failure. This gives an exact list-space classification under the signed arithmetic hypotheses, not a proof for arbitrary modular seeds.
 
 ### Do the rational obstruction groups themselves vanish?
 
@@ -44,6 +44,7 @@ Each row points to a stand-alone proof module. Its matching test file is one dir
 | [JLResidual](../../lean/reductive-reciprocity/ReductiveReciprocity/JLResidual.lean) | Finite ring calculations for the signed seed |
 | [JLUnitDepth](../../lean/reductive-reciprocity/ReductiveReciprocity/JLUnitDepth.lean) and [JLNonunitDigits](../../lean/reductive-reciprocity/ReductiveReciprocity/JLNonunitDigits.lean) | Finite contradictions given the Hecke readings and matching conditions |
 | [JLMixedFive](../../lean/reductive-reciprocity/ReductiveReciprocity/JLMixedFive.lean) | Factor of two in the gauge, mixed projection at five from its local inputs, and the coboundary test |
+| [JLPeriodicFive](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicFive.lean) | Orders five and ten: finite defects assuming the row-reduced coefficient rule |
 | [JLScalarPole](../../lean/reductive-reciprocity/ReductiveReciprocity/JLScalarPole.lean) | Denominator-cleared cancellation from the normalized congruence, not the Kummer argument supplying it |
 
 For example, from `lean/reductive-reciprocity` with the pinned dependencies:
