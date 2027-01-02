@@ -77,7 +77,9 @@ a geometric extension of $k$ consecutive Tate twists of one fixed modular
 representation. At every finite place it realizes the intrinsic parameter
 of an essentially cuspidal representation of $\GL_2(D)$, for $D/\Q$ of
 degree $k$ and full index at $5,17$, split elsewhere.
-The arithmetic input developed here is a single four-dimensional localization
+For fixed $k$ the same data admit uncountably many global extensions
+which are pairwise isomorphic locally away from three.
+The arithmetic input is a single four-dimensional localization
 calculation at $3$. It controls all higher even twists of an adjoint representation,
 although the residual obstruction group is nonzero in every one of them.
 \end{abstract}
@@ -157,7 +159,9 @@ at $v=5,17$, the right side there is
 
 We allow a finite coefficient extension depending on $k$. The theorem
 concerns existence, not a canonical extension or a realization in the
-cohomology of a specified variety. The term geometric means unramified
+cohomology of a specified variety. Theorem~\ref{many} below distinguishes the resulting extensions and
+determines their minimal coefficient fields relative to the seed.
+The term geometric means unramified
 outside finitely many places and de Rham at the coefficient prime.
 The construction uses classical results for modular forms and inner
 forms of general linear groups, not a conjectural global correspondence.
@@ -571,6 +575,121 @@ the local correction was chosen using $k$ before making any global lift.
 No compatibility between the resulting representations for different
 $k$, nor any bound on their fields of definition, is asserted.
 \end{remark}
+
+
+\section{How many realizations?}\label{fibres}
+
+The transfer fixes the nilpotent at every finite prime, but does not
+determine the global extension. There are two distinct sources of
+ambiguity. The first is already visible between consecutive graded pieces.
+The second first appears on three consecutive pieces and gives a restriction
+on the coefficient field of this construction.
+
+Fix a finite extension $E_0/\Q_3$ over which $R_0$ is defined. For $k\ge3$
+write
+\[
+ \mathcal{Z}_k=\left\{\left(\frac{\zeta-1}{\zeta+1}\right)^2:
+                           \zeta^k=1,\ \zeta\ne 1,-1\right\}.
+\]
+This set has $\lfloor(k-1)/2\rfloor$ elements, since inversion is the
+only identification. Primitivity was not used in Lemma~\ref{Jordan}.
+
+\begin{theorem}\label{many}
+Fix $k$ and $D$ as in Theorem~\ref{main}. For every
+$t\in\Q_3^\times$ and $z_5,z_{17}\in\mathcal{Z}_k$ there is a realization
+as in that theorem, defined over $E_0(z_5,z_{17})$. Realizations associated
+with different triples are nonisomorphic even over $\overline{\Q}_3$.
+They have the same restrictions up to isomorphism at all finite primes
+other than $3$, and the same Frobenius-semisimplified Weil--Deligne
+parameter at $3$. For these realizations every field of definition
+containing $E_0$ contains both $z_5$ and $z_{17}$.
+\end{theorem}
+
+\begin{proof}
+Replace the Kummer cocycle in \eqref{start} by $c_5+t c_{17}$, where
+$c_q$ is the Kummer cocycle of $q$. It still satisfies the finite
+condition at three. At $q=5,17$ the valuation coefficients are
+$a_5=1$ and $a_{17}=t$. The other Kummer class is locally trivial
+in rational cohomology there, since a local unit away from three has
+zero rational $3$-adic Kummer class. Thus, in a fixed tame coordinate
+at each prime, the desired logarithm now reads
+\[
+    N_q(a_q,z_q)=
+    \begin{pmatrix} a_q x&1\\ z_q a_q^2x^2&a_q x\end{pmatrix}.
+\]
+It is obtained by substituting $a_qx$ for $x$ in \eqref{nil}.
+The two local degree-two classes can be prescribed independently by
+the surjection of \S\ref{glue}. All remaining arguments are unchanged.
+Only $z_q$, not a square root of $z_q$, occurs in the matrices.
+The proof of the Jordan assertion can be checked after scalar extension.
+
+At either special prime the two graded strings determine the whole
+local representation: Frobenius is diagonal in the specified model,
+and inertia acts by the exponential of its tame coordinate times the
+nilpotent. All these models are therefore isomorphic by graded Jordan
+bases. At two the unramified scalar class is locally a coboundary and
+the correction was trivialized. At every other prime away from three
+the good Frobenius eigenvalues on distinct graded pieces have different
+complex absolute values by purity. The unramified representation is
+therefore the sum of the graded representations: the generalized
+eigenspaces split the filtration across the disjoint spectra.
+At three we claim only the comparison of Theorem~\ref{main}.
+
+For global distinctness, let $V,V'$ be two realizations. Any global
+isomorphism preserves the descending polynomial filtrations. Indeed the
+composite from $x^iV$ to $V'/x^iV'$ is zero since the two modules have
+disjoint simple constituents. The graded maps are scalars $d_i\ne0$,
+by absolute irreducibility of $R_0$ and the distinctness of its twists.
+On a consecutive two-step quotient the extension class is the scalar
+matrix times $c_5+t c_{17}$, because the first correction has degree
+two. Applying half the trace in $\End R_0$ gives
+\[
+       d_{i+1}[c_5+t c_{17}]=d_i[c_5+t'c_{17}].
+\]
+The valuations at $5$ and $17$ first force $d_{i+1}=d_i$, then $t=t'$.
+
+Divide out the common scalar. At either special prime pass to the
+local models using the conjugacies of \S\ref{glue}; these act trivially
+on the graded pieces, as does removing the unramified Kummer shift.
+The seed basis is chosen the same way on both sides.
+An intertwiner inducing the identity on graded pieces and commuting
+with Frobenius can have only one kind of off-diagonal entry:
+\[
+                  e_0x^i\longmapsto b_i e_1x^{i+1}
+\]
+in its difference from the identity. This follows from the degrees in
+Lemma~\ref{Jordan}. Intertwining the two logarithms on $e_1x^i$
+forces each $b_i=0$. Applying them to $e_0$ now gives
+$z_q a_q^2=z'_q a_q^2$ since $k\ge3$. This proves the assertion even
+when the two constructions used different higher lifts.
+
+Finally a coefficient automorphism fixing a field of definition containing
+$E_0$ gives an isomorphic realization. It fixes $t$ and takes each $z_q$
+to its conjugate, so the preceding argument forces both $z_q$ to be fixed.
+This proves the field assertion.
+\end{proof}
+
+\begin{corollary}
+For fixed $k$ there are uncountably many global isomorphism classes
+over a single finite coefficient field with the prescribed local
+parameters. On the other hand no fixed finite extension of $E_0$
+suffices for this family for all odd prime lengths.
+\end{corollary}
+\begin{proof}
+For the first assertion vary $t$ alone. For an odd prime length $k$,
+a value $z\in\mathcal{Z}_k$ determines
+$\zeta+\zeta^{-1}=2(1+z)/(1-z)$ for a primitive $k$th root.
+Over a fixed $3$-adic field this would put such roots, for infinitely
+many primes $k$, in extensions of degree at most two. For $k\ne3$
+their orders would then divide $Q^2-1$, where $Q$ is the residue
+cardinality of that field, a contradiction.
+\end{proof}
+
+The coefficient restriction concerns these polynomial realizations,
+not all possible ways of realizing the same local data. Likewise the
+variation in $t$ is a statement about individual geometric representations;
+we do not produce a family of motives or assert a new multiplicity in
+the automorphic spectrum.
 
 \begin{thebibliography}{99}
 \bibitem[ABPS]{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld,
