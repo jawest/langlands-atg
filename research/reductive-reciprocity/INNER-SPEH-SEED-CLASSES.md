@@ -78,3 +78,5 @@ Let a single class miss both signs. Its inverse image is compact.
 For $n=1$ and a union missing both signs, use the **same** mixed top-arrow pair of [Detecting progressions, §3](INNER-SPEH-DETECTING-PROGRESSIONS.md#3-a-single-pair-that-evades-the-other-progressions) throughout. Choose cutoff $\max(1,m)$. Where $v_3(1-e)$ is less than the cutoff, use odd-slot negation and the scalar shear. Otherwise the residual seed is noncentral, so the integral eigenline comparison works. The two procedures use the same lattices.
 
 A union at greater depth may contain both a scalar seed over $e=-1$ and a nonscalar unipotent over $e=1$ which is scalar after reduction. The second-distance example loses its rank bound on the first fibre; the mixed top-arrow example loses its distinct residual eigenlines on the second. Two separate counterexamples are not one counterexample on the union.
+
+**First mixed case.** [One pair works on both mod-nine classes](INNER-SPEH-MIXED-NINE.md) for the signed seed. The construction varies the two outer adjacent arrows and uses the signed first derivative to control the last equation. It does not settle all higher unions.
