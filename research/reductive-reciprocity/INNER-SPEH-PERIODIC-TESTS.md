@@ -1,14 +1,16 @@
 # A residual recurrence for periodic windows
 
-**Research draft for scrutiny.** The proposed reduction below would exclude six more trace values in [the maximal tower classification](INNER-SPEH-MAXIMAL-TOWERS.md), two each of orders five, eight and ten. There are two distinct claims. The finite calculation at the end checks that the recurrences have nonzero defects. The arithmetic claim that a lift must satisfy those recurrences requires the simultaneous normalization and integrality induction in §§3–5. A nonzero numerical defect alone is not evidence that this induction is valid.
+**Conditional paper argument, 2 January 2027.** Fix the signed seed and a compatible parity tower over $E=\mathbf Q_3(i)$, not over an arbitrary extension of $E$. Assume the [signed seed](INNER-SPEH-EXPLICIT-SIGN.md), the [list and palindrome properties](INNER-SPEH-LOCAL-SPLITTING.md), the [integral restriction and signed cubic inputs](INNER-SPEH-RELATIVE-RANK.md) and the [first two exceptional choices](INNER-SPEH-THREE-BOUND.md), including the [scalar readings](INNER-SPEH-THIRD-CORRECTION.md). This is a research proof subject to those inputs and further scrutiny, not an end-to-end Lean theorem.
 
-Use [the relative cup and cubic calculations](INNER-SPEH-RELATIVE-RANK.md), [the corrected mixed calculation](INNER-SPEH-THREE-BOUND.md), and [the scalar readings at the two special primes](INNER-SPEH-THIRD-CORRECTION.md). The previous [order-four argument](INNER-SPEH-ORDER-FOUR.md) gives a separate check. The order-six parameter is outside the field-valued argument because its ratio loses order on reduction; §9 gives a separate proposed test retaining a nilpotent. Its deduction from the integral recurrence is also provisional.
+**Claim.** None of the eight exceptional traces in [the maximal tower classification](INNER-SPEH-MAXIMAL-TOWERS.md) admits a maximal tower over $E$. For a primitive ratio of order $M=4,5,6,8,10$, the first failure comes at length $M+1$: the extension-list dimensions at lengths $M,M+1,M+2$ are $3,2,1$, and only constants survive thereafter. This concerns the *forced* lower choices preserving maximality up to length $M$, not arbitrary deformations. The [order-four proof](INNER-SPEH-ORDER-FOUR.md) gives a separate comparison.
+
+The obstruction is global, but its calculation reduces to two series, one at each special prime. We first control denominators **before** using the nonlinear identities. Each new coefficient pair is then forced until the first periodic window, where it drops out altogether. Sections 6–8 check the remaining defect for orders prime to three. Section 9 treats order six by retaining a nilpotent that would disappear in the residue field.
 
 ## 1. Replace the two-variable cochain by one geometric comparison
 
-Let $r$ have order $m\in\{4,5,8,10\}$. In §4 the lower-case $m$ will also denote a series; indices $d=m$ always refer to the order of the root. Extend the unramified coefficient field temporarily to contain $r$. Write $x$ for the parity variable **after substituting $3x$** in the original deformation.
+Let $r$ have order $M\in\{4,5,8,10\}$. Use $m$ below for a series, not the order. Extend the unramified coefficient field temporarily to contain $r$. Write $x$ for the parity variable **after substituting $3x$** in the original deformation.
 
-Suppose the geometric list $1,r,\ldots,r^m$ lifts. The two-variable cocycle of `INNER-SPEH-THREE-BOUND.md`, lines 25–38, specializes to a single cochain
+Suppose the geometric list $1,r,\ldots,r^M$ lifts. The two-variable cocycle of `INNER-SPEH-THREE-BOUND.md`, specializes to a single cochain
 $$
  H_{gh}(x)=H_g(x)+
  F_g(x)\,gH_h(x)\,F_g(rx)^{-1}.
@@ -18,9 +20,9 @@ Here the action on the argument is $x\mapsto\varepsilon(g)^2x$, and the addition
 
 Conversely the normalized geometric windows give this equation coefficient by coefficient. This follows from uniqueness of the representatives vanishing at three. The lower windows of the geometric list are scalar multiples of one another.
 
-At resonance, proving failure of (1) suffices. The symmetric combination of the two geometric lists lifts by the palindrome argument. Their antisymmetric combination is precisely the first test in `INNER-SPEH-MAXIMAL-TOWERS.md`.
+At resonance, proving failure of (1) suffices. Since $1,r,r^{-1}$ are distinct, a lift and its reversal together with the constant list force full spaces through length three. The symmetric combination of the two geometric lists lifts by the palindrome argument. Their antisymmetric combination, divided by $r-r^{-1}$ in characteristic zero, is precisely the first test in `INNER-SPEH-MAXIMAL-TOWERS.md`.
 
-The usable feature of (1) is that the newest correction appears with factor $1-r^n$ in degree $n$. This factor is a unit for $1\le n<m$ and zero at $n=m$.
+The usable feature of (1) is that the newest correction appears with factor $1-r^n$ in degree $n$. This factor is a unit for $1\le n<M$ and zero at $n=M$.
 
 ## 2. Local normal form for all degrees
 
@@ -46,7 +48,7 @@ $$
  b=1+0x-x^2+\cdots .
  \tag{4}
 $$
-For instance the first two coefficients of the upper exponential at five are $-2V\cdot3$ and $9(-2D+2V^2)$ in the notation of `INNER-SPEH-THIRD-CORRECTION.md`, lines 112–129. These give $-1,0$ residually. The corresponding second coefficient at seventeen is $-1$.
+For instance the first two coefficients of the upper exponential at five are $-2V\cdot3$ and $9(-2D+2V^2)$ in the notation of `INNER-SPEH-THIRD-CORRECTION.md`. These give $-1,0$ residually. The corresponding second coefficient at seventeen is $-1$.
 
 The exact form (2) is important. It implies the identity
 $$
@@ -54,7 +56,7 @@ $$
 $$
 through all degrees, including the degrees divisible by three.
 
-## 3. The scalar normalization
+## 3. The integral induction
 
 Here is the device which avoids successively larger scalar poles.
 
@@ -67,9 +69,9 @@ Since $c(\tau_{17})=1$, this is a valid formal division. It gives the equation
 $$
  J_{gh}=J_g+\chi_gF_g(x)\,gJ_h\,F_g(rx)^{-1},\qquad
  \chi_g=\frac{K(\varepsilon(g)^2x)}{K(x)}.
- \tag{N}
+ \tag{N0}
 $$
-The scalar tame entry of $J$ at seventeen is now identically one. Write $\chi_q$ for the multiplier at an arithmetic Frobenius lift. At seventeen take the lift with $c(\Phi_{17})=0$ by composing with tame inertia; at five normalize $c$ by a local integral coboundary before reading the Frobenius terms. The corresponding full coboundary for $J$ uses the action in (N), including $\chi$; its effect on the scalar tame coefficient is divisible by nine once the matrix coefficients are scaled as below. The scalar multiplier $\chi$ is a crossed character for substitution of the variable.
+The scalar tame entry of $J$ at seventeen is now identically one. Write $\chi_q$ for the multiplier at an arithmetic Frobenius lift. At seventeen take the lift with $c(\Phi_{17})=0$ by composing with tame inertia; at five normalize $c$ by a local integral coboundary before reading the Frobenius terms. The corresponding full coboundary for $J$ uses the action in (N0), including $\chi$; its effect on the scalar tame coefficient is divisible by nine once the matrix coefficients are scaled as below. The scalar multiplier $\chi$ is a crossed character for substitution of the variable.
 
 Write
 $$
@@ -86,6 +88,162 @@ $$
  \tag{6}
 $$
 The last two equalities are statements of power series, with constant right sides. They remain true after integral scaled local matrix gauges because the change of the scalar part starts in $9\mathcal O$.
+
+### Two kinds of gauge
+
+There are two different gauges in the local argument.
+
+* The diagonal gauge that defines the local model need not be congruent to the identity modulo three. For a series $a_q$ with constant term one it is
+  $$
+  G_{a_q}=\mathrm{diag}(a_q^{-1/2},a_q^{1/2}).
+  $$
+  It gives the inertia logarithm and Frobenius correction in (2)–(3).
+* The comparison gauge transporting an integral global scaled deformation to the chosen integral local model can be taken congruent to the identity modulo three, once the local torsion direction has been matched. This follows degree by degree from equality of the scaled local cohomology classes up to integral coboundary.
+
+For the second gauge, writing $G=I+3X$, one has
+$$
+\bar P^{\,\rm new}=\bar P+d\bar X,\qquad
+\bar Z^{\,\rm new}=\bar Z-(\bar X(x)-\bar X(rx))\bar c.
+\tag{A}
+$$
+These follow by multiplying $G^{-1}F\,gG$ and $G(x)^{-1}JG(rx)$.
+
+The scalar part of the latter changes by a multiple of nine when $P,Z,C$ are integral. Here the determinant condition implies $\mathrm{tr}X\in3\mathcal O[[x]]$.
+
+A pure new global degree-$d$ gauge has an additional useful property, valid even before its integrality is known. Its change to $H_d$ is a trace-free matrix times $(1-r^d)c$. Thus it leaves $K$ unchanged through degree $d$. This permits the degree-$d$ adjoint correction to be put into a convenient representative before the new scalar coefficient is bounded.
+
+Assume the normalization through degree $d-1$. The correct order for the next step is
+$$
+\boxed{
+\text{integral base for }P_d
+\ \longrightarrow\ P_d,Z_d
+\ \longrightarrow\ \chi_d
+\ \longrightarrow\ C_d
+\ \longrightarrow\ C_{\tau_5,d}/3.
+}
+$$
+
+### The adjoint equation first
+
+Start with $d=1$ from the known first correction: substituting $3x$ gives $P_1$ integral, and the normalized first extension primitive is integral after the division by three, by §2 of [the mixed calculation](INNER-SPEH-THREE-BOUND.md). For $d\ge2$ the determinant condition gives
+$$
+\mathrm{tr}P=-3\det P.
+$$
+Consequently the degree-$d$ equation for the trace-free new deformation coefficient has an integral right side divisible by three, determined by the lower degrees.
+
+Extend the preceding local series arbitrarily by integral degree-$d$ coefficients. These give integral local solutions of the scaled deformation equation. The integral obstruction injection and restriction argument of [THIRD-CORRECTION](INNER-SPEH-THIRD-CORRECTION.md) applies with dual twist $1-2d$. It gives an integral global base $P_d^0$.
+
+The actual correction, up to global gauge, is
+$$
+P_d=P_d^0+x_db_{5,d}+y_db_{17,d}.
+$$
+Initially $x_d,y_d$ are rational. To see that an integral change of either coefficient can be absorbed in the local series, change $a_q$ by $t x^d$ at fixed lower orders. The ratio of the model gauges has new coefficient $-tH_q/2$, so the change in $P_d$ is $(-t/2)d_{2d}(H_q/3)$. This varies the local torsion generator by a unit multiple of $t$. Only after this matching do we use an integral scaled comparison gauge.
+
+For the geometric comparison, trace-free projection of the new equation divided by three gives
+$$
+d_{2d+1} Z_d
+=-(1-r^d)P_d^{\rm tf}\smile c+M_d,
+\qquad M_d\in3C^2(G,\mathcal T(2d+1)).
+\tag{B}
+$$
+
+Crucially, neither $C_d$ nor $\chi_d$ enters (B). Each multiplies a scalar constant term before projection. The remaining lower-degree terms have an additional factor of three by the induction hypothesis.
+
+### A denominator test independent of the nonlinear identities
+
+Suppose $3^e$, $e>0$, is minimally needed to clear $x_d,y_d$. Write
+$$
+X=3^ex_d,\quad Y=3^ey_d,\quad Z_*=3^eZ_d,\quad u_d=1-r^d.
+$$
+The normalized odd-twist injection at three makes $Z_*$ integral.
+
+The residual equation is the cubic primitive equation for
+$$
+\bar u_d(\bar Xb_{5,d}+\bar Yb_{17,d}).
+$$
+Use normalized local Kummer representatives, and put
+$$
+V=Z_*+u_d(X_qH_q/3)c,\qquad X_5=X,\quad X_{17}=Y.
+$$
+The divided diagonal tame identity is
+$$
+\frac{\delta_q\mathscr E_q(dV)}{3q}
+=
+\frac{q^{2d}-1}{3}\delta_qV_\tau
+-\frac{q-1}{2}\delta_q[T_q,V_\tau]
+-\delta_q[T_q,V_\Phi].
+\tag{C}
+$$
+It holds before reduction. The possible diagonal denominator three does not enter the commutator readings.
+
+The divided right side vanishes modulo three. The lower error in (B) is divisible by three before scaling. For the base term, the residual Kummer representative is zero at five. At seventeen the residual base Frobenius correction is zero, the base inertia is off diagonal, and $c(\Phi_{17})=0$. Thus the base term also has zero residual tame diagonal after the possible single division by three.
+
+The cubic readings of [RELATIVE-RANK](INNER-SPEH-RELATIVE-RANK.md) now give
+
+$$
+\begin{array}{c|cc}
+&\delta Z_{*,\tau}&(Z_{*,\Phi})_{21}\\\hline
+5&\bar u_d\bar Y&-\bar u_d\bar Y\\
+17& * &\bar u_d(1+d)\bar X .
+\end{array}
+$$
+The tame off-diagonal component at five is zero and at seventeen is upper.
+
+At five, using $c(\tau_5)/3=-1$ and $(5^{2d}-1)/3=-d\bmod3$, equation (C) gives
+$$
+\bar u_d\big(d\bar X+(1-d)\bar Y\big)=0.
+$$
+At seventeen the fractional diagonal contributes through
+$$
+(17^{2d}-1)/9=-d\bmod3.
+$$
+The result is
+$$
+\bar u_d\big(-(1+d)\bar X-d\bar Y\big)=0.
+$$
+
+Combining the equations gives precisely
+$$
+\bar u_d
+\begin{pmatrix}
+-(d+1)&-d\\
+-d&d-1
+\end{pmatrix}
+\binom{\bar X}{\bar Y}=0.\tag{13}
+$$
+The determinant of the matrix is $1+d^2$ in characteristic three. For $d<M$ the prefactor is a unit in the common prime-to-three setting, giving the desired contradiction.
+
+Thus $P_d$ is integral and (B) then makes $Z_d$ integral. At $d=M$, the actual new deformation coefficient can be replaced by the integral base because its multiplier is zero. The same argument gives integrality of the new primitive if it exists.
+
+This proves the denominator step without making an assumption about the scalar projection at the current degree.
+
+### Scalar normalization and Kummer representatives
+
+At five let the new local Kummer representative be $c'=c+d_1e$, normalized to vanish on $\Phi_5$. The corresponding **full** local change of $J$ is
+$$
+\Delta J_g=\varepsilon(g)e\,\chi_g
+F_g(x)F_g(rx)^{-1}-eI.
+\tag{D}
+$$
+Its residual scaled trace-free effect is
+$$
+\Delta\bar Z_g=\Delta\bar P_g\,\varepsilon(g)\bar e.
+$$
+The unknown coefficient $\chi_d$ multiplies a scalar constant matrix here and disappears from that projection.
+
+At inertia $\varepsilon=1,\chi=1$, so the scalar projection of (D) changes the tame scalar by a multiple of nine once the scaled matrix coefficients are integral.
+
+At seventeen choose a Frobenius lift with $c(\Phi_{17})=0$. The global normalization and integral local comparison gauge give
+$$
+C_{\tau_{17}}=1\bmod9.
+$$
+
+The scalar tame identity modulo nine therefore gives
+$$
+17\chi_{17}C_{\tau_{17}}(17^2x)
+=17C_{\tau_{17}}(x)\pmod9.
+$$
+The new unbounded $C_{\Phi,d}$ cannot contribute because the constant inertia operator acts trivially on scalar matrices. Hence $\chi_{17}=1\bmod9$, including the integrality assertion for its new coefficient.
 
 ### Why the multiplier transfers from seventeen to five
 
@@ -108,13 +266,7 @@ $$
  \frac{\chi_{17}-1}{9}\equiv\frac{\chi_5-1}{3}\pmod3 .
  \tag{7}
 $$
-Both assertions are inductive in degree. This argument works at $3\mid n$ as well. It avoids division by $n$.
-
-### Why the scalar normalization is integral
-
-Once the scaled adjoint corrections and $Z$ are integral **through the current degree**, using the separate homogeneous test in §5, the scalar equation of (N) has no matrix contribution below valuation two: the scalar linear terms in $P$ vanish residually by determinant one, and products with $3Z$ have a second factor of three.
-
-At seventeen the scalar tame relation, with normalized scalar tame value one, therefore determines the new $\chi_{17}$ coefficient modulo $9$ to be zero. The unknown scalar value on Frobenius does not enter the scalar projection at that precision. The leading $3T$ terms coming from the two sides cancel in trace. Formula (7) gives the required integral multiplier.
+More explicitly, write $z=3v$, $v\equiv1\bmod3$. The product for the generator $25^3$ is the crossed power of $\chi_{17}$ by $v^{-1}$, defined by continuity from integer powers. It is thus one modulo nine in the current degree, with the same divided residual value as $\chi_{17}$. In the triple product the coefficient multiplying the new unknown has valuation exactly one; the lower contributions are zero modulo 27. This proves both assertions inductively. By the same continuity, every multiplier is then one modulo three. This argument works at $3\mid n$ as well. It avoids division by $n$.
 
 Consequently in positive degree $n$ the scalar differential is integral and divisible by three. The local normalization at seventeen controls its tame value. At two, use an integral scaled local gauge killing the parity deformation successively, by wild irreducibility. The scalar component is then locally a rational coboundary: filter by degree, since the successive rational scalar twists have zero local degree one at two. Its tame reading is zero. Changing back alters the scalar by a multiple of nine.
 
@@ -149,7 +301,7 @@ This is the step that removes the problematic scalar coefficients at degrees thr
 
 ## 4. Four residual functions from the two local deformation series
 
-All subsequent calculations take place in the residue field. Define
+In this section work in the residue field. Define
 $$
 \begin{aligned}
  m&=a-x/a,& n&=a+x/a,& h&=-Da/a,\\
@@ -175,96 +327,310 @@ $$
 \end{aligned}
 \tag{9}
 $$
-The off-diagonal tame reading is zero at five and is
+Write $\iota^2=-1$ for the coefficient-field square root, reserving $j$ for the series. Work in characteristic three.
+
+The signed matrices from [THREE-BOUND](INNER-SPEH-THREE-BOUND.md) are
 $$
-             \bar Z_{\tau_{17},\mathrm{off}}
-                   =\frac{A(x)-A(rx)}2
+\begin{array}{c|ccc}
+q&H_q&T_q&L_q\\\hline
+5&\iota R&\iota S_0-RS_0&-\iota S_0-RS_0\\
+17&RS_0&-\iota(S_0+R)&\iota(S_0-R).
+\end{array}
+$$
+
+In the following formulas the six coordinates are the Kummer basis in the order
+$$
+(S_0: x_1,x_2),\quad (RS_0:y_1,y_2),\quad (R:z_1,z_2).
+$$
+The residual primitive equation is
+$$
+d\bar Z=-\Delta\bar P\smile\bar c.
+$$
+
+### The six input coordinates
+
+From the exact tame model,
+$$
+\begin{aligned}
+\bar P_{\tau_5}
+&=(a-1)T_5+(x/a)L_5\\
+&=\iota(m-1)S_0-(n-1)RS_0,\\
+\bar P_{\tau_{17}}
+&=(b-1)T_{17}+(x/b)L_{17}\\
+&=-\iota(l-1)S_0-\iota(k-1)R.
+\end{aligned}
+$$
+The diagonal Frobenius at five is $hH_5$, while the residual diagonal at seventeen is zero.
+
+Use the tame valuations at both primes, the signed diagonal evaluation at five, and the equal-coordinate condition at seventeen. The resulting coordinates of $\Delta\bar P$ are
+$$
+\boxed{
+(x_1,x_2)=(\iota\Delta m,-\iota\Delta l),\qquad
+(y_1,y_2)=(-\Delta n,-\Delta n),\qquad
+(z_1,z_2)=(-\iota\Delta h,\iota\Delta k).
+}
+\tag{G}
+$$
+The sign of $z_2$ incorporates the valuation $-1$ of the second $R$-axis ratio at seventeen. The sign of $z_1$ follows from the squared-Frobenius Kummer reading at five.
+
+### The individual cubic functionals
+
+The full cubic calculations in [RELATIVE-RANK](INNER-SPEH-RELATIVE-RANK.md) give, for any input on the equal-middle-coordinate locus,
+$$
+\begin{aligned}
+\bar Z_{\Phi_5,\mathrm{off}}&=x_2S_0,\\
+\delta_5\bar Z_{\tau_5}&=z_2/\iota,\\
+\bar Z_{\Phi_{17},\mathrm{off}}
+&=(x_1S_0-z_1R)/2 .
+\end{aligned}
+\tag{H}
+$$
+
+The first and third coordinates supported at five give respectively the square readings $\zeta,\zeta^{-1}$ at seventeen. Both second-coordinate witnesses give zero there. At five the second $S_0$-axis witness gives the square reading $\zeta^2$, and the corrected $R$-axis witness contributes diagonal tame coefficient $+1$ per unit of the input coordinate in the $R$-basis. The equal-middle-coordinate witness gives zero five off-diagonal reading.
+
+In particular (H) uses more than the lower-entry minor in the rank note. Its upper-entry formula follows from the individual signed cubic evaluations.
+
+The local change rules are also necessary here. One first normalizes $c$, or reads on $\Phi^2$, where an input off-diagonal coboundary correction disappears. Once $c(\Phi)=0$, the residual primitive equation gives $\bar Z(\Phi^2)_{\rm off}=2\bar Z(\Phi)_{\rm off}$. Residual global coboundaries cannot change these off-diagonal Frobenius readings or the five tame diagonal.
+
+Substitution of (G) in (H) gives
+$$
+V_5=\Delta k,\qquad W_5=-\iota\Delta l\,S_0
+=-\Delta l(L-T).
+$$
+
+At seventeen,
+$$
+W_{17}=\tfrac{\iota}2(\Delta m\,S_0+\Delta h\,R).
+$$
+Writing $P=L_{17}$, $J_0=T_{17}$, one has
+$$
+\iota S_0=P/2+J_0,\qquad
+\iota R=-P/2+J_0.
+$$
+Since $1/4=1$ in characteristic three,
+$$
+(W_{17})_{21}=\Delta(m-h),\qquad
+(W_{17})_{12}=\tfrac12\Delta(m+h).
+$$
+This proves (9).
+
+### Off-diagonal tame values
+
+The first-order tame relation for the off-diagonal trace-free coefficient is
+$$
+(1-q)\bar Z_{\tau,\mathrm{off}}
+=\binom q2\bar C_\tau(A-B).
+$$
+The off-diagonal Frobenius action in the odd residual twist is trivial. At five $\bar C_\tau=0$. At seventeen $\bar C_\tau=1$, and $-q/2=1/2$. Thus
+$$
+\boxed{
+\bar Z_{\tau_5,\mathrm{off}}=0,\qquad
+\bar Z_{\tau_{17},\mathrm{off}}=(A-B)/2.
+}
 \tag{10}
 $$
-at seventeen.
 
-For clarity, (9) follows by decomposing the two tame matrices in the fixed signed axes. At five the $S_0$-coefficient is the coefficient of $j_{\rm coeff}(a-1-x/a)$, and the diagonal character at Frobenius gives the first $R$-coordinate $-j_{\rm coeff}h$. At seventeen the second $S_0,R$ coordinates are $j_{\rm coeff}(x/b-b+1)$ and $j_{\rm coeff}(x/b+b-1)$, respectively. Substitution in the two off-diagonal cubic readings of the rank note gives (9).
+## 5. Tame projections before division
 
-The gauge changes obey the same representative rules as at lower degree. An integral scaled matrix gauge adds the corresponding even residual coboundary to $\bar P$, and subtracts its zero-cochain times $c$ from $\bar Z$. The Kummer gauge must be made locally before reading Frobenius, or one can first compare the Frobenius squares. The scalar multiplier in (N) is one residually, so it adds no new representative ambiguity in these readings.
+The key precision here is modulo 27, before dividing by nine.
 
-## 5. One tame-identity calculation in every degree
-
-This is the structural simplification. Write
+At a fixed special place write $A=A(x)$, $B=A(rx)$. Let $\mathcal M_g$ denote the action operator on the second factor of (N0). The group relation gives
 $$
- A=A(x),\quad B=A(rx)
+\mathcal M_\Phi J_\tau
+=\sum_{i=0}^{q-1}\mathcal M_\tau^iJ_\tau+
+(\mathcal M_\tau^q-1)J_\Phi.
+\tag{I}
 $$
-for the local logarithm matrices of (2), and $W=\bar Z_{\Phi,\mathrm{off}}$.
 
-The tame action on a matrix $M$ is
-$$
-                  M\longmapsto e^{3A}Me^{-3B}.
-$$
-On $CI+3Z$, at the $i$-th inertia power, the terms needed for the diagonal and scalar projections modulo $27$ are
-$$
- \begin{split}
- CI+3Z+3iC(A-B)
- +9i(AZ-ZB)
- +9i^2 C\big((x+rx)I/2-AB\big).
- \end{split}
- \tag{11}
-$$
-The possibly relevant exponential cubic terms with denominator six are off diagonal on $CI$. Their products with $3Z$ are divisible by $27$. This observation is necessary at residue characteristic three.
+Write $s(X)=\mathrm{tr}(X)/2$ and $\delta(X)=(X_{11}-X_{22})/2$. Put $V=\delta Z_\tau$ and $W=\bar Z_{\Phi,\mathrm{off}}$.
 
-Insert (11) into the relation $\Phi\tau=\tau^q\Phi$. At seventeen substitute (10). In both projections the remaining inertia summands are proportional to
+### Frobenius side
+
+Write the diagonal upper entry of $F_\Phi(x)$ as $f(x)$ and set
 $$
-                         i+i^2.
+t=f(x)/f(rx),\qquad
+c_t=(t+t^{-1})/2,\qquad h_t=(t-t^{-1})/2.
 $$
-Their sum for $0\le i\le16$ vanishes modulo three, since $136+1496=1632$. This is the same cancellation as the explicit third-degree calculation, now valid for the whole series.
-
-At five the inertia summands vanish in the diagonal projection because $C_{\tau_5}=0\bmod3$ and the off-diagonal tame reading of $Z$ is zero.
-
-The scalar equation at seventeen gives
+The following are exact:
 $$
- \frac{\chi_{17}-1}{9}
-  =\tfrac12\mathrm{tr}((A-B)W)
-  =-F,
- \qquad F=\Delta l\,\Delta m-\Delta k\,\Delta h .
- \tag{12}
+\begin{aligned}
+s(\mathcal M_\Phi J_\tau)
+&=q\chi_q\left(c_tC_\tau(q^2x)+3h_tV(q^2x)\right),\\
+\delta(\mathcal M_\Phi J_\tau)
+&=q\chi_q\left(h_tC_\tau(q^2x)+3c_tV(q^2x)\right).
+\end{aligned}
+\tag{J}
 $$
-Together with (7) this gives $(\chi_5-1)/3=-F$.
 
-The seventeen diagonal equation, using (3) and (9), is
+The off-diagonal entries of $J_\tau$ have no effect on either expression because both Frobenius factors are diagonal in this basis.
+
+At five,
 $$
- \boxed{\Delta j+\Sigma k\,\Delta m-\Sigma l\,\Delta h=0.}
- \tag{17}
+h_t\equiv3\Delta h\bmod9,\qquad c_t\equiv1\bmod9.
 $$
-The five diagonal equation is
+At seventeen,
 $$
- \boxed{D\Delta k+F\Delta k+\Delta h+\Sigma n\,\Delta l=0.}
- \tag{5}
+h_t\equiv9\Delta j\bmod27,\qquad c_t\equiv1\bmod81.
 $$
-In the five equation the term $+\Delta h$ uses exactly the scalar normalization $C_{\tau_5}/3=-1$. An uncontrolled positive-degree scalar correction there would change this equation.
+These follow directly from the square-root ratio (3), using the first-order substitution expansion for $a_q(q^2x)$.
 
-Equations (17) and (5) are two scalar formal identities. They no longer involve any unknown global cochain.
+### Inertia side
 
-### Integral induction for the adjoint coefficients
-
-At every degree $d\ge2$, take an integral scaled base correction with the chosen local series through degree $d-1$, extending the new local series coefficient arbitrarily. The scaled deformation equation has integral right hand side divisible by three. Local solutions are integral by (2)–(3). The obstruction injection and integral degree-one restriction arguments of `INNER-SPEH-THIRD-CORRECTION.md`, lines 231–267, apply with $6$ replaced by $2d$.
-
-The remaining rational discrepancy is a combination of the two integral torsion directions in the rank note. In local series coordinates these change $a_d,b_d$ by units times their coefficients.
-
-Suppose a common denominator is necessary. Scale its two coefficients and the corresponding new trace-free primitive minimally. The normalized odd-twist injection gives integrality of the scaled primitive. The lower terms disappear in the two divided tests. Equivalently, in (17) and (5) retain only the part linear in the two new coefficients. This gives
+For either projection the expansion modulo 27 is
 $$
- (1-r^d)
- \begin{pmatrix}
- -(d+1)&-d\\
- -d&d-1
- \end{pmatrix}
- \binom{\widetilde a_d}{\widetilde b_d}=0.
- \tag{13}
+\begin{aligned}
+\mathcal M_\tau^i(CI+3Z)
+={}&CI+3Z+3iC(A-B)\\
+&+9i(AZ-ZB)\\
+&+9i^2C\big((x+rx)I/2-AB\big).
+\end{aligned}
+\tag{K}
 $$
-The determinant of the displayed matrix is $1+d^2$ in characteristic three, always a unit.
+The displayed equality is asserted after scalar or diagonal projection. Cubic exponential terms have valuation two, but they are off diagonal on $CI$. Their products with $3Z$ vanish modulo 27. Terms of total exponential degree at least four have valuation at least three.
 
-For $d<m$, this contradicts primitive scaling. Thus the degree-$d$ correction can be taken integral in the scaled coordinates, and the new $Z_d$ is integral by the same normalized injection.
+At seventeen use
+$$
+A\bar Z_{\tau,\mathrm{off}}-
+\bar Z_{\tau,\mathrm{off}}B
+=(A^2+B^2)/2-AB.
+$$
+The inertia-sum corrections are therefore multiples of
+$$
+\sum_{i=0}^{16}(i+i^2)=1632,
+$$
+which vanishes modulo three. At five both terms in question have zero projected correction since $\bar C_\tau=0$ and $\bar Z_{\tau,\mathrm{off}}=0$.
 
-This induction uses only the previously known scalar coefficients in the divided diagonal calculation. The new scalar multiplier cannot contribute there through the constant trace-free entry, which is zero. The trace-free equation can therefore be settled before normalizing the new scalar coefficient in §3.
+Thus in both projections
+$$
+\sum_{i=0}^{q-1}\mathcal M_\tau^iJ_\tau
+\equiv qJ_\tau\pmod{27}.
+\tag{L}
+$$
 
-At $d=m$ one may take any integral scaled base correction because the two pure degree-$m$ terms cancel. The same reasoning makes the trace-free primitive integral if a lift exists. The inhomogeneous residual parts of (17) and (5) must now vanish.
+For the last term of (I), expansion (K) gives
+$$
+(\mathcal M_\tau^q-1)J_\Phi
+\equiv 9q(AW-WB)
+\pmod{27}
+\tag{M}
+$$
+after either projection.
+
+Here are the specific reasons why the omitted terms vanish:
+
+* The linear term in $C_\Phi$ is off diagonal.
+* The quadratic scalar term has a factor $9C_\Phi$, and $\bar C_\Phi=0$ after local Kummer normalization.
+* The diagonal part of $Z_\Phi$ multiplied by $A$ or $B$ is off diagonal.
+* Higher terms are negligible by the same factorial and parity bounds as in (K).
+
+This establishes that the unknown Frobenius scalar and the unspecified Frobenius diagonal of $Z$ do not affect the divided equations.
+
+### Deriving (12) and (17) at seventeen
+
+At seventeen use the established normalization (6), (J), (L), and (M). The scalar equation is
+$$
+q\chi_q C_\tau(q^2x)-qC_\tau(x)
+=9q\,s(AW-WB)\pmod{27}.
+$$
+Although $C_\tau$ is only specified modulo nine in this local gauge, the unknown error cancels: if $C_\tau=1+9E$, then
+$$
+9(E(17^2x)-E(x))\equiv0\pmod{27}.
+$$
+The cross term $3h_tV$ in (J) is divisible by 27.
+
+After division by $9q$,
+$$
+\nu=s(AW-WB)=\tfrac12\mathrm{tr}((A-B)W).
+$$
+
+The diagonal equation is
+$$
+9q\Delta j+3q(V(17^2x)-V(x))
+=9q\,\delta(AW-WB)\pmod{27}.
+$$
+The substitution difference in the second term is divisible by nine. Consequently
+$$
+\Delta j=\delta(AW-WB).
+$$
+
+For a general off-diagonal matrix $W$ with $W_{21}=w_-,W_{12}=w_+$, and $A=bT+(x/b)L$, one has
+$$
+\begin{aligned}
+s(AW-WB)&=\tfrac12(\Delta b\,w_-+\Delta(x/b)\,w_+),\\
+\delta(AW-WB)&=\tfrac12(\Sigma b\,w_- -\Sigma(x/b)\,w_+).
+\end{aligned}
+\tag{N}
+$$
+Substitute
+$$
+w_-=\Delta m-\Delta h,\qquad
+w_+=(\Delta m+\Delta h)/2.
+$$
+Using $1/2=-1$ in characteristic three gives
+$$
+\begin{aligned}
+s(AW-WB)
+&=-\Delta l\,\Delta m+\Delta k\,\Delta h,\\
+\delta(AW-WB)
+&=-\Sigma k\,\Delta m+\Sigma l\,\Delta h.
+\end{aligned}
+$$
+
+Hence
+$$
+\boxed{\nu=-F,\qquad F=\Delta l\,\Delta m-\Delta k\,\Delta h,}
+\tag{12}
+$$
+and
+$$
+\boxed{\Delta j+\Sigma k\,\Delta m-\Sigma l\,\Delta h=0.}
+\tag{17}
+$$
+
+The multiplier transfer (7) now gives $\mu=-F$.
+
+### Deriving (5) at five
+
+At five use $C_\tau/3=-1\bmod3$, $h_t=3\Delta h\bmod9$, and $c_t=1\bmod9$ in the diagonal identity (J).
+
+Subtract $3qV(x)$ from the inertia sum and divide by $9q$. The result is
+$$
+-\Delta h+
+\frac{V(25x)-V(x)}3+
+\mu V
+=\delta(AW-WB)\pmod3.
+$$
+Here
+$$
+\frac{25^d-1}{3}\equiv-d\bmod3
+$$
+in every degree. Thus
+$$
+-\Delta h-DV+\mu V=\delta(AW-WB).
+$$
+
+Use the five entries of (9),
+$$
+V=\Delta k,\qquad W=-\Delta l(L-T).
+$$
+Applying the diagonal formula (N), with $a$ in place of $b$, gives
+$$
+\delta(AW-WB)=-\tfrac12\Sigma n\,\Delta l
+=\Sigma n\,\Delta l.
+$$
+Consequently
+$$
+-\Delta h-D\Delta k-F\Delta k=\Sigma n\,\Delta l,
+$$
+or
+$$
+\boxed{D\Delta k+F\Delta k+\Delta h+\Sigma n\,\Delta l=0.}
+\tag{5}
+$$
+
+The positive sign preceding $\Delta h$ in the final equation depends on the stronger five scalar normalization. Residual vanishing of $C_\tau$ alone would not imply this identity.
+
+**Solving the equations.** Holding all lower coefficients fixed, the coefficient pair $(a_d,b_d)$ contributes to the two left sides in the order (17), (5) by the matrix in (13), with its factor $1-r^d$. Indeed $m,n$ vary by $a_d$, $l,k$ by $b_d$, and $h,j$ by $-d a_d,-d b_d$ in degree $d$. All differences have zero constant term. Thus the new coefficients are forced through degree $M-1$, and irrelevant in degree $M$. We use these equations only as necessary conditions.
 
 ## 6. Order five
 
@@ -288,7 +654,7 @@ The last equality uses $1+r+r^2+r^3+r^4=0$ in characteristic three.
 
 This is nonzero for every primitive fifth root. In particular it does not require choosing between the two traces in $E$.
 
-**Proposed conclusion:** the first periodic list $(0,1,\lambda,-\lambda,-1,0)$ does not lift for either root of $\lambda^2+\lambda-1=0$. The dimensions drop to two at length six and to one at length seven, by the final argument of `INNER-SPEH-MAXIMAL-TOWERS.md`.
+**Conclusion under these inputs:** the first periodic list $(0,1,\lambda,-\lambda,-1,0)$ does not lift for either root of $\lambda^2+\lambda-1=0$. The dimensions drop to two at length six and to one at length seven, by the final argument of `INNER-SPEH-MAXIMAL-TOWERS.md`.
 
 ## 7. Order ten and the common finite test
 
@@ -421,7 +787,7 @@ for m in [4,5,8,10]:
 
 ## 9. Order six: do not discard the nilpotent
 
-**Conditional extension.** For this part assume the integral recurrence and its homogeneous denominator test apply after the following change of coefficients, *before* cancelling any factor $1-r^d$. This would address the remaining trace $\lambda=1$.
+For $\lambda=1$ we verify the integral recurrence after the following change of coefficients, *before* cancelling any factor $1-r^d$.
 
 ### 9.1 The coefficient ring
 
@@ -633,7 +999,7 @@ $$
 $$
 
 
-The following independent Python check tests each of the nine prime-field coefficient pairs at each step. The unique solutions already lie in the prime field; the base-field injectivity above ensures there are no additional solutions in the unramified residue field. The degree-six defect is $(\delta,-\delta)$, invisible upon setting $\delta=0$. This is an arithmetic exclusion only if the integral induction in §§3–5 applies as stated.
+The following independent Python check tests each of the nine prime-field coefficient pairs at each step. The unique solutions already lie in the prime field; the base-field injectivity above ensures there are no additional solutions in the unramified residue field. The degree-six defect is $(\delta,-\delta)$, invisible upon setting $\delta=0$. Together with the integral induction above this excludes the order-six ratio for a base-valued tower.
 
 ~~~python
 from itertools import product
