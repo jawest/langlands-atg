@@ -81,7 +81,7 @@ For every $k$ at least $\max(2,\lfloor(k-1)/2\rfloor)$ such realizations
 agree as actual Galois representations at every place, including $3$,
 but are pairwise nonisomorphic globally over every finite extension. For $6\mid k$ even the global kernels may differ despite equality of
 all local kernels: a prime over three in the intersection has one prolongation in one field and three in the other. Separately, one realization in every even length is obtained over the
-same coefficient field. In odd length we give a sharp field criterion
+same coefficient field. In every length the local strings and a parity argument force the global filtration. In odd length we give a sharp field criterion
 in the presence of a Tate shift.
 The arithmetic input is a single four-dimensional localization
 calculation at $3$. It controls all higher even twists of an adjoint representation,
@@ -168,6 +168,8 @@ Theorem~\ref{many} distinguishes the resulting extensions and
 determines their minimal coefficient fields relative to the seed.
 Section~\ref{even} gives a second construction over the seed field in
 every even length and a linear criterion for a possible extension to odd lengths.
+Theorem~\ref{chains} shows that every realization admits the indicated
+order of extension, and is necessarily indecomposable in odd length.
 In odd length Theorem~\ref{classify} classifies the shifted realizations
 with the natural self-duality multiplier. The term geometric means unramified
 outside finitely many places and de Rham at the coefficient prime.
@@ -1143,6 +1145,104 @@ successively, keeping each previous choice under truncation. All matrices
 preserve polynomial parity, giving the asserted splitting. This is a
 system of finite-dimensional representations, with no assertion about
 a lattice uniform in the length.
+\end{proof}
+
+\subsection{The order of the constituents is forced}\label{order}
+So far we have chosen the extension order. In fact one local
+nilpotent imposes two chains, and the calculation at three puts them in
+the right order. No hypothesis on a shift or pairing is needed.
+
+\begin{theorem}\label{chains}
+Let $V$ be \emph{any} realization as in Theorem~\ref{main}, with the
+fixed seed, over a finite extension of $E_0$. There is a unique filtration
+\[
+ V=V_0\supset V_1\supset\cdots\supset V_k=0,\qquad
+                   V_i/V_{i+1}\simeq R_0(i).
+\]
+Every subrepresentation has as constituents a terminal segment of the
+even indices and a terminal segment of the odd indices, possibly empty.
+These assertions persist after finite base and coefficient extensions;
+no new subrepresentations appear. For $k=2m$ the number of subrepresentations
+is at most $(m+1)^2$, with equality exactly for the direct sum of the
+two parity parts. For $k=2m+1$ it is at most $m^2+m+2$, and $V$ is
+absolutely indecomposable even after every finite base extension.
+\end{theorem}
+
+\begin{proof}
+The seed stays absolutely irreducible on open subgroups by the inertia
+argument of \S\ref{alllocal}, and the twists stay distinct. A subobject
+is determined by its constituent set: the dimension formula for sum and
+intersection, applied to each multiplicity, gives union and intersection
+of these sets. After restriction to an open normal subgroup every
+subobject is therefore stable under the whole group, since its constituents
+are. Pass to the normal core for arbitrary open subgroups. The same
+argument with coefficient conjugation and Galois descent handles scalar
+extension. We can work over the original fields.
+
+At five number the arithmetic Frobenius degrees $0,\ldots,k$ as in
+\S\ref{strings}. For a subobject with indicator $u_i$ on the seed twists,
+its degree-$j$ multiplicity is $u_{j-1}+u_j$, taking missing entries
+as zero. Indeed generalized eigenspaces are exact here. The two strings
+$[0,k-1]$ and $[1,k]$ make $N$ injective from degree $j$ to $j+1$ for
+$1\le j\le k-2$. On the subobject this gives
+\[
+             u_{j-1}+u_j\le u_j+u_{j+1},
+             \qquad\text{hence}\qquad u_{j-1}\le u_{j+1}.
+\]
+This is the assertion about parity. In a composition series, read from
+subobject to quotient, each parity thus occurs in decreasing order.
+
+If two consecutive entries are $i,j$ with $i<j$, their difference
+$d=j-i$ is odd. The corresponding subquotient is an extension of
+$R_0(j)$ by $R_0(i)$, crystalline at three. Its trace-zero class in
+$H^1(\GQ,W(-d))$ vanishes by Proposition~\ref{van}: it is zero locally
+at three and localization there is injective. Its scalar class vanishes
+as well. Indeed $H^1_f(\Q_3,E(-d))=0$ by the filtration, and
+$H^1(\Q_q,E(-d))=0$ for $q=2,5,17$ by local duality and Euler
+characteristic. Localization at these four places is jointly injective:
+modulo the uniformizer the character is $\omega$, and the Kummer basis
+$2,3,5,17$ is detected by the four valuations. The integral argument of
+Proposition~\ref{van} applies since none of these local residual
+characters is trivial. We can therefore interchange the two entries.
+Sorting the series gives the asserted filtration; multiplicity one gives
+uniqueness with the indicated graded pieces.
+
+In even length the two terminal segments give the bound directly.
+Equality forces both full parity subobjects to exist, hence a direct
+sum. Conversely intersecting each summand with $V_i$ gives all its
+terminal segments. Proposition~\ref{unif} realizes equality.
+
+Suppose $k=2m+1$. A nontrivial decomposition would split the two
+Jordan blocks of $N$ between its summands, giving each summand odd
+dimension $k$, whereas every constituent has dimension two.
+To count subobjects, at least one consecutive extension starting
+at an even index and one starting at an odd index must be nonsplit.
+Here is a local proof of this last assertion. Choose lifts of the two
+seed vectors in each slot in the appropriate Frobenius degrees, with
+the filtration respected. Where $V_i/V_{i+2}$ splits, choose the lifts
+in slot $i$ to respect that splitting modulo $V_{i+2}$; these choices
+are independent. The nilpotent raises Frobenius degree by one, so
+in the two copies (higher degree first) it has shape
+\[
+              \begin{pmatrix}A&I\\ B&C\end{pmatrix}
+\]
+where $A,C$ shift by one slot, $B$ by two, and the identity comes
+from the seed. At a split edge both one-step coefficients vanish.
+If all edges of one parity split then $CA=0$. The kernel is the graph
+of $-A$ on $\ker(B-CA)$, so every two-step coefficient of $B$ is
+nonzero. A path from slot zero in the lower copy to slot $2m$ in the
+higher copy would need an even number of one-step moves. It cannot
+use two, as successive one-step moves start in opposite parities.
+The unique remaining path alternates the identity and $B$, giving
+a nonzero entry of $N^k$, a contradiction.
+
+Write $a,b$ for the numbers of omitted initial even and odd slots,
+so $0\le a\le m+1$, $0\le b\le m$. A nonsplit edge $i$ forces
+inclusion of $i+1$ whenever $i$ is included, by passage to
+$V_i/V_{i+2}$. An even such edge $2r$ excludes $a\le r,\ b\ge r+1$;
+an odd one $2s+1$ excludes $b\le s,\ a\ge s+2$. These rectangles
+are disjoint and have sizes $(r+1)(m-r)$ and $(s+1)(m-s)$, each
+at least $m$. This leaves at most $(m+2)(m+1)-2m$ possibilities.
 \end{proof}
 
 \subsection{A criterion independent of the choice of correction group}
