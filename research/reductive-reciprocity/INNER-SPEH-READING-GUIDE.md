@@ -97,6 +97,9 @@ Each row links to proof modules; some import earlier results in this table. Its 
 
 | Proof module | Scope |
 |---|---|
+| [JLRectangle](../../lean/reductive-reciprocity/ReductiveReciprocity/JLRectangle.lean) | The correcting rectangle is square-zero. The commutator iterates have the stated binomial formula and are linearly independent through degree $n-2$. This checks the polynomial basis, not the global lifting theorem. |
+| [JLGradedCorner](../../lean/reductive-reciprocity/ReductiveReciprocity/JLGradedCorner.lean) | The integer divisibility for the moving corner, including the extra factor from the 3-adic valuation of the step multiplier. |
+| [JLParameterIdeal](../../lean/reductive-reciprocity/ReductiveReciprocity/JLParameterIdeal.lean) | Bounds the number of distinct classes by cancellation modulo a principal ideal, allowing repeated representatives. The two operator bounds are inputs. |
 | [JLScalarExtension](../../lean/reductive-reciprocity/ReductiveReciprocity/JLScalarExtension.lean) | Constructs the witnesses over the coordinate ring and transports their values along an arbitrary unital ring map. Derives the class count from the stated reduction data, without assuming the coefficient map is onto. |
 | [JLAverageDet](../../lean/reductive-reciprocity/ReductiveReciprocity/JLAverageDet.lean) | Block determinant in arbitrary length, flattened four-slot example, and transfer of invertibility from equal determinants in lattice coordinates. Does not construct the average. |
 | [JLProfileMoment](../../lean/reductive-reciprocity/ReductiveReciprocity/JLProfileMoment.lean) | Proves the tail counts on primitive digit pairs and the exact mean of $9^s$ for positive depth. The finite computation alone is not a Haar-measure theorem. |
