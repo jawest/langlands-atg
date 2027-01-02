@@ -80,7 +80,7 @@ degree $k$ and full index at $5,17$, split elsewhere.
 For every $k$ at least $\max(2,\lfloor(k-1)/2\rfloor)$ such realizations
 agree as actual Galois representations at every place, including $3$,
 but are pairwise nonisomorphic globally over every finite extension. For $6\mid k$ even the global kernels may differ despite equality of
-all local kernels. Separately, one realization in every even length is obtained over the
+all local kernels: a prime over three in the intersection has one prolongation in one field and three in the other. Separately, one realization in every even length is obtained over the
 same coefficient field. In odd length we give a sharp field criterion
 in the presence of a Tate shift.
 The arithmetic input is a single four-dimensional localization
@@ -1054,65 +1054,64 @@ Chebotarev: similarity of nonsemisimple matrices is not a closed relation.
 
 
 \begin{proposition}\label{inertia}
-In the degree-divisible-by-six example every finite prime of $K_T$
-away from three splits completely in $K_V K_{V'}$. At three the
-decomposition group in the two Kummer coordinates is a rank-one
-closed subgroup of the line $t=(M/L)s$, and equals its inertia
-subgroup. Each individual $\Z_3$-extension therefore has open
-inertia above three.
+For $b=3$ as in Theorem~\ref{fields}, every finite prime of $K_T$
+away from three splits completely in $K_V K_{V'}$. Over each prime
+of $K_T$ above three there is \emph{one} prime of $K_V$ but
+\emph{three} primes of $K_{V'}$. The decomposition group equals inertia
+in both extensions. More precisely, in the compositum its image in
+the Kummer coordinates is
+\[
+                           \Z_3(1,M/L).
+\]
+Here primes of an infinite algebraic extension mean prolongations of
+valuations, with the usual profinite decomposition groups.
 \end{proposition}
 \begin{proof}
-At a prime over $q\ne3$, membership in $\ker T$ forces
-$\eps=1$. The Kummer classes of local units
-vanish in rational cohomology. Thus away from $3,5,17$
-they vanish on this kernel. At $5,17$ the relevant uniformizer class
-is detected by the special seed: its inertia logarithm is the tame
-coordinate, and an element acting trivially on the seed and with
-$\eps=1$ has zero such coordinate. Equivalently the extension of the
-two seed characters represents a nonzero multiple of the local
-uniformizer class. This proves splitting.
+At a prime over $q\ne3$, membership in $\ker T$ forces $\eps=1$.
+Away from $3,5,17$ both Kummer classes are locally zero in rational
+cohomology, so vanish on this kernel. At $5,17$ the extension of the
+two local seed characters represents a nonzero multiple of the
+uniformizer class: the local rational Kummer space is one-dimensional
+and the seed has nonzero monodromy. The uniformizer coordinate
+therefore also vanishes on $\ker T$.
 
-At three the logarithms give the stated line on $\ker T$. We verify
-that the image is not zero. Otherwise the nonzero local Kummer class
-of five would descend to a continuous cocycle on the matrix image
-$T(G_{\Q_3})$. The ordinary seed has diagonal characters
-$\psi\eps\chi^{-1},\chi$, with $\chi$ unramified and
-$\chi^2\ne\psi$. Here $\chi$ is the actual ordinary quotient character,
-not the witness used in \S\ref{seed}. Indeed the ordinary line of type A
-\cite[\S2.1]{Sn} descends from a finite normal extension by its unique
-inertial cyclotomic weight, and the weight-zero crystalline quotient
-is unramified. Its reduction is the unique unramified constituent
-of $1\oplus\psi\omega$, hence trivial, whereas $\psi(3)=-1$.
+At three the logarithms give the relation $t=(M/L)s$ on the local
+kernel. The integral assertion is the point. Let $D_3$ now denote
+the local absolute Galois group, and let $H$ be its closed commutator
+subgroup. There is an $h\in H$ with $c_5(h)$ a $3$-adic unit.
+Indeed $5$ is not a cube modulo nine. Its nonzero mod-three Kummer
+class cannot inflate from the abelianization: the latter has zero
+$H^1$ with coefficients in $\F_3(1)$, by commuting with an element
+acting by $-1$. Notice $H$ lies in inertia and kills $\eps$ and
+the residual seed $1\oplus\psi\omega$.
 
-Take the common kernel of $\eps$ and both diagonal characters in
-this matrix image. On it the descended cocycle would restrict to an
-equivariant additive homomorphism to $E(1)$. This kernel has a finite
-filtration: first take the upper unipotent entry of the constant
-matrix, then the even polynomial degrees. The first quotient has
-character $\theta=\psi\eps\chi^{-2}$, and subsequent quotients are
-subgroups of the adjoint layers with characters
+Choose $\delta\in D_3$ with $\eps(\delta)=-1$ and $\psi(\delta)=-1$.
+This is possible by total ramification of the cyclotomic tower at
+three and the unramified quadratic character $\psi$ there.
+In particular $\bar R(\delta)=I$. As before, scale the polynomial
+coordinate so the correction is the identity modulo $\mathfrak m$.
+Then $T(\delta)$ is a matrix congruent to $I$ followed by $D_{-1}$.
+The latter commutes with every even polynomial matrix.
+Thus if $h_n\in H$ has $T(h_n)\equiv I\bmod\mathfrak m^n$, then
 \[
-                  \eps^{2j},\quad
-                  \eps^{2j}\theta,\quad
-                  \eps^{2j}\theta^{-1}\qquad(j\ge1).
+ h_{n+1}=[\delta,h_n],\qquad
+ T(h_{n+1})\equiv I\bmod\mathfrak m^{n+1},\qquad
+ c_5(h_{n+1})=-2c_5(h_n),
 \]
-Indeed the first nontrivial coefficient of a determinant-one matrix
-is trace zero; conjugation by the constant matrix and dilation of $x$
-give the asserted action. These compact additive subgroups may be
-tensored with $\Q_3$ to test continuous homomorphisms. None of the
-characters, even after coefficient conjugation, equals $\eps$:
-compare inertia exponents and then use $\chi^2\ne\psi$.
-Thus the homomorphism is zero, by induction up the filtration.
-The cocycle would factor through the abelian diagonal quotient, where
-it is a coboundary by commuting with any element on which $\eps\ne1$.
-This contradicts $L\ne0$.
+using $[a,b]=aba^{-1}b^{-1}$. Start with $h_1=h$. Compactness now
+gives an element of inertia in $\ker T$ with first coordinate a unit.
+Consequently inertia fills the whole integral line.
 
-Finally the image from the local kernel is already obtained on inertia.
-Indeed conjugation by an inertia element with $\eps=-1$ negates its
-Kummer vector, so the commutator gives $-2$ times the vector on inertia.
-As $-2$ is a $3$-adic unit the images coincide. Both forms in
-\eqref{rows} are nonzero on this line.
+The determinants of $(1,M/L)$ against the two primitive kernel vectors
+in the previous proof are $4$ and $-4M/L$. Their valuations are zero
+and one, respectively. These give the indices of the projected
+decomposition groups, hence the claimed numbers of primes.
 \end{proof}
+
+The last asymmetry concerns a fixed prime of the \emph{global intersection}.
+For any one embedding into $\overline{\Q}_3$, adjoining either field
+to $\Q_3$ gives the same algebraic extension by equality of the local
+kernels. The number of prolongations of the prime is different.
 
 \section{A uniform even tower and the cost of a shift}\label{even}
 
