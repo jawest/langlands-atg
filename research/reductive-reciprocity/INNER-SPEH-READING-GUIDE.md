@@ -6,6 +6,16 @@
 
 At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target instead has two chains, each $k$ dots long. Both pictures use the same $2k$ dots with the same graded dimensions. Reading off the Frobenius eigenvalues alone cannot tell which arrows connect them. The challenge is to change the arrows with **one global representation**, not to draw a different picture separately at each prime.
 
+## The answer for this seed, in every length
+
+[The parity criterion (five-page PDF)](jl-parity-criterion/jl-parity-criterion.pdf) · [TeX](jl-parity-criterion/jl-parity-criterion.tex). This is the shortest route to the classification. Keep the paper's fixed modular seed, prescribed local parameters, and arithmetic inputs in §1. Compare the good Frobenius matrices integrally on a **single pair of stable lattices**, allowing the conjugator to change with the prime.
+
+* **Odd length $k$ (dimension $2k$):** agreement on a density-one set forces a global characteristic-zero isomorphism.
+* **Even length:** the only possible ambiguity comes from one scalar Kummer class repeated on $1\to2,3\to4,\ldots,k-3\to k-2$. Both parity blocks must be the same on the two sides in suitable bases, and the Kummer norms must agree up to scale. Either there is no globally distinct companion or there are uncountably many.
+* **Local versus global:** agreement at good primes as above yields an integral isomorphism on each whole decomposition group, possibly on different fixed lattices. Yet in the exceptional case even finite base extension does not erase the global difference.
+
+For the idea, read **Lemma 3** on p. 2 and **Lemma 4** on p. 3. Let the shorter arrows decay faster to see all distances through one change of basis. Then three consecutive steps suffice to force a change to repeat every other step. The final page gives the explicit norm test over the unramified quadratic field and explains how two elements compared together recover what every place misses. This is a paper proof; the Lean checks below cover individual steps.
+
 ## A two-page starting point
 
 [One kernel at every precision (PDF)](jl-integral-companions/jl-integral-companions.pdf) · [TeX](jl-integral-companions/jl-integral-companions.tex). Two group elements separately admit changes of basis, but comparing both in one basis recovers the parameter. This gives an exact count of globally distinct scalar shears with the same congruence kernels and integrally isomorphic local restrictions. With residue field of size nine the first three counts are **6, 54, 486**. The application uses the even construction and Kummer independence below, not the signed higher corrections. Local isomorphism to one another is not local splitting against a fixed reference.
@@ -62,6 +72,8 @@ Each row points to a stand-alone proof module. Its matching test file is one dir
 
 | Proof module | Scope |
 |---|---|
+| [JLParityPropagation](../../lean/reductive-reciprocity/ReductiveReciprocity/JLParityPropagation.lean) | Three explicit graph laws imply propagation, the support rule and conditional odd exclusion. The construction of the labels and the geometric hypotheses are separate. |
+| [JLCommutingShift](../../lean/reductive-reciprocity/ReductiveReciprocity/JLCommutingShift.lean) | Power formula for commuting shifts, obstruction for a full matching with the stated nilpotency index and a truncated control. |
 | [JLNilpotentReading](../../lean/reductive-reciprocity/ReductiveReciprocity/JLNilpotentReading.lean) | Determinant and trace identities for two-sided nilpotent changes of basis, four-arrow relation and middle scaling. The perturbation and compactness argument supplying these matrices is not formalized here. |
 | [JLFilteredLimit](../../lean/reductive-reciprocity/ReductiveReciprocity/JLFilteredLimit.lean) | Lemma 3: derive the product identity by taking limits with bounded intertwiners and inverses. The construction of the sequences from Galois data is external. |
 | [JLBlockTrace](../../lean/reductive-reciprocity/ReductiveReciprocity/JLBlockTrace.lean) and [JLSingularArrow](../../lean/reductive-reciprocity/ReductiveReciprocity/JLSingularArrow.lean) | The two last-digit tests: Cayley–Hamilton on the paired blocks, and a three-by-three minor of the singular arrow. No block shape is imposed on the conjugator. |
