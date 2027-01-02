@@ -1,0 +1,565 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={The parity criterion for integral Frobenius companions}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\WD}{WD}
+\DeclareMathOperator{\Fil}{Fil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GQ}{G_{\Q,S}}
+\title[The parity criterion]{The parity criterion for integral Frobenius companions\\
+after Jacquet--Langlands transfer}
+\author{Working research note}
+\date{Draft for review, 2 January 2027}
+\begin{document}
+\begin{abstract}
+For a fixed modular seed with $k$ consecutive twists and two prescribed
+monodromy strings of length $k$, we classify the global ambiguity left
+by integral conjugacy of good Frobenius matrices. In odd length there
+is none. In even length the only ambiguity is an odd-to-even Kummer
+shear with unchanged norm up to scale. In particular, comparison one
+element at a time on a density-one set of good primes implies comparison
+on each entire decomposition group, possibly after changing the lattices.
+The result is conditional on the arithmetic inputs specified below.
+\end{abstract}
+\maketitle
+
+\section{What the good primes remember}
+Suppose one knows the integral similarity class of every good Frobenius
+matrix but not which bases relate the matrices at different primes.
+Even the entire list need not determine a global representation.
+In our example there is just one way this information can be lost.
+For length eight (dimension sixteen), draw the slots and the arrows that are allowed to vary:
+\[
+ 0\qquad 1\longrightarrow2\qquad3\longrightarrow4
+              \qquad5\longrightarrow6\qquad7.
+\]
+The arrows cannot vary independently. Each carries the same Kummer
+class. The two unused endpoints are essential.
+
+Set $S=\{2,3,5,17,\infty\}$, $G=G_{\Q,S}$ and take $E/\Q_3$ finite
+containing the coefficients of the fixed seed $R=R_0$ of~\cite{JL}.
+Write $\eps$ for the cyclotomic character and $P=\ker(R,\eps)$.
+Fix $k\ge3$. Take any two realizations $V,V'$ as in~\cite[Theorem 2]{JL},
+with this seed, crystalline at three and with the prescribed finite-place
+parameters. Their constituents are $R(i)=R\otimes\eps^i$, $0\le i<k$,
+and at five and seventeen the monodromy consists of two strings of
+length $k$. We call them \emph{integral companions} if there exist
+stable lattices, one fixed on each side, on which the Frobenius matrices
+are integrally conjugate on a density-one set of good primes.
+
+\begin{theorem}\label{main}
+Under the inputs below, globally nonisomorphic $V,V'$ are integral
+companions if and only if $k$ is even and, in suitable bases over $E$,
+\begin{equation}\label{shear}
+ V(g)=(I+c(g)J)T(g),\qquad V'(g)=(I+c'(g)J)T(g),
+\end{equation}
+with the following properties:
+\begin{enumerate}
+\item $T$ is a common lower block triangular representation with the
+given diagonal, preserving the even and odd slots separately. The map
+$J$ carries each odd slot identically to its successor if present,
+vanishing otherwise and on even slots. Also $T(g)JT(g)^{-1}=\eps(g)J$.
+\item In the basis of Kummer classes $\kappa_5,\kappa_{17}$ the
+cocycles $c,c'$ have nonproportional coefficient pairs $(a,b),(a',b')$
+over $E$, and for some $\lambda>0$,
+\[
+            |a'u+b'v|=\lambda|au+bv|
+                 \qquad ((u,v)\in\Z_3^2).
+\]
+\end{enumerate}
+\end{theorem}
+
+For instance, $u+jv$ and $u-jv$ with $j^2=-1$ both have absolute
+value $\max(|u|,|v|)$. The examples of~\cite{OK} realize this ambiguity
+in every even length at least four. The condition on $J$ identifies
+the odd quotient by its last slot, twisted by one, with the even tail
+starting at slot two. It does not identify the two whole parity blocks.
+
+\begin{corollary}\label{places}
+Integral companionship here is equivalent to the existence of fixed
+lattices giving isomorphic restrictions to each decomposition group,
+with one integral isomorphism per place. Otherwise, for every pair of
+fixed lattices, a single finite precision distinguishes the matrices
+on a positive-density set of good primes.
+\end{corollary}
+
+\noindent
+We compare global representations in characteristic zero, not arbitrary
+prescribed lattices or all lifts from a given residue ring.
+
+\subsection*{Arithmetic inputs}
+We recall precisely the inputs to the argument.
+\begin{enumerate}
+\item The filtration with higher indices subobjects is forced and unique
+by~\cite[\S8]{JL}. The seed is absolutely irreducible. Wild inertia at
+two supplies an absolutely irreducible dihedral plane of order eight.
+Special inertia supplies $\tau\in\ker\eps$ with $R(\tau)=I+N$,
+$N^2=0$, $N\ne0$. There is $s$ with $R(s)$ scalar and
+$\alpha=\eps(s)\in1+3\Z_3$ of infinite order;
+$(\kappa_5,\kappa_{17})(P)=\Z_3^2$ by~\cite[\S2]{IS}.
+\item Every adjacent class is a scalar Kummer combination of $5,17$
+as in~\cite[\S1]{TC}. The trace-free class is finite by the local
+conditions. Its dual Selmer group for $\Ad^0 R$ vanishes
+by~\cite[Theorem B(1)]{NT}, since special inertia excludes CM;
+the two finite Selmer dimensions differ by $2-2=0$ by duality.
+Crystallinity and zero monodromy at two exclude the other scalar
+directions. We also use $\dim_E H^1(G,E(d))=1$ for odd $d\ge3$
+from~\cite[\S8]{JL}, only when all adjacent classes split.
+\item At each special prime the logarithm in the two copies of the slot
+space has the form
+\begin{equation}\label{local}
+ M=\begin{pmatrix}A&I\\ B&A\end{pmatrix},\qquad
+ Ae_i=a_i e_{i+1},\quad Be_i=b_i e_{i+2},\qquad
+ b_i-a_i a_{i+1}\ne0
+\end{equation}
+for each admissible index, with terms out of range zero. Here $a_i$
+is the adjacent Kummer reading and $b_i$ the lower tame reading of
+the trace-free distance-two class. See~\cite[\S1]{TC}; the inequalities
+express that $B-A^2$ has two-dimensional kernel. In particular the
+prescribed strings require $M^k=0$.
+\end{enumerate}
+
+\section{Reading all distances at once}
+Write $V=L T_0$ with $T_0(g)=\mathrm{diag}(R(i)(g))$ and $L$ lower
+block unitriangular, and similarly with primes. Make $R(s)$ a principal
+unit by taking a fixed power. Diagonalize $s$ by triangular changes
+of splitting so $L(s)=L'(s)=I$; the graded eigenvalues are distinct.
+A positive-weight coboundary vanishing at $s$ is zero. Thus the adjacent
+entries are scalar cocycles $A_i I$, and split ones vanish identically.
+Let $P_0=P$ and let $P_d$ be the joint kernel through distance $d$ on
+$P$. Write
+\[
+     F_{i,d}(h)=L(h)_{i+d,i}\quad(h\in P_{d-1}),\qquad
+     F_d=(F_{i,d})_i
+\]
+and likewise with primes. Regard $F_d$ as a matrix supported at distance
+$d$. These leading entries are additive and equivariant for
+$\eps^d\Ad R$: earlier distances vanish on the indicated subgroup.
+
+\smallskip\noindent
+\textit{Weight descent.} A cocycle $Z$ in $\End(R)(d)$ vanishing on
+$P_{d-1}$ is a coboundary. On $P_{j-1}/P_j$ the action of $s$ is
+$\alpha^j$, whereas the target has action $\alpha^d$. Continuous
+additive maps on these compact additive subgroups are $\Z_3$-linear.
+Descending through $j<d$ gives vanishing on $P$. The image of $s$ in
+$G/P$ is central, so $(\alpha^d-1)Z(g)=(g-1)Z(s)$.
+Thus equality of all leading entries gives equality globally: once
+lower distances agree the next differences are cocycles vanishing at
+$s$. This remains true after fixed slot scalings.
+
+\begin{lemma}\label{scales}
+Suppose the pair are integral companions. For any conjugate $H$ of $N$
+by $R(G)$ and arbitrary $g_d\in P_{d-1}$, $1\le d<k$, there are
+matrices $D_i=u_i(I+v_iH)$, $u_i\ne0$, satisfying simultaneously
+\begin{equation}\label{sim}
+               F'_{i,d}(g_d)=D_{i+d} F_{i,d}(g_d)D_i^{-1}.
+\end{equation}
+The blocks and inverses are uniformly bounded independently of the inputs.
+\end{lemma}
+\begin{proof}
+Chebotarev and compactness extend comparison to every element of $G$;
+in our bases intertwiners and inverses are uniformly bounded.
+First fix $h\in P$. For a conjugate $\tau_H$ of $\tau$ giving $I+H$,
+test $h\tau_H^{3^m}s^{3^m}$. The $k$ distinct eigenvalues distinguish
+the terminal subspaces as sums of generalized eigenspaces. Every
+intertwiner is lower block triangular with diagonal blocks centralizing
+$H$. As $m\to\infty$ the unipotent and scalar-block perturbations
+tend to identity. Compactness gives an intertwiner at $h$ with these
+same constraints and uniform bounds.
+
+Now set $\lambda_d=3^{(k-1-d)n}$ and
+$h=g_{k-1}^{\lambda_{k-1}}\cdots g_1^{\lambda_1}$.
+Its entries at distance $d$ are $\lambda_d F_{i,d}(g_d)+o(\lambda_d)$.
+Higher factors contribute nothing; lower ones contribute
+$O(\lambda_j)$, $j<d$, by the finite binomial expansion since
+$\binom{t}{l}/t$ is polynomial for fixed $l>0$. Divide each intertwining
+equation by its own $\lambda_d$ after cancelling the diagonal identity
+terms. All intermediate distances disappear. A single convergent
+subsequence as $n\to\infty$ gives~\eqref{sim}; the inverse bound
+keeps all diagonal blocks invertible.
+\end{proof}
+
+\subsection*{What one matrix can tell us}
+For $F'=D_j F D_i^{-1}$ put $u=u_j/u_i$. Then
+\begin{equation}\label{trace}
+       \det F'=u^2\det F,\qquad \tr(HF')=u\tr(HF).
+\end{equation}
+The conjugates $H$ span $\mathfrak{sl}_2$: in suitable coordinates
+they include $(I+n\gamma E_{21})E_{12}(I-n\gamma E_{21})$ for all
+integers $n$ and some $\gamma\ne0$, using two different fixed lines.
+These unipotents also imply adjoint irreducibility by taking Zariski
+closures. Thus a scalar input has scalar output by varying $H$, and
+for a nonzero scalar its ratio is $u$ by trace.
+
+We use two consequences for additive leading maps, as in~\cite{Four}.
+\begin{enumerate}
+\item A nonzero trace-free projection determines a constant
+multiplier $F'^0=rF^0$, independent of the input. On invertible
+values eliminate $u$ in~\eqref{trace}: the squares of two polynomials
+in $n$ are proportional, hence so are the polynomials. Their three
+coefficients recover the trace-free part. There is an invertible
+value: the span contains the full adjoint by irreducibility and
+subtraction of the wild average, and a determinant vanishing on the
+additive image would vanish on an integer grid and thus on the span.
+Add integer multiples of an invertible witness to any input and
+compare wedges to extend collinearity to all inputs. Additivity on
+two independent witnesses and their sums with other values gives a
+single multiplier, also at zeros. It is nonzero by~\eqref{trace}.
+\item When $u$ is forced to be one, the matrices agree: vary $H$
+to recover trace-free parts, and sum the eight wild conjugates to
+recover scalar parts, since the sum is scalar. This still works if
+$u=1$ is forced only on generic inputs for each $H$. Indeed we
+exclude just finitely many kernels of nonzero additive readings.
+Generic witnesses exist by taking integer combinations. Add $3^n$
+times such a witness to any input, avoiding all the kernels for large
+$n$, and pass to a limit in~\eqref{sim} using the uniform bounds
+for fixed $H$. The ratio remains one, since
+$u_i^{\pm1}=\tr(D_i^{\pm1})/2$.
+\end{enumerate}
+
+\section{Why a change must spread}
+Join $i$ to $i+d$ if $F_{i,d}$ is nonzero. The primed graph is
+identical by~\eqref{sim}. Call a step $i$ active if $i\to i+1$ is
+present. The trace-free part of each ordinary distance-two entry
+is a cocycle, since its defect is scalar. If the distance-two edge
+is missing, weight descent kills this part, so $b_i=0$ in
+\eqref{local}. Thus if either neighboring step is inactive,
+the distance-two edge exists and has nonzero trace-free part.
+
+Choose $p_*\in P$ where every active reading on both sides is nonzero. Scale individual slots
+on each side so $A_i(p_*)=A'_i(p_*)=1$ on all such steps; there
+are no cycles among consecutive steps. For generic $p\in P$ put
+$f_i(p)=A'_i(p)/A_i(p)$ and call the step variable if $f_i$ is
+nonconstant. There are nonzero labels $r_i(p)$ with
+\begin{equation}\label{labels}
+  r_{i+1}/r_i=f_i\ \text{on active steps},\qquad
+  r_{i+d}=r_i\ \text{on all edges of distance }d\ge2.
+\end{equation}
+Indeed fix $H$ and generic inputs at each higher distance, so each
+edge has nonzero $H$-pairing or a nonzero pure scalar value.
+Divide the multipliers $u_i$ for $g_1=p$ by those for $g_1=p_*$,
+keeping these inputs unchanged. Each higher ratio cancels by
+\eqref{trace}. No independence of arrows at a common distance is needed.
+
+\begin{lemma}\label{spread}
+If a step is variable, every step of its parity is active with the same
+variable ratio. No step of the other parity is active.
+\end{lemma}
+\begin{proof}
+For two consecutive active steps the distance-two reading on
+$[p,p_*]=pp_*p^{-1}p_*^{-1}$ is
+$(A_{i+1}(p)-A_i(p))I$. Its primed value agrees: use $g_1=p_*$
+and this commutator as $g_2$, so $u_{i+2}=u_i$. If the distance-two
+edge exists, \eqref{labels} gives equality of the products
+$A_i A_{i+1}=A'_i A'_{i+1}$. Substitute $p_*^t p$ and compare the
+linear coefficients in $t$; all but finitely many integers are
+allowed. Thus sums and differences agree and neither step varies.
+If the edge does not exist both differences are zero, so the two
+steps have identical ratios.
+
+Now take a variable $i$ and inspect steps $i,i+1,i+2$ whenever
+in range. If $i+2$ were inactive, the edge $i+1\to i+3$ would be
+present. Choose $v\in P_1$ with $F_{i+1,2}(v)\ne0$. Then
+$[p_*,v]\in P_2$ and
+\[
+ F_{i,3}([p_*,v])
+ = A_{i+2}(p_*)F_{i,2}(v)-F_{i+1,2}(v)A_i(p_*)
+ =-F_{i+1,2}(v)\ne0.
+\]
+Consequently $r_{i+3}=r_i=r_{i+1}$, a contradiction. Thus $i+2$
+is active. If the middle step is active the consecutive-step result
+propagates the ratio twice; otherwise both distance-two edges are
+present and~\eqref{labels} gives the same conclusion. For propagation
+to the left use the same commutator with only its first term nonzero.
+
+If the other parity ever occurs, it has a variable neighbor and
+propagation makes all steps variable. Then all distance-two edges
+are absent, so $B=0$ in~\eqref{local} and all $a_i\ne0$.
+But the upper-right block of $M^k$ is $kA^{k-1}\ne0$.
+\end{proof}
+
+For $k=2m+1$ the local model requires both parities of steps.
+Otherwise every $b_i\ne0$; a path from the lower copy of slot zero
+to the upper copy of slot $2m$ in $k$ moves uses an even number
+of one-step shifts. It cannot use two, since successive one-step
+shifts start in opposite parities. The single remaining path alternates
+the identity and $B$, contradicting $M^k=0$. Thus no step varies in
+odd length.
+
+\section{Recovering the common part}
+Use the following graph to fix scales. Include every active step
+and every distance-two edge for which at least one intervening step
+is inactive. In the latter case the trace-free multiplier is constant
+by \S2. For $p_*$ and generic distance-two input the ratios on
+this graph are realized by a single set of $u_i$. Rescaling the
+primed slots by $u_i^{-1}$ therefore makes the trace-free multipliers
+one without changing the normalization at $p_*$. The graph connects
+each $i$ to $i+2$, directly or by two steps.
+
+\smallskip\noindent
+\textit{No variation.} Suppose first there is some active step.
+For every $H$ and generic $g_1,g_2$ all $u_i$ are now equal, by
+connectivity and~\eqref{trace}. Hence all leading entries agree
+by \S2, and weight descent gives isomorphism.
+
+If no step is active, the same argument aligns all even leading
+entries since $u_i$ is constant on each parity. If no odd edge occurs
+we are done. Otherwise let $d\ge3$ be the first odd distance with
+an edge. All earlier odd entries vanish identically: by induction
+they are cocycles, since lower products have even distance, and
+weight descent applies. Thus distance-$d$ entries are cocycles too.
+Choose one nonzero leading arrow. Its trace-free multiplier, if
+applicable, fixes the relative parity scale for generic $g_d$.
+If purely scalar on $P_{d-1}$, both trace-free classes vanish by
+descent, and the two scalar classes are proportional by the
+one-dimensional input of \S1. This again fixes the relative scale.
+After one parity rescaling all $u_i$ agree for generic inputs.
+Section 2 and descent finish as before.
+
+\smallskip\noindent
+\textit{Variation.} Now $k$ is even and precisely one parity of
+steps is active. For generic $g_2$ the $u_i$ agree within each parity,
+so all even leading entries coincide. All odd leading entries of
+distance at least three vanish by~\eqref{labels}: they would connect
+the two different parity labels. All active steps carry one common
+cocycle $c$ on the first side and $c'$ on the second. Indeed their
+ratios agree and are nonconstant. In the two Kummer variables the
+normalized linear forms satisfy $A'_i A_j=A'_j A_i$, a polynomial
+identity by Kummer surjectivity. Coprimality of $A_i,A'_i$ forces
+$A_j=A_i$ by the normalization, and likewise with primes. Weight
+descent extends equality from $P$.
+
+Let $J$ denote the one-step shift supported at the active steps,
+for now in either orientation. Then $J^2=0$ and
+$[J,F_d(v)]=0$ for even $d$ and $v\in P_{d-1}$: this bracket is the
+distance-$(d+1)$ reading of $[p_*,v]$ and that odd edge is absent.
+At the boundary the product is zero for degree reasons.
+
+\begin{lemma}
+There is one common even correction $U$ commuting with $J$ such that
+$L=(I+cJ)U$ and $L'=(I+c'J)U$.
+\end{lemma}
+\begin{proof}
+Define $U(g)=(I-c(g)J)L(g)$ and write $g\cdot U(h)$ for conjugation
+by $T_0(g)$. The cocycle law gives, for $t=\eps(g)c(h)$,
+\[
+ U(gh)=(I-tJ)U(g)(I+tJ)\,(g\cdot U(h)).
+\]
+The first distance vanishes. Assume all lower distances than $d$
+are even or zero and commute with $J$. Then conjugation by $I-tJ$
+has no effect through distance $d$. For odd $d$ the distance-$d$
+entry is a cocycle, zero on $P_{d-1}$, hence zero by descent and
+$U(s)=I$. For even $d$ take the commutator of $J$ with the
+distance-$d$ entries. The lower product terms commute with $J$,
+so we get a cocycle of weight $d$, not $d+1$: in coordinates it is
+a difference of distance-$d$ blocks, with missing terms zero.
+It vanishes on $P_{d-1}$ by the bracket calculation, hence everywhere.
+Thus $U$ is an even cocycle commuting with $J$. The same holds on
+the primed side. Their leading entries agree at every even distance
+on the original $P_{d-1}$, since $c,c'$ vanish there. Inductive
+weight descent gives $U=U'$.
+\end{proof}
+
+Put $T=U T_0$. Then $T(g)JT(g)^{-1}=\eps(g)J$.
+At a special prime where $c$ has nonzero tame value $a$, the
+monodromy is $N_T+aJ$ with commuting terms. Suppose $J$ matched the entire even block to the odd one.
+Identify the blocks by $J$. In this basis the logarithm is
+$\left(\begin{smallmatrix}D&0\\aI&D\end{smallmatrix}\right)$
+with $D$ nilpotent of size $k$. Its kernel has dimension
+$\dim\ker D+\dim(\ker D\cap\mathrm{im}\,D)$: the first component
+must lie in the intersection and the second is determined modulo
+$\ker D$. This dimension must be two. Since $k\ge4$, $D=0$ is
+impossible; otherwise the intersection is nonzero, so $D$ has just
+one block. But then the lower-left block of the $k$th power is
+$kaD^{k-1}\ne0$. Thus only the short odd-to-even shift of~\eqref{shear}
+is possible.
+
+\section{Recovering the Kummer norm}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For any $p\in P$ we can erase the even correction while multiplying
+both Kummer readings by the same nonzero factor. Work in the compact
+joint image of $P$. If the even correction starts at distance $d$,
+replace the element by
+\[
+                       s p s^{-1}p^{-\alpha^d}.
+\]
+Here powers by $\Z_3$ are limits of integer powers in the unipotent
+image, by finite binomial expansion and closedness. The distance-$d$
+even entry cancels, since $T(s)=T_0(s)$. The two first readings
+are multiplied by $\alpha-\alpha^d$. Repeat for $d=2,4,\ldots,k-2$.
+The resulting pair has the form $I+z c(p)J,I+z c'(p)J$ with
+$z\ne0$. Integral conjugacy preserves operator norms in the respective
+transported lattice norms. Subtracting identity and cancelling $|z|$
+gives the constant norm ratio, and Kummer surjectivity gives the
+stated test. Coboundary changes to actual Kummer representatives
+are implemented by constant conjugation by $I+b_0J$.
+
+Conversely rescale the even block of $V'$ to make $\lambda=1$,
+using the inverse of one nonzero value ratio. Choose stable lattices for the two parity
+blocks of $T$ and adjust their relative scale to make both shears
+integral. For every $g$, the Kummer values either both vanish or
+have unit ratio. Scaling the even block by this ratio conjugates one
+action at $g$ to the other. A global isomorphism would preserve the
+unique filtration and act by scalars on its absolutely irreducible
+graded pieces. Thus it would make the two adjacent classes proportional,
+which they are not.
+\end{proof}
+
+\section{What can be recovered locally?}
+\begin{proof}[Proof of Corollary~\ref{places}]
+For globally isomorphic pairs transport a lattice. Otherwise keep the
+normalization above. Away from $3,5,17$ the Kummer cocycles are unramified (even at two), and
+the ratio on a Frobenius lift works throughout by continuity; use one at common zeros.
+Parity scaling commutes with $T$ even when $T$ is ramified. At five
+and seventeen the other prime is a local unit and cubing is invertible
+on units, so the classes are unit multiples on the surviving Kummer
+line. At three the pro-three completion of the unit group has rank
+one by the logarithm. Apply the norm test to the two coordinates
+in a generator. Thus the cocycles agree locally up to unit scaling
+and a coboundary, also at infinity by averaging. Clear the finitely
+many additional denominators of the local conjugators $I+b_vJ$ by
+one further relative lattice scaling. The converse follows at good
+primes. Finally, for lattices failing the comparison there is an
+element with no integral conjugator. Compactness detects this at a
+finite precision. Chebotarev for the finite joint image gives positive
+density at that precision.
+\end{proof}
+
+\newpage
+\section{What size is the ambiguity?}
+\noindent
+Fix a shear as in~\eqref{shear}. A rational projective direction admits
+no partner: its kernel on $\Q_3^2$ fixes the line. Otherwise normalize
+to $(1,t)$, put $\rho=\mathrm{dist}(t,\Q_3)>0$ and compare with $(1,t')$.
+The scale is now one by $(1,0)$. By homogeneity the test is equality
+of distances to every $x\in\Q_3$. Equivalently
+\[
+       |t-t'|\le\rho,\qquad \mathrm{dist}(t',\Q_3)=\rho .
+\]
+Necessity follows by approaching the infimum; sufficiency follows
+by the ultrametric inequality, separating distances equal to $\rho$
+from larger ones. Every $t'$ in the open ball works. Replacing $t$
+by such a $t'$ gives a representation by the shear law, and the local
+comparison above preserves the prescribed local conditions. Distinct
+slopes give distinct global classes. Thus each realization has either
+no globally distinct companion or uncountably many.
+
+\begin{example}[The unramified quadratic field]
+For $E=\Q_3(j)$, $j^2=-1$, take the integral chart $t=x+jy$,
+$x,y\in\Z_3$. Because $1,j$ are independent in the residue field,
+\[
+                 |u+tv|=\max\{|u+xv|,|yv|\}.
+\]
+In particular $\rho=|y|$ by taking $u=-x,v=1$. The entire norm
+profile is encoded by just two data:
+\[
+                   d=v_3(y),\qquad x\bmod 3^d .
+\]
+For $y=0$ use $d=\infty$ and remember $x$ exactly. For finite $d$,
+choose any other $y'$ of valuation $d$ and change $x$ by any
+multiple of $3^d$. For example, $3j$ and $6j$ agree, but $3j$ and
+$1+3j$ are separated already by $(u,v)=(0,1)$.
+
+For $r>d$ a fixed profile gives $3^{r-d}$ choices for $x$ and
+$2\cdot3^{r-d-1}$ choices for $y$ modulo $3^r$, hence
+$6\cdot9^{r-d-1}$ parameter residues. At $d=0$ this recovers the
+six directions modulo three in~\cite{OK}. At arbitrary depth these
+are counts of parameters, not of all possible matrix markings.
+\end{example}
+
+
+\begin{corollary}
+A globally distinct pair of integral companions in Theorem~\ref{main}
+cuts out the same field at every precision on any witnessing lattices.
+It remains globally distinct over every finite base extension, even
+after extending the coefficient field.
+\end{corollary}
+\begin{proof}
+Elementwise integral conjugacy on $G$ preserves being identity modulo
+each power of the uniformizer. For the second assertion choose $p_1,p_2$
+in $P$ giving the two Kummer basis vectors. The cancellation in \S5,
+performed before changing cocycle representatives, gives elements
+acting on the two sides by the pairs
+\[
+    (I+zaJ,I+za'J),\qquad (I+zbJ,I+zb'J)
+\]
+for the same nonzero $z$. In any open subgroup take common positive
+integer powers of these elements. Since $J^2=0$, this just multiplies
+$z$ by that integer. A single invertible intertwiner would then
+force $(ab'-a'b)J=0$, impossible.
+\end{proof}
+
+Thus two carefully chosen elements already see what all the
+decomposition groups miss, provided both are compared in the same
+basis. We do not identify a canonical global lattice. The passage from the arithmetic hypotheses
+to the conclusion is a paper argument, not an end-to-end Lean proof.
+
+\begin{thebibliography}{7}
+\bibitem[Four]{Four} \href{https://github.com/jawest/langlands-atg/blob/a15a9b60b778698a1653ccac61c135bb5b115a3e/research/reductive-reciprocity/jl-four-slots/jl-four-slots.pdf}{\emph{When a single arrow escapes detection}}, \S\S2--3.
+\bibitem[JL]{JL} \href{https://github.com/jawest/langlands-atg/blob/48aad50b6f1a435d110d5ea67d88b39e0dbabbae/research/reductive-reciprocity/jl-monodromy/jl-monodromy.pdf}{\emph{Realizing monodromy after Jacquet--Langlands transfer}}, draft.
+\bibitem[TC]{TC} \href{https://github.com/jawest/langlands-atg/blob/4fcc3cd5dc6643ee55d5fa3298dfbef604e14933/research/reductive-reciprocity/INNER-SPEH-TWO-COORDINATES.md}{\emph{Two local strings and a bilinear obstruction}}, \S1.
+\bibitem[NT]{NT} J. Newton and J. A. Thorne, \href{https://arxiv.org/pdf/1912.11265\#page=2}{\emph{Adjoint Selmer groups of unitary type}}, Theorem B(1).
+\bibitem[IS]{IS} \href{https://github.com/jawest/langlands-atg/blob/7d1b824f25dd0a61e01b14f8e6feb321f6a07964/research/reductive-reciprocity/INNER-SPEH-INTEGRAL-RIGIDITY.md}{\emph{Integral Frobenius rigidity for the full exponential family}}, \S2.
+\bibitem[OK]{OK} \href{https://github.com/jawest/langlands-atg/blob/2bec6df1f022c847047cf552a426ff58d0fd68a3/research/reductive-reciprocity/jl-integral-companions/jl-integral-companions.pdf}{\emph{One kernel at every precision}}, companion draft.
+\end{thebibliography}
+\end{document}
