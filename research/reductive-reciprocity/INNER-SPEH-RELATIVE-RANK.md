@@ -74,7 +74,9 @@ For the 5-direction the three rows in (2) use the following data. $T,P,N$ are th
 | $17+7w$ | $X^3+15X+170$ | $6+X$ | $(18,123,136)$ | $-630u$ |
 | $1+t$ | $X^3+3X+2$ | $5-X+X^2$ | $(9,21,17)$ | $12\pi$ |
 
-These discriminants and norms introduce no primes outside $S$. The middle ratio is the product of the two middle ratios in §9.1. To reproduce signs, the original Vandermonde is $-3W_0(A^3-B^3)$; for $f=a+bX+cX^2$ multiply by the norm of $b-c\theta$.
+**Ramification at seven.** The norms are supported in $S$, but the middle polynomial discriminant is $-793800=-2\cdot630^2$, divisible by seven. This is an index factor, not field ramification. Indeed put $Y=-\theta$ for a middle root and $Z=(Y^2+3Y+3)/7$. Then $Y^3+15Y-170=0$ and $Z^3+3Z^2-27Z-109=0$. The integral triple $1,Y,Z$ has discriminant $-793800/7^2=-16200$, a unit at seven. Hence the field and its normal closure are unramified there. The conjugates of $6-Y$ are units there by the norm $136$; their cube roots give unramified extensions since three is invertible at seven. No other prime outside $S$ divides the polynomial discriminants or the norms.
+
+The middle ratio is the product of the two middle ratios in §9.1. To reproduce signs, the original Vandermonde is $-3W_0(A^3-B^3)$; for $f=a+bX+cX^2$ multiply by the norm of $b-c\theta$.
 
 At three take $C^3=N$ with $C=590,451,590\bmod729$. The [Hilbert 90 expression](INNER-SPEH-CUBIC-WITNESSES.md#2-a-cube-test-at-three-without-a-choice-of-sign) represents the ratio by
 $$
