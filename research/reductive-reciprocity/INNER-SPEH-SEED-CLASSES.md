@@ -42,6 +42,32 @@ in increasing valuation order, with the last diagonal entry possibly zero. The v
 
 Write $P_g X_\pm(g)=v\pm tw$ with integral $v,w$ over the smaller field. Choose $u=(v_{(3)}-tw_{(3)})/(v_{(3)}+tw_{(3)})$ in the **third coordinate**, or one at a common zero. This is a unit by residual independence. Now $P_g(X_- - uX_+)$ has last coordinate exactly zero. We can solve for the required shear by dividing the other two coordinates by $\delta_1,\delta_2$ and applying $Q_g$. No division by $\delta_3$ occurs. Enlarge slot two on both sides by a fixed power of the inverse uniformizer to clear the uniformly bounded denominators. All these elementwise comparisons are then integral; the representations do not depend on the compact set.
 
+### How far must one enlarge the lattice?
+
+One can make the bound explicit. Let $v$ take the smaller field's uniformizer $\pi$ to one and give a matrix the minimum valuation of its entries. Put $a=\mathrm{tr}(M)/2$, $A=M-aI$ and $\beta=e^2$. Outside the excluded locus set
+$
+        r=\min\{v(A),v(1-\beta)\}.
+$
+Then **the first two Smith valuations are both exactly $r$**. In particular if the seed is nonscalar modulo $\pi^n$, enlarging slot two by $\pi^{-(n-1)}$ suffices for this construction. This bounds the lattice adjustment, not the minimum over all possible conjugators.
+
+Indeed for a trace-free matrix $B$,
+$
+ D(B)M = [B,A]+(1-\beta)MB.
+$
+The image is divisible by $\pi^r$. For $r=0$ reduction of the right side is the commutator with a nonscalar matrix since $\beta\equiv1\bmod\pi$. This has rank two: the full centralizer is spanned by $I,A$, and its trace-free part has dimension one. Right multiplication by $M$ does not affect rank.
+
+For $r>0$ divide by $\pi^r$ and reduce. The resulting map on trace-free matrices is
+$
+           B\longmapsto [B,A_0]+\lambda B,\qquad
+ A_0=\overline{A/\pi^r},\quad
+ \lambda=\bar a\,\overline{(1-\beta)/\pi^r}.
+$
+Here $\bar a$ is a unit and $A_0,\lambda$ are not both zero. For $\lambda=0$ use the same centralizer calculation. For $\lambda\ne0$ the map is invertible if $A_0$ is nilpotent; otherwise the commutator has three distinct eigenvalues $0,\pm2\mu$ over the algebraic closure, where $\pm\mu$ are the eigenvalues of $A_0$. This proves the rank bound after division, hence the claim. As a check on the third entry,
+$
+ \det D=(1-\beta)\left((1+\beta)^2-\beta\,\frac{\mathrm{tr}(M)^2}{\det M}\right).
+$
+This follows from the three adjoint eigenvalues, also with multiplicities for a repeated root. The last Smith valuation is $v(\det D)-2r$, allowing infinity.
+
 ## 3. Exhausting the classes
 
 Let a single class miss both signs. Its inverse image is compact.
