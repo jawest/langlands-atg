@@ -112,7 +112,7 @@ Both assertions are inductive in degree. This argument works at $3\mid n$ as wel
 
 ### Why the scalar normalization is integral
 
-Once the scaled adjoint corrections and $Z$ through the preceding degrees are integral, the scalar equation of (N) has no matrix contribution below valuation two: the scalar linear terms in $P$ vanish residually by determinant one, and products with $3Z$ have a second factor of three.
+Once the scaled adjoint corrections and $Z$ are integral **through the current degree**, using the separate homogeneous test in §5, the scalar equation of (N) has no matrix contribution below valuation two: the scalar linear terms in $P$ vanish residually by determinant one, and products with $3Z$ have a second factor of three.
 
 At seventeen the scalar tame relation, with normalized scalar tame value one, therefore determines the new $\chi_{17}$ coefficient modulo $9$ to be zero. The unknown scalar value on Frobenius does not enter the scalar projection at that precision. The leading $3T$ terms coming from the two sides cancel in trace. Formula (7) gives the required integral multiplier.
 
@@ -141,7 +141,7 @@ with the indicated twist on the second factor. At five,
 $$
  v_*(\tau_5)=0\bmod3
 $$
-by $U(\tau_5)/3=1$ and $c(\tau_5)/3=-1$. It is locally trivial modulo three at two, and zero at three. For the former assertion kill $p$ locally by an integral degree-one gauge (wild irreducibility). The change of $u$ is integral since it uses only $z,c$ and the integral gauge; the transformed scalar equation is homogeneous. Thus $u$ differs from a rational coboundary by an integral cochain. Subtracting $c/2$, locally a coboundary, and dividing $9u-c/2$ by three now gives a coboundary modulo three by absence of residual scalar invariants. A multiple of $c$ can adjust its seventeen valuation without changing its five reading.
+by $U(\tau_5)/3=1$ and $c(\tau_5)/3=-1$. It is zero at three. At two only the tame reading of $v_*$ must vanish. Kill $p$ there by an integral first gauge using wild irreducibility. This changes $u$ by an integral cochain since $z,c$ and the gauge are integral. The transformed equation is homogeneous in twist five, with zero rational local first cohomology. A scalar coboundary in this twist is zero on inertia. Thus $3u(\tau_2)=0\bmod3$ and $c(\tau_2)=0$, giving $v_*(\tau_2)=0\bmod3$. This does **not** make $v_*$ a local cocycle: its differential need not vanish for the original Kummer representative. Only after cancelling the differential do we have a cocycle, unramified at two and hence locally trivial since the residual scalar Frobenius eigenvalue is $-1$. A multiple of $c$ can adjust its seventeen valuation without changing its five reading.
 
 Subtract the corresponding multiple of $v_*$ and adjust by $c$ at seventeen. The preceding Kummer injection again applies. Thus every positive degree of $C_{\tau_5}/3$ vanishes residually. This proves the last assertion of (6).
 
@@ -470,9 +470,21 @@ There are two equivalent ways of ensuring this.
 * Perform the degree-by-degree parity construction and gauge choices over $E$ before forming the geometric comparison.
 * If constructing using the two geometric directions, the nontrivial automorphism of $E'/E$ exchanges $r$ and $r^{-1}$. Uniqueness of the adjustable correction class in each degree before resonance gives descent of that class. The actual representative can then be chosen over $E$.
 
-The first formulation is simpler. It uses neither coefficient conjugation of the seed nor a self-twist assertion.
+We use the first formulation. Neither coefficient conjugation of the seed nor a self-twist assertion is needed.
 
 The geometric extension cochain and its scalar normalization may take values in $E'$. Their deformation inputs remain base-valued.
+
+The rational sixth-order trace is $\lambda=1$, with $t=1/2$. If the antisymmetric resonant list lifts over $E$, then the palindromic companion also lifts by the existing palindrome argument. Their span over $E'$ contains the geometric list $(r^i)_{i=0}^6$.
+
+Explicitly,
+$$
+r^i=\frac{r^i+r^{-i}}2+
+\frac{r-r^{-1}}2\,
+\frac{r^i-r^{-i}}{r-r^{-1}}.
+$$
+Both displayed lists with symmetric and antisymmetric entries are base-valued. Although $r-r^{-1}$ is not a unit, the identity only multiplies the antisymmetric list by that factor. No integral division is needed.
+
+This supplies the correct implication from existence of a maximal base-field tower to the geometric comparison used in §9.
 
 ### 9.3 Removing the apparent denominator loss
 
@@ -494,7 +506,55 @@ This point applies to the denominator arguments for $Z$ and $C$. There is no nee
 
 In degree $d$, suppose the two base-valued deformation coefficients require a common denominator $3^e$, $e>0$ minimal. Clear it and denote their reduced values by $X_d,Y_d\in k$. At least one is nonzero.
 
-The same scaled local test as in the prime-to-three recurrence gives
+Suppose the preceding degrees are normalized, let $d<6$, and put $u_d=1-r^d$. Choose the integral scaled base $P_d^0$ over $\mathcal O$ by the same globalization as in §5. Write $P_d=P_d^0+x_db_{5,d}+y_db_{17,d}$ modulo gauge, with $x_d,y_d\in E$. Its trace is fixed by the lower terms. A pure degree-$d$ trace-free gauge adds only a trace-free multiple of $c$ to the degree-$d$ extension, so does not change $K$ through that degree. Before establishing integrality of the new scalar degree, the trace-free equation has the form
+$$
+d_{2d+1}Z_d
+=-u_d(P_d^0)_{\rm tf}\smile c
+-u_d(x_db_{5,d}+y_db_{17,d})\smile c+M_d,
+$$
+where $M_d\in3C^2(\mathcal T(2d+1)\otimes\mathcal O')$. The unknown scalar coefficient and multiplier do not occur in this trace-free equation.
+
+With the minimal denominator above put
+$$
+X=3^ex_d,\qquad Y=3^ey_d,\qquad Z_*=3^eZ_d.
+$$
+Here $X,Y\in\mathcal O$, and at least one has nonzero reduction in $k$. The preceding primitive argument gives integrality of $Z_*$ over $\mathcal O'$.
+
+For the local divided calculation take
+$$
+V=Z_*+u_d\frac{X_qH_q}{3}c',
+\qquad X_5=X,\quad X_{17}=Y.
+$$
+Here $c'$ is the normalized local Kummer representative (not a second-factor shorthand), and we transport the extension primitive along with it.
+
+The tame identity is over $E'$ before reduction:
+$$
+\frac{\delta_q\mathscr E_q(dV)}{3q}
+=
+\frac{q^{2d}-1}{3}\delta_qV_\tau
+-\frac{q-1}{2}\delta_q[T_q,V_\tau]
+-\delta_q[T_q,V_\Phi].
+$$
+
+In degrees two and four, the possible diagonal denominator from $u_dX_qc'/3$ is only a half-unit at seventeen. It is harmless because
+$$
+v_3(17^{2d}-1)\ge2.
+$$
+At five, $c'(\tau_5)\in3\mathcal O$. The diagonal commutator ignores the potentially fractional diagonal entry in both cases.
+
+The divided right side vanishes modulo $3\mathcal O'$. After removal of the homogeneous directions it is the original integral base and lower expression multiplied by $3^e$. The lower expression was already divisible by three. The base term has zero residual tame diagonal reading by the same vanishing of $\bar c'$ at five and the same off-diagonal tame shape and zero residual base Frobenius at seventeen as in the unramified proof.
+
+The cubic readings, extended coefficientwise to $A$, now give
+$$
+(1-\bar r^d)\big(d\bar X+(1-d)\bar Y\big)=0
+$$
+at five and
+$$
+(1-\bar r^d)\big(-(1+d)\bar X-d\bar Y\big)=0
+$$
+at seventeen.
+
+These give the homogeneous system, with the five equation multiplied by $-1$:
 $$
  (1-\bar r^d)
  \begin{pmatrix}
@@ -527,6 +587,8 @@ $$
  v_3(1-r^4)=\tfrac12.
 $$
 A genuine denominator of a base-valued deformation coefficient has valuation at most $-1$. The geometric difference still has negative valuation. Reversal accounts for the half-unit of divisibility but cannot hide a whole base denominator.
+
+The base restriction matters. For example a hypothetical coefficient $1/\pi$ in the deformation itself would scale to $3/\pi=\pi/r$, a nonzero multiple of $\delta$ on reduction, and multiplication by $\delta$ would lose it. Our argument excludes no such denominators in an arbitrary ramified tower. In contrast the scalar transfer and Kummer comparison for the extension work componentwise with ideals $3,9,27$ in $\mathcal O'$ and do not require cancelling a nilpotent.
 
 ### 9.4 Residual recurrence and the finite calculation
 
