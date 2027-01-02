@@ -80,6 +80,10 @@ Each row links to proof modules; some import earlier results in this table. Its 
 
 | Proof module | Scope |
 |---|---|
+| [JLTwoElements](../../lean/reductive-reciprocity/ReductiveReciprocity/JLTwoElements.lean) | A single left-invertible intertwiner and a unit entry suffice to recover the coefficient over rings with zero divisors. With a common multiplier only its product with the difference must vanish. |
+| [JLCompanionCount](../../lean/reductive-reciprocity/ReductiveReciprocity/JLCompanionCount.lean) | Counts allowed residues and the quotient of a digit model. Depth one controls admissibility; depth $r$ controls equality. |
+| [JLCompanionClasses](../../lean/reductive-reciprocity/ReductiveReciprocity/JLCompanionClasses.lean) | Combines the two proofs: simultaneous matrix conjugacy is equivalent to equality at depth $r$, not an extra hypothesis. The two witnesses, primitive entry, constant reduction fibres and realization of the allowed parameters remain inputs. |
+| [JLPowerIntertwiner](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPowerIntertwiner.lean) | The same conjugator works before taking powers, assuming eigenbases and separation after powering. No density or Chebotarev assertion. |
 | [JLOddString](../../lean/reductive-reciprocity/ReductiveReciprocity/JLOddString.lean) | Computes the extreme entry of the actual block operator in odd length. Nonzero defects and the vanishing power force both parities. |
 | [JLLocalPropagation](../../lean/reductive-reciprocity/ReductiveReciprocity/JLLocalPropagation.lean) | Combines the operator and graph proofs. Neither activity on both parities nor exclusion of full variation is assumed; the graph laws and links from steps to local coefficients remain inputs. |
 | [JLAdjacentComparison](../../lean/reductive-reciprocity/ReductiveReciprocity/JLAdjacentComparison.lean) | Shifted products and the signed commutator recover the ordered readings. This supplies the consecutive ratio law and links it to the local operator. The Galois comparison data, descent, higher labels and distance-three law are inputs. |
