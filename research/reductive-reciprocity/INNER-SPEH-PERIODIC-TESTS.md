@@ -8,7 +8,7 @@ The obstruction is global, but its calculation reduces to two series, one at eac
 
 ## 1. Replace the two-variable cochain by one geometric comparison
 
-Let $r$ have order $M\in\{4,5,8,10\}$. Use $m$ below for a series, not the order. Extend the unramified coefficient field temporarily to contain $r$. Write $x$ for the parity variable **after substituting $3x$** in the original deformation.
+Let $r$ have order $M\in\{4,5,8,10\}$. Use $m$ below for a series, not the order. Extend the unramified coefficient field temporarily to contain $r$. Use the variable $X$ of [the mixed calculation](INNER-SPEH-THREE-BOUND.md), whose free logarithm in the integral basis is $3T+XL$. Set $X=3x$. Equivalently the original parity variable of the [paper](jl-monodromy/jl-monodromy.pdf) is $9x$, not $3x$.
 
 Suppose the geometric list $1,r,\ldots,r^M$ lifts. The two-variable cocycle of `INNER-SPEH-THREE-BOUND.md`, specializes to a single cochain
 $$
@@ -88,6 +88,8 @@ $$
  \tag{6}
 $$
 The last two equalities are statements of power series, with constant right sides. They remain true after integral scaled local matrix gauges because the change of the scalar part starts in $9\mathcal O$.
+
+For the detailed matching proof see [integral classes and transport](INNER-SPEH-PERIODIC-GAUGES.md). Sections A–C there justify the determinant and the two separate local representatives, D gives the normalized geometric cochain directly from the lifted list, and E–H track the remaining error through the division by three, including order six.
 
 ### Two kinds of gauge
 
@@ -688,7 +690,9 @@ As checks on the mechanism, using a primitive fourth root $i$ gives defects $(0,
 
 ## 8. Finite verification, independent of the arithmetic reduction
 
-The coefficients in the two equations lie in the prime field after the signed inputs are inserted. Thus replacing $r$ by $r^3$ transports the finite test, not necessarily the original modular representation. The following Python 3 check enumerates **all** primitive roots of orders 4, 5, 8 and 10 in the field of 81 elements. It computes the two columns of the linear system by perturbing the series coefficient, compares them with (13), and tests the resulting defect without any assumption identifying conjugate seeds. The orders contribute respectively 2, 4, 4 and 4 roots, or 1, 2, 2 and 2 inverse pairs. Run with assertions enabled.
+The coefficients in the two equations lie in the prime field after the signed inputs are inserted. Thus replacing $r$ by $r^3$ transports the finite test, not necessarily the original modular representation. The [Lean certificate for orders five and ten](../../lean/reductive-reciprocity/ReductiveReciprocity/JLPeriodicFive.lean) checks the finite coefficient witnesses and terminal incompatibility under the row-reduced first-disagreement law from (13); the law and its arithmetic justification are not supplied by that certificate.
+
+The following Python 3 check enumerates **all** primitive roots of orders 4, 5, 8 and 10 in the field of 81 elements. It computes the two columns of the linear system by perturbing the series coefficient, compares them with (13), and tests the resulting defect without any assumption identifying conjugate seeds. The orders contribute respectively 2, 4, 4 and 4 roots, or 1, 2, 2 and 2 inverse pairs. Run with assertions enabled.
 
 ~~~python
 """Check the finite recurrence only. No Sage or third-party packages."""
