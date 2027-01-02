@@ -16,6 +16,8 @@ At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target in
 
 For the idea, read **Lemma 3** on p. 2 and **Lemma 4** on p. 3. Let the shorter arrows decay faster to see all distances through one change of basis. Then three consecutive steps suffice to force a change to repeat every other step. The final page gives the explicit norm test over the unramified quadratic field and explains how two elements compared together recover what every place misses. This is a paper proof; the Lean checks below cover individual steps.
 
+**What would recover the missing information?** [Three marked Frobenius lifts](INNER-SPEH-MARKED-TRIPLES.md) give an affine-line test. Even three lifts at 11 can suffice: each pair admits a simultaneous integral change of basis on the same fixed lattices, but the whole triple can fail even over an algebraic closure. This requires relative markings, not just ordinary Frobenius classes.
+
 ## A two-page starting point
 
 [One kernel at every precision (PDF)](jl-integral-companions/jl-integral-companions.pdf) · [TeX](jl-integral-companions/jl-integral-companions.tex). Two group elements separately admit changes of basis, but comparing both in one basis recovers the parameter. This gives an exact count of globally distinct scalar shears with the same congruence kernels and integrally isomorphic local restrictions. With residue field of size nine the first three counts are **6, 54, 486**. The application uses the even construction and Kummer independence below, not the signed higher corrections. Local isomorphism to one another is not local splitting against a fixed reference.
