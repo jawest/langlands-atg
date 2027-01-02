@@ -6,7 +6,7 @@
 
 * At each place they are conjugate **as homomorphisms of the decomposition group**, by points over the coefficient field. The conjugator may depend on the place.
 * On restriction to **any** finite extension of $\mathbf Q$ their kernels remain pairwise distinct.
-* The images lie in a proper subgroup of type $D_4$. The semisimplifications in each algebraic representation agree. These are not dense or completely reducible counterexamples.
+* The images lie in a proper subgroup of type $D_4$, in fact inside the image of a common $\mathrm{Spin}_7$ there. The semisimplifications in each algebraic representation agree. These are not dense or completely reducible counterexamples.
 
 **Why impose the Jacquet–Langlands data?** The bare existence of locally conjugate nonsemisimple maps is much easier. For instance two-dimensional Kummer extensions already give a family by varying two nonzero valuations with fixed nonzero logarithm, as in §7 of the paper. They even map into exceptional groups: use a root subgroup and a cocharacter pairing to one with its root (use an adjacent simply laced edge and the negative neighbouring coroot). The torus rescales the local Kummer classes where necessary. The point here is to retain the specific modular constituents and both long local strings before mapping to the exceptional group. In the eight-dimensional orthogonal example the two nilpotent blocks at each of five and seventeen have lengths $(4,4)$, not just a single root direction. All local changes in our family can be made by unipotents.
 
@@ -66,3 +66,52 @@ $$
 In particular on $N\cap\ker\xi$ and after any further finite-index restriction the image is still open in that lattice. There the orthogonal action is just the shear $I+cA$ and the Spin action, when available, is its canonical unipotent lift. The kernels on this subgroup are the intersections of the lattice image with the lines $as+bt=0$, pulled back along the two coordinates. Distinct lines remain distinct on any open sublattice. A further algebraic homomorphism with finite kernel cannot kill a nonidentity element of the shear group in characteristic zero. This proves persistence, including after any finite base change.
 
 Finally take $m=2$. Each indicated exceptional root system has a closed $D_4$ subsystem: in $F_4$ use the long roots $\pm e_i\pm e_j$ (their integral span has even coordinate sum and contains no short root); in $E_6,E_7,E_8$ use the trivalent node and its three neighbours. The root spaces and corresponding coroots give a split $D_4$ Lie subalgebra. In characteristic zero the inclusion integrates from the simply connected group $\mathrm{Spin}_8$ with finite kernel. Apply [Milne, Algebraic Groups, Thm. 23.70(c)–(e)](https://www.jmilne.org/math/Books/iAG2017.pdf#page=519) directly to the target and this split Lie algebra. Composing gives the claimed families. Conjugation by a Levi cocharacter contracts the radical, leaving the common diagonal representation in the orbit closure (on the orthogonal side use the scalar $tI$ on $L$; it lifts with determinant square root $t^m$). In particular the extra kernel data disappear under semisimplification. More concretely, in every rational representation the weight filtration of the contracting cocharacter has the same graded action for every $c$.
+
+## 5. Triality reduces the construction to Spin₇
+
+In fact the same assertion holds in split $\mathrm{Spin}_7$ and $\mathrm{SO}_7$. Fix $m=2$ for the rest of the note. Enlarge the coefficient field once if necessary for the triality identifications. For every point of the affine line, the seven-dimensional vector representation and the eight-dimensional spin representation are **both absolutely indecomposable**, even over every finite extension of the number field.
+
+Here are the shapes at each of five and seventeen. The labels $+,-$ mean even and odd exterior degree.
+
+| Representation of $\mathrm{Spin}_8$ | On the indicated $\mathrm{Spin}_7$ | Jordan lengths |
+|---|---|---|
+| Vector | Spin | $4,4$ |
+| Half-spin $-$ | Spin | $4,4$ |
+| Half-spin $+$ | Trivial plus vector | $1$ and $5,1,1$ |
+
+**The fixed spinor.** Write $H=\xi^{-1}R_0$, so $\det H=\varepsilon$. In the underlying vector space of $L$ write $P$ for the slot of degree zero and $R$ for that of degree two. Thus $R$ is a submodule isomorphic to $H$, and the quotient is $H(-2)$. The alternating form $B$ on $L$ pairs the two slots perfectly, vanishes on each separately, and has multiplier $\varepsilon^{-1}$. Its inverse bivector $\omega$ is therefore fixed in $\varepsilon\otimes\bigwedge^2 L$, the middle degree of the even spinors. Also $\omega\wedge\omega\ne0$.
+
+The bivector $\alpha$ giving the shear spans $\bigwedge^2 R$: its map $L^*\to L$ has image $R$ and rank two. Consequently $\alpha\wedge\omega=0$. The radical action on spinors is exterior multiplication by the exponential, so the entire lifted representation fixes $\omega$. This spinor is nonisotropic: on middle degree the spin pairing is, up to scalar, the coefficient of the top wedge in the product (equivalently use exterior reversion on the first factor before taking that coefficient).
+
+By triality the stabilizer of this vector is a copy of $\mathrm{Spin}_7$; the two other eight-dimensional representations both restrict to its spin representation. Indeed a diagram automorphism interchanges this half-spin and the vector representation, where the stabilizer is the ordinary spin group of the perpendicular space. See [Chenevier–Gan, §3.3](https://arxiv.org/pdf/2510.21169#page=11) for the three embeddings. The identifications here are algebraic in characteristic zero, so a finite extension for the fixed vector and the choice of bases suffices.
+
+**Why the local conjugators also descend.** The local primitives of §2 can themselves be made primitive bivectors in the symplectic sense. In $\bigwedge^2 L$ project along $E\omega$ onto the kernel of wedging with $\omega$. This is equivariant under the common Levi action since the line is stable and the square of $\omega$ is nonzero. It fixes $\alpha$. The projected primitives therefore give the same coboundaries, and their exponential lifts fix the same spinor. This is essential: conjugacy in the ambient group would not alone prove conjugacy in the stabilizer.
+
+For the table, at either special prime we may remove the entire shear locally by this argument, comparing there with $c=0$. The action on $L$ has one length-four block. Its exterior square has blocks $5,1$ by the $\mathfrak{sl}_2$ decomposition, and its exterior cube has one block of length four. Accounting for degrees zero and four and removing $\omega$ gives the seven-dimensional row. As an elementary check, in a chain basis $e_0,\ldots,e_3$ apply the derivation induced by $e_j\mapsto e_{j+1}$ (last vector to zero), plus exterior multiplication by $d e_2\wedge e_3$. For $d=0,1,-1,17$ the ranks of the first five powers are $(4,3,2,1,0)$ on the even part and $(6,4,2,0,0)$ on the odd part. The vector $e_0\wedge e_3-e_1\wedge e_2$ is killed for every $d$.
+
+## 6. What the image actually is
+
+The connected algebraic image is small, and is **the same subgroup for every point of the line**. Up to the fixed identifications, it is the eight-dimensional group
+$$
+ \left((\mathfrak{sl}_2\otimes\det^2)\oplus\det\right)
+                   \rtimes\mathrm{GL}_2 ,
+$$
+where the first summand uses the adjoint action before twisting, the second is one-dimensional, and the radical is a vector group. This assertion concerns Zariski closure, not equality of the topological images.
+
+To see this, the action on $L$ is the diagonal action of $H$ on $H(-2),H$, corrected by the trace-zero entry $F_1$ from $P$ to $R$. This is the first indicated vector module. Its transformations fix $\bigwedge^2 R$ pointwise, so commute with the extra shear, which is the second module. The algebraic action lifts to Spin by the same formula as §3 using $(\det H)^{-1}$ for the square root. The parameters are recovered from the vector action: read $H$ on $R$, then the correction on $L$, then the shear. Thus there is no additional central cover in this description.
+
+The image of $H$ is Zariski dense in $\mathrm{GL}_2$. Indeed it remains absolutely irreducible on every open subgroup by the argument of §7 of the paper. The identity component is therefore irreducible and reductive (the fixed space of its unipotent radical is nonzero and invariant). It contains nontrivial unipotents from special inertia, so its derived group is $\mathrm{SL}_2$; its determinant is dense. Now take the kernel of the projection of the full closure to this $\mathrm{GL}_2$. It is a stable vector subspace of the radical in characteristic zero. Neither simple summand can be missing:
+
+* Without the first, the image on $L$ is reductive and $L$ splits, contrary to the length-four block at five.
+* Without the second, projection to the scalar affine group with linear part $\det H$ is reductive, so its two-dimensional triangular representation splits. This would make $c$ a coboundary, contrary to the valuations.
+
+The two modules are inequivalent and irreducible, proving the closure assertion. Connectedness ensures the same closure after finite restriction.
+
+Finally consider the seven-dimensional representation. On the displayed Levi its five constituents are
+$$
+         \varepsilon^{-2},\quad\varepsilon^{-1},\quad
+         \mathrm{Ad}^0 H,\quad\varepsilon,\quad\varepsilon^2 ,
+$$
+writing $\varepsilon$ for the determinant. They occur once each. Indeed the two exterior endpoints contribute $\varepsilon,\varepsilon^{-1}$; middle degree contributes the other three terms after removal of $\omega$. The first radical summand acts nontrivially from $\varepsilon^{-2}$ to $\mathrm{Ad}^0 H$ and thence to $\varepsilon^2$: differentiate the action on $\bigwedge^2 P$ by a nonzero trace-zero map $P\to R$, and use the invariant pairing for the second arrow. Wedging with $\alpha$ acts nontrivially from $\varepsilon$ to $\varepsilon^2$ and from $\varepsilon^{-2}$ to $\varepsilon^{-1}$. These four arrows connect all five summands. Any equivariant endomorphism is scalar on each and must take equal scalars along every arrow. This proves absolute indecomposability in dimension seven. In dimension eight it follows from the vector realization in §10 of the paper and triality.
+
+In particular the seven-dimensional representation still distinguishes the global kernels of §4: the map from $\mathrm{Spin}_7$ has finite kernel. The example illustrates how much information the common algebraic image and all the local homomorphisms can miss together. It says nothing about that question for completely reducible representations.
