@@ -59,7 +59,7 @@ Recall from the corrected sign note that the residual global classes with diagon
 $$
                         p(d_3-d_5),\qquad h d_3,\qquad ph\ne0.
 $$
-Indeed $x=j\sigma d_3/2$, $z=-j\sigma d_5$ in the sign note, and the first reading is proportional to $x+z$. These formulas require the relative signs, not the individual values of $p,h$.
+Indeed $x=j\sigma d_3/2$, $z=-j\sigma d_5$ in the sign note, and the first reading is proportional to $x-z$, since $x+y=(x-z)/2$. These formulas require the relative signs, not the individual values of $p,h$.
 
 Apply this to $\bar A$ in (1): it belongs to $P$, since $\lambda$ vanishes at seventeen. At five write $V_5=A_5 H_5/6$ modulo integral matrices. We obtain
 $$
