@@ -77,10 +77,11 @@ a geometric extension of $k$ consecutive Tate twists of one fixed modular
 representation. At every finite place it realizes the intrinsic parameter
 of an essentially cuspidal representation of $\GL_2(D)$, for $D/\Q$ of
 degree $k$ and full index at $5,17$, split elsewhere.
-For every $k$ we find pairs isomorphic as actual Galois representations
-at every place, including $3$, but not globally over any finite extension. For even $k$ a
-single coefficient field suffices; for odd $k$ we give a sharp field
-criterion in the presence of a Tate shift.
+For every $k$ at least $\max(2,\lfloor(k-1)/2\rfloor)$ such realizations
+agree as actual Galois representations at every place, including $3$,
+but are pairwise nonisomorphic globally over every finite extension. Separately, one realization in every even length is obtained over the
+same coefficient field. In odd length we give a sharp field criterion
+in the presence of a Tate shift.
 The arithmetic input is a single four-dimensional localization
 calculation at $3$. It controls all higher even twists of an adjoint representation,
 although the residual obstruction group is nonzero in every one of them.
@@ -95,7 +96,7 @@ Galois representation can lose precisely this information. We want to go in the
 other direction: fix the global constituents and ask for extensions with the
 \emph{specified} local monodromy.
 
-The example we have in mind starts with a two-dimensional modular representation
+Our construction starts with a two-dimensional modular representation
 $R_0$ which is special at $5$ and $17$. Write $\eps$ for the $3$-adic cyclotomic character.
 The desired representation has semisimplification
 \[
@@ -585,7 +586,7 @@ $k$, nor any uniform bound on their fields of definition, is asserted here.
 
 \section{How many realizations?}\label{fibres}
 
-The transfer fixes the nilpotent at every finite prime, but does not
+The intrinsic local parameter fixes the nilpotent at every finite prime, but does not
 determine the global extension. We first isolate two sources of
 ambiguity. The first is already visible between consecutive graded pieces.
 The second first appears on three consecutive pieces and gives a restriction
@@ -774,9 +775,10 @@ conjugating matrix may depend on the place.
 
 \begin{theorem}\label{twins}
 For every $k\ge3$ and each $D$ in Theorem~\ref{main}, there are
-uncountably many disjoint pairs of realizations of the same $\pi'_k$,
-all over one finite extension $E/E_0$ depending on $k$. The two members
-of each pair are isomorphic as Galois representations at \emph{every}
+uncountably many disjoint sets of $\max(2,h)$ realizations of the same
+$\pi'_k$, where $h=\lfloor(k-1)/2\rfloor$, all over one finite
+extension $E/E_0$ depending on $k$. Within each set the members
+are isomorphic as Galois representations at \emph{every}
 place of $\Q$, including $3$. All members of the collection are
 absolutely indecomposable and pairwise nonisomorphic globally, even
 after restriction to any finite extension of $\Q$.
@@ -809,6 +811,34 @@ If two scalar classes differ by a coboundary locally, conjugation by a
 scalar exponential $\exp(bx)$ adjusts them without changing the correction.
 
 \smallskip\noindent\textit{Lengths at least five.}
+Keep the \emph{same} adjacent Kummer class
+\[
+                c=c_5+t_0c_{17},\qquad t_0=-L/M .
+\]
+It has both required valuations nonzero globally but vanishes in local
+cohomology at three. Fix $z_*\in\mathcal Z_k$ and take a correction
+cocycle $F_*$ for $z_5=z_{17}=z_*$. Over $E=E_0(\mu_k)$ define, for
+each $z\in\mathcal Z_k$,
+\[
+        F_z(g,x)=F_*(g,\lambda_z x),\qquad
+        \lambda_z^2=z/z_* .
+\]
+The indicated square roots exist by the definition of $\mathcal Z_k$.
+Substitution is equivariant for the correction action; it multiplies
+the first correction by $z/z_*$, as required for the two new labels
+$(z,z)$. Crucially, we have \emph{not} rescaled the scalar class.
+At three one may remove that class by a scalar exponential, after
+which substitution by $\lambda_z x$ identifies the entire actions.
+The comparison at other finite places is that of Theorem~\ref{many};
+at infinity the involution is determined by its semisimplification.
+
+The labels distinguish the $h$ global classes by Theorem~\ref{many},
+although even their consecutive two-step subquotients agree globally.
+Varying the initial correction through the first affine plane in
+Proposition~\ref{torsors} gives uncountably many disjoint such sets:
+at each fixed label the scaling is invertible on the first classes.
+
+\smallskip\noindent\textit{A second construction, with nonzero local Kummer class.}
 Choose distinct $z,z'\in\mathcal Z_k$ and enlarge $E$ to contain
 them and a square root $b$ of $z/z'$. Use the following two prescriptions:
 \[
@@ -818,14 +848,11 @@ them and a square root $b$ of $z/z'$. Use the following two prescriptions:
   V' & b/L & 1/M & z' & z
 \end{array}
 \]
-The two Kummer coordinates at three are both $1+b$. The ordered pairs
+The two Kummer coordinates at three are both $1+b\ne0$. The ordered pairs
 of local correction coefficients at $5,17$ are also identical, namely
 $(z/L^2,z/M^2)$. We can therefore take \emph{the same entire cocycle}
-$F$ in the two constructions. At three the scalar exponential just
-described gives an isomorphism of the actual local representations.
-The comparison elsewhere is that of Theorem~\ref{many}; the real
-restriction is determined by its semisimplification since complex
-conjugation has order two.
+$F$ in the two constructions. At three the scalar exponential gives an
+isomorphism of the actual local representations.
 
 The valuation vectors are not proportional since $b^2\ne1$. Thus no
 member of the first row is globally isomorphic to any member of the
