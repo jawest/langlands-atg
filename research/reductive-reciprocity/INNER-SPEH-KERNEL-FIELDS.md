@@ -172,7 +172,7 @@ $$
                              (D Q_t).
  \tag{8}
 $$
-Indeed the generating cubic is precisely (1), and its shifts give all defining equations. In degree $h$ use the quotient by this ideal.
+Indeed the generating cubic is precisely (1), and its shifts give all defining equations. In degree $h$ use the quotient by this ideal. The conjugation operations descend before any coordinates are chosen: multiplication by powers of $X$ or $Y$ is evaluation on shorter contiguous windows and thus preserves the annihilator ideal.
 
 The two higher-coordinate polynomials are
 $$
@@ -255,7 +255,7 @@ $$
 $$
 For nonrational $t$, $t+1\ne0$, the ratio $1/(t+1)$ is nonrational, and the first polynomial is nonzero. The latter follows, for example, because $Q_t$ cannot divide a power of $S$ unless $t=-1$.
 
-The two spaces in (14) therefore span the entire six-dimensional rational space of the trace-free coordinate. This proves the doubling for $Z_h$, $h\ge3$.
+For $\gamma\notin\mathbf Q_3$, one has $\mathfrak s\cap\gamma\mathfrak s=0$: apply the semilinear involution to a vector in the intersection and subtract. The two spaces in (14) therefore span the entire six-dimensional rational space of the trace-free coordinate. This proves the doubling for $Z_h$, $h\ge3$.
 
 Apply one more degree-one operator with the same matrix as the trace-free output. It replaces the polynomial factor by $D$ times that factor and makes the matrix scalar. In every degree $h\ge4$ this supplies two scalar directions with the same nonrational ratio. They are nonzero, since $Q_t$ shares neither the factor $D$ nor the factor $S$ for nonrational $t$. Thus the scalar coordinate has rational dimension two.
 
@@ -466,6 +466,26 @@ $$
 The two-direction count uses $m\ge2$. These totals exclude the split representation $T$ itself.
 
 Here the common-coordinate assertion is important. One uses the identification of the positive odd-to-even module with the shorter even-to-odd module by deleting the last source and first target and untwisting. All coordinates are then evaluated on the same $N=\ker T$. The rational image argument applies to their union.
+
+### A shorter proof for counts alone
+
+Suppose only that a *given* tower has maximal dimensions through the lengths being counted, with the window, reversal, palindrome and list-coordinate properties, wild dihedral normalization, Kummer independence and the special logarithm model. For the counts, as distinct from the ranks, we can dispense with the periodic exclusions and even with signed rational descent.
+
+For lengths at least four the annihilator of the fourth window is generated in that degree by an antisymmetric cubic: the space contains all palindromes and has codimension one. Write the cubic $DQ$ for $Q$ a nonzero symmetric quadratic. Its translates give the full annihilator in every subsequent degree by dimension. For length three no cubic is needed. Work as before on the full list space before restricting to sum zero.
+
+If $Q$ is not proportional to $S^2$, use the two functionals
+$$
+                 DS^{h-1},\qquad D^2S^{h-2}
+$$
+in place of (9), using only the first for $h=1$. They are nonzero modulo $DQ$ and have opposite reversal parity. Indeed $Q$ is coprime to $S$, since a symmetric quadratic divisible by $S$ is proportional to $S^2$. Even $Q$ proportional to $D^2$ does not divide $DS^{h-2}$. This choice handles a distinct periodic root without asking whether its period has yet been reached.
+
+On the two-dimensional space of differences the corresponding filters are $S^{h-1}$ and $DS^{h-2}$. Multiplication by $S$ is an isomorphism between successive positive degree pieces of $E[X,Y]/(Q)$, by coprimality and dimension two. For an interior reading, the window translates multiply the filter by all monomials of degree $d-h\ge1$. Thus the first filter detects all nonzero differences. So does the second unless $Q$ is proportional to $D^2$, in which case precisely linear lists lose the scalar readings. This line already kills the terminal scalar functional. For $Q$ proportional to $S^2$ use the repeated-root calculation of §5 instead. Hence in every case there are just the two terminal exceptional points on the difference line.
+
+To separate the fields it suffices to produce nonzero **pure terminal** vectors on the actual rational span. Project the constant terms of special inertia logarithms onto their three dihedral axes, using rational character averages of conjugates. A nonzero nilpotent has at least two nonzero projections because each individual axis has nonzero scalar square. Their bracket gives the third axis up to a nonzero coefficient. Identity (11) first produces a nonzero degree-one leading term. Projecting and bracketing with constant lifts then supplies degree-one leading terms on all three axes. The coefficients need not be rational: each operation uses rational linear combinations of operators, not arbitrary scalar multiplication by $E$.
+
+Starting with the Kummer direction, apply a degree-one operator to get a leading factor $D$. Each further application on a distinct anticommuting axis multiplies the leading polynomial by $S$ and preserves trace-free type. A last application on the same axis instead multiplies by $D$ and gives a scalar. This produces both displayed terminal functionals separately; in top degree there are no higher errors. For $Q$ proportional to $S^2$ the same conclusion follows from the single degree-$d$ and double degree-$(d-1,1)$ operations in (12), obtained by brackets on the axes. Clearing rational denominators gives actual image elements. For degree one only the first operation is needed.
+
+These elements separate the exceptional fields from each other and from the generic field, as well as every longer nonconstant field from any shorter field. Project to the shorter truncation to make its own comparison. A positive-degree direction separates nonconstant from constant lists. This proves the counts **given maximal dimensions**, without proving which towers exist or assigning exact rational ranks.
 
 ## 8. Integral intersections and what remains separate
 
