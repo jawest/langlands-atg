@@ -18,6 +18,8 @@ At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target in
 
 **What changes in small dimensions?** In [dimension six](INNER-SPEH-SIX-DIMENSIONAL-RIGIDITY.md), the rigidity conclusion holds for **every** realization under the main paper’s fixed-seed hypotheses. A chain test recovers a product and a commutator recovers a difference. In [dimension eight at precision one](INNER-SPEH-RESIDUAL-24.md), the specified signed example over $\mathbf F_9$ has **24** global classes with the same image, kernel and local restrictions. These are four diagonal types with six choices apiece, not 24 characteristic-zero lifts. The restriction to a fixed diagonal really matters. [Exactly six of the 24 classes lift modulo nine](INNER-SPEH-LIFT-TO-NINE.md) with the same image, kernel and local conjugacy. Once traces recover the seed matrix, one square distinguishes the three excluded types. With the diagonal fixed, those six have 54 lifts in total. Allowing the diagonal to vary gives [exactly 4,374 classes modulo nine](INNER-SPEH-FULL-MOD-NINE.md), or 729 over each surviving class. This uses the signed image and the specific lattice, not arbitrary residual data.
 
+**The pattern at every precision.** [Last-digit freedom](INNER-SPEH-LAST-DIGIT.md) explains why so many lifts are temporary. Each liftable class has 729 children, but only nine of them lift again. Every class that lifts once admits a compatible tower to all levels. At depth $r\ge2$, exactly one class in 81 survives. This is for the same fixed signed lattice, image, kernel and local comparison throughout.
+
 ## Where to look in the main paper
 
 The draft studies a specified modular seed over $\mathbf Q$, division algebras of degree $k\ge3$ with full index at 5 and 17 and split elsewhere, and a specified transfer to $\mathrm{GL}_2(D)$. This is not a theorem for arbitrary inner forms or arbitrary automorphic input.
@@ -58,6 +60,8 @@ Each row points to a stand-alone proof module. Its matching test file is one dir
 
 | Proof module | Scope |
 |---|---|
+| [JLFilteredLimit](../../lean/reductive-reciprocity/ReductiveReciprocity/JLFilteredLimit.lean) | Lemma 3: derive the product identity by taking limits with bounded intertwiners and inverses. The construction of the sequences from Galois data is external. |
+| [JLBlockTrace](../../lean/reductive-reciprocity/ReductiveReciprocity/JLBlockTrace.lean) and [JLSingularArrow](../../lean/reductive-reciprocity/ReductiveReciprocity/JLSingularArrow.lean) | The two last-digit tests: Cayley–Hamilton on the paired blocks, and a three-by-three minor of the singular arrow. No block shape is imposed on the conjugator. |
 | [JLFilteredIntertwiner](../../lean/reductive-reciprocity/ReductiveReciprocity/JLFilteredIntertwiner.lean) | General full-chain calculation: triangularity, products over arbitrary intervals with unequal adjacent entries, and the exact intermediate sum in Lemma 3. |
 | [JLJetIntertwiner](../../lean/reductive-reciprocity/ReductiveReciprocity/JLJetIntertwiner.lean) | Full-chain rigidity: lower triangularity, diagonal recursion, exact discrepancy and inverse pivot in arbitrary length. Does not assume an intertwiner preserves the filtration. |
 | [JLDihedralProjection](../../lean/reductive-reciprocity/ReductiveReciprocity/JLDihedralProjection.lean) | Averaging eight matrices proves the integral projection and fibre-product identity under explicit image stability, trace and scalar-closure hypotheses. |
