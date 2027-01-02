@@ -1,0 +1,350 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.18in,top=0.62in,bottom=0.59in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={Four primes hide two matrices at every coefficient prime}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\WD}{WD}
+\DeclareMathOperator{\Fil}{Fil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GQ}{G_{\Q,S}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\MW}{\mathrm{MW}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\cl}[1]{\left[#1\right]}
+\DeclareMathOperator{\Hom}{Hom}
+\title[Four primes hide two matrices]{Four primes hide two matrices at every coefficient prime}
+\author{Working research note}
+\date{Draft for review, 2 January 2027}
+\begin{document}
+\begin{abstract}
+We give rational Kummer data encoding a pair of arbitrary matrices.
+For fixed size the resulting Galois representations have the same kernel
+and are isomorphic on every decomposition group. This holds simultaneously
+at every coefficient prime, including the four primes in the construction.
+Globally, even after any finite base change, the morphisms are precisely
+the simultaneous intertwiners. All the representations realize the same
+finite-place parameters of a single parabolically induced automorphic
+representation of a quaternionic general linear group. For odd coefficient
+prime we also describe the entire fibre of the prescribed local Galois
+representations. Conversely, at any one coefficient prime, requiring
+algebraic maps on the two graded pieces recovers the global comparison.
+\end{abstract}
+\maketitle
+
+\section{The local objects}
+
+Consider the following three positive integers, where $q_1,q_2,q_3,q_4$
+are any four different rational primes:
+\[
+                   b_j=q_1q_2^{\,j}q_3q_4,\qquad 1\le j\le3.
+\]
+Write $K_\ell(b)$ for the Kummer extension of $\Q_\ell$ by $\Q_\ell(1)$
+associated to $b$. Can one recognize
+\begin{equation}\label{model}
+              \bigoplus_{j=1}^3 K_\ell(b_j)^{\oplus h}
+\end{equation}
+from its restrictions to every decomposition group? Even knowing these
+restrictions for \emph{all} $\ell$ does not suffice. For example, when $h=1$
+we can replace this direct sum by an absolutely indecomposable representation
+with only scalar endomorphisms. The local identifications need not respect
+any chosen bases.
+
+\begin{theorem}\label{wild}
+For $h\ge1$ and $X,Y\in M_h(\Q)$ there is a family $V_\ell(X,Y)$ of
+$6h$-dimensional representations of $G_\Q$, one for every prime $\ell$,
+given by the same rational matrices.
+\begin{enumerate}
+\item At each place its restriction is isomorphic to that of \eqref{model}.
+For each $\ell$ its global kernel is independent of $X,Y$ and $h$.
+\item For every finite extension $F/\Q$ and every $\ell$,
+\[
+ \Hom_{G_F}(V_\ell(X,Y),V_\ell(X',Y'))\simeq
+ \{T:\Q_\ell^h\to\Q_\ell^{h'}:TX=X'T,\ TY=Y'T\}.
+\]
+The identification respects composition and scalar extension. At fixed
+$\ell$ the construction works also for arbitrary $\Q_\ell$-matrices and
+defines an exact fully faithful functor on pairs of endomorphisms.
+\item For each $h$, all these families have the finite-place
+Frobenius-semisimplified Weil--Deligne parameters, including monodromy,
+of one automorphic representation of $\GL_{3h}(D)$, where $D/\Q$ is the
+quaternion algebra ramified precisely at the four $q_i$.
+\end{enumerate}
+\end{theorem}
+
+The third assertion uses the automorphic \emph{constituent} convention,
+not cuspidality or discreteness. It does not count multiplicities. The
+first two assertions need only Kummer theory. The issue is entirely
+nonsemisimple: the two graded pieces are sums of the trivial and cyclotomic
+characters. The rational input can even be given by a single map of a
+lattice into a split torus up to isogeny, as explained below.
+
+\section{Why the local bases exist}
+
+Write $r=3h$, $\chi=\chi_\ell$ for the cyclotomic character, and
+$\kappa_i$ for a Kummer cocycle of $q_i$ in $\Q_\ell(1)$.
+Use blocks of size $h$ and set
+\[
+ M_1=I_r,\qquad M_2=\mathrm{diag}(I,2I,3I),\qquad
+ M_3=\begin{pmatrix}I&I&0\\0&I&I\\0&0&I\end{pmatrix},\qquad
+ M_4=\begin{pmatrix}I&X&I\\0&I&Y\\0&0&I\end{pmatrix}.
+\]
+In a basis of the Tate line put
+\begin{equation}\label{action}
+       V_\ell(g)=
+       \begin{pmatrix}\chi(g)I_r&\sum_i\kappa_i(g)M_i\\0&I_r\end{pmatrix}.
+\end{equation}
+Changing cocycle representatives conjugates the representation.
+Deleting the strictly upper blocks of $M_3,M_4$ gives \eqref{model}.
+For integral data the map $\Z^r\to\mathbb G_m^r(\Q)$ sending basis vector $s$
+to the point with $t$-th coordinate $\prod_i q_i^{(M_i)_{ts}}$
+gives precisely these Kummer classes by taking compatible roots.
+Clearing rational denominators scales the upper right by a common
+nonzero integer, an isomorphism over $\Q_\ell$.
+
+A change of bases on the two layers acts on the matrices of a local
+extension class by simultaneous left and right multiplication. Equality
+of classes suffices because a coboundary changes only the splitting. At a finite place $v\ne\ell$, valuation is the only coordinate by
+Kummer theory: the units have trivial rational pro-$\ell$ completion.
+Thus the matrix is zero or an invertible $M_i$, just as for the diagonal
+model. At the real place there is no extension class.
+
+At $\ell$ use valuation and the logarithm with $\log_\ell\ell=0$.
+These are coordinates also at two after tensoring with $\Q_2$.
+If $\ell\notin S=\{q_1,q_2,q_3,q_4\}$, only the logarithm matrix occurs.
+It is block upper triangular with diagonal $\log_\ell(b_j)I$. Each entry
+is nonzero since a positive rational $\ell$-unit greater than one is
+not a root of unity. Thus here too the rank suffices.
+
+\smallskip\noindent\textit{The two-coordinate test.}
+When $\ell=q_i$, the valuation matrix is $M_i$. After normalizing it to
+$I_r$, the second matrix, now up to similarity, is
+\[
+             M_i^{-1}\sum_{s\ne i}\log_\ell(q_s)M_s.
+\]
+Its three scalar diagonal blocks are pairwise distinct. If $i\ne2$ their
+successive differences are $\log_\ell(q_2)\ne0$. If $i=2$ the blocks are
+$\log_\ell(q_1q_3q_4)/j$, $1\le j\le3$. Consequently it is conjugate to its
+block diagonal part: successively kill the first and second block
+superdiagonals by dividing by eigenvalue differences. This proves the
+assertion even at the four places where the one-coordinate argument fails.
+
+\section{What survives globally}
+
+The four Kummer classes are independent by their valuations, and remain
+so on $G_F$ by restriction and corestriction. The four matrices are also
+linearly independent: look first at blocks $(1,3)$ and $(1,2)$ and then
+at the diagonal. Hence the kernel of \eqref{action} cuts out exactly
+\[
+      \Q\big(\mu_{\ell^\infty},q_i^{1/\ell^n}:1\le i\le4,\ n\ge1\big).
+\]
+The diagonal model itself need not have this kernel.
+
+The cyclotomic layer is intrinsic, being spanned by copies of the
+cyclotomic character, still distinct from the trivial character over $F$.
+A morphism gives matrices $P,Q$ on the subobject and quotient satisfying
+$PM_i=M'_i Q$ for all $i$ by independence of the four restricted classes.
+Conversely the block diagonal map works, and the ambiguity is zero since
+$\Hom_{G_F}(1,\chi)=0$. Now $M_1$ gives $P=Q$, $M_2$ makes it block
+diagonal, and $M_3$ identifies the three diagonal blocks. The equations
+from $M_4$ are exactly those of Theorem~\ref{wild}. Exactness follows on
+underlying spaces. In particular distinct scalar pairs give distinct
+absolutely indecomposable examples in dimension six. As $h$ varies,
+the isomorphism problem contains simultaneous similarity in all sizes.
+
+\section{The automorphic representation}
+
+Let $\nu$ denote the absolute value of reduced norm. Take normalized
+induction to $\GL_r(D)$ of $r$ copies of the trivial representation of
+$D^\times$, then twist by $\nu^{1/2}$. The trivial representation of
+$D^\times$ is cuspidal in the automorphic sense since there is no proper
+rational parabolic. The local unitary inductions before twisting are
+irreducible by U(0), and U(4) gives the union of the Langlands lists
+\cite[\S7.2]{BR}. Thus the restricted tensor product, spherical almost
+everywhere, is automorphic by \cite[Lemma~1 and Prop.~2]{L}.
+
+Use geometric Frobenius, so $\chi$ corresponds to $\nu$ on the Weil
+group. At split finite places each trivial $\GL_2$ contributes the two
+characters $\nu^{-1/2},\nu^{1/2}$ with zero monodromy before twisting.
+At a division place the trivial representation of $D^\times$ corresponds
+to Steinberg, with the same exponents and one length-two block
+\cite[\S2]{ABPS}. After the twist these give $1,\nu$, joined exactly
+at $S$. These are the parameters of each $K_\ell(b_j)$: away from $\ell$
+tame Kummer inertia measures valuation, and at $\ell$ the representation
+is semistable with monodromy given up to sign by valuation
+\cite[Prop.~1.3.8 and Ex.~1.3.13]{CU}. In particular it is crystalline
+when $\ell\notin S$. This proves the last assertion. We assert no
+archimedean comparison beyond the Galois restriction at the real place.
+
+\section{The whole local-isomorphism fibre at odd coefficient primes}
+
+Here the local data are the actual restrictions of \eqref{model}, not
+just the Weil--Deligne parameters. Fix $h$ and an odd $\ell$.
+
+\begin{proposition}\label{fibre}
+All continuous $\Q_\ell$-representations with these restrictions arise
+from \eqref{action}. Allow arbitrary invertible $r$-square matrices $M_i$
+modulo simultaneous left and right equivalence, subject to one test:
+\begin{itemize}
+\item if $\ell\notin S$, require $\sum_s\log_\ell(q_s)M_s$ invertible;
+\item if $\ell=q_i$, require $M_i^{-1}\sum_{s\ne i}\log_\ell(q_s)M_s$
+similar to the diagonal matrix specified in the two-coordinate test.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+The local data give finite ramification and determine the global
+semisimplification by Chebotarev and Brauer--Nesbitt.
+We first show that the two-layer presentation is forced.
+At each place every subquotient of the local model is an extension of
+a sum of trivial characters by a sum of cyclotomic characters: intersect
+and project its two layers. Consequently any subquotient which is an
+extension of $\chi$ by $1$ splits locally. Indeed, its cyclotomic
+subobject from the local presentation must project isomorphically onto
+the cyclotomic quotient of the reverse presentation.
+
+Such a reverse extension splits globally as well. For $T=S\cup\{\ell,\infty\}$
+its class belongs to the kernel of localization on
+$H^1(G_{\Q,T},\Q_\ell(-1))$. This kernel is dual by Poitou--Tate
+\cite[Ch.~VIII]{NSW} to the localization kernel in degree two for
+$\Q_\ell(2)$, zero by Soul\'e's vanishing \cite{Sou}. Equivalently one
+can start with vanishing for $\{\ell,\infty\}$ and add the other primes:
+the local residue terms $H^1(\mathbb F_q,\Q_\ell(1))$ vanish since
+$q-1\ne0$. At $\ell=3$ there is a short direct check. An integral class
+locally zero rationally is locally zero integrally at three, but not
+necessarily at the other primes. Instead discard the other primes first:
+$H^1(\Q_q,\Q_3(-1))=0$ for $q\ne3$ by local duality and Euler characteristic,
+so the rational class descends to $\{3,\infty\}$. A primitive integral
+class there would reduce to a nonzero class for $\mathbb F_3(-1)=\mu_3$,
+a multiple of the Kummer class of three. Its localization is nonzero
+modulo three by valuation, impossible since local integral cohomology at
+three is torsion free by residual invariant vanishing.
+
+Now interchange adjacent inverted factors in a composition series until
+all cyclotomic factors lie below the trivial ones. The resulting two
+layers are each locally scalar, again by the subquotient observation.
+They are globally scalar by density of Frobenius conjugacy classes.
+Global Kummer theory gives just the prime coordinates in $T$ (the
+$T$-integers of $\Q$ have trivial class group and the sign is torsion).
+If $\ell\notin S$ its extra coordinate vanishes by the local valuation
+test. The layer is intrinsic, so the local and global changes of basis
+are precisely those already used. This proves necessity and sufficiency.
+\end{proof}
+
+\section{One marked place recovers the global morphisms}
+
+In the rational construction there are preferred rational structures
+on the two multiplicity spaces, not on the whole local representation.
+Mark these structures after extending them to the algebraic numbers
+$\overline{\Q}$ inside $\overline{\Q}_\ell$. Thus a morphism respecting
+the marks must have algebraic entries on the two layers in the indicated
+bases. No condition is imposed on a choice of splitting.
+
+\begin{proposition}
+For rational input pairs and any $\ell$, the morphisms on the single
+decomposition group at $\ell$ respecting these marks are exactly the
+restrictions of the global morphisms given by simultaneous intertwiners
+over $\overline{\Q}$. In particular, if the pairs are not simultaneously
+similar over $\overline{\Q}$ but have the same size, every local
+isomorphism there has a transcendental entry on at least one graded piece.
+\end{proposition}
+\begin{proof}
+Use the same cocycles for both representations. The induced matrices
+$P,Q$ satisfy the local logarithm equation
+\[
+             \sum_{q_s\ne\ell}\log_\ell(q_s)(PM_s-M'_s Q)=0.
+\]
+The logarithms are linearly independent over $\Q$: clear denominators
+and use unique factorization, since a positive rational unit at $\ell$
+with zero logarithm is one. By the Baker--Brumer theorem \cite{Br}
+they are independent over $\overline{\Q}$ as well. One can first raise
+the units to powers landing in $1+\ell^2\Z_\ell$ to meet the convergence
+bound, also for $\ell=2$. Thus every summand has zero matrix coefficient.
+When $\ell=q_i$ the valuation equation gives the missing $PM_i=M'_iQ$.
+These are all the global equations. Their block diagonal solution is
+the only lift of $P,Q$ locally since $\chi$ is nontrivial on $G_{\Q_\ell}$.
+\end{proof}
+
+For instance take $h=1$, $(X,Y)=(0,0)$ and $(X',Y')=(1,0)$.
+These two six-dimensional families have the same kernel at each
+coefficient prime, and at every place the corresponding representations
+are isomorphic. Yet at the coefficient prime one cannot even identify
+their graded spaces by algebraic matrices \emph{induced by such an
+isomorphism}. Merely remembering the isomorphism types of the graded
+pieces would make no difference. The extra information is their fields
+of definition inside the local comparison problem.
+
+\begin{thebibliography}{99}
+\bibitem[ABPS]{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld,
+\href{https://arxiv.org/abs/1305.2638}{\emph{The local Langlands correspondence for inner forms of $\SL_n$}}, \S2.
+\bibitem[BR]{BR} A. I. Badulescu and D. Renard,
+\href{https://arxiv.org/pdf/0905.4143}{\emph{Unitary dual of $\GL(n)$ at archimedean places and global Jacquet--Langlands correspondence}}, \S7.2.
+\bibitem[Br]{Br} A. Brumer,
+\href{https://doi.org/10.1112/S0025579300003703}{\emph{On the units of algebraic number fields}}, Mathematika \textbf{14} (1967), 121--124.
+\bibitem[CU]{CU} A. Chatzistamatiou and S. \"Unver,
+\href{https://arxiv.org/pdf/1110.0923\#page=14}{\emph{On $p$-adic periods for mixed Tate motives over a number field}}.
+\bibitem[L]{L} R. P. Langlands,
+\href{https://publications.ias.edu/sites/default/files/on-the-notion-of-an-automorphic-representation_rpl.pdf}{\emph{On the notion of an automorphic representation}}, Proc. Symp. Pure Math. \textbf{33}, part 1 (1979), 203--207.
+\bibitem[NSW]{NSW} J. Neukirch, A. Schmidt and K. Wingberg,
+\emph{Cohomology of Number Fields}, 2nd ed., Springer, 2008, ch.~VIII.
+\bibitem[Sou]{Sou} C. Soul\'e,
+\href{https://doi.org/10.1007/BF01406843}{\emph{K-th\'eorie des anneaux d'entiers de corps de nombres et cohomologie \'etale}}, Invent. Math. \textbf{55} (1979), 251--295.
+\end{thebibliography}
+\end{document}
