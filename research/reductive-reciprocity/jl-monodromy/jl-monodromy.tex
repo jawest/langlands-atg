@@ -77,8 +77,10 @@ a geometric extension of $k$ consecutive Tate twists of one fixed modular
 representation. At every finite place it realizes the intrinsic parameter
 of an essentially cuspidal representation of $\GL_2(D)$, for $D/\Q$ of
 degree $k$ and full index at $5,17$, split elsewhere.
-For fixed $k$ the same data admit uncountably many global extensions
-which are pairwise isomorphic locally away from three.
+For fixed $k$ we count successive two-dimensional families of extensions
+that are pairwise isomorphic locally away from three. For even $k$ a
+single coefficient field suffices; for odd $k$ we give a sharp field
+criterion in the presence of a Tate shift.
 The arithmetic input is a single four-dimensional localization
 calculation at $3$. It controls all higher even twists of an adjoint representation,
 although the residual obstruction group is nonzero in every one of them.
@@ -163,7 +165,8 @@ cohomology of a specified variety. Theorem~\ref{many} below distinguishes the re
 determines their minimal coefficient fields relative to the seed.
 Section~\ref{even} gives a second construction over the seed field in
 every even length and a linear criterion for a possible extension to odd lengths.
-The term geometric means unramified
+In odd length Theorem~\ref{classify} classifies the shifted realizations
+with the natural self-duality multiplier. The term geometric means unramified
 outside finitely many places and de Rham at the coefficient prime.
 The construction uses classical results for modular forms and inner
 forms of general linear groups, not a conjectural global correspondence.
@@ -582,7 +585,7 @@ $k$, nor any uniform bound on their fields of definition, is asserted here.
 \section{How many realizations?}\label{fibres}
 
 The transfer fixes the nilpotent at every finite prime, but does not
-determine the global extension. There are two distinct sources of
+determine the global extension. We first isolate two sources of
 ambiguity. The first is already visible between consecutive graded pieces.
 The second first appears on three consecutive pieces and gives a restriction
 on the coefficient field of this construction.
@@ -694,12 +697,79 @@ we do not produce a family of motives or assert a new multiplicity in
 the automorphic spectrum.
 
 
-\section{A uniform even tower and the cost of commutation}\label{even}
+
+\subsection{The choices left after fixing the three invariants}
+Even at a fixed triple there is a further ambiguity. We count actual
+isomorphism classes of representations, not classes with a preferred
+basis or a preferred operator. Fix $t,z_5,z_{17}$ as in Theorem~\ref{many}
+over a finite extension $E$ of $E_0$ containing the two $z_q$.
+Use only the even determinant-one correction group of \S\ref{glue}
+and the specified scalar Kummer cocycle. Set $h=\lfloor(k-1)/2\rfloor$.
+
+\begin{proposition}\label{torsors}
+The global isomorphism classes produced by this prescription form a
+tower of $h$ successive torsors, each fibre under a two-dimensional
+$E$-vector space. All the representations are absolutely indecomposable.
+Forgetting the polynomial coordinates introduces no further identifications.
+\end{proposition}
+\begin{proof}
+We explain first why the coordinates are recoverable. Write $\Gamma=\GQ$
+and let $V$ be any of the resulting representations. Multiplication by
+$x$ gives a $\Gamma$-map $V(1)\to V$. In fact
+\begin{equation}\label{hom}
+ \End_\Gamma(V)=E,\qquad
+ \mathrm{Hom}_\Gamma(V(1),V)=E x .
+\end{equation}
+For a map $V(d)\to V$, $d=0,1$, the constituents force the image of
+$(x^i V)(d)$ into $x^{i+d}V$. On corresponding simple quotients it acts
+by scalars. These scalars agree across every two successive indices
+where both are defined: the adjacent extension is the same nonzero
+scalar Kummer class, up to twist. Subtract the common multiple of $x^d$.
+The remaining map sends $(x^iV)(d)$ to $x^{i+d+1}V$. By descending
+induction on $i$ it vanishes: once it is zero on $(x^{i+1}V)(d)$
+the restriction factors through $R_0(i+d)$, which is not a constituent
+of $x^{i+d+1}V$. This argument works over any coefficient extension.
+
+An isomorphism between two realizations induces a common scalar on
+graded pieces by the same argument. After dividing by this scalar, it
+intertwines the two shifts by \eqref{hom}, since the multiplier on
+the first graded transition is one. Thus it is a polynomial matrix
+$H(x)$ with constant term $I$. Its intertwining identity is
+\[
+          H F(g)= F'(g)\,R_0(g) H(\eps(g)x) R_0(g)^{-1}.
+\]
+The lowest possible odd coefficient is invariant in $(\End R_0)(m)$
+for its positive degree $m$, so is zero; repeat. Taking determinants
+gives $\det H(x)=\det H(\eps(g)x)$, hence $\det H=1$. Conversely such a
+change of basis is precisely equivalence of correction cocycles.
+
+For the count, $H^0(\GQ,W(2j))=0$ by the distinctness of the seed twists.
+The negative eigenspace of complex conjugation on $W(2j)$ has dimension
+two by oddness of the seed. The global Euler characteristic
+\cite[ch.~VIII]{NSW} and Proposition~\ref{van} give dimensions four for
+$H^1(\GQ,W(2))$ and two for $H^1(\GQ,W(2j))$ when $j\ge2$.
+At three all classes for $W(2)$ are finite: the weights are positive and
+the dual twist has no invariants. The two prescribed local classes at
+$5,17$ impose two independent linear conditions by \S\ref{glue};
+each local group has dimension one. This leaves the first affine plane.
+
+At every higher stage two lifts of a fixed lower cocycle differ by a
+cocycle in the central kernel of \eqref{central}. Modulo changes of
+basis in that kernel the difference is a class in $H^1(\GQ,W(2j))$.
+The lower cocycle has no stabilizer inside its correction group:
+the first nontrivial coefficient of a stabilizer would be invariant
+in a positive adjoint twist. Hence lifting a change of lower representative
+adds no quotient. Every choice works by the local uniqueness and
+crystalline induction of \S\ref{glue}. This is a count by successive
+fibres, not a canonical system of affine coordinates.
+\end{proof}
+
+\section{A uniform even tower and the cost of a shift}\label{even}
 
 Is the growth in coefficient fields necessary? For every even length
-one can dispense with the Kummer factor altogether. In odd length there
-is an obstruction even if we allow different coefficients on successive
-steps, provided the two shifts commute.
+one can dispense with the Kummer factor altogether. In odd length we
+give a sharp obstruction whenever the Galois representation carries a
+shift between the successive twists.
 
 \begin{proposition}\label{unif}
 Over the fixed seed field $E_0$ there is a single system of representations
@@ -726,49 +796,200 @@ system of finite-dimensional representations, with no assertion about
 a lattice uniform in the length.
 \end{proof}
 
-We give a precise limit of this approach. Over a characteristic-zero
-field $E$, let $P$ have basis $p_0,\ldots,p_{k-1}$ in consecutive degrees.
-Take homogeneous shifts $A,B$ of degrees one and two respectively. The
-monodromy model on $P^2$ is
+\subsection{A criterion independent of the choice of correction group}
+Let $E$ be any finite coefficient extension of $E_0$. Call a realization
+$V$ in Theorem~\ref{main} \emph{shifted} if there is an $E$-linear
+operator $X$ on it satisfying
 \[
-                 N=\begin{pmatrix}A&I\\ B&A\end{pmatrix},
+    gXg^{-1}=\eps(g)X,\qquad X^k=0,\qquad V/XV\simeq R_0 .
 \]
-where the first copy has its degrees raised by one. Commutation of $A$
-and $B$ is what allows a scalar exponential in $A$ to cancel out of
-conjugation on polynomial corrections in $B$.
+The dimension forces the Jordan type of $X$ to be $(k,k)$, so $V$ is
+free of rank two over $E[X]/(X^k)$. Both constructions above are shifted.
+This extra operator is not part of an ordinary Weil--Deligne parameter.
 
-\begin{proposition}\label{commute}
-For odd $k\ge3$ there exist commuting shifts over $E$ with Jordan type
-$(k,k)$ if and only if $\mathcal Z_k\cap E\ne\varnothing$.
-\end{proposition}
+\begin{theorem}\label{shifted}
+For odd $k\ge3$ a shifted realization over $E$ exists if and only if
+$\mathcal Z_k\cap E\ne\varnothing$. Necessity already follows at one
+special prime and uses no global presentation by polynomial cocycles.
+\end{theorem}
 \begin{proof}
-The kernel consists of $(p,-Ap)$ with $(B-A^2)p=0$. Consequently every
-available coefficient of the degree-two shift $C=B-A^2$ is nonzero.
-Rescale the basis successively within each parity to make $C$ the
-unit two-step shift. Since $AC=CA$, the coefficients in
-$Ap_i=a_i p_{i+1}$ satisfy $a_{i+2}=a_i$ whenever both are defined.
-Writing $h=a_0a_1$ gives $A^2=hC$ and $B=(1+h)C$.
-
-Write $k=2m+1$. The upper right block of $N^k$ is
+For sufficiency take the same $z$ at both primes in Theorem~\ref{many}.
+For necessity let $q=5$ or $17$, let $\Phi$ denote arithmetic Frobenius
+and let $N$ be the logarithm of inertia in the fixed tame coordinate.
+We have
 \[
-          C^m\sum_{j=0}^m \binom{k}{2j+1}h^{m-j}(1+h)^j .
+     [X,N]=0,\qquad \Phi X\Phi^{-1}=qX,\qquad
+     \Phi N\Phi^{-1}=qN .
 \]
-It must vanish, while $C^m\ne0$. Neither $h=0$ nor $h=-1$ makes the
-sum zero. Divide by $h^m$ and take $u^2=(1+h)/h$ in an algebraic closure.
-The resulting equation is $(1+u)^k=(1-u)^k$, with $u\ne0,\pm1$.
-Thus $(1+u)/(1-u)$ is a $k$th root other than $\pm1$, proving
-$(1+h)/h\in\mathcal Z_k\cap E$. Conversely take the unit one-step shift
-$A$ and $B=zA^2$ for such a $z$. Lemma~\ref{Jordan} applies after scalar
-extension, and the ranks descend.
+Indeed $X$ commutes with inertia since $\eps$ is unramified here.
+Use generalized Frobenius spaces, so no semisimplicity of $\Phi$
+is assumed. Number them by the eigenvalues $\lambda_q q^i$ as in
+\S\ref{strings}; they are defined over $E$ since the seed eigenvalues
+are in $E_0$ (their ratio is $q$).
+Both operators raise degree by one.
+
+Choose a nonzero vector $p$ of degree zero. The quotient by $X$ is the
+special seed, so $p,Np$ project to a basis. By Nakayama they form a free
+basis over the truncated polynomial ring. Grading gives
+\[
+       N^2p=bX^2p+aX Np,\quad a,b\in E .
+\]
+Here $b\ne0$: otherwise the image of $N$ lies in the free summand
+generated by $Np$, whereas its prescribed rank is $2k-2>k$.
+Writing $M=\left(\begin{smallmatrix}0&b\\1&a\end{smallmatrix}\right)$,
+the recurrence gives
+\[
+    N^i p=(M^i)_{11}X^i p+(M^i)_{21}X^{i-1}Np\qquad(i\ge1).
+\]
+Thus $(M^k)_{21}=0$ since $N^k=0$. The first coordinate vector is
+cyclic for $M$, so $M^k$ is scalar. As $M$ is invertible, it has
+distinct eigenvalues whose ratio $\zeta$ is a nontrivial $k$th root
+of unity. For odd $k$ this ratio is not $-1$, whence $a\ne0$ and
+\[
+          \left(\frac{\zeta-1}{\zeta+1}\right)^2
+               =\frac{a^2+4b}{a^2}\in E .
+\]
 \end{proof}
 
+
+\subsection{Which shifted realizations does the construction miss?}
+Here we classify an intrinsic class, without prescribing the polynomial
+basis, the shift or the pairing as part of the isomorphism data.
+Say that $V$ is \emph{self-dual with multiplier} $\mu$ if it admits
+a perfect bilinear pairing satisfying
+$\langle gv,gw\rangle=\mu(g)\langle v,w\rangle$.
+We impose no positivity condition.
+
+\begin{theorem}\label{classify}
+Assume $k$ odd. Among the realizations of Theorem~\ref{main} over $E$ for the fixed seed,
+the shifted ones self-dual with multiplier
+$\mu=\det(R_0)\eps^{k-1}$ are classified by the following choices:
+\begin{enumerate}
+\item $t\in E^\times$, and $z_5,z_{17}\in\mathcal Z_k\cap E$;
+\item a correction class of Proposition~\ref{torsors} for that triple,
+allowing $t$ in $E^\times$;
+\item one class in $H^1(\GQ,E(m))$ for each odd $m$ with $3\le m<k$.
+\end{enumerate}
+Each space in (3) is one-dimensional. In particular for $k=2h+1$
+and fixed triple the choices are $h$ successive affine planes and
+$h-1$ additional scalar directions.
+\end{theorem}
+
+\begin{proof}
+Write $x=X$, identify $V$ with $P_k^2$ by lifting a basis of $R_0$, and
+write the action as $L_g(x)R_0(g)D_{\eps(g)}$ with $L_g(0)=I$.
+This uses only the shift relation. The first coefficient of
+$\tfrac12\log\det L_g$ is half the trace of the adjacent extension class;
+call its class $c_1$. Every adjacent extension is the same up to twist.
+At either special prime, inertia has logarithm as in the proof of
+Theorem~\ref{shifted}. Its polynomial trace in the basis $p,Np$ is
+$ax$ with $a\ne0$. Thus $c_1$ has nonzero valuation at both primes.
+It is finite at three by crystallinity of the two-step subquotient and
+vanishes on inertia at two since the prescribed monodromy there is zero.
+By Kummer theory over $\Q$, $c_1$ is a linear combination of $[c_5]$
+and $[c_{17}]$, with both coefficients nonzero. Rescale $x$ uniquely
+so that the first is one. This gives $t$. In particular every adjacent
+extension is nonsplit, so the proof of \eqref{hom} applies verbatim.
+
+The pairing is unique up to scalar by \eqref{hom}, hence is symmetric
+or alternating. The adjoint $x^\dagger$ transforms by $\eps$ too, so
+$x^\dagger=\pm x$. The plus sign is impossible. In fact on restriction
+to special inertia $N$ is skew-adjoint. If $x$ is self-adjoint the
+pairing is induced by a perfect polynomial bilinear form, obtained by
+reading the top coefficient as the given pairing and the lower coefficients
+by pairing against powers of $x$. Then $N$ would have zero polynomial
+trace, a contradiction.
+
+For completeness put $\bar x=-x$ (no involution on $E$) and
+$\lambda(f)=[x^{k-1}]f$. With the minus sign the same argument writes
+the pairing uniquely as
+\[
+                 \lambda\big(v(x)^t H(x)w(-x)\big).
+\]
+Indeed $\lambda$ gives a perfect product pairing on $P_k$;
+moving each power of $x$ across introduces its indicated sign.
+The constant term of $H$ is invertible by perfection and is the
+determinant pairing $J$ of $R_0$ up to scale, by pairing the bottom
+and top graded pieces. Since $k$ is odd the pairing is alternating.
+Normalize $H(0)=J$. The matrix $C=J^{-1}H$ is self-adjoint for the
+involution $A\mapsto J^{-1}\bar A^t J$. Changing basis by
+$\overline{C^{-1/2}}$ therefore makes $H=J$; the binomial expansion
+terminates. The same calculation with trivial involution justifies
+the trace argument for the excluded plus sign.
+
+In the self-adjoint case the relation $N^t H+HN=0$ would imply
+$2\tr N=0$ over $P_k$ by conjugating with $H$, as used above.
+
+The multiplier condition, using
+$\lambda(D_{\eps(g)} f)=\eps(g)^{k-1}\lambda(f)$, now gives
+\[
+          L_g(x)^t J L_g(-x)=J,\qquad
+          L_g(-x)=L_g(x)/\det L_g(x).
+\]
+Consequently $s_g=\tfrac12\log\det L_g$ is odd and
+$F_g=\exp(-s_g)L_g$ is even of determinant one. Each coefficient of
+$s_g$ is an additive cocycle in the corresponding Tate twist, while
+$F_g$ is exactly a correction cocycle as in \S\ref{glue}.
+
+An isomorphism respects the normalized shift: its action on the
+one-dimensional shift space is fixed by the normalization of $c_1$.
+It is therefore a polynomial matrix. Divide out its scalar constant
+term. The pairing is now preserved, since it was unique up to scale
+and its value on the extreme graded pieces is fixed. The same determinant
+calculation factors the change of basis into an odd scalar exponential
+and an even determinant-one change. Thus the odd classes and the even
+correction class are independent isomorphism invariants.
+
+We spell out why no local conditions have been omitted. For odd
+$m\ge3$ the scalar $H^1$ is zero locally at $2,5,17$ by local duality
+and Euler characteristic; at three all classes are finite. The scalar
+exponential is crystalline there: over $B_{\rm cris}$ every coefficient
+is a coboundary, and the scalar terms commute. These factors neither
+affect the two local models nor change any split Frobenius
+semisimplification. For the even factor at each special prime, the
+degree-two class is a multiple of the local class obtained by setting
+$z=1$ in \eqref{localcurve}. This generator is nonzero since its inertial
+derivative has a nonzero $E_{10}$ coefficient, whereas a coboundary
+differentiates to a commutator with $E_{01}$. The local space has dimension
+one. Thus after a change of basis the logarithm is $N_q(a_q,z_q)$ of
+\S\ref{fibres} for some $z_q\in E$, by higher local uniqueness.
+The prescribed Jordan type forces $z_q\in\mathcal Z_k$: the kernel
+calculation excludes $1$, the binomial coefficient at $z_q=0$ is $k$,
+and otherwise the vanishing in Lemma~\ref{Jordan} is exactly the
+root-of-unity equation. Conversely all the choices in the statement
+give realizations by the construction, with the displayed pairing.
+Nothing in the construction uses $t\in\Q_3$ rather than $t\in E$.
+
+Finally, for odd $m\ge3$ reduction of a lattice in $E(m)$ gives
+the residual cyclotomic character over the residue field. Modulo a
+uniformizer, integral $H^1$ injects into residual $H^1$, which by
+Kummer theory has basis $2,3,5,17$ after scalar extension. At each of
+$2,5,17$ the integral local group is torsion-free, since the residual
+character there is nontrivial, and rationally zero. Thus the three
+corresponding valuations vanish on the image, leaving dimension at
+most one. The global Euler characteristic gives the opposite inequality.
+\end{proof}
+
+\subsection{Leaving the shifted setting}
+For even $k$ the trace-zero alternative $a=0$ is exactly what the
+construction of Proposition~\ref{unif} exploits. In odd prime lengths
+any solution over a fixed coefficient field must eventually abandon
+the shift. We next isolate a local mechanism for doing so.
+Let $P$ have basis $p_0,\ldots,p_{k-1}$ in consecutive degrees and put
+\[
+        N=\begin{pmatrix}A&I\\ B&A\end{pmatrix}
+        \quad\text{on }P^2,
+\]
+where the first copy has its degrees raised by one, and $A,B$ have
+degrees one and two. The variable $x$ is no longer required to commute with $N$.
+
 \begin{example}\label{sparse}
-The commutation proviso matters. Take the unit one-step shift $A$ and set
+A noncommuting model. Take the unit one-step shift $A$ and set
 \[
            Bp_0=-\frac{k}{k-2}p_2,\qquad Bp_i=0\quad(i>0).
 \]
-This works over $\Q$ for all $k\ge3$. Indeed $B-A^2$ has full possible
-rank, and $N^k$ can only map the bottom degree to the top one. Starting
+This works over $\Q$ for all $k\ge3$. Indeed the kernel consists of $(v,-Av)$ with $(B-A^2)v=0$.
+The latter shift has full possible rank $k-2$, and $N^k$ can only map the bottom degree to the top one. Starting
 in the second copy, there are $k$ paths using just one change of copy,
 each of weight one. A path using $B$ must first change to the first
 copy and immediately use $B$ before any shift. There are $k-2$ choices
@@ -776,7 +997,7 @@ for the return to the first copy. Thus the total is zero.
 This is a local calculation: it does not globalize the noncommuting shifts.
 \end{example}
 
-\subsection{A linear criterion beyond the commuting model}
+\subsection{A linear test for the sparse model}
 The preceding example can be tested without solving a nonabelian lifting
 problem. Use the Kummer class of $85$ in \eqref{start} and set
 \[
