@@ -15,6 +15,14 @@ In particular, **when $E=\mathbf Q_3(i)$, $i^2=-1$, every allowed parameter give
 
 For the remainder work in the unramified quadratic case. Use $D=\mathbf Z_3$, $R=\mathcal O$, or $D=\mathbf Z/3^r$, $R=\mathcal O/3^r$, and reduce $\Gamma,T,u$ accordingly. Write $H=u(R)\rtimes\Gamma$.
 
+## An elementary control in dimension two
+
+To separate the transfer input from the group theory take $T=\mathrm{diag}(\varepsilon,1)$ and $A=E_{12}$ over $\mathbf Z_3[i]$. Inertia at 5 and 17 lies in $\ker T$. At either place adjoining a $3^r$-th root of the uniformizer has degree $3^r$ over the maximal unramified field, by the valuation criterion. The roots of unity of this order are already there, as are compatible roots of the other prime. Thus the two inertia groups supply the two Kummer basis directions at every depth, and compactness gives the full surjection. The common field at depth $r$ is exactly
+$$
+              \mathbf Q(\mu_{3^r},5^{1/3^r},17^{1/3^r}).
+$$
+The count $6\cdot9^{r-1}$, identical image, integral local isomorphisms and residual absolute indecomposability already occur here: a single nontrivial unipotent Jordan block rules out a residual decomposition. The Jacquet–Langlands application adds the prescribed pair of long monodromy strings. The elementary count alone is not evidence of a new transfer theorem.
+
 ## Three meanings of conjugacy
 
 Every $D$-linear automorphism $B$ of $R$ acts by
