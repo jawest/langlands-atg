@@ -16,6 +16,13 @@ At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target in
 
 For the idea, read **Lemma 3** on p. 2 and **Lemma 4** on p. 3. Let the shorter arrows decay faster to see all distances through one change of basis. Then three consecutive steps suffice to force a change to repeat every other step. The final page gives the explicit norm test over the unramified quadratic field and explains how two elements compared together recover what every place misses. This is a paper proof; the Lean checks below cover individual steps.
 
+**The exact integral count.** Within a family agreeing element by element on fixed lattices, the two parities behave in opposite ways:
+
+* [Odd length](INNER-SPEH-SHARP-LATTICES.md): just one rational class, but potentially many integral classes. For the signed seed over $\mathbf Q_3(i)$ the exact maxima at lengths 5, 13, 15 and 37 are **9, 81, 9 and 729** respectively. A hidden denominator needs room on both sides of an unused slot.
+* [Even length](INNER-SPEH-EVEN-LATTICES.md): rationally distinct companions can occur, but each rational class contributes just one integral class to such a family.
+
+These are conditional paper results. They are not counts of automorphic representations.
+
 **What if you cannot change the lattices?** [One rational representation, many integral forms](INNER-SPEH-INTEGRAL-FORMS.md). In odd length five we construct nine stable lattices over the same quadratic 3-adic coefficient field. Every Galois element separately acts by integrally conjugate matrices, yet no single isomorphism works on the whole decomposition group at 3, 5 or 17. In lengths 13 and 37 the family grows to 81 and 729. The trick is to place the correcting arrow so that it jumps over a slot: the unused slot supplies a different projector for each element. This is a conditional paper construction, not a contradiction to odd-length rigidity over the field.
 
 **How many local elements distinguish them?** [Two suffice](INNER-SPEH-LOCAL-PAIRS.md). One never does. At each distinguishing place almost every pair in the decomposition group separates all the lattices, for exact comparison. The probability at any fixed finite precision is strictly smaller.
