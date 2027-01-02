@@ -72,8 +72,11 @@
 \begin{document}
 \begin{abstract}
 Two length-$k$ monodromy blocks need not arise by tensoring a given length-two block
-with a $k$-dimensional representation. We study the problem of realizing such blocks
-simultaneously at the ramified places of an inner form of $\GL_{2k}$.
+with a $k$-dimensional representation. For every $k\ge3$ we construct
+a geometric extension of $k$ consecutive Tate twists of one fixed modular
+representation. At every finite place it realizes the intrinsic parameter
+of an essentially cuspidal representation of $\GL_2(D)$, for $D/\Q$ of
+degree $k$ and full index at $5,17$, split elsewhere.
 The arithmetic input developed here is a single four-dimensional localization
 calculation at $3$. It controls all higher even twists of an adjoint representation,
 although the residual obstruction group is nonzero in every one of them.
@@ -113,6 +116,167 @@ This leaves open the possibility of corrections acting on the two-dimensional
 factor itself. The distinction between the first correction and the subsequent
 obstructions is essential. The former needs a global class with prescribed
 localizations, not the vanishing of an obstruction group.
+
+\subsection{Statement}
+Use geometric Frobenius in the Weil--Deligne comparison, so $\eps$ corresponds
+to the norm character $\nu$, with $\nu(\mathrm{Frob}_q)=q^{-1}$. We use the
+same notation for the absolute value of the determinant or reduced norm.
+Write $S_b$ for the centred length-$b$ Deligne block, with Weil exponents
+$-(b-1)/2,\ldots,(b-1)/2$ in steps of one. For a unitary cusp $\pi$ write
+$\mathrm{MW}(\pi,k)$ for the discrete Speh representation of length $k$,
+centred at zero. Fix a comparison between $\overline{\Q}_3$ and $\C$.
+
+\begin{theorem}\label{main}
+There is a normalized newform $f$ of weight two, level $10880$ and character
+$\psi=(8/\cdot)$, with a place above $3$, having the following property.
+Let $R_0$ be its two-dimensional representation in arithmetic normalization,
+$\det R_0=\psi\eps$, and put $\pi_0=\pi_f^\vee$ for the unitary representation
+$\pi_f$ of the form. For every $k\ge3$ and every $D/\Q$ as above:
+\begin{enumerate}
+\item There is an essentially cuspidal representation $\pi'_k$ of
+$\GL_2(D)(\mathbf A_\Q)$ with global Jacquet--Langlands transfer
+$\mathrm{MW}(\pi_0,k)\nu^{k/2}$.
+\item There is a continuous geometric representation $\widetilde R_k$ of
+$\mathrm{Gal}(\overline{\Q}/\Q)$ of dimension $2k$, crystalline at $3$,
+unramified outside $2,3,5,17$, with
+\[
+      \widetilde R_k^{\rm ss}\simeq\bigoplus_{j=0}^{k-1}R_0(j),
+      \qquad
+      \WD_v(\widetilde R_k)^{\rm F\text{-}ss}
+                    \simeq\mathrm{rec}_v(\pi'_{k,v})\quad(v\text{ finite}).
+\]
+Here $\mathrm{rec}_v$ is the intrinsic local parameter of the inner group.
+In particular, writing $\WD_v(R_0)^{\rm F\text{-}ss}=\tau_v\boxtimes S_2$
+at $v=5,17$, the right side there is
+\begin{equation}\label{wanted}
+       (\tau_v\nu^{(k-2)/2}\boxtimes S_k)
+                   \oplus(\tau_v\nu^{k/2}\boxtimes S_k).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+We allow a finite coefficient extension depending on $k$. The theorem
+concerns existence, not a canonical extension or a realization in the
+cohomology of a specified variety. The term geometric means unramified
+outside finitely many places and de Rham at the coefficient prime.
+The construction uses classical results for modular forms and inner
+forms of general linear groups, not a conjectural global correspondence.
+Such division algebras exist, for instance by taking opposite local
+invariants $1/k,-1/k$ at $5,17$ and zero elsewhere.
+
+\subsection{Where the target comes from}
+Suppose for now that $R_0$ has the indicated modular origin and is special
+at $5,17$ with unramified Weil character. For $A=\pi_0\nu^{1/2}$ the local
+parameter is $\WD_v(R_0)^{\rm F\text{-}ss}$. The dual in $\pi_0$ matters:
+at a good prime the arithmetic eigenvalues divided by $\sqrt q$ give
+the unitary Satake parameters of $\pi_f$; inverting and multiplying by
+$q^{-1/2}$ gives the geometric eigenvalues. We use local--global compatibility
+also at bad primes and above $3$ \cite{Car,Sai}.
+
+At a nonsplit prime the local factor of $\pi_0$ is $\mathrm{St}_2(\chi)$
+for an unramified character $\chi$, with $\tau_v=\chi\nu^{1/2}$ in Weil
+notation. Since the local division degree $k$ does not divide two, the
+length-$m$ Speh factor is compatible precisely when $k\mid m$
+\cite[Prop.~15.3(a)]{BR}. There is no further condition at split places.
+Thus $k$ is the first compatible length. By \cite[Thm.~18.1 and
+Prop.~18.2]{BR} the discrete preimage at this length is cuspidal;
+apply the indicated norm twist afterwards.
+
+For clarity, the local calculation uses \cite[Prop.~3.6(b), (3.9)]{Bad}.
+In its notation the inducing rank is $p=1$, the initial length is
+$l=2$, the step is $s=k$ and $l=0\cdot s+2$. Thus the second product
+is absent and the first consists of two factors of inner length one.
+They are the ordinary transfers of $\mathrm{St}_k(\chi)$, twisted by
+$\nu^{-1/2},\nu^{1/2}$. Reading the parameter by the Langlands
+classification \cite[\S2]{ABPS} and then adding $k/2$ to the exponents gives
+\eqref{wanted}. At a split place the ordinary Speh exponents after this
+twist are $1/2,3/2,\ldots,k-1/2$. The parameter there is the sum of
+the $k$ twists of the parameter of $A$. Thus the two prescriptions agree
+on the underlying semisimple Weil representation even at $5,17$, but
+not on its decomposition into strings. See also \cite{ATC} for a parameter
+version of the local formula. The problem here is the simultaneous global
+realization of these strings, not the local transfer identity itself.
+
+\section{A single modular form}\label{seed}
+
+We give the construction since the prime $3$, the local types and the
+choice of residual image are all used. Put
+\[
+    \beta^2=1+\sqrt3,\qquad u_0=\sqrt{-2},\qquad M=\Q(\beta,u_0),
+\]
+taking $\beta$ real. The roots of $X^4-2X^2-2$ are
+$\pm\beta,\pm u_0/\beta$. The polynomial is Eisenstein at two and $M$
+has degree eight, since $\Q(\beta)$ is real. A rotation $r$ and a
+reflection $s$ are
+\[
+ r:(\beta,u_0)\longmapsto(u_0/\beta,-u_0),\qquad
+ s:(\beta,u_0)\longmapsto(\beta,-u_0).
+\]
+They generate the dihedral group of order eight. Let $\bar R$ be given by
+\[
+       r\longmapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+       s\longmapsto\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+                    \quad\text{over }\F_3 .
+\]
+The rotation eigenlines are exchanged by $s$, proving absolute
+irreducibility. The quadratic subfields have radicands $3,-2,-6$;
+the last is fixed by the rotations. Hence $\det\bar R=\psi\bar\eps$
+and $\bar R$ is odd. The image stays unchanged over $\Q(\zeta_3)$.
+Conjugating trace-zero matrices gives the three nontrivial characters
+of the abelianization, each once. The polynomial discriminant is
+$-2^9 3^2$.
+
+We prescribe determinant $\psi\eps$, ramification only at $2,3,5,17$
+and the following local data for Snowden's lifting theorem. The lifts
+we exhibit are local witnesses; no particular unit root of a global
+newform is being prescribed.
+
+\smallskip\noindent\textit{At two.}
+All three quadratic subfields are ramified: their classes are neither
+trivial nor the unramified class $5$ over $\Q_2$. Hence inertia surjects
+onto the dihedral group, since any proper subgroup lies in an index-two
+subgroup. Wild inertia already surjects since tame inertia has odd order
+in any finite quotient. Use the same matrices in characteristic zero
+twisted by the unramified pro-$3$ square root of $\eps/\widetilde\omega$,
+where $\widetilde\omega$ is the Teichm\"uller lift of $\bar\eps$.
+This is potentially unramified of type AB with irreducible inertial type.
+The quartic permutation representation is the sum of the trivial character,
+the character of $\Q(\sqrt3)$ and the dihedral plane. The Eisenstein
+generator gives local discriminant exponent nine. The conductor--discriminant
+formula thus gives conductor exponent $9-2=7$ for the plane.
+
+\smallskip\noindent\textit{At three.}
+Here $u_0\in\Q_3$ and $1+\sqrt3$ is a square over $\Q_3(\sqrt3)$ by
+Hensel's lemma. The restriction is $1\oplus\psi\bar\eps$.
+Take $\chi\oplus\psi\eps\chi^{-1}$ with $\chi$ unramified sending
+arithmetic Frobenius to $4$. This lift is crystalline ordinary of
+definite type A with trivial inertial type: the unramified factor has
+infinite order.
+
+\smallskip\noindent\textit{At five and seventeen.}
+The signs on the three quadratic subfields are $(-,-,+)$ and $(-,+,-)$
+respectively. Arithmetic Frobenius has eigenvalues $\pm\sqrt{-1}$ at five
+and $\pm1$ at seventeen; their ratio is the residue of the prime modulo
+three. Choose the unramified square root $\vartheta$ of $\psi$ lifting
+one of these eigenvalues. Twist by $\vartheta$ the extension of $1$
+by $\eps$ with cocycle three times the integral Kummer cocycle of a
+uniformizer. The reduction splits, but the characteristic-zero monodromy
+is nonzero. This gives definite type C with trivial inertial type.
+
+\smallskip
+The irreducibility over $\Q(\zeta_3)$ verifies (A1) of \cite{Sn};
+(A2) at five is irrelevant for coefficient prime three. Thus
+\cite[Thm.~7.2.1]{Sn} gives a weight-two lift $R_0$ with the prescribed
+types. Its residual modularity follows from Serre's modularity theorem
+\cite{KW}. Apply \cite[Thm.~4.7]{Tung}: the prime is odd, the base is
+$\Q$ and the lift has distinct Hodge--Tate weights. The modularity up
+to twist here gives a weight-two newform after absorbing a finite-order
+twist. Indeed the weight spread fixes the weight, and in arithmetic
+normalization the remaining twist is de Rham of weight zero, being a line
+in a tensor product of geometric representations. Such a character over
+$\Q$ has finite image by class field theory. The determinant fixes the
+nebentypus. Local compatibility gives level $2^7\cdot5\cdot17$ with the
+asserted special types and good reduction at three.
 
 \section{One calculation for every even twist}
 
@@ -186,12 +350,12 @@ $\varpi$ proves the claimed rational injection.
 
 Write $V=W(1-2j)$. Its filtration jumps at $3$ are
 $2j-2,2j-1,2j$. Thus $D_{\mathrm{dR}}(V)/\Fil^0=0$; also
-$H^0(\Q_3,V)=0$. The Bloch--Kato dimension formula gives
+$H^0(\Q_3,V)=0$. The Bloch--Kato dimension formula \cite[\S3.8]{BK} gives
 $H^1_f(\Q_3,V)=0$, hence global finite Selmer vanishing by injectivity.
 
 Finally the trace pairing identifies $V$ with the Tate dual of $W(2j)$.
 The kernel of localization in $H^1(\GQ,V)$ is zero and so is global $H^0$.
-Poitou--Tate and local duality therefore give
+Poitou--Tate and local duality \cite{NSW} therefore give
 \[
  \dim_E H^2(\GQ,W(2j))
        =\sum_{v=2,3,5,17}\dim_E H^0(\Q_v,V).
@@ -209,8 +373,231 @@ the character of discriminant $-4$ is trivial at both $5,17$, that of
 discriminant $24$ at $5$, and that of discriminant $8$ at $17$.
 \end{remark}
 
-\noindent\textit{Scope of this draft.}
-The construction of the modular input, the local transfer calculation and the
-global extension argument are treated separately in the
-\href{https://github.com/jawest/langlands-atg/blob/96f3e918e02cf157de01e98490de0dbfaf4c0814/research/reductive-reciprocity/INNER-SPEH-ALL-DEGREES.md}{supporting research note}.
+
+\section{Changing the local strings}\label{strings}
+
+We now build the extension. The local calculation explains why the
+first correction has degree \emph{two} rather than one. Enlarge $E$
+to contain a primitive $k$th root of unity $\zeta$ and put
+\[
+   u=\frac{\zeta-1}{\zeta+1},\qquad z=u^2,\qquad
+   P_n=E[x]/(x^n),\qquad D_a(x^i)=a^i x^i .
+\]
+Since $k\ge3$, $u$ is defined and nonzero, and $z\ne1$. Write $c$
+for a continuous Kummer cocycle of $85=5\cdot17$ with values in $E(1)$,
+using a fixed basis. On $R_0\otimes P_n$ start with the action
+\begin{equation}\label{start}
+         B_n(g)=R_0(g)\exp(c(g)x)D_{\eps(g)}.
+\end{equation}
+The last two factors act on the polynomial variable. The formula is
+multiplicative since $D_a$ conjugates multiplication by $x$ to
+multiplication by $ax$. The polynomial part is the symmetric power of
+the two-dimensional Kummer extension: if $ge=\eps(g)e$ and
+$gf=f+c(g)e$, send $x^i$ to $e^if^{n-1-i}/(n-1-i)!$.
+It is crystalline at three since $85$ is a unit there, and unramified
+away from $3,5,17$.
+
+\subsection{A local matrix}
+Fix $q=5$ or $17$. In a suitable basis, an arithmetic Frobenius lift
+acts on the seed by $\lambda_q\,\mathrm{diag}(q,1)$ and tame inertia
+by $\exp(t E_{01})$, with $E_{ij}$ matrix units numbered from zero.
+We take $t$ to be the $3$-adic tame coordinate supplied by $c$:
+the valuation of $85$ is one at both places, and we may rescale a
+seed vector to normalize the off-diagonal entry. One can arrange
+$c(\mathrm{Frob})=0$ by a local coboundary since $q\ne1$; the scalar
+change of basis commutes with all polynomial corrections below.
+
+On $P_k^2$ keep this Frobenius multiplied by $D_q$, but replace the
+inertia logarithm $xI+E_{01}$ by
+\begin{equation}\label{nil}
+        N=xI+M,\qquad M=\begin{pmatrix}0&1\\zx^2&0\end{pmatrix}.
+\end{equation}
+Conjugation by Frobenius scales all three terms by $q$, including
+$x^2 E_{10}$ since $q^2/q=q$. Thus $\exp(tN)$ satisfies the tame
+relation and defines a local representation. Equivalently, the
+unramified diagonal action on the basis lines extends continuously
+from Frobenius, and one uses the cocycle $c$ with this diagonal action.
+Relative to \eqref{start} the correction on inertia is
+\begin{equation}\label{localcurve}
+        \exp(tM)\exp(-tE_{01}).
+\end{equation}
+It has determinant one, even powers of $x$ only and constant term $I$.
+The correction is trivial on our Frobenius lift.
+
+\begin{lemma}\label{Jordan}
+The graded nilpotent in \eqref{nil} has two strings of length $k$,
+starting in degrees zero and one, where $x^ie_0$ has degree $i+1$
+and $x^ie_1$ has degree $i$.
+\end{lemma}
+\begin{proof}
+As $M^2=u^2x^2 I$, the even terms in the binomial expansion of
+$N^k$ vanish modulo $x^k$ and the remaining terms sum to
+\[
+    x^{k-1}M\,\frac{(1+u)^k-(1-u)^k}{2u}=0 .
+\]
+This is why we used a root of unity. Moreover the kernel consists of
+$(p,-xp)$ with $(1-z)x^2p=0$. It has dimension two, with homogeneous
+generators in degrees $k-1$ and $k$. Two blocks of length at most $k$
+must both have length $k$ to account for all $2k$ dimensions. Since $N$
+raises degree by one, their starting degrees follow.
+\end{proof}
+
+For example, when $k=3$ one has $z=-3$. The six underlying
+degrees have multiplicities $1,2,2,1$; the initial seed twists
+give three intervals of two, whereas the new strings run from zero
+to two and from one to three. Tensoring the seed with a single
+three-block would instead have given lengths four and two.
+
+More generally, in geometric Frobenius convention the eigenvalues in
+degree $i$ are $\lambda_q^{-1}q^{-i}$. On the seed, the two exponents
+are $0,1$ before centring, so the centre corresponds to $\tau_q$ at
+exponent $1/2$. The new strings have centres $(k-1)/2,(k+1)/2$ before
+subtracting this $1/2$. This gives exactly \eqref{wanted}, including
+the Weil characters and not only the partition.
+
+\section{From two local corrections to one global extension}\label{glue}
+
+\subsection{The successive kernels}
+For $j\ge1$ let $\mathcal U_j$ be the group of determinant-one matrices
+\[
+           I+A_2 x^2+\cdots+A_{2j}x^{2j}
+                \pmod{x^{2j+2}}
+\]
+over $E$, with $\mathcal U_0=1$. Conjugation by \eqref{start} acts by
+$A(x)\mapsto R_0(g)A(\eps(g)x)R_0(g)^{-1}$. The scalar exponential
+cancels. Truncation gives a central extension
+\begin{equation}\label{central}
+ 1\longrightarrow W(2j)\longrightarrow\mathcal U_j
+       \longrightarrow\mathcal U_{j-1}\longrightarrow1 .
+\end{equation}
+Indeed the top coefficient in the kernel has zero trace and commutes
+with every positive degree modulo the truncation. A continuous section
+as sets is obtained by filling the last coefficient with a scalar matrix
+whose trace cancels the determinant error. We use only the layers
+$2j<k$, reducing modulo $x^k$ at the end.
+
+The local models of \S\ref{strings} give cocycles in these groups at
+both special primes: divide the new action on the right by the old one.
+This yields \eqref{localcurve} on inertia. We need a global cocycle
+whose restrictions are conjugate to these two, in the sense that a change
+of basis in the correction group takes one corrected action to the other.
+
+\subsection{The first class}
+Take $V=W(2)$ and impose the Bloch--Kato finite condition at three,
+the unramified condition elsewhere, then relax at $5,17$. By the
+comparison of Selmer structures from Poitou--Tate duality the cokernel of
+\[
+ H^1_{\rm rel}(\Q,V)\longrightarrow
+      \bigoplus_{q=5,17} H^1(\Q_q,V)/H^1_f(\Q_q,V)
+\]
+injects into $H^1_f(\Q,V^*(1))^\vee$. Here $H^1_{\rm rel}$ denotes
+classes in $H^1(\GQ,V)$ satisfying the remaining conditions. The
+annihilator conditions on the dual are the finite ones by local duality
+\cite{BK,NSW}. The target obstruction vanishes by Proposition~\ref{van}
+with $j=1$. At both special primes the unramified subspace is zero:
+on $V^{I_q}$ arithmetic Frobenius has eigenvalue $q^3$, so its
+coinvariants vanish. Thus we obtain the actual two prescribed classes,
+not merely their images modulo an ambiguity. Fix a representing cocycle
+$F_1$ with values in $\mathcal U_1$. This step is consistent with
+$H^2(\GQ,W(2))$ having dimension two: we never needed to lift through
+that kernel.
+
+\subsection{Higher classes}
+Given a cocycle into $\mathcal U_{j-1}$, its obstruction to a continuous
+lift through \eqref{central} lies in $H^2(\GQ,W(2j))$. Indeed use the
+continuous section above and take the defect of the cocycle identity.
+Centrality leaves the prescribed action on the kernel unchanged.
+For $j\ge2$ this group vanishes by Proposition~\ref{van}.
+Lift successively, with no extra global conditions.
+
+No higher choice can spoil either special local model. For $q=5,17$
+and $j\ge2$ both $W(2j)$ and $W(1-2j)$ have zero local invariants by
+the calculation on the monodromy line. Hence $H^1(\Q_q,W(2j))=0$
+by local duality and the local Euler characteristic. At two the same
+holds even for $j=1$ by irreducibility on wild inertia. Lift any
+conjugator already found at the previous stage; the difference of the
+two resulting cocycles is now a cocycle in the central kernel, hence
+a coboundary. This proves the required local conjugacies inductively,
+using the trivial model at two.
+
+Write $F$ for the final cocycle and
+\[
+       V_n=(R_0\otimes P_n,\ g\longmapsto
+                (F(g)\bmod x^n)B_n(g)),\qquad 1\le n\le k.
+\]
+This is an honest action by the cocycle identity. The filtration by powers
+of $x$ has graded pieces $R_0(i)$, $0\le i<n$.
+
+\subsection{Crystallinity at three}
+A filtration by crystalline pieces is not enough. First, $V_n$ is crystalline
+for $n\le4$: the only possible correction is $F_1$, which is a coboundary
+over $B_{\rm cris}$ by the finite local condition. Since $x^4=0$, the
+linear change of basis in degree two is an actual change of basis of the
+whole corrected representation over $B_{\rm cris}$.
+
+For $5\le n\le k$ suppose the assertion known at smaller lengths. Write
+$U=R_0(n-1)$. The extension $0\to U\to V_n\to V_{n-1}\to0$ restricts
+over $V_{n-2}(1)\subset V_{n-1}$ to the crystalline extension with
+middle term $xV_n\simeq V_{n-1}(1)$. The isomorphism is multiplication
+by $x$, with the twist accounting for $D_{\eps}$. Apply
+$\mathrm{Hom}_E(-,U)$ to $0\to V_{n-2}(1)\to V_{n-1}\to R_0\to0$.
+The resulting crystalline coefficient sequence has kernel
+$B=(\End R_0)(n-1)$.
+
+On a short exact sequence of crystalline coefficients the map from
+finite $H^1_f$ to that of the quotient is onto: use the cokernel
+presentation in \cite[\S3.8]{BK} and exactness of $D_{\rm cris}$ and
+of $D_{\rm dR}/\Fil^0$ on such sequences. Hence the restricted extension
+class has a finite lift. Its difference from our actual class comes from
+$H^1(\Q_3,B)$. All of this last group is finite in the Bloch--Kato
+sense: the Hodge--Tate weights of $B$ lie between $n-2$ and $n$, so
+$D_{\rm dR}(B)/\Fil^0$ has dimension $\dim B$, while $B^*(1)$ has
+no invariants. Local Euler characteristic and the finite dimension
+formula give equal dimensions. The actual extension is therefore
+crystalline. This finishes the induction.
+
+\subsection{Conclusion}
+Take $\widetilde R_k=V_k$. At three, exactness on crystalline objects and
+Frobenius semisimplification give the sum of the seed twists. At two the
+correction is locally trivial and the scalar Kummer factor unramified,
+so Frobenius semisimplification gives the same direct-sum prescription.
+Outside $S$ it follows from unramifiedness and the filtration.
+At $5$ and $17$, the local conjugacies give Lemma~\ref{Jordan} and
+\eqref{wanted}. This proves Theorem~\ref{main}.
+
+\begin{remark}
+The construction is finite for each $k$. The coefficient $z$ governing
+the local correction was chosen using $k$ before making any global lift.
+No compatibility between the resulting representations for different
+$k$, nor any bound on their fields of definition, is asserted.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem[ABPS]{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld,
+\emph{The local Langlands correspondence for inner forms of $\SL_n$},
+\href{https://www.math.ru.nl/~solleveld/innerFormsSLn.pdf}{\S2, (9)--(14)}.
+\bibitem[ATC]{ATC} \emph{The arithmetic tensor curve}, preprint XIX,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.tex\#L12163-L12239}{local rectangle calculation}, December 2026.
+\bibitem[Ba]{Bad} A. I. Badulescu, with an appendix by N. Grbac,
+\emph{Global Jacquet--Langlands correspondence, multiplicity one and
+classification of automorphic representations}, \href{https://arxiv.org/abs/0704.2920}{arXiv:0704.2920}.
+\bibitem[BR]{BR} A. I. Badulescu and D. Renard,
+\emph{Unitary dual of $\GL_n$ at archimedean places and global
+Jacquet--Langlands correspondence}, \href{https://arxiv.org/abs/0905.4143}{arXiv:0905.4143}.
+\bibitem[BK]{BK} S. Bloch and K. Kato,
+\href{https://math.stanford.edu/~conrad/BSDseminar/refs/BKTamagawa.pdf}{\emph{$L$-functions and Tamagawa numbers of motives}},
+in \emph{The Grothendieck Festschrift}, vol.~I, 1990, 333--400.
+\bibitem[Ca]{Car} H. Carayol, \emph{Sur les repr\'esentations $\ell$-adiques associ\'ees
+aux formes modulaires de Hilbert}, \href{https://doi.org/10.24033/asens.1512}{Ann. Sci. \'E.N.S. \textbf{19} (1986), 409--468}.
+\bibitem[KW]{KW} C. Khare and J.-P. Wintenberger,
+\emph{Serre's modularity conjecture I, II}, Invent. Math. \textbf{178} (2009), 485--504, 505--586.
+\bibitem[NSW]{NSW} J. Neukirch, A. Schmidt and K. Wingberg,
+\emph{Cohomology of Number Fields}, 2nd ed., Springer, 2008, ch.~VIII.
+\bibitem[Sa]{Sai} T. Saito, \emph{Modular forms and $p$-adic Hodge theory},
+Invent. Math. \textbf{129} (1997), 607--620.
+\bibitem[Sn]{Sn} A. Snowden, \emph{On two dimensional weight two odd representations
+of totally real fields}, \href{https://arxiv.org/abs/0905.4266}{arXiv:0905.4266}.
+\bibitem[Tu]{Tung} S.-N. Tung, \emph{On the automorphy of $2$-dimensional potentially
+semi-stable deformation rings of $G_{\Q_p}$}, \href{https://arxiv.org/abs/1803.07451}{arXiv:1803.07451}.
+\end{thebibliography}
 \end{document}
