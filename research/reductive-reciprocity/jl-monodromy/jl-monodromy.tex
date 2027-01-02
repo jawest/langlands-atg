@@ -80,12 +80,13 @@ degree $k$ and full index at $5,17$, split elsewhere.
 For every $k$ at least $\max(2,\lfloor(k-1)/2\rfloor)$ such realizations
 agree as actual Galois representations at every place, including $3$,
 but are pairwise nonisomorphic globally over every finite extension. For $6\mid k$ even the global kernels may differ despite equality of
-all local kernels: a prime over three in the intersection has one prolongation in one field and three in the other. Separately, one realization in every even length is obtained over the
-same coefficient field. In every length the local strings and a parity argument force the global filtration. In odd length we give a sharp field criterion
+all local kernels: a prime over three in the intersection has one prolongation in one field and three in the other. For a suitable choice of seed we obtain a realization
+in every length over $\Q_3(i)$, $i^2=-1$, by abandoning the shift
+between the twists. In every length the local strings and a parity argument force the global filtration. In odd length we give a sharp field criterion
 in the presence of a Tate shift.
-The arithmetic input is a single four-dimensional localization
-calculation at $3$. It controls all higher even twists of an adjoint representation,
-although the residual obstruction group is nonzero in every one of them.
+A residual localization calculation controls the even twists of
+an adjoint representation. At higher odd twists global reciprocity
+lets us cancel obstructions without proving that their groups vanish.
 \end{abstract}
 \maketitle
 
@@ -161,13 +162,15 @@ at $v=5,17$, the right side there is
 \end{enumerate}
 \end{theorem}
 
-We allow a finite coefficient extension depending on $k$. The theorem
+Initially we allow a finite coefficient extension depending on $k$.
+Theorem~\ref{fixed} removes this dependence for a suitable choice of
+the same type of seed. The theorem
 concerns existence, not a canonical extension or a realization in the
 cohomology of a specified variety. Theorem~\ref{twins} gives the all-place comparison, while
 Theorem~\ref{many} distinguishes the resulting extensions and
 determines their minimal coefficient fields relative to the seed.
 Section~\ref{even} gives a second construction over the seed field in
-every even length and a linear criterion for a possible extension to odd lengths.
+every even length and a linear criterion for extending it to odd lengths without a shift.
 Theorem~\ref{chains} shows that every realization admits the indicated
 order of extension, and is necessarily indecomposable in odd length.
 In odd length Theorem~\ref{classify} classifies the shifted realizations
@@ -1513,11 +1516,333 @@ and all of $H^1(\Q_3,W(d+1))$ is finite by the same weight calculation
 as in \S\ref{glue}. Apply Proposition~\ref{van} for the even twists.
 \end{proof}
 
-Thus at most two strict drops can occur, although dimension alone
-gives no bound on their positions. The question left by this construction
-is whether the indicated line survives in $\bigcap_d I_d$.
-A negative answer would rule out this particular sparse prescription,
-not the existence of other fixed-field realizations.
+\section{One coefficient field for all lengths}\label{onefield}
+
+The obstruction to lifting a class is a cohomology class, not the
+whole group in which it lies. Here the Kummer class built into the
+problem allows us to change the obstruction by an arbitrary element of
+that group. We first have to choose the modular form a little more carefully.
+
+\begin{theorem}\label{fixed}
+One can choose the seed of Theorem~\ref{main} over $E=\Q_3(i)$, $i^2=-1$,
+so that $I_d=E^2$ for every $d\ge1$. In particular the sparse construction
+realizes Theorem~\ref{main} over this single field for every $k\ge3$.
+For $k\ge4$ these realizations admit no nonzero Galois map
+$V(1)\to V$, even over an algebraic closure of the coefficient field.
+\end{theorem}
+
+This section is a separate strengthening; none of the earlier results
+uses the choice of sign below. Write $\mathcal O=\Z_3[i]$, $F=\mathcal O/3$,
+$G=\GQ$. Denote the trace-zero lattice by $T$ and its reduction by
+$\bar W$. Use the trace pairing and put
+\[
+             \lambda=(\eps/\widetilde\omega-1)/3\bmod3.
+\]
+This additive character is ramified at three, nonzero unramified at
+five and zero at seventeen, since $17\equiv-1\bmod9$.
+
+\subsection{The six residual coordinates}
+Label the character axes of $\bar W$ by $1,2,3$ in the order of the
+radicands $3,-2,-6$ of Proposition~\ref{van}. Now we need the
+\emph{untwisted} residual adjoint. Kummer theory thus uses the fields
+of $\eta_j\omega$. With the bracket convention of that proposition,
+the following table gives a basis of $H^1(G,\bar W)$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Axis & Field & First coordinate & Second coordinate\\
+\midrule
+1 & $\Q(i)$ & $[2+i]$ & $[4+i]$\\
+2 & $\Q(\sqrt6)$ & $[5+2\sqrt6]$ & $[1+\sqrt6]$\\
+3 & $\Q(\sqrt2)$ & $[1+\sqrt2]$ & $[5+2\sqrt2]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the class numbers are one by Minkowski (in the middle row
+$2+\sqrt6$ generates the prime of norm two). The split primes in $S$
+are respectively $5,17$; $5$; and $17$. The generators supported at
+these primes have valuation differences prime to three, and the units
+in the real rows are noncubes by the following tests.
+
+\smallskip\noindent\textit{At three.}
+For $s^2=6$ the middle ratios reduce modulo nine to $4+2s,4+5s$.
+A unit cube reduces to $\pm1$: expand $(a+bs)^3$ with $3\nmid a$.
+Neither the ratios nor their product or quotient is such a cube.
+Their product reduces to $4+s$, the reduction of a primitive cube
+root $(-1+s/\sqrt{-2})/2$ for a choice of sign. Units congruent
+modulo nine differ by a cube by the logarithm on principal units
+congruent to one modulo three. Thus on axis 2 the equal-coordinate
+line gives the line of $\lambda$ locally: adjoining a cube root gives
+the cyclotomic cubic step. On axes 1 and 3 the eighth powers reduce
+respectively to $1+3i,1+3i$ and $1+6\sqrt2,1+3\sqrt2$; each has
+nonzero class since the eighth power of a unit cube in the unramified
+quadratic extension is one modulo nine.
+
+\smallskip\noindent\textit{At the special primes.}
+On axis 2 the kernel at seventeen is exactly the equal-coordinate
+line: the sixth powers of the ratios in the residue field are the
+inverse nontrivial cube roots $8+6s,8-6s$. On axis 3 the kernel at
+five is the second coordinate line: the squares of the ratios are
+$2+2\sqrt2,1$. These are cube tests in the norm-one groups of orders
+$18,6$; the respective indices $16,4$ are prime to three. Restriction
+to a quadratic extension detects the classes by corestriction.
+
+\subsection{The choice of sign and the lift}
+At three order the basis with ordinary subcharacter $\psi\omega$
+first and quotient $1$. At each special prime put the line to be the
+special subobject first in a Frobenius eigenbasis. Write
+$H_v=\mathrm{diag}(1,-1)$ in these bases. The diagonal axes are
+respectively $2,3,2$ at $3,5,17$. The two other axes have the same
+nontrivial character locally. Each upper nilpotent line has nonzero
+components in both, since each global axis is spanned by an invertible
+matrix (the dihedral rotation, reflection or their product).
+
+Fix either ordering at five. Consider residual classes satisfying
+the following tangent conditions:
+\begin{enumerate}
+\item at three, upper triangular with unramified diagonal;
+\item at five and seventeen, zero diagonal class and upper
+nilpotent on tame inertia.
+\end{enumerate}
+The diagonal test at seventeen forces axis 2 to be cyclotomic at
+three, hence zero by the first condition and the middle-row injection.
+The tame test at five then kills the first coordinate of axis 1;
+the diagonal test there kills the first coordinate of axis 3.
+Only the two ratios supported at seventeen remain. Their span maps
+isomorphically onto the off-diagonal cohomology at three: both
+coordinates are nonzero on separate axes, each of local $H^1$
+dimension one since $\psi\omega$ is neither $1$ nor $\omega$ there.
+Their tame values at seventeen likewise give an isomorphism by
+valuations. Choose the ordering at seventeen for which the upper
+line is \emph{different} from the image of the upper line at three
+under these identifications. At least one works. Thus the tangent
+conditions have zero global kernel.
+
+We construct a lift of determinant $\psi\eps$ with this ordering.
+At two keep the lift of \S\ref{seed}. At $q=5,17$ take arithmetic
+Frobenius $\vartheta_q\mathrm{diag}(q,1)$ as there with the chosen
+quotient eigenvalue, and a free upper unipotent tame coefficient
+reducing to zero. At three take an unramified quotient
+$\chi\equiv1$ and subcharacter $\psi\eps\chi^{-1}$. All these
+prescriptions lift through successive powers of three: at three
+lift $\chi$ first, then the extension cocycle using
+$H^2(\Q_3,F(\psi\omega))=0$ by duality. We allow changes of local
+basis reducing to the identity, which themselves lift.
+
+At two there is no local adjoint cohomology by wild irreducibility.
+At three the full residual $H^1$ has dimension four and the allowed
+variations dimension two (unramified diagonal and upper extension).
+At each special prime the dimensions are three and one (the upper
+tame direction), by local duality and Euler characteristic. Thus
+restriction to the sum of the local quotients is an isomorphism between
+six-dimensional spaces by the zero-kernel calculation.
+
+At each step the obstruction to lifting globally with fixed determinant
+lies in $H^2(G,\bar W)$: lift matrices continuously and take the
+multiplicativity defect in the square-zero trace-free kernel. It is
+locally zero by the local lifts. Localization on this $H^2$ is
+injective by Poitou--Tate since the residual dual $H^1(G,\bar W(1))$
+injects at three by the proof of Proposition~\ref{van}. A global lift
+thus exists. Differences of lifts modulo infinitesimal conjugation
+are $H^1$ classes. Adjust by the preceding isomorphism to meet the
+local prescriptions. The allowed directions at each step are realized
+by varying the local lifts because the last kernel sees only the
+residual action. Pass to the limit, taking local bases by compactness.
+
+At three the ratio $\psi\eps\chi^{-2}$ has weight one and its Tate
+dual is nontrivial unramified by reduction. Thus all local extension
+classes are crystalline by the dimension formula. Apply \cite[Thm.~4.7]{Tung}
+and the twist argument of \S\ref{seed}. Both special tame coefficients
+are nonzero: otherwise at a good prime the Frobenius eigenvalue ratio
+would be $q$, contradicting purity. This gives the required seed.
+
+\subsection{The first derivative}
+Let $P$ consist of residual global classes satisfying the upper
+conditions above but with diagonal $\lambda H_v d_v/2$ at three
+and five and zero diagonal at seventeen. Then $(d_3,d_5)$ are
+coordinates on $P$: use the tangent isomorphism to prescribe the
+diagonals modulo the allowed directions; the test at seventeen rules
+out an extra unramified diagonal at three.
+
+Compare $R_0$ modulo nine with the integral dihedral lift twisted
+by $(\eps/\widetilde\omega)^{1/2}$ as in \S\ref{seed}. Their left
+ratio is $I+3\beta$ modulo nine, giving a class $\beta$ in
+$H^1(G,\bar W)$. Locally the reference action can be diagonalized
+at $3,5,17$ in the indicated order. The relative diagonal character
+ratio at the special primes is $\eps/\widetilde\omega$; at three
+this holds up to an unramified factor. The test at seventeen again
+excludes that extra diagonal term. Thus $\beta\in P$ has coordinates
+$(1,1)$.
+
+Write $f_3,f_5$ for the upper cohomology coordinates, at five using
+a tame generator $\tau$ with $c(\tau)=1$ for $c=\kappa(85)$.
+On $P$ we have
+\begin{equation}\label{derivative}
+        f_5=h d_3,\qquad f_3=p d_3+r d_5,\qquad h,p\ne0 .
+\end{equation}
+Indeed $f_5$ is detected by the axis 2 valuation at five, nonzero
+on the equal-coordinate line. If $d_5=f_3=0$, the first coordinate
+of axis 3 is zero by the test at five, the second by the test at three.
+The tame condition at seventeen now kills the second coordinate of
+axis 1, and the test at three kills its first. The tame condition at
+five forces $d_3=0$, giving $p\ne0$. In particular in the chosen
+basis $R_0(\tau)=1+3\tilde h E_{12}$ with $\tilde h\bmod3=h$;
+here $E_{12}$ denotes the upper matrix unit in one-based indexing.
+
+\subsection{Locally trivial classes}
+Write $K^j(A)$ for the kernel of localization on $H^j(G,A)$, using
+modified real terms. Let $m\ge3$ be odd, $n=1-m$. Local invariants
+in $W(n)$ vanish by wild irreducibility, the special monodromy line
+and the strictly positive filtration jumps at three. Thus $H^2(G,W(m))$
+is dual to $K^1(W(n))$ by Poitou--Tate.
+
+Suppose $0\ne\alpha\in K^1(W(n))$. Scale to a primitive integral
+class and choose an integral cocycle. This is possible since there
+are no global residual invariants. Write its local restrictions as
+$(\rho_n(g)-1)v_q$ with $\rho_j$ the action on $W(j)$.
+At the special primes the off-diagonals of $v_q$ are integral since
+the Frobenius factors $q^{n\pm1}-1$ are units. After subtracting
+an integral coboundary only a diagonal primitive remains, so the
+reduced inertia values lie in the upper line. At three use an
+element with distinct residual eigenvalues, diagonalized in an
+ordinary basis, to see likewise that the off-diagonal entries of
+$v_3$ are integral. The diagonal of the reduced class there is
+a multiple of $\lambda H_3$: the ideal generated by
+$\eps(g)^n-1$ at three is $3^{1+v_3(n)}\mathcal O$ and division
+by this generator gives a multiple of $\lambda$ modulo three.
+The upper triangular ordinary action gives no lower component.
+Hence axis 2 has zero restriction at seventeen by the middle-row
+calculation and the reduction lies in $P$.
+
+Its restriction at three is nonzero. Indeed if it were zero then
+$d_3=f_3=0$ and $f_5=0$. On axis 2 both coordinates vanish;
+the first coordinate on axis 1 vanishes by the tame test at five,
+and the second by the test at three. The tame test at seventeen
+kills the second coordinate of axis 3 and the test at three kills
+its first. This contradicts primitivity.
+
+In particular $v_3$ is not integral. Scale further so that
+$3v_3$ is integral with reduction $H_3/2$; we no longer require
+primitivity. At five $3v_5$ is integral by the valuation-one tame
+coefficient, with reduction $tH_5/2$ for some $t\in F$. The reduced
+class has
+\begin{equation}\label{tvalues}
+    d_3=n,\quad d_5=nt,\qquad f_5=-th,\qquad f_3=-(p+r).
+\end{equation}
+Indeed the local class at either place is
+$n\lambda H_v/2+[\beta_v,H_v/2]$ times the corresponding scalar,
+by differentiation modulo nine. In particular $t=-n$ by
+\eqref{derivative}. For $m=3$ we have $n=1$ in $F$, and comparing
+$f_3$ in \eqref{derivative} and \eqref{tvalues} gives $2p=0$,
+a contradiction. We have proved $H^2(G,W(3))=0$.
+
+\subsection{A sign from reciprocity}
+We claim that for every odd $m\ge5$ the map
+\begin{equation}\label{surjcup}
+           c\smile-:H^1(G,W(m-1))\longrightarrow H^2(G,W(m))
+\end{equation}
+is onto. Otherwise, in the extension of $W(m-1)$ by $W(m)$
+defined by $c$ times the identity, the image of $H^2(G,W(m))$ in
+degree two is nonzero by the connecting sequence. It lies in $K^2$
+by local duality. By functoriality of the perfect Poitou--Tate
+pairings of $K^2$ with $K^1$ for the Tate dual \cite[Ch.~VIII]{NSW},
+some nonzero $\alpha\in K^1(W(n))$ lifts to a locally trivial class
+in the dual extension. Negating the first coordinate to remove the
+dual sign, the action there is
+\[
+     g(u,v)=(\rho_{n+1}(g)u+c(g)\rho_n(g)v,\ \rho_n(g)v).
+\]
+Scale the lift together with $\alpha$ as above and choose a cocycle
+$(y,\alpha)$ with the indicated lower representative. Locally
+\[
+         y(g)=(\rho_{n+1}(g)-1)u_q+c(g)\rho_n(g)v_q.
+\]
+
+\smallskip\noindent\textit{The denominator.}
+After subtracting an upper coboundary $Y=3y$ is integral. Indeed
+its differential is divisible by three. If $3^aY$ is integral for
+$a>0$, its reduction is a cocycle in $\bar W(1)$. At three the
+second term in the local formula multiplied by $3^{a+1}$ vanishes
+modulo three. The remaining coboundary has integral primitive
+since $\bar W(1)$ has no local invariants at three. Thus the class
+vanishes there, hence globally by the residual injection of
+\S3. Subtract a lifted coboundary to decrease $a$ by one, starting
+with any bound from compactness.
+
+Consequently $\bar Y$ gives a global class in $H^1(G,\bar W(1))$.
+The same local argument now gives $[\bar Y_3]=[\bar c_3 H_3/2]$.
+Since the injection at three holds separately on each axis, the
+whole class is on axis 2 with the cyclotomic twist. Thus at seventeen
+it is diagonal and at five it is off diagonal and unramified:
+the twisted axis is trivial at five, where an additive residual
+character is unramified since $3\nmid 4$.
+
+\smallskip\noindent\textit{Local calculation.}
+Write $y_-$ for the lower-left entry of $\bar Y(\Phi)$ at an
+arithmetic Frobenius lift at five. Put $U=3u_5$ and let $U_-$ be
+its lower-left entry. At $\tau$ the coefficient of $H_5$ in
+$(\rho_{n+1}(\tau)-1)U$ is $3\tilde h U_-$ by conjugation. The
+other term in $Y(\tau)$ has diagonal coefficient $t/2$ modulo
+three. Thus $3U_-$ is integral and $h\overline{3U_-}=-t/2$ since
+$\bar Y$ vanishes on inertia. At $\Phi$ the action on the
+lower-left entry is by $5^n$ and the other term has zero lower-left
+reduction. Since $(5^n-1)/3\equiv n\lambda(\Phi)\bmod3$,
+\begin{equation}\label{localminus}
+                         h y_-=-nt\lambda(\Phi)/2 .
+\end{equation}
+
+\smallskip\noindent\textit{Global calculation.}
+Compare the classes
+\[
+       \tr(\beta\smile\bar Y),\qquad
+       \tfrac12\lambda\smile\bar c\qquad\text{in } H^2(G,F(1)).
+\]
+At three they agree by the diagonal calculation and $\tr(H_3^2)=2$.
+At seventeen both vanish since $\beta$ has zero diagonal there and
+$\lambda$ vanishes there. At two use wild irreducibility and the
+fact that $85$ is a unit; the real terms vanish. By global reciprocity
+their invariants agree at five. There the upper class of $\beta$ is
+$h\bar c$ since it is detected by tame inertia. It pairs with
+$y_-$ times the unramified class taking $\Phi$ to one. The first cup
+thus has the ramified factor \emph{first}, the second the unramified
+factor first. Graded commutativity and the nonzero local pairing of
+an unramified generator with the Kummer class of a uniformizer give
+\[
+                       -h y_-=\lambda(\Phi)/2 .
+\]
+Together with \eqref{localminus} this says $nt=1$. But $t=-n$ and
+$n$ lies in the prime field, where $-n^2\ne1$. This proves
+\eqref{surjcup}.
+
+\subsection{Proof of Theorem~\ref{fixed}}
+Start with any desired local pair in $I_1$. For the step
+$M_d\to M_{d-1}$ write $m=d+1$. The obstruction vanishes for $m=3$
+by \eqref{tvalues} and the ensuing contradiction, and at every even
+$m\ge4$ by Proposition~\ref{van}. For odd $m\ge5$ modify the class
+at level $d-1$ by the image of a class in the top slot $W(m-1)$.
+The connecting map on these changes is \eqref{surjcup}, since the
+last two slots in $M_d$ give exactly the extension defined by $c$.
+Thus one can cancel the obstruction without changing the projection
+to $W(2)$. All classes at three in the modifying slot and lifting
+kernel are finite by the weights and dual invariants as in
+\S\ref{glue}. As in Proposition~\ref{gate}, right exactness on
+crystalline coefficients preserves the finite condition. This proves
+$I_d=E^2$. Apply Proposition~\ref{gate} to the pair $(1,1)$.
+
+Finally let $k\ge4$ and suppose a map $V(1)\to V$ is nonzero for
+the resulting sparse realization. As in the proof of \eqref{hom}
+it induces the same nonzero scalar on all overlapping slots: the
+adjacent extensions are the identical nonzero Kummer class up to
+twist. It therefore identifies the first three slots, twisted once,
+with slots $1,2,3$ as filtered subquotients. At five divide by the
+common scalar and use the Frobenius bases of the local models.
+As in the proof of Theorem~\ref{many}, the only possible extra
+entries take a higher seed vector to the lower vector of the next
+slot, and intertwining $N$ on lower vectors forces them to vanish.
+Intertwining on the first higher vector now equates the two-step
+coefficient $-k/(k-2)$ to zero. This contradiction proves the last
+assertion.\hfill$\square$
+
 \begin{thebibliography}{99}
 \bibitem[ABPS]{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld,
 \emph{The local Langlands correspondence for inner forms of $\SL_n$},
