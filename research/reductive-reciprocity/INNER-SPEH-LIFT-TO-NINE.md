@@ -145,7 +145,7 @@ In fact every such residual class has at least nine distinct precision-two lifts
 $$
                               6\cdot9=54.
 $$
-The argument above classifies which **residual classes** lift. It does not yet exhaust the full precision-two fibre, which could contain further markings reducing to one of these six classes.
+The argument above classifies which **residual classes** lift. For the count upstairs see [the full precision-two fibre](INNER-SPEH-FULL-MOD-NINE.md): with the diagonal allowed to vary there are 729 classes above each survivor.
 
 ### Conclusion
 
