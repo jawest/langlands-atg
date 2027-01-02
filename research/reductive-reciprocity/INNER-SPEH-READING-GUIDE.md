@@ -1,0 +1,55 @@
+# Realizing monodromy after Jacquet–Langlands transfer: a reading guide
+
+[Paper (PDF)](jl-monodromy/jl-monodromy.pdf) · [TeX](jl-monodromy/jl-monodromy.tex) · [Lean source](../../lean/reductive-reciprocity/ReductiveReciprocity/)
+
+**The question.** If we already know the global constituents, can we glue them together so that the local monodromy is right everywhere? And if this is possible, can someone who sees every local representation recover the global gluing?
+
+At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target instead has two chains, each $k$ dots long. Both pictures use the same $2k$ dots with the same graded dimensions. Reading off the Frobenius eigenvalues alone cannot tell which arrows connect them. The challenge is to change the arrows with **one global representation**, not to draw a different picture separately at each prime.
+
+## Read the paper first
+
+The draft studies a specified modular seed over $\mathbf Q$, division algebras of degree $k\ge3$ with full index at 5 and 17 and split elsewhere, and a specified transfer to $\mathrm{GL}_2(D)$. This is not a theorem for arbitrary inner forms or arbitrary automorphic input.
+
+* **See the local move:** §4, then the example in §8. In the sparse variant only one extra arrow has to be tuned. The last unwanted iterate has coefficient $k+(k-2)c$: there are $k$ paths of weight one and $k-2$ of weight $c$. This explains the choice $c=-k/(k-2)$.
+* **See what makes it global:** §§3–5 and 9. The adjoint cohomology calculation is what allows prescribed local changes to be made together. The fixed-field construction in §9 does **not** need the later claim that all higher rational obstruction groups vanish.
+* **See why uniqueness fails:** §10. A change of basis can split an extension at every place without any one global change of basis splitting it. In one direction the chain correction is a partial sum with no final condition. In the other direction the sum has to return to zero.
+
+## Two follow-up questions, logically separate
+
+### How many independent globally different gluings can be invisible locally?
+
+For fixed parity blocks, the [local splitting calculation](INNER-SPEH-LOCAL-SPLITTING.md) records extension classes by scalar lists $C_n$. This counts **dimensions of extension spaces**, not automorphic multiplicities or isomorphism classes. The [relative cup calculation](INNER-SPEH-RELATIVE-RANK.md) explains the exceptional choices: a global primitive is of no use if it cannot be made trivial at three.
+
+The [bound of three](INNER-SPEH-THREE-BOUND.md) turns on one missing list, $(0,1,-1,0)$. Its endpoints agree, so adjusting the newest correction cannot rescue it. The corrected obstruction is at **five**, not seventeen. The [maximal tower calculation](INNER-SPEH-MAXIMAL-TOWERS.md) turns that one missing direction into the four-term recurrence
+$$
+ t(s_i-s_{i+3})=s_{i+1}-s_{i+2}.
+$$
+At $t=1/3$ these are quadratic lists. At $t=1$ the next obstruction cannot be adjusted. The [order-four argument](INNER-SPEH-ORDER-FOUR.md) gives the conditional dimension sequence $1,2,3,3,2,1,1,\ldots$ using [the third correction](INNER-SPEH-THIRD-CORRECTION.md) and [a scalar cancellation](INNER-SPEH-SCALAR-POLE.md). Seven other parameters over $\mathbf Q_3(i)$ are unresolved at this revision.
+
+### Do the rational obstruction groups themselves vanish?
+
+For the [signed seed](INNER-SPEH-EXPLICIT-SIGN.md), follow the [first-digit reduction](INNER-SPEH-ONE-TWIST.md), the [unit calculation](INNER-SPEH-UNIT-DEPTH.md) and the [nonunit calculation](INNER-SPEH-NONUNIT-DEPTH.md). The proposed conclusion under the stated inputs is rational vanishing in twists $m\ge3$. It is **not** integral vanishing, and absolute vanishing would not settle the relative problem above.
+
+There are two ways to perform the final comparison. The [single weight-twenty calculation](jl-monodromy/nonunit729/REPLAY.md) needs precision 729. The [weights six and eight alternative](INNER-SPEH-TWO-WEIGHTS.md) cancels two quadratic errors instead and needs precision only 27 and 243 respectively. These are different inputs, not two precision bounds for the same test.
+
+## What the Lean checks mean
+
+Each row points to a stand-alone proof module. Its matching test file is one directory up, with `Test` prefixed to the file name. The paper's modularity, class field theory, Galois cohomology, and transfer arguments are not collectively verified by these checks.
+
+| Proof module | Scope |
+|---|---|
+| [JLJordan](../../lean/reductive-reciprocity/ReductiveReciprocity/JLJordan.lean) and [JLSparse](../../lean/reductive-reciprocity/ReductiveReciprocity/JLSparse.lean) | Graded Jordan and sparse chain calculations |
+| [JLShear](../../lean/reductive-reciprocity/ReductiveReciprocity/JLShear.lean) and [JLVariableShear](../../lean/reductive-reciprocity/ReductiveReciprocity/JLVariableShear.lean) | Local basis changes and the reverse sum criterion |
+| [JLListRigidity](../../lean/reductive-reciprocity/ReductiveReciprocity/JLListRigidity.lean) and [JLMaximalWindows](../../lean/reductive-reciprocity/ReductiveReciprocity/JLMaximalWindows.lean) | Linear consequences of a window relation and the maximal-space classification |
+| [JLResidual](../../lean/reductive-reciprocity/ReductiveReciprocity/JLResidual.lean) | Finite ring calculations for the signed seed |
+| [JLUnitDepth](../../lean/reductive-reciprocity/ReductiveReciprocity/JLUnitDepth.lean) and [JLNonunitDigits](../../lean/reductive-reciprocity/ReductiveReciprocity/JLNonunitDigits.lean) | Finite contradictions given the Hecke readings and matching conditions |
+| [JLScalarPole](../../lean/reductive-reciprocity/ReductiveReciprocity/JLScalarPole.lean) | Denominator-cleared cancellation from the normalized congruence, not the Kummer argument supplying it |
+
+For example, from `lean/reductive-reciprocity` with the pinned dependencies:
+
+~~~sh
+lake build ReductiveReciprocity.JLMaximalWindows
+lake env lean TestJLMaximalWindows.lean
+~~~
+
+The key input to inspect in that example is `Maximal`: the dimension, palindrome and excluded-vector assumptions are hypotheses. The recurrence and its unique parameter are conclusions.
