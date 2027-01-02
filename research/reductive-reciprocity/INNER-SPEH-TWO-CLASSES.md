@@ -60,6 +60,16 @@ $$
 $$
 and similarly lifts for every seed conjugate of $N$. Conjugating a lift in the filtered group would not by itself preserve purity.
 
+### How sparse is the test?
+
+The example modulus describes **matrix reduction**, not two residue classes of rational primes. For the displayed $N=3^D(jS_0+H)$ reduce the actual joint seed and cyclotomic image modulo $3^{D+1}$. Its order is $16\cdot3^{4D}$. Indeed the residual quotient has order 16. The cyclotomic projection of $K$ contributes $3^D$, with the scalar lift of 4 allowing one to remove any cyclotomic value trivial modulo the cutoff without changing the seed modulo that cutoff: its sufficiently deep powers have scalar seed congruent to one by the determinant. In the exact cyclotomic kernel each of the $D$ seed layers has dimension three over $\mathbf F_3$, by the determinant and signed rational form for the upper bound and by cubing the three first derivatives for the lower bound.
+
+The negative class is central. On the last digit of the positive class only the residual dihedral conjugation matters. Rotation flips both axes; reflection fixes $jS_0$ and negates $H$. The class thus contains four matrices. By Chebotarev this union has density
+$$
+ \frac5{16\cdot3^{4D}}=\frac5{8\,503\,056}\quad\text{when }k=5.
+$$
+The positive representative has the same trace, determinant and cyclotomic coordinate as the identity. Those data alone cannot identify this class. The count concerns this particular quotient and representative, not an optimal density or a bound on the first prime.
+
 ## 2. Calibrating the two actions
 
 Here are the exact modifications to §§2–4 of the parity proof. Write $P_i$ for the joint kernel on $P$ through distance $i$ and $F_{i,a}$ for the leading entry from $i$ to $i+a$ on $P_{a-1}$. For arbitrary $g_a\in P_{a-1}$ test
