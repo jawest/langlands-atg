@@ -1,0 +1,244 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={One kernel at every precision}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\WD}{WD}
+\DeclareMathOperator{\Fil}{Fil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GQ}{G_{\Q,S}}
+\title[One kernel at every precision]{One kernel at every precision:\\
+integral companions after Jacquet--Langlands transfer}
+\author{Working research note}
+\date{Draft for review, 2 January 2027}
+\begin{document}
+\begin{abstract}
+How many representations can have the same kernel and the same restriction
+to every decomposition group? In a family of integral Kummer extensions
+the answer modulo the $r$th power of the uniformizer is $(q-3)q^{r-1}$,
+where $q>3$ is the residue cardinality. The local isomorphisms lift to
+characteristic zero. The count is exact within a specified family, not a
+count of automorphic representations. We give the elementary argument
+separately from its application to the even-length construction in~\cite{JL}.
+\end{abstract}
+\maketitle
+
+\section{Two elements that must be compared together}
+
+Take compatible $3$-power roots of $5$ and $17$ and write $x,y$ for their
+integral Kummer cocycles on $G=\mathrm{Gal}(\overline{\Q}/\Q)$, using a
+fixed basis of $\Z_3(1)$. Write $\eps$ for the cyclotomic character.
+Let $E/\Q_3$ be finite with ring of integers $\mathcal O$, uniformizer
+$\varpi$, ramification index $e$ and residue field $k$ of order $q>3$.
+The parameters we use are
+\[
+            \Omega=\{t\in\mathcal O:\bar t\notin\F_3\},
+            \qquad c_t=x+t y .
+\]
+For $a,b\in\Z_3$, including zero with the usual convention, we have
+\begin{equation}\label{norm}
+ v_\varpi(a+t b)=e\min\{v_3(a),v_3(b)\}.
+\end{equation}
+Indeed, after dividing out the common power of three, cancellation would
+put $\bar t$ in $\F_3$. Thus testing a single pair for vanishing, even to
+arbitrary precision, cannot recover $t$. Two suitably chosen pairs recover
+it immediately if one must use the \emph{same} change of basis for both.
+
+\begin{theorem}\label{thm}
+Let $T=T_0\oplus T_1$ act continuously on a direct sum of finite free
+$\mathcal O$-modules. Let the $\mathcal O$-linear map $A$ send the second summand to the first and
+annihilate the first. Suppose that $A$ has a unit entry and that
+\[
+ T(g)AT(g)^{-1}=\eps(g) A,\qquad
+           (x,y)(N)=\Z_3^2,\quad N=\ker T .
+\]
+For $t\in\Omega$ set $V_t(g)=(1+c_t(g)A)T(g)$. Then:
+\begin{enumerate}
+\item At each place of $\Q$ the $V_t$ are mutually isomorphic over
+$\mathcal O$. The isomorphism may depend on the place, but not on the
+precision.
+\item At each $r\ge1$ the reductions have a common kernel. They represent
+exactly $(q-3)q^{r-1}$ isomorphism classes over $\mathcal O/\varpi^r$.
+Two are isomorphic if and only if their parameters agree modulo $\varpi^r$.
+\item The characteristic-zero representations cut out the same field,
+a $\Z_3^2$-extension of the field fixed by $N$. Distinct parameters
+remain nonisomorphic after any finite base change, even over
+$\overline{\Q}_3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The cocycle law and $A^2=0$ give the representation law.
+On $N$ both Kummer coordinates are additive since $\eps|_N=1$.
+Choose $g_1,g_2\in N$ with coordinate pairs $(1,0),(0,1)$.
+Their matrices are $1+A$ and $1+tA$. An intertwiner from $V_t$ to
+$V_{t'}$ must commute with $A$ by the first matrix. If invertible,
+it forces $(t-t')A=0$ by the second. A unit entry gives $t=t'$ in
+the coefficient ring in use. The converse at finite precision is literal
+equality, so counting the lifts of the $q-3$ allowed residues gives the
+formula. On any open subgroup use common positive powers of $g_1,g_2$:
+in characteristic zero the extra integer factor cancels.
+
+The diagonal blocks of $V_t(g)$ recover $T(g)$. Thus $V_t(g)$ is the
+identity modulo $\varpi^r$ precisely when $T(g)$ is, and both $x(g)$
+and $y(g)$ vanish modulo $3^{\lceil r/e\rceil}$, by~\eqref{norm}.
+Intersecting over $r$ gives $N\cap\ker x\cap\ker y$. The asserted Galois
+group follows from the surjection on $N$ and compactness.
+
+It remains to compare the integral representations locally. It suffices
+to show that the local classes of $c_t,c_{t'}$ differ by a unit factor.
+Indeed scaling the first summand by a unit scales the extension cocycle,
+and conjugating by $1+bA$ adds the coboundary $(1-\eps)b$.
+\begin{itemize}
+\item At a finite prime $p\notin\{3,5,17\}$ the two Kummer cocycles are
+unramified. On a Frobenius lift their values either both vanish or have
+unit ratio by~\eqref{norm}. This proves proportionality on the entire
+decomposition group by continuity. One need not divide by $p-1$.
+\item At $5$ and $17$ the other prime is a local unit and has compatible
+$3$-power roots in the local field: cubing is invertible on its unit group.
+Only one Kummer class remains, with coefficient $1$ or $t$, both units.
+\item At $3$ the pro-$3$ completion of the unit group is free of rank one
+over $\Z_3$ by the logarithm. The two local classes therefore have
+coordinates $a,b\in\Z_3$ in one generator. Apply~\eqref{norm} again.
+At infinity use averaging, since two is invertible.
+\end{itemize}
+This supplies an integral conjugator at each place.
+\end{proof}
+
+\section{What can a common kernel fail to see?}
+
+\noindent\textit{A single group element.}
+For every $g\in G$, the matrices $V_t(g)$ and $V_{t'}(g)$ are conjugate
+over $\mathcal O$ even when $g$ is not specified by a local condition.
+Indeed~\eqref{norm} makes $c_t(g)$ and $c_{t'}(g)$ unit multiples of
+one another, or both zero. A block scaling suffices. What fails is
+simultaneous conjugacy of the two matrices at $g_1,g_2$.
+
+\smallskip\noindent\textit{The entire fibre among scalar shears.}
+Keep $T,A$ and the lattice fixed, and allow every $\alpha x+\beta y$
+with $\alpha,\beta\in\mathcal O$. To have the indicated kernel already
+modulo $\varpi$, the residues of $\alpha,\beta$ must be linearly
+independent over $\F_3$. Otherwise a nonzero pair in $\F_3^2$ annihilates
+them and lifts to an element of $N$ by surjectivity. This element acts
+trivially in the proposed reduction but not in ours. Conversely,
+independence makes $\alpha$ a unit, and block scaling reduces the
+problem to $t=\beta/\alpha\in\Omega$. Hence the count in the theorem
+exhausts the reductions of all scalar shears sharing our entire kernel
+tower. Equality of just the characteristic-zero kernels would not
+suffice: multiplying both coefficients by $\varpi$ preserves that
+kernel but kills the residual shear.
+
+\smallskip\noindent\textit{Finite restriction.}
+Let $G'$ be open in $G$ and take $m>0$ such that $g_1^m,g_2^m\in G'$.
+If the reductions become isomorphic on $G'$ at depth $r>v_\varpi(m)$,
+then $t\equiv t'\bmod\varpi^{r-v_\varpi(m)}$. Indeed each of the two
+intertwining equations now carries the same factor $m$; cancel it by
+working at the lower precision. One cannot demand a uniform loss
+independent of $G'$: at any fixed precision the common kernel is
+itself open and all reductions restrict trivially to it.
+
+\section{The Jacquet--Langlands application}
+
+Fix even $m\ge4$. Assume the parity construction and Kummer independence
+of~\cite[\S\S7, 8, 10]{JL}. In that notation take $D/\Q$ of degree $m$
+and full index at $5,17$, split elsewhere. The seed is a weight-two
+modular representation $R_0$ of level $10880$ and character $(8/\cdot)$.
+For the specified essentially cuspidal representation of $\GL_2(D)$ the
+prescribed dimension is $2m$, with semisimplification
+$\bigoplus_{j=0}^{m-1}R_0(j)$. At $5,17$ the transfer requires two
+monodromy strings of length $m$, rather than $m$ strings of length two.
+
+Take $T=U\oplus U(1)$ from the even and odd slots, and $A$ the shift
+from the odd slots into the even ones, zero on the even slots.
+The shift is nonzero and has conjugation character $\eps$.
+Choose stable lattices separately and rescale one by a power of
+$\varpi$ to make $A$ integral with a unit entry. This changes
+neither the characteristic-zero action nor $N$. Enlarge the coefficient
+field first if necessary to have $q>3$.
+The surjection in Theorem~\ref{thm} is precisely the independence
+statement of~\cite[\S7]{JL} applied to this parity correction.
+
+For clarity, the local comparison in Theorem~\ref{thm} is \emph{between}
+the extensions. Their common characteristic-zero parameters follow
+from~\cite[\S10]{JL}: at either special prime the extra inertia arrow
+$v_j\mapsto d u_{j+2}$ is absorbed by replacing $v_j$ by
+$v_j+jd u_{j+1}$ in the two chains, with missing vectors zero.
+At three the Kummer extension of units is crystalline; the local
+class need not vanish. Thus one obtains realizations of the same
+Jacquet--Langlands data, not an everywhere split extension of the fixed
+lattices. Absolute indecomposability in characteristic zero follows
+from the parity-block argument there: the nonsplit adjacent scalar
+extension joins the two chains, also after finite restriction.
+No indecomposability assertion about the reductions is needed.
+
+For example, in dimension eight, if the chosen residue field is $\F_9$, one obtains
+$6,54,486$ distinct classes at the first three precisions. All have
+the same kernel at each given precision and are locally isomorphic
+there. The two-element test is independent of the transfer: the
+automorphic input is what allows it to coexist with the prescribed
+long strings.
+
+\begin{thebibliography}{1}
+\bibitem[JL]{JL} \emph{Realizing monodromy after Jacquet--Langlands transfer},
+\href{https://github.com/jawest/langlands-atg/blob/48aad50b6f1a435d110d5ea67d88b39e0dbabbae/research/reductive-reciprocity/jl-monodromy/jl-monodromy.pdf}{companion draft}, 2 January 2027, \S\S7, 8, 10.
+\end{thebibliography}
+\end{document}
