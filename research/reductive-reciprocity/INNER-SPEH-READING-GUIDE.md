@@ -12,6 +12,8 @@ At 5 and 17 imagine $k$ parallel chains, each two dots long. The local target in
 
 [One matrix group, many local identifications](INNER-SPEH-COMMON-IMAGE.md) strengthens this over the unramified quadratic coefficient field. The images are identical as matrix subgroups at every precision. Fixing the diagonal blocks gives an exact classification. Conjugacy in the ambient matrix group is crucial: conjugacy inside the common image is a different relation.
 
+**Where the integral phenomenon stops.** In the [full exponential construction](INNER-SPEH-INTEGRAL-RIGIDITY.md) of §§4–7, a different argument applies. For fixed lattices, integral conjugacy of good Frobenius matrices on a density-one set forces a global characteristic-zero isomorphism. The proof varies the Kummer coefficient towards zero without changing the matrix correction. The full Jordan chain remembers its filtration along this limit; the parity shear lacks that chain. This does not rule out rational local isomorphism everywhere.
+
 ## Where to look in the main paper
 
 The draft studies a specified modular seed over $\mathbf Q$, division algebras of degree $k\ge3$ with full index at 5 and 17 and split elsewhere, and a specified transfer to $\mathrm{GL}_2(D)$. This is not a theorem for arbitrary inner forms or arbitrary automorphic input.
