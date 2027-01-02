@@ -2,6 +2,8 @@
 
 **Research draft for scrutiny, 2 January 2027.** The following is a proposed sharp bound for the signed seed, not a statement for all seeds. The arithmetic calculation in §§2–5 needs independent review, especially the passage from rational to integral cochains and the two local gauges. The separate [Lean development](../../lean/reductive-reciprocity/ReductiveReciprocity/JLListRigidity.lean) proves the linear implication from one proper window and the sharpness of the quadratic *list model*. It does not prove the arithmetic obstruction or construct a Galois tower.
 
+**Correction to the first draft.** At five the gauge $-H_5/3$ gives $dV(\tau)=2T$, not $T$. This changes the residual second correction and moves the final nonzero test from 17 to **5**. The old matrix table at 17 did not arise from this gauge. The proposed bound is unchanged, but now relies on the calculation at five below.
+
 We work with [the signed seed](INNER-SPEH-EXPLICIT-SIGN.md), the [positive list spaces](INNER-SPEH-LOCAL-SPLITTING.md) and the proposed [relative cup isomorphisms](INNER-SPEH-RELATIVE-RANK.md). All notation and local orientations below follow those notes. An extension class in $D(U_m(1),U_m)$ is recorded by a list of length $m-1$. In the opposite direction the list has length $m$ and sum zero.
 
 **Proposed conclusion.** Every compatible parity tower for this seed satisfies
@@ -90,11 +92,19 @@ by $(N+XL)^2=3XI$. Its logarithmic coefficient $K_{\rm free}$ is therefore integ
 $$
  K_{\rm free}-[V,p_{\rm free}]-[V,dV]/2+[p_{\rm free},dV]/2.
 $$
-Here $dV$ is integral. Multiplication by three gives residual tame value $[H_5,L_5]+[H_5,T_5]/2=RS_0$ and Frobenius value zero.
+Here $dV$ is integral. In particular
+$$
+ dV(\tau)=-\tfrac13\big((1+3T)H_5(1-3T)-H_5\big)=2T.
+$$
+Thus the degree-two logarithmic coefficient multiplied by three has residual tame value
+$$
+ [H_5,L_5]+\tfrac12[H_5,2T_5]=-2L_5+2T_5=L_5-T_5=jS_0
+$$
+in the residue field. The residual Frobenius value is zero.
 
 For integral globalization, restriction on $H^2(G,T(4))$ is injective to the two special places, with $T$ now the trace-free lattice. Indeed the dual discrete module $W(-3)/T(-3)$ has injective degree-one localization at three. At every finite torsion level local invariants there vanish; induction by multiplication by three reduces injectivity to §3 of the paper. Pass to the direct limit. Poitou–Tate gives injectivity in degree two; local degree two at two and three vanishes by the same invariant tests on the dual. Thus the two local solutions kill the global obstruction. Adjust a global solution by integral $H^1(G,T(4))$ using the surjectivity of the rank note to impose the local classes up to integral coboundary.
 
-Consequently $\bar Q_0$ is supported on the middle axis with coordinates $(1,1)$, by (2) of the rank note and the local tests of §9.1. Its normalized cubic primitive has zero off-diagonal Frobenius at both special places and zero diagonal inertia at five.
+Consequently $\bar Q_0$ has six coordinates $((j,0),(0,0),(0,0))$ by the special-prime basis tests of the rank note. Its normalized cubic primitive has zero off-diagonal Frobenius and zero diagonal inertia at five, but at seventeen it contributes $jS_0/2$ off diagonal by the first-axis cubic calculation.
 
 ## 4. The denominator of the second exceptional correction
 
@@ -120,48 +130,72 @@ This allows a diagonal denominator three in $V(\tau)$: the diagonal commutator i
 
 Apply (4) to $V=W'+(a_qH_q/3)c$, where $a_5=a,a_{17}=b$ and the special local representatives are normalized. Thus $dV=-Q_0\smile c-3[p\smile z]/2$. If a common denominator is required, scale this equation minimally to make $a,b$ integral. The scaled $W'$ is integral by the odd-twist injection at three. The term with $[p\smile z]$ disappears in the divided test; even for denominator three the remaining base term contributes zero since $\bar Q_0$ vanishes at seventeen and $\bar c$ vanishes locally at five. Thus the divided tests are the homogeneous tests for $n=2$: at seventeen the lower Frobenius reading is zero, the off-diagonal inertia is upper, leaving $(17^4-1)b/9=0$ modulo three; at five they give $-a-b=0$. This contradicts primitive scaling, so $Q,W'$ can be taken integral.
 
-Use the normalized representatives of §2. At seventeen one can perform the degree-one and degree-two changes globally to impose those local representatives: subtract the corresponding constant coboundaries, preserving vanishing of the relative primitives at three. At five change $c$ first as in the rank note; adding the coboundary of a scalar $e$ to $c$ adds $K(g)\varepsilon(g)e$ to $w$ via (1). In the scaled equation this changes the primitive by $Q(g)\varepsilon(g)e$; the off-diagonal Frobenius reading is taken on the square before dividing by two, and the tame diagonal is unchanged. Integral degree-one changes modify $Q$ by terms divisible by three apart from a degree-two coboundary. A degree-two coboundary changes the primitive by a multiple of $c$, which vanishes at normalized Frobenius and reduces to zero at five.
-
-At five, $W'$ has lower Frobenius reading $(-bjS_0)_{\rm lower}$ and diagonal tame reading $bH_5$ by the rank table. Its off-diagonal tame reading is zero since the residual cochain is locally a cocycle with unramified off-diagonal classes. The base term in (4) contributes zero since the Frobenius value of $Q_0$ vanishes and $3\mid c(\tau_5)$. The commutator contributes zero on the diagonal by (3). Substitution gives $-a-b=0$ modulo three.
-
-At seventeen write $P=j(S_0-R)$ and $J=j(S_0+R)/2$. The lower Frobenius reading of $W'$ is zero and the off-diagonal inertia reading is $bJ/2$ by the residual tame relation. The free $K_{\rm free}$ term has zero Frobenius value and zero diagonal in the residual inertia sum after division (the residual free coefficient is lower). For the commutator the inertia sum has zero diagonal since $\bar z(\tau)_{\rm off}=P/2$. The surviving diagonal is $17[P,J]/2$. Thus (4) gives
+Use the normalized representatives of §2. We may impose the local representative at five globally by a constant gauge and transport to the required representatives at seventeen locally. We do not impose two arbitrary local gauges by a single global change. More precisely an integral first-degree gauge $A$ and second logarithmic gauge $B$ with $3B$ integral change $p$ by $dA$, and $Q$ by $3dB$ plus integral commutator terms divisible by three. For the extension coefficients the corresponding changes are
 $$
-           17\,\frac{17^4-1}{9}\, b H_{17}=\frac{17}2[P,J].
+ z\mapsto z-Ac,\qquad w\mapsto w-\tfrac12[A,z]-Bc.
 $$
-Since $(17^4-1)/9\equiv1$ and $[P,J]=2H_{17}$ in characteristic three,
-$$
-                         b=1,\qquad a=-1\pmod3. \tag{5}
-$$
-The calculation uses no integral index assertion for the relative cup map.
+The terms quadratic in $A$ times $c$ are scalar. Thus after normalizing $c$ to vanish on Frobenius these changes preserve the scaled Frobenius readings, and the diagonal inertia readings at five are unchanged since $c(\tau_5)\equiv0\bmod3$.
 
-## 5. The mixed test at seventeen
+For clarity, normalize $c$ **first** locally. Replacing $c$ by $c+de$ adds
+$$
+ \varepsilon(g)e F_g(X)F_g(Y)^{-1}-eI
+$$
+to the full cochain (1), with $e$ integral. In particular the increments to $z,w,u$ are $p_g,K_g,p_g^2/2$ times $\varepsilon(g)e$. As in the rank note, compare the off-diagonal reading on the Frobenius square and only then divide by two. Here $Q$ reduces to a cocycle, so $Q(\Phi^2)$ is zero off diagonal and $Q(\tau)$ is zero on the diagonal at five. The mixed increment is $-(K_g+p_g^2/2)p_g\varepsilon(g)e$. Multiplying it by three makes it integral, hence in §5 the change of scaled obstruction is an integral coboundary and has zero residual tame diagonal test.
 
-We also need $U'=9u$ integral. The right side of the scalar equation of (2) is integral. Its local degree-two obstructions away from three at $2,5,17$ are killed by nine by duality, since the valuations of $q^4-1$ are respectively $1,1,2$. For nine times the equation subtract local integral primitives at those primes. The remaining local differences are rational coboundaries since the local rational first cohomology of the scalar twist five is zero. In a minimal-denominator reduction the residual class is therefore locally zero there (residual scalar invariants vanish). At three use $u_3=0$. The residual scalar injection at all four primes from the list note kills the resulting class. Subtract lifted coboundaries successively; to keep vanishing at three their residual primitives are zero there and hence zero. This proves the required bound.
+At five write $U=L_5-T_5=jS_0$, so $[T_5,U]=H_5$. The rank table and the new base term give
+$$
+ \begin{array}{c|cc}
+ &\tau&\Phi\\ \hline
+ p&U&H_5\\
+ Q&U+aT_5&aH_5\\
+ z_{\rm off}&0&U\\
+ W'_{\rm off}&0&-bU .
+ \end{array}
+$$
+The diagonal coefficients at inertia for $z,W'$ are $1,b$. The off-diagonal inertia values vanish because the reduced primitives are cocycles there with unramified off-diagonal classes. The left side of (4), divided by $q$, gives $b-a+b=-a-b$. On the right the base Frobenius value is zero and its tame value off-diagonal. The commutator contributes zero on the diagonal by $[U,U]=0$ and commutation of diagonals. Thus $-a-b=0$.
+
+At seventeen write $P=j(S_0-R)=E_{21}$ and $J=j(S_0+R)/2=E_{12}$ in the ordered basis. In particular $jS_0=P/2+J$. The corrected first-axis reading gives
+$$
+ W'(\Phi)_{\rm off}=jS_0/2+aJ=P+(a-1)J,
+ \qquad \delta_{17}[J,W'(\Phi)]=1,
+$$
+where $\delta_q$ is half the difference of diagonal entries. The other readings are $p_\tau=P$, $Q_\tau=bJ$, $p_\Phi=Q_\Phi=0$, $z(\Phi)_{\rm off}=J$ and $z(\tau)_{\rm off}=P/2$. Also $W'(\tau)_{\rm off}=bJ/2$ by the tame relation applied to $dW'=-Q\smile c$ modulo three. Thus after removing $q$ the left side of (4) is $b-1$ since $(17^4-1)/9\equiv1$. The residual free part is lower on inertia and zero at Frobenius, giving zero diagonal contribution. The inertia commutator sum is zero on the diagonal by the proportionality of $P$ and $P/2$. The right side is $\delta_{17}[P,J]/2=1$. We obtain
+$$
+                         b=-1,\qquad a=1\pmod3. \tag{5}
+$$
+No integral index assertion for the relative cup map has been used.
+
+## 5. The mixed test at five
+
+We need $U'=9u$ integral. The right side of the scalar equation of (2) is integral. Its local degree-two obstructions away from three at $2,5,17$ are killed by nine by duality, since the valuations of $q^4-1$ are respectively $1,1,2$. For nine times the equation subtract local integral primitives at those primes. The remaining local differences are rational coboundaries since the local rational first cohomology of the scalar twist five is zero. In a minimal-denominator reduction the residual class is therefore locally zero there (residual scalar invariants vanish). At three use $u_3=0$. The residual scalar injection at all four primes from the list note kills the resulting class. Its coboundary primitive must be invariant at three, hence zero. This proves the required bound.
+
+At five we have the stronger local equality $\mathscr E_5(du)=(5^5-5)u(\tau_5)$ since scalar inertia is trivial. The left side is integral and the multiplier has valuation one. Hence $3u(\tau_5)$ is integral and $\bar U'(\tau_5)=0$. Local normalization of $c$ as above only adds an integral scalar term to $u$.
 
 Reducing the coefficient in §1 after multiplication by three gives
 $$
  \overline{3\Xi}(g,h)=-
  \left(Q_g p_g\,g c(h)+Q_g\,g z(h)+(gW'(h))p_g+p_g\,gU'(h)\right)^0 . \tag{6}
 $$
-The superscript denotes trace-free projection. The last term comes from three copies of the scalar term and must not be discarded merely by counting factors of three.
-
-At seventeen, in a basis with $P=E_{21}$ and $J=E_{12}$, the necessary residual values are
+The superscript means trace-free projection. The last term comes from three copies of the scalar term. At five $\bar c$ is zero locally after normalization. In the $T_5=E_{12},L_5=E_{21}$ basis the table becomes
 $$
  \begin{array}{c|cc}
  &\tau&\Phi\\ \hline
- p&P&0\\
- Q&J&0\\
- z_{\rm off}&P/2&J\\
- W'_{\rm off}&J/2&-J .
+ p&U&H_5\\
+ Q&U+T_5&H_5\\
+ z_{\rm off}&0&U\\
+ W'_{\rm off}&0&U\\
+ U'&0&*
  \end{array}
+ \qquad U=L_5-T_5.
 $$
-Indeed (3) and (5) give the first three rows, with inertia obtained from the tame relation. In the last row (3) of the rank note gives $-J$ at Frobenius. For the inertia entry use $dW'=-Q\smile c$ modulo three. The Frobenius relation gives $(1-17)W'(\tau)_{\rm off}=17\cdot16\,J/2$ in the residue field, as required.
 
-Apply the diagonal coefficient $(A_{11}-A_{22})/2$ to the three terms of $\mathscr E_{17}$ on (6). In order they are
+Apply $\delta_5$ to the three terms of $\mathscr E_5$ on (6). At $(\Phi,\tau)$ the relevant products are scalar and $U'(\tau)$ reduces to zero. At $(\tau^5,\Phi)$ the contribution after subtraction is
 $$
-             0,\qquad -17/2,\qquad \sum_{i=0}^{16}(i^2+i)/2.
+ 5\delta_5\big((U+T_5)U+U^2\big)=5\delta_5(T_5U)=5/2
 $$
-The last sum vanishes modulo three since $1496+136=1632$. The scalar and unspecified diagonal values multiply off-diagonal matrices and cannot affect this test. The result is $2\bmod3$, nonzero. A residual coboundary gives zero under this functional by telescoping. If the rational relative obstruction vanished, a primitive of $3\Xi$ zero at three would be integral by the minimal-denominator argument in twist seven. This is impossible.
+since $U^2=-I$ and $T_5U=E_{11}$. Each term at $(\tau^i,\tau)$ has zero diagonal projection. The total is $1\bmod3$. By contrast at seventeen the corrected $W'(\Phi)_{\rm off}=P$ gives zero, not the nonzero test in the first draft.
+
+A residual coboundary has zero reading by telescoping. If the rational relative obstruction vanished, a primitive of $3\Xi$ zero at three would be integral by the minimal-denominator argument in twist seven. The nonzero reading at five contradicts this.
 
 ## 6. From one missing list to the sharp example
 
@@ -171,28 +205,41 @@ For attainability, at length four the palindromes lift automatically. Choose the
 
 ## 7. Reproduction of the last projection
 
-The following stand-alone Python check varies the four unknown diagonal entries and the two scalar values in (6) over the prime field. It checks the final matrix arithmetic only, not the derivation of the table. Independence over the coefficient residue field follows from the displayed projection, which is linear in these entries.
+The following stand-alone Python check varies the four unknown diagonal entries and the remaining scalar Frobenius value over the prime field. It checks the final matrix arithmetic only, not the derivation of the table. The same projection works over the entire residue field by the argument above.
 
 ~~~python
 from itertools import product
-def mul(x,y):
- a,b,c,d=x; e,f,g,h=y
- return [a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h]
-def D(A):return ((A[0]-A[3])*2)%3
-def act(x): # odd twist on the diagonal, trivial on the off-diagonal
- a,b,c,d=x
- return [-a,b,c,-d]
-def delta(pg,qg,ch,zh,wh,uh):
- def sc(x,k):return [k*t for t in x]
- return -sum(map(D,[sc(mul(qg,pg),ch),mul(qg,zh),mul(wh,pg),sc(pg,uh)]))%3
-P=[0,0,1,0];J=[0,1,0,0];zero=[0]*4
-def sc(x,k):return [k*t for t in x]
-for a,b,c,d,u,v in product(range(3),repeat=6):
- zt=[a,0,2,-a];zf=[b,1,0,-b]; wt=[c,2,0,-c];wf=[d,-1,0,-d]
- e=delta(zero,zero,-1,act(zt),act(wt),-u)-delta(sc(P,17),sc(J,17),0,zf,wf,v)
- e-=sum(delta(sc(P,i),sc(J,i),1,zt,wt,u) for i in range(17))
- assert e%3==2
-print("729 mixed readings checked")
+
+H = (1, 0, 0, -1)
+U = (0, -1, 1, 0)
+Q = (0, 0, 1, 0)  # U + T
+
+def scale(x, k):
+    return tuple(k*t for t in x)
+
+def add(x, y):
+    return tuple(a+b for a, b in zip(x, y))
+
+def diagonal_product(x, y):
+    a, b, c, d = x
+    e, f, g, h = y
+    return 2*(a*e + b*g - c*f - d*h)
+
+def delta(p, q, z, w, u):
+    return (-diagonal_product(q, z)
+            -diagonal_product(w, p)
+            -2*(p[0]-p[3])*u)
+
+for a, b, c, d, v in product(range(3), repeat=5):
+    zt, wt = scale(H, a), scale(H, c)
+    zf, wf = add(U, scale(H, b)), add(U, scale(H, d))
+    e = delta(H, H, scale(zt, -1), scale(wt, -1), 0)
+    e -= delta(scale(U, 5), scale(Q, 5), zf, wf, v)
+    e -= sum(delta(scale(U, i), scale(Q, i), zt, wt, 0)
+             for i in range(5))
+    assert e % 3 == 1
+
+print("243 independent mixed readings checked")
 ~~~
 
 **Referee priorities.** Check the scaled gauges in §4 and the diagonal projection in §5 before using this as an arithmetic theorem. The Lean list result certifies neither step.
