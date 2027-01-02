@@ -83,9 +83,10 @@ at every coefficient prime, including the four primes in the construction.
 Globally, even after any finite base change, the morphisms are precisely
 the simultaneous intertwiners. All the representations realize the same
 finite-place parameters of a single parabolically induced automorphic
-representation of a quaternionic general linear group. For odd coefficient
-prime we also describe the entire fibre of the prescribed local Galois
-representations. Conversely, at any one coefficient prime, requiring
+representation of a quaternionic general linear group. We compute the whole fibre and its locally trivial
+deformations. In dimension six the deformation space with all
+local isomorphism classes fixed is a formal disc of dimension nineteen, dropping
+to sixteen at the four primes. Even the global kernel stays fixed. Conversely, at any one coefficient prime, requiring
 algebraic maps on the two graded pieces recovers the global comparison.
 \end{abstract}
 \maketitle
@@ -107,6 +108,14 @@ restrictions for \emph{all} $\ell$ does not suffice. For example, when $h=1$
 we can replace this direct sum by an absolutely indecomposable representation
 with only scalar endomorphisms. The local identifications need not respect
 any chosen bases.
+
+Here is a numerical measure of the ambiguity. Take, for example,
+$(q_1,q_2,q_3,q_4)=(2,3,5,7)$ and the six-dimensional object below with
+$X=Y=0$. With all actual local representations held fixed, there are
+nineteen independent first-order deformation directions at $\ell=11$
+but sixteen at $\ell=2$. Each lifts to all orders. The difference is
+not a loss of monodromy information: at a ramified coefficient prime
+one must compare a pair of matrices instead of a single one.
 
 \begin{theorem}\label{wild}
 For $h\ge1$ and $X,Y\in M_h(\Q)$ there is a family $V_\ell(X,Y)$ of
@@ -234,10 +243,10 @@ is semistable with monodromy given up to sign by valuation
 when $\ell\notin S$. This proves the last assertion. We assert no
 archimedean comparison beyond the Galois restriction at the real place.
 
-\section{The whole local-isomorphism fibre at odd coefficient primes}
+\section{The whole local-isomorphism fibre}
 
 Here the local data are the actual restrictions of \eqref{model}, not
-just the Weil--Deligne parameters. Fix $h$ and an odd $\ell$.
+just the Weil--Deligne parameters. Fix $h$ and any $\ell$.
 
 \begin{proposition}\label{fibre}
 All continuous $\Q_\ell$-representations with these restrictions arise
@@ -260,22 +269,31 @@ extension of $\chi$ by $1$ splits locally. Indeed, its cyclotomic
 subobject from the local presentation must project isomorphically onto
 the cyclotomic quotient of the reverse presentation.
 
-Such a reverse extension splits globally as well. For $T=S\cup\{\ell,\infty\}$
-its class belongs to the kernel of localization on
-$H^1(G_{\Q,T},\Q_\ell(-1))$. This kernel is dual by Poitou--Tate
-\cite[Ch.~VIII]{NSW} to the localization kernel in degree two for
-$\Q_\ell(2)$, zero by Soul\'e's vanishing \cite{Sou}. Equivalently one
-can start with vanishing for $\{\ell,\infty\}$ and add the other primes:
-the local residue terms $H^1(\mathbb F_q,\Q_\ell(1))$ vanish since
-$q-1\ne0$. At $\ell=3$ there is a short direct check. An integral class
-locally zero rationally is locally zero integrally at three, but not
-necessarily at the other primes. Instead discard the other primes first:
-$H^1(\Q_q,\Q_3(-1))=0$ for $q\ne3$ by local duality and Euler characteristic,
-so the rational class descends to $\{3,\infty\}$. A primitive integral
-class there would reduce to a nonzero class for $\mathbb F_3(-1)=\mu_3$,
-a multiple of the Kummer class of three. Its localization is nonzero
-modulo three by valuation, impossible since local integral cohomology at
-three is torsion free by residual invariant vanishing.
+Such a reverse extension splits globally as well. Write
+$T=S\cup\{\ell,\infty\}$. Its class belongs to the kernel of localization on
+$H^1(G_{\Q,T},\Q_\ell(-1))$. Since the action on the coefficients is
+unramified at $q\ne\ell$, a locally trivial class has a cocycle zero
+on each such inertia group; thus we may discard $S$ and work with
+$G_{\Q,\{\ell,\infty\}}$.
+
+For odd $\ell$ the kernel is dual by Poitou--Tate \cite[Ch.~VIII]{NSW}
+to the localization kernel in degree two for $\Q_\ell(2)$, zero by
+Soul\'e's vanishing \cite{Sou}. At three one can see injectivity directly:
+a nonzero class in the kernel would give a primitive integral class.
+Its reduction for $\mathbb F_3(-1)=\mu_3$ would be a nonzero multiple of
+the Kummer class of three. Its localization is nonzero by valuation,
+impossible since the local integral cohomology in degree one is torsion
+free by residual invariant vanishing.
+
+For $\ell=2$ subtract a coboundary to make the cocycle zero on the
+decomposition group at two, and rescale into $\Z_2(-1)$. The cocycle
+together with $\chi^{-1}$ maps into the pro-two group
+$\Z_2\rtimes\Z_2^\times$. The decomposition group surjects onto the
+maximal pro-two quotient of $G_{\Q,\{2,\infty\}}$: otherwise a proper
+image in a finite two-group is contained in a subgroup of index two.
+This would give a nontrivial quadratic extension unramified away from
+two and infinity but split at two. None of $-1,2,-2$ is a square in
+$\Q_2$. Hence the cocycle is zero globally.
 
 Now interchange adjacent inverted factors in a composition series until
 all cyclotomic factors lie below the trivial ones. The resulting two
@@ -330,6 +348,123 @@ their graded spaces by algebraic matrices \emph{induced by such an
 isomorphism}. Merely remembering the isomorphism types of the graded
 pieces would make no difference. The extra information is their fields
 of definition inside the local comparison problem.
+
+\section{Counting the invisible extensions}
+
+Let $E=\Q_\ell$. For two objects $V,V'$ from Theorem~\ref{wild} put
+$r=3h$, $r'=3h'$, and $d=\dim_E\Hom_{G_\Q}(V,V')$. Let
+\[
+  D(V,V')=\ker\left(H^1(G_\Q,\Hom_E(V,V'))\longrightarrow
+                 \prod_v H^1(G_{\Q_v},\Hom_E(V,V'))\right).
+\]
+This counts extensions of $V$ by $V'$ with the ends identified, split
+at every place but with no chosen local splittings.
+
+\begin{theorem}\label{count}
+At every coefficient prime,
+\[
+ \dim_E D(V,V')=
+ \begin{cases}
+ 18hh'+d & \ell\notin S,\\
+ 15hh'+d & \ell\in S.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The middle term of such an extension has the local model with multiplicity
+$h+h'$, so Proposition~\ref{fibre} applies without any prior condition
+on its global filtration. Taking the cyclotomic layers gives an exact
+sequence: the first two maps are left exact on multiplicities and the
+dimensions add. The trivial quotients therefore form an exact sequence
+too. Split both sequences of multiplicity spaces linearly. The four
+matrices become
+\[
+             \widetilde M_s=\begin{pmatrix}M'_s&B_s\\0&M_s\end{pmatrix},
+             \qquad B_s\in\Hom_E(E^r,E^{r'}).
+\]
+Conversely every such tuple gives an extension by \eqref{action}.
+The ends and all maps are recovered from the layers and their matrices
+by the morphism argument of \S3. The $B_s$ add under Baer sum, as one
+sees by pulling back along the diagonal and adding the two subobjects.
+Changing the two linear splittings changes $(B_s)$ by
+\[
+                    (P M_s-M'_s Q)_{s=1}^4 .
+\]
+The image has dimension $2rr'-d$ by the same morphism calculation.
+
+At a place with one nonzero local coordinate its two endpoint matrices
+are invertible, so every upper block can be removed by just one
+splitting change. When all coordinates vanish the extension is already
+locally split. This proves the first formula by subtracting $2rr'-d$
+from $4rr'$.
+
+When $\ell=q_i$, normalize the valuation matrix to the identity by left
+multiplication by $\widetilde M_i^{-1}$, which also normalizes the two
+endpoints. Write $C,C'$ for their normalized logarithm matrices. The
+new upper block is
+\[
+        Z=(M'_i)^{-1}\left(\sum_{s\ne i}\log_\ell(q_s)B_s-B_i C\right).
+\]
+This is a surjective linear function of the four blocks, by varying
+just one $B_s$ for $s\ne i$. The remaining splitting changes are
+simultaneous and give the image of $T\mapsto TC-C'T$. Thus local
+splitting is equivalent to membership of $Z$ in this image. In eigenbases
+for $C,C'$ the only missing blocks are the three matching eigenvalues,
+each costing $hh'$ dimensions. The global changes already satisfy this
+local condition, giving the second formula.
+\end{proof}
+
+\subsection*{Beyond first order}
+Consider local Artin $E$-algebras $A$ with residue field $E$, and free
+deformations of $V$ with identified reduction, up to isomorphisms
+inducing the identity. Require isomorphism to the constant deformation
+at every place, without retaining these isomorphisms.
+
+\begin{corollary}
+If $\End_{G_\Q}(V)=E$, the functor is pro-represented by
+$E[[t_1,\ldots,t_m]]$, where $m=\dim_E D(V,V)$. Every such deformation
+has the same global kernel as $V$.
+\end{corollary}
+\begin{proof}
+Forget the $A$-structure. The underlying $E$-representation has local
+model of multiplicity $h\dim_E A$, so the two-layer theorem again applies.
+The intrinsic cyclotomic subspace is $A$-stable; restricting at $\ell$
+identifies it and the quotient with the corresponding constant free
+$A$-modules, since the two characters there are distinct. Choose bases
+lifting the given ones. Extension classes are now tuples of matrices over
+$A$: the Kummer calculation tensors with the finite-dimensional space $A$,
+and a linear splitting lifting the given splitting can be used.
+Coboundaries with zero reduction come from changes reducing to zero,
+since the Tate line has no invariants. Thus one takes exactly the matrix
+tuples lifting $(M_s)$, modulo the two basis changes reducing to identity.
+
+Away from a two-coordinate test, invertibility lifts automatically.
+At $\ell=q_i$ replace one matrix with index $s\ne i$ by the normalized
+logarithm matrix; this is an invertible coordinate change because
+$\log_\ell(q_s)\ne0$. This coordinate must lie in the conjugacy orbit of
+$C$. Locally at $C$ this is smooth of dimension $r^2-3h^2$: its three
+eigenspaces lift as complementary free summands, each the graph of
+an arbitrary map into the other two reducing to zero. Conversely the
+graphs determine the matrix by the fixed distinct eigenvalues.
+The space of allowed tuples is thus formally smooth of dimension
+$4r^2$ or $4r^2-3h^2$ respectively.
+
+Finally the two basis changes modulo common scalars have injective
+infinitesimal action by the endomorphism hypothesis. Normalize the
+upper left entry of the first basis change to one by the common scalar.
+In the smooth tuple coordinates take a linear slice complementary to
+the orbit tangent. Acting on this slice by the normalized changes gives
+an isomorphism of formal neighbourhoods: its differential is invertible,
+so apply the formal inverse function theorem. Each orbit therefore meets
+the slice exactly once. Subtracting $2r^2-1$ gives the assertion.
+The four matrices remain linearly independent over $A$ since some
+four-row minor of their vectorizations is a unit. The kernel computation
+in \S3 is unchanged.
+\end{proof}
+
+For $h=1$ every input has $d=1$ for self-extensions. Thus the dimensions
+nineteen and sixteen refer to genuine formal parameters, not merely
+a tangent bound. They are not a count of automorphic representations.
 
 \begin{thebibliography}{99}
 \bibitem[ABPS]{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld,
