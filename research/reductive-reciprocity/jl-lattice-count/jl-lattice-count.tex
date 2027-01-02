@@ -1,0 +1,492 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={How many lattices have the same Frobenius matrices?}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\WD}{WD}
+\DeclareMathOperator{\Fil}{Fil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GQ}{G_{\Q,S}}
+
+\title[Integral forms after Jacquet--Langlands transfer]{How many lattices have the same Frobenius matrices?\\
+Integral forms after Jacquet--Langlands transfer}
+\author{Working research note}
+\date{Draft for review, 2 January 2027}
+\begin{document}
+\begin{abstract}
+We determine the largest number of integral forms of a fixed rational
+realization that agree up to integral conjugacy at almost every good
+prime, in a family attached to $\GL_2(D)$, with $D$ a division algebra of degree $k$.
+In even length the answer is one. In odd length the sharp bound
+grows quadratically along a subsequence over one fixed quadratic
+coefficient field, yet returns to nine infinitely often. The lower bound
+uses a correction that jumps over one slot. The upper bound shows
+why no second slot can be hidden. The results are conditional on the
+signed seed and arithmetic inputs specified below.
+\end{abstract}
+\maketitle
+
+\section{The order of the quantifiers}
+In dimension ten, nine stable lattices in one Galois representation
+can give the same integral similarity class for every group element.
+No two of them are isomorphic even over the decomposition group at
+five. A Frobenius and a tame generator at five together tell all nine apart.
+The individual changes of basis cannot be made at the same time.
+
+Set $S=\{2,3,5,17,\infty\}$, $G=\GQ$, and let $\eps$ be the $3$-adic cyclotomic
+character. Take the signed two-dimensional weight-two modular seed $R$
+of level $10880$ and character $\psi=(8/\cdot)$ from~\cite[\S9]{JL}.
+Let $E$ be finite over $E_0=\Q_3(i)$, $i^2=-1$, with integer ring
+$\mathcal O$. Let $k=n+1\ge3$. A realization is as in~\cite[Theorem 2]{JL}:
+it has constituents $R(j)=R\otimes\eps^j$ for $0\le j\le n$, is crystalline at
+three and has the prescribed finite-place Weil--Deligne parameters.
+At five and seventeen this requires two length-$k$ monodromy strings,
+rather than the $k$ strings of length two of the semisimplification.
+Thus $k$ is the length, not the dimension $2k$.
+
+Call a family of stable lattices in one realization \emph{indistinguishable}
+if for every two members, on a density-one set of good primes the
+Frobenius matrices are integrally conjugate. We count classes for
+isomorphism as $\mathcal O[G]$-modules. The comparison is on the
+given lattices, not on replacements chosen for each prime.
+
+\begin{theorem}\label{thm}
+Assume the arithmetic inputs below. The maximum size, up to isomorphism,
+of an indistinguishable family, as the realization varies, is one for even
+$k$. For odd $k$ it is
+\[
+ |\mathcal O/3^{A(n)}\mathcal O|=3^{[E:\Q_3] A(n)},\qquad
+ A(n)=\max\bigl(\{0\}\cup\{a\ge1:2\cdot3^{a-1}\mid n,\quad4\cdot3^{a-1}\le n\}\bigr).
+\]
+\end{theorem}
+
+\noindent
+The first length attaining $9^a$ classes over $E_0$ is $1+4\cdot3^{a-1}$ for $a\ge1$.
+The maximum is not monotone:
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Length $k$ &3&5&7&9&11&13&15&19&37\\
+Maximum over $E_0$&1&9&9&9&9&81&9&81&729\\
+\bottomrule
+\end{tabular}
+\end{center}
+The distinction from~\cite{PC} is deliberate. There the question is
+whether the rational realization is determined by integral comparison.
+In odd length it is; we can therefore drop the requirement of a common
+rational action in this case. In even length distinct rational companions
+can occur, but each rational class contributes only one integral class
+to any such family. Neither assertion counts automorphic representations.
+
+\smallskip\noindent
+\textit{Inputs and proof.}
+We assume the ordered filtration, scalar Kummer adjacency, wild
+dihedral plane and local logarithm conditions of~\cite[\S1]{PC},
+as well as the signed normalization of~\cite{DM}. For attainment we
+use the localization image $I_d=E_0^2$ of~\cite[\S\S8--9]{JL}, not
+a conjectural vanishing of every odd obstruction group.
+We first construct the lattices, then recover the special position
+of the jump from any nontrivial pair. The last section examines
+simultaneous comparison at one place.
+
+\section{A projector that depends on the element}\label{construction}
+Take $a=A(n)>0$, $L=3^a$ and $h=2\cdot3^{a-1}$, so that $h\mid n$
+and $n\ge2h$. These are odd lengths $k$. For $A(n)=0$, one lattice suffices by~\cite{JL}. At the first length with $a=1$ the correction
+has the following support:
+\begin{center}
+\begin{tikzpicture}[x=1.33cm,y=1cm,>=stealth]
+\foreach \x in {0,1,3,4} \node[circle,draw=ResearchLink,minimum size=5.2mm] (s\x) at (\x,0) {$\x$};
+\node[circle,draw=WarmAccent,thick,minimum size=5.2mm] (s2) at (2,0) {$2$};
+\foreach \x/\y in {0/1,1/2,2/3,3/4} \draw[->,ResearchLink] (s\x) -- (s\y);
+\draw[->,thick,WarmAccent] (s1) to[bend left=35] node[above,font=\small]{correction} (s3);
+\node[below=1pt,font=\small,text=WarmAccent] at (s2.south){projector};
+\end{tikzpicture}
+\end{center}
+\noindent
+The horizontal arrows act by scalars on the seed. The curved arrow acts on the
+seed itself. Its iterated commutators with the horizontal shift still miss slot two.
+\subsection*{Leave one slot untouched}
+
+Write $J e_j=e_{j+1}$ on slots $0,\ldots,n$, with $Je_n=0$, and $D_z e_j=z^j e_j$. Start with the seed $R$ tensored with $\exp(cJ)D_\varepsilon$ for $c=\kappa_{85}$ and cyclotomic character $\varepsilon$. We want to correct the strings while leaving slot $h$ out of the correction. Use the rectangle with rows at least $h+1$ and columns at most $h-1$. It is square-zero and stable under conjugation by the scalar shift and the grading.
+
+At 5 and 17 choose the tame coordinate of $c$, so the seed logarithm is $E_{01}$ and arithmetic Frobenius on the seed is $\lambda_q\,\mathrm{diag}(q,1)$, as in the main paper. In the two copies of the slot space replace the logarithm by
+\[
+ M=\begin{pmatrix}J&I\\ bA&J\end{pmatrix},
+ \qquad A=E_{h+1,h-1},\qquad b=-\frac{k}{h(n-h)} .
+\]
+The new arrow has slot degree two and seed degree minus one. Every move raises total degree by one, so $M^k$ can only take the bottom vector in slot zero to the top one in slot $n$. Without the new arrow, there are $k$ paths. If we use it, we must first get to the upper vector of slot $h-1$ in $h$ moves and then get from the lower vector of slot $h+1$ to the end in $n-h$ moves. Each leg has exactly one change from lower to upper, hence $h(n-h)$ choices. The arrow cannot be used twice. Thus $k+h(n-h)b=0$ gives $M^k=0$. Its kernel is the graph of $-J$ on $\ker(bA-J^2)$, of dimension two since $b-1\ne0$. The strings therefore both have length $k$, starting in degrees zero and one. Frobenius scales the new arrow by $q$, as required, and the two intervals give the prescribed twists.
+
+\emph{Why the global lift is already available.} Let $\partial Y=[J,Y]$. In the original slot basis,
+\[
+ \partial^m A=\sum_{j=0}^m(-1)^j\binom mj
+ E_{h+1+m-j,h-1-j},
+\]
+with out-of-range entries zero. The last nonzero term at $m=n-2$ is $(-1)^{h-1}\binom{n-2}{h-1} E_{n0}$. The preceding terms are nonzero and independent by degree. Thus $x^m\mapsto\partial^m A$ embeds the truncated polynomial space of length $k-2$ in the rectangle. Conjugation by $\exp(cJ)$ acts by $\exp(c\partial)$ and $D_z$ gives weights $m+2$. With $W=\mathrm{Ad}^0 R$ this gives an actual copy of the paper's module $M_{k-2}=W(2)\otimes P_{k-2}$.
+
+Use the signed localization theorem to lift $(b\ell_5,b\ell_{17})$ in this module, finite at three, with $\ell_q$ as in \S8 of~\cite{JL}. Write $F$ for the embedded cocycle. The action
+\[
+ V^\circ(g)=(I+F(g))\big(R(g)\otimes\exp(c(g)J)D_{\varepsilon(g)}\big)
+\]
+is multiplicative because the rectangle squares to zero. For clarity, put $M_0=M|_{b=0}$ and $U=b E_{10}\otimes A$. The local correction on inertia is
+\[
+ \exp(tM)\exp(-tM_0)-I=\int_0^t\exp(sM_0)U\exp(-sM_0)\,ds.
+\]
+This polynomial identity follows by differentiation and square-zero multiplication. Its integrand lies in the embedded module by the commutator formula. The correction is zero on normalized Frobenius and its constant-slot class is $b\ell_q$. As in \S8 of~\cite{JL}, the higher local quotients $W(d)$ for $d\ge3$ have vanishing local cohomology at the special primes, so matching this leading class suffices. At two the correction is locally split, and at three the finite class gives a crystalline change over the crystalline period ring. At good places Frobenius semisimplification is unchanged. No additional global vanishing conjecture in higher odd weights enters this argument.
+
+\subsection*{Lattices with one moving corner}
+
+Conjugate the \emph{entire} action by $D_\lambda$ for a sufficiently small nonzero $\lambda\in\mathbf Q_3$. Write $V$ for this action and $c_\lambda=\lambda c$. The correction stays in the rectangle. Every positive distance $d$ is multiplied by $\lambda^d$. The smallness conditions below are simultaneous for a fixed length and finite family.
+
+Suppress the seed lattice in the notation. Take $b_h=e_h$, and for $j>0$ in range set
+\[
+ b_{h-j}=s_j j!\, e_{h-j},\qquad b_{h+j}=r_j e_{h+j}/j!,
+\]
+where $s_h=r_{n-h}=1$, $s_j=L$ for $0<j<h$ and $r_j=1/L$ for $0<j<n-h$. Change just two vectors:
+\[
+ f_0=b_0+L^{-1} b_h+\frac{h}{nL^2}b_n,\qquad
+ f_h=b_h+L^{-1}b_n.
+\]
+All other $f_j=b_j$. Tensor their span with a fixed stable seed lattice to obtain $\Lambda$. Use $C=E_{n0}$ in the \emph{$b$-basis}; it is the same matrix unit in the $f$-basis. Put
+\[
+ S_x=I+(x/L)C,\qquad \Lambda_x=S_x\Lambda,\quad x\in\mathcal O .
+\]
+For any $z\in\mathbf Z_3^\times$, $z^h-1\in L\mathbf Z_3$. Write $u=z^h-1$, $m=n/h$. The only less immediate integrality condition for $D_z$ in the shifted basis follows from
+\[
+ \frac{z^n-1}{m}-(z^h-1)
+ =\sum_{j=2}^m\binom{m-1}{j-1}\frac{u^j}{j}\in L^2\mathbf Z_3
+\]
+since $aj-v_3(j)\ge2a$. Indeed the corner coefficient is this expression divided by $L^2$, plus $x(z^n-1)/L$; the other two off-diagonal coefficients are $(z^h-1)/L$ and $(z^n-z^h)/L$. This also handles $3\mid m$. The graded action is therefore integral. Compactness and the choice of $\lambda$ make the positive corrections integral simultaneously on all the lattices.
+
+\subsection*{An isomorphism for each element}
+
+Fix $g$, put $z=\varepsilon(g)$, and first suppose $z\ne1$. Put
+\[
+ t=c_\lambda(g)/(1-z)\in\mathbf Q_3,\qquad
+ T=\exp(tJ)E_{hh}\exp(-tJ).
+\]
+The projector $T$ commutes with $V(g)$: conjugating by $\exp(-tJ)$ removes the scalar shift and preserves the rectangle, which has neither row nor column $h$.
+
+Write $T$ as column times row. In the $f$-basis the column's last and the row's first entries are
+\[
+ \alpha=t^{n-h}-1/L,\qquad \beta=t^h+1/L.
+\]
+The entries at $h$ are both one. The other nonzero entries are $Lt^j$ at position $h+j$ in the column and $L(-t)^j$ at position $h-j$ in the row. For $|t|_3\le1$ the extreme entries have norm $3^a$ and all others have norm at most one. For $|t|_3>1$ the powers dominate strictly, since $\min(h,n-h)>a$ and $t$ is \emph{rational 3-adic}. In either case each other entry has norm at most $3^{-a}$ times its corresponding extreme.
+
+For any $x,y$ set
+\[
+ Q=I+\frac{y-x}{L\alpha\beta}T.
+\]
+The multiplier belongs to $L\mathcal O$, so $Q$ has unit determinant. The corner of $Q-I$ is exactly $(y-x)/L$, and every other entry is integral. Since $TC=CT=0$,
+\[
+ S_y^{-1}QS_x=Q-\frac{y-x}{L}C
+\]
+is integral of unit determinant. Hence $Q\Lambda_x=\Lambda_y$. At $z=1$ simply take $S_{y-x}$, which commutes with the repeated seed and with every positive-distance correction.
+
+This comparison uses the original lattices and works even for elements at bad places. It does not give one matrix for two different elements.
+
+\subsection*{Counting the global classes}
+
+The global endomorphism ring over $E$ is $E$. Indeed the distinct twists and the filtration give scalar diagonal endomorphisms on the absolutely irreducible graded pieces and no upper entries. Every adjacent Kummer class is nonzero, so the consecutive scalars agree. A remaining strictly lower endomorphism would have a first nonzero block intertwining distinct twists. The argument persists after coefficient extension.
+
+A global lattice isomorphism is thus a homothety. The covolumes agree, so the scalar must be a unit. The lattices themselves agree precisely when $x-y\in L\mathcal O$ by the corner entry of $S_y^{-1}S_x$. This proves the count $3^{a[E:\mathbf Q_3]}$ within the family. We use reduction modulo $3^a$, not the $a$th power of a uniformizer in a ramified extension.
+
+
+\section{The upper bound in odd length}
+\subsection*{One graph for the entire family}
+
+By finite Chebotarev and compactness, comparison holds element by element on the original lattices: a failure would persist in a finite quotient on a nonempty union of conjugacy classes. Take $k$ odd. Fix the rational representation $V$. Transport all lattices to that space and fix a reference lattice $\Lambda$. The following coordinates and graph are chosen \emph{once}, not separately for each pair.
+
+Use the complement of~\cite[\S1]{DM} in the compact image of $(R,\varepsilon,V)$; its construction works in every length. Wild inertia acts by the same absolutely irreducible dihedral plane on each slot, the parity sign acts by $(-1)^i$, and an element $s$ with cyclotomic value 4 acts by a common scalar unit times $D_4=\mathrm{diag}(4^i I_2)$. In particular both parity projections and $D_4$ preserve all the lattices. Write $P=\ker(R,\varepsilon)$.
+
+Let $\mathfrak p$ be the $\mathbf Q_3$-span of the logarithms of $V(P)$. It is a graded Lie algebra of strictly lower block matrices, and every sufficiently small exponential in it is in $V(P)$. Indeed the scaled commutator limit gives bracket closure, and the logarithm of a product of powers of a basis of actual exponentials has invertible derivative at zero. Integral 3-adic powering stays in the compact group. The grading is the eigenspace decomposition for conjugation by $s$, with distinct rational eigenvalues $4^d$ at distance $d$. See \cite[\S3]{Mix} for details.
+
+Wild averaging projects onto the seed-scalar blocks; subtracting gives the trace-free projection. Join $i$ and $j$ when some homogeneous trace-free member of $\mathfrak p$ has nonzero block there. Call this graph $\Gamma$. Choose one first-distance reading nonzero on all active steps, possible by avoidance of finitely many proper subspaces. It is seed-scalar by the adjacency theorem. Rescale the slots so it is
+\[
+ J=\sum_{i=0}^{n-1}\eta_i E_{i+1,i},\qquad \eta_i\in\{0,1\}.
+\]
+Here $E_{ij}$ denotes a matrix unit in the chosen slot basis. A scalar slot matrix is tensored with the seed identity. The rescaling over $E$ transports the rational Lie algebra as well as the lattices. The $\eta_i$ record \emph{global} support. They are not the special local readings.
+
+\subsection*{Lattice isomorphisms forced by the graph}
+
+For every other lattice $\Lambda'$ and every $t\in\mathbf Q_3$ there is an isomorphism of lattices of the form
+\[
+        U_t D(t) U_t^{-1}:\Lambda\longrightarrow\Lambda',
+ \qquad U_t=\exp(tJ),
+ \tag{1}
+\]
+where $D(t)$ consists of diagonal scalar blocks constant on each connected component of $\Gamma$. These maps are not asserted to be global intertwiners. They are uniformly bounded with bounded inverses since the space of isomorphisms of the two lattices is compact.
+
+Here is the proof. A small pure repeated seed unipotent is available, with no prescribed depth. Adjoin to $P$ a special inertia element $\tau$ with $\varepsilon(\tau)=1$ and nontrivial unipotent seed, taking the closed subgroup generated by their images. This group is unipotent in a common refinement of the slot filtration, since every diagonal block is a power of the same unipotent. It is normalized by $s$ since $[s,\tau]\in P$. In its logarithmic space the degree-zero projection of $\log V(\tau)$ is therefore available. Exponentiating a sufficiently small nonzero multiple gives an actual $w$ with action $\widehat{I+N}$, where a hat denotes repetition, $N^2=0$ and $N\ne0$.
+
+As in \cite[\S4]{Mix}, find $W_*\in\mathfrak p$ whose blocks are multiples of $N$ and nonzero exactly on the graph edges below the diagonal. Indeed a nonzero homogeneous trace-free coordinate pairs nontrivially with $N$ on some input by graded seed equivariance and adjoint irreducibility. Avoid all the kernels simultaneously and apply
+\[
+ \mathrm{Ad}(w)+\mathrm{Ad}(w^{-1})-2:\quad Y\mapsto -2\mathrm{tr}(NY)N
+\]
+blockwise. Fix $t$ first and shrink $W_*$ if needed. For $e_m=4^{3^m}$ and $\delta_e$ scaling distance $d$ by $e^d$, the expression
+\[
+ U_t\exp(W_*)\delta_{e_m}(U_t)^{-1}
+\]
+belongs to $V(P)$ for large $m$: it lies in $\exp\mathfrak p$ and tends to $U_t\exp(W_*)U_t^{-1}$ in the open neighborhood above. The matrix $U_t$ itself need not be integral or realized by an element of $P$.
+
+Multiply the probe by $V(ws^{3^m})$. In $U_t$ coordinates it is $\exp(W_*)\widehat{I+N}V(s^{3^m})$. An intertwiner is lower triangular by separation of graded spectra. All blocks lie in $E[I,N]$ by successive Sylvester equations: the diagonal blocks centralize $N$, and at each positive distance conjugation by $I+N$ fixes the unique solution with the preceding blocks fixed. Modulo $EN$ the probe is diagonal with distinct entries, so the scalar quotient of the intertwiner is diagonal \emph{before} taking a limit.
+
+Let $m$ tend to infinity on a convergent subsequence. The limiting intertwiner in these coordinates commutes with $\exp(W_*)$ since it commutes with the repeated unipotent. Its scalar diagonal must be constant along each graph edge: the nilpotent parts disappear on multiplying by $W_*$, since $N^2=0$. Return to the original coordinates and average over the wild group. Each block goes to its scalar part, giving (1). This is an integral lattice map because eight is a unit; it is an isomorphism because averaging has not changed the determinant, by $\det(uI+vN)=u^2$ on the diagonal.
+
+\subsection*{What the special logarithm forces}
+
+At one special prime write the normalized logarithm as in the parity criterion:
+\[
+ M=\begin{pmatrix}A&I\\B&A\end{pmatrix},
+ \quad A e_i=a_i e_{i+1},\quad B e_i=b_i e_{i+2},\quad
+ b_i-a_i a_{i+1}\ne0,\qquad M^{n+1}=0.
+ \tag{2}
+\]
+Use the same slot scalings as in the definition of the graph. A gap $\eta_i=0$ implies $a_i=0$, not conversely. The following implication uses the \emph{span} of the second readings:
+\[
+ ((\mathrm{ad}\,J)^\ell B)_{ji}\ne0\quad\Longrightarrow\quad i,j
+ \text{ are joined in }\Gamma .
+ \tag{3}
+\]
+Indeed the trace-free second entries are cocycles, as their multiplication defects are scalar. Any $E$-linear relation on their restrictions to the first-step kernel $P_1\subset P$ descends to a coboundary by weight descent~\cite[\S2]{PC}. Applying the local lower tame functional~\cite[\S1]{TC} gives the same relation on $b$. Thus $b$ is in the $E$-span of the vectors obtained by applying seed linear functionals to the second trace-free readings on $P_1$. These are degree-two logarithm blocks since distance one vanishes there. Commuting with the scalar $J$ commutes with applying the functionals. Iterated brackets stay trace-free and in $\mathfrak p$, proving (3). We did not assume $B$ itself was an actual group reading.
+
+For $j=i+2+\ell$ the coefficient in (3) is
+\[
+ \sum_{v=0}^{\ell}(-1)^v\binom{\ell}{v} b_{i+v}
+ \left(\prod_{p=i}^{i+v-1}\eta_p\right)
+ \left(\prod_{p=i+v+2}^{j-1}\eta_p\right).
+ \tag{4}
+\]
+An empty product is one. This formula accounts for every term, including cancellations when there is more than one way to cross a gap.
+
+\subsection*{The graph when every step is active}
+
+Here $b$ is nonzero: otherwise all the $a_i$ are nonzero by (2), and the upper-right extreme entry of $M^{n+1}$ is $(n+1)\prod a_i\ne0$. Consider just the graph given by (4), now the successive finite differences of $b_0,\ldots,b_{n-2}$ up to sign.
+
+\begin{itemize}
+\item A nonzero constant sequence gives the two parity components.
+\item A sequence supported just at $h-1$ gives the isolated vertex $h$ and its connected complement. Indeed all pairs strictly straddling $h$ occur and none incident to $h$.
+\item Otherwise the graph is connected.
+\end{itemize}
+
+For $n=2$ the first two descriptions coincide. For $n=3$ inspect the two possible length-two edges and the first difference. Induct on $n$. The prefix and suffix of $b$ give the induced graphs omitting the last and first vertices respectively. If either graph is connected then so is the whole: vanishing of all successive differences incident to the omitted endpoint would force $b=0$. A zero prefix or suffix gives singleton support. Otherwise both shorter sequences must be constant nonzero or singleton-supported. When $n\ge5$ they overlap in at least two coefficient positions, so the mixed case is impossible. Two singletons either coincide or give precisely the first and last positions. In the latter case vertex zero joins every vertex $2,\ldots,n-1$ and vertex $n$ joins every vertex $1,\ldots,n-2$, so the graph is connected. For $n=4$ the extra mixed case is $(1,1,0)$ up to reversal and scaling: the edges $02,13,14,04$ connect all vertices. This proves the list. Additional edges of $\Gamma$ can only merge components.
+
+\subsection*{A gap forces connectivity}
+
+Suppose there is a gap and $\Gamma$ is disconnected. Color vertices with two colors, nonconstantly but constantly on edges. A run is a maximal interval of vertices connected by active steps.
+
+\emph{Crossing a gap.} At gap $i$ the coefficients $b_{i-1},b_i$, whenever defined, are nonzero by (2). Every vertex of the left run except its last has the color of $i+1$: the bracket from that vertex to $i+1$ in (4) has exactly one surviving term, using $b_{i-1}$. Similarly every vertex of the right run except its first has the color of $i$. The gap endpoints must have different colors. Otherwise both adjacent runs have one color, and this propagates across further gaps. To see the propagation, a nonsingleton run supplies a penultimate vertex joined to the first vertex across the next gap; if the intervening run is a singleton the distance-two edge across the two gaps does the same. Reverse for propagation to the left.
+
+\emph{Consecutive gaps.} If $i,i+1$ are gaps and step $i+2$ is active, the bracket from $i$ to $i+3$ equals $b_i\ne0$, whereas $i+3$ has the color of $i+1$, opposite to $i$. Reversing the argument excludes an active step just before two gaps. Thus either all steps are absent or there are no consecutive gaps.
+
+\emph{Long runs.} Suppose the left run of gap $i$ has at least three vertices and the right run at least two. Both $i-1$ and $i-2$ have color opposite to $i+2$. Their first and second brackets to $i+2$ must vanish. By (4) this gives
+\[
+ b_{i-1}-b_i=0,\qquad -2b_{i-1}+b_i=0,
+\]
+impossible. The two terms of the second equation are both needed. Reverse for the other orientation.
+
+An interior singleton is now excluded unless every step is absent. Thus a long run can only have singleton neighbors at the outer boundaries. With singletons at both ends of a long run, the left gap forces all but its first vertex to have the color opposite to that first vertex, and the right gap forces the analogous condition from the other end. These are inconsistent at an interior vertex.
+
+With just one singleton, take it on the right by reversal. Then the gap is at $n-1$. Vertices $0,\ldots,n-2$ have the color of $n$, opposite to $n-1$. Vanishing of successive brackets ending at $n-1$ gives $b_{n-3},\ldots,b_0=0$ in that order. The final $b_{n-2}$ is nonzero and the preceding defects force $a_0,\ldots,a_{n-2}\ne0$. Since $a_{n-1}=0$, a path contributing to the extreme entry of $M^{n+1}$ must use the last lower transition. The upper transition before it has $n-1$ possible positions and the final upper transition is forced. The result is
+\[
+ (n-1)b_{n-2}\prod_{i=0}^{n-3}a_i\ne0,
+\]
+contrary to (2). Reversal here amounts to reversing the paths and interchanging the two copies.
+
+\emph{Short runs.} The remaining active steps, if any, all start in one parity: every run has at most two vertices and every interior run has two unless all steps are absent. Thus all $b_i\ne0$ by (2). In an extreme path from lower slot zero to upper slot $n$ the number of one-step moves is even since $n$ is even. There cannot be two: successive one-step moves start in opposite parities. The only remaining path alternates an upper and a lower transition, ending with an upper one. Its coefficient $b_0 b_2\cdots b_{n-2}$ is nonzero, again impossible.
+
+This proves connectivity for every admissible non-full pattern.
+
+\subsection*{Two denominators, one count}
+
+If $\Gamma$ is connected, (1) gives homothety. Otherwise we are in the full-chain case. Write $D(t)=u_t I+\delta_t P_*$ where $P_*$ projects either to one parity or to the isolated vertex $h$. The corner of $U_t P_* U_t^{-1}$ is a nonzero constant times $t^n$: for the isolated vertex the coefficient is $(-1)^h/(h!(n-h)!)$, and for one parity the binomial terms have the same sign. All other entries have smaller degree. By boundedness in (1), $|\delta_t|=O(|t|^{-n})$ as $|t|_3\to\infty$. A subsequential limit gives an isomorphism $uI+zE_{n0}$ with $u\ne0$.
+
+After homothety, therefore,
+\[
+ \Lambda'=(I+zE_{n0})\Lambda.
+\]
+The induced lattices in the graded quotients of the terminal flag agree, since the corner acts trivially there. Consequently the two factors of the diagonal map at $t=0$ in (1), after the same homothety, are units. In the parity case the parity projectors preserve the lattice and we are done. For the remaining case divide by the common unit away from $h$, obtaining
+\[
+ \Lambda'=(I+\delta E_{hh})\Lambda,\qquad 1+\delta\in\mathcal O^\times .
+\]
+Compose with the inverse corner map and subtract identity. The cross product vanishes, so
+\[
+                  \delta E_{hh}-zE_{n0}\in\mathrm{End}_{\mathcal O}(\Lambda).
+\]
+Multiplying on the left by $D_4-4^n I$ and on the right separately by $D_4-I$ shows that both
+\[
+           (4^h-4^n)\delta E_{hh},\qquad(4^h-1)\delta E_{hh}
+\]
+are integral. For odd $h$, using the parity sign minus identity on the right instead gives a unit factor, hence no ambiguity. For even $h$ the smaller valuation is
+\[
+ a_h=\min(1+v_3(h),1+v_3(n-h)).
+\]
+Let $\mathfrak I=\{x\in\mathcal O:xE_{hh}\Lambda\subseteq\Lambda\}=\varpi^b\mathcal O$. With $e=v_\varpi(3)$ the allowed $\delta$ lie in $\varpi^{\max(0,b-ea_h)}\mathcal O$. Parameters congruent modulo $\mathfrak I$ give the same lattice: compose the two diagonal maps, using that $1+\delta$ is a unit. The number of classes is therefore at most
+\[
+ \#(\mathcal O/\varpi)^{\min(b,ea_h)}\le \#(\mathcal O/3^{a_h}\mathcal O).
+\]
+This uses the same $\Lambda$ and the same $h$ for every comparison, even if the family was not assumed finite.
+
+For $a_h\ge a$ both $h$ and $n-h$ must be positive multiples of $2\cdot3^{a-1}$. This is possible precisely when that integer divides $n$ and twice it is at most $n$. Maximizing now gives $A(n)$, as claimed.
+
+
+\section{Rigidity within one rational class in even length}
+Now $n$ is odd. We keep one common rational action from the outset. Let $\Gamma$ be its trace-free graph, $\mathfrak p$ the rational logarithmic algebra, and $d$ the parity sign. With $X$ any seed-scalar member of $\mathfrak p$ we have lattice isomorphisms
+\[
+ Q_t=\exp(tX)D(t)\exp(-tX),\qquad t\in\mathbf Q_3,
+\]
+with $D(t)$ scalar on the connected components of $\Gamma$. Indeed the proof of (1) there only uses that $\exp(tX)$ lies in the rational exponential group and has seed-scalar blocks, not that $X$ has degree one.
+
+If $\Gamma$ is connected we are done by taking $t=0$. Otherwise we record two observations.
+
+\emph{The parity components.} If the two components are the two parities, $Q_0$ is a parity scaling. The projectors $(I\pm d)/2$ preserve each lattice. If $V$ itself preserves parity, the scaling already commutes with all of $V(G)$, as required.
+
+Otherwise some odd-distance homogeneous scalar $X\in\mathfrak p$ is nonzero. To see this, write $V(g)=L(g)T_0(g)$ in the normalized splitting. Then $V([s,g])=\delta_4(L(g))L(g)^{-1}$ belongs to $V(P)$. In degree $a$ its logarithm equals $(4^a-1)(\log L(g))_a$ plus a Lie polynomial in lower degrees. Grading and induction imply $\log L(g)\in\mathfrak p$. If parity fails, some odd coordinate therefore occurs, and it is scalar since no trace-free edge joins the parities.
+
+Let $P_*$ project to one parity. Write $Q_t=u_t I+\delta_t\exp(tX)P_*\exp(-tX)$. The conjugated projector is a polynomial of positive degree because $[X,P_*]\ne0$. The diagonal entries of $Q_t$ are bounded, and so are all entries, since these are isomorphisms of two fixed lattices. Hence $\delta_t\to0$ as $|t|_3\to\infty$. Some subsequential limit is a lower triangular lattice isomorphism with common nonzero scalar diagonal $u$. Comparing the induced lattices on the successive terminal graded quotients with the map $Q_0$, both parity factors of $Q_0$ have absolute value $|u|$. After dividing by $u$ they are units; the integral parity projections imply homothety.
+
+\emph{An isolated vertex in a full chain.} When all steps are active, the full-chain argument in \S3 works for either parity of $n$. It leaves only the preceding cases or an isolated interior slot $h$ and its connected complement. For $X=J$ the scalar shift and $P_*=E_{hh}$ the top coefficient of its conjugate is
+\[
+             \frac{(-1)^h}{h!(n-h)!}E_{n0}.
+\]
+As in the denominator argument, a subsequential limit of $Q_t$ has form $uI+zE_{n0}$. Since $n$ is odd, averaging with its conjugate under $d$ kills the corner. The result $uI$ is an integral lattice map of unchanged determinant, hence an isomorphism.
+
+\emph{The remaining supports.} With a gap but also an active step, the gap argument of \S3 applies through the exclusion of long runs. Only the final contradiction for short runs used that $n$ was even. We do not need that contradiction: all runs now have at most two vertices, so every distance-two edge is mandatory by the defect inequalities. Thus the graph is connected or consists of the two parity chains. The same is true if every step splits. Both alternatives have been handled.
+
+
+This completes the proof of Theorem~\ref{thm}.\hfill$\square$
+\section{Two elements at one place}
+\begin{proposition}
+For the lattices constructed in \S2, for sufficiently small common $\lambda$, two distinct members are simultaneously isomorphic on a decomposition group exactly away from $3,5,17$. At each of these three places one fixed pair, and indeed almost every ordered pair for product Haar measure, distinguishes all members.
+\end{proposition}
+
+
+If $c_\lambda(g)=t_D(1-\varepsilon(g))$ for a fixed $t_D\in\mathbf Q_3$ on a subgroup $D$, the same projector $T(t_D)$ works on that \emph{whole subgroup}, including elements with cyclotomic value one. This applies at infinity and at every finite place away from $3,5,17$: the local Kummer class of the unit 85 is rationally zero away from three. In particular at two we do not assume the corner shift commutes with the grading, or that the seed is unramified.
+
+\subsection*{At five and seventeen}
+
+Fix either special prime $q$. The local cocycle comparison in \S2 gives an actual filtered change inducing identity on the graded pieces to the stated model with graded Frobenius. This uses the local cohomology calculation, not merely equality of Frobenius semisimplifications. After conjugation by $D_\lambda$ this change tends to identity, so eventually it preserves all the finitely many lattices. We may thus compute in this model. The eigenvalues in slot $i$ are $\lambda_q q^i,\lambda_q q^{i+1}$. In particular an endomorphism commuting with Frobenius has no blocks at distance greater than one in either direction. We must still allow overlap between neighbors.
+
+Let $\mathcal E_q$ be the local endomorphism space in the model \emph{before} scaling. Its lower triangular subspace consists only of scalars. In fact each diagonal block centralizes the special seed and hence is scalar. The adjacent equations force consecutive scalars to agree: taking half the trace of the equation for a splitting would otherwise make the nonzero local scalar Kummer class a coboundary. A first strictly lower block after subtracting the scalar would be an invariant of $\mathrm{End}(R)(d)$ for $d>0$. But the centralizer of the seed tame nilpotent is spanned by the identity and the nilpotent; the twisted Frobenius eigenvalues there are $q^d,q^{d+1}$.
+
+Suppose along some sequence $\lambda\to0$ that $Q_\lambda:\Lambda_x\to\Lambda_y$ intertwines the entire local group for distinct indices modulo $L$. These isomorphisms belong to a fixed compact set. Put $B_\lambda=D_\lambda^{-1}Q_\lambda D_\lambda\in\mathcal E_q$. Its upper blocks tend to zero and its diagonal is bounded. If unbounded, normalize a subsequence to norm one. A limit would be a nonzero strictly lower element of $\mathcal E_q$, impossible. Thus $B_\lambda$ is bounded with scalar subsequential limits. Scaling back, any corresponding limit $Q_*$ has common scalar diagonal $uI$, zero lower blocks, and at most the first upper distance.
+
+The two lattices each split by parity, since $0,h,n$ are even. Project $Q_*$ to the parity-preserving blocks. This retains integrality and leaves precisely $uI$, of the same determinant as $Q_*$. Thus $uI$ itself gives a lattice isomorphism, contrary to \S2. This rules out local isomorphism at each special prime for sufficiently small $\lambda$.
+
+
+
+At $q=5,17$ take an arithmetic Frobenius and a tame generator with nonzero monodromy reading. The latter recovers the logarithm $M$ up to nonzero scalar by finite logarithm. Their common centralizer therefore equals the centralizer of the whole special action. Thus one pair distinguishes the whole family.
+
+More generally the local action, up to a common scalar, uses the grading and a translation $\exp(zM)$, with affine law
+\[
+ (z,e)(z',e')=(z+ez',ee'),\qquad e=\varepsilon(g).
+\]
+The commutator has translation $(1-e')z-(1-e)z'$. Almost surely $e$ has infinite order, since the cyclotomic image is infinite and its torsion finite. Conditional on the two cyclotomic coordinates the displayed translation is nonzero almost surely: the second translation varies over a coset of an infinite compact additive group by tame inertia. A common centralizer therefore commutes with $M$. Remove the exponential from the first matrix; the remaining grading has distinct eigenvalues for different total degrees. This gives exactly the full local centralizer again, including all possible maps within each repeated degree.
+
+\subsection*{At three: a fixed pair}
+
+Write $c$ for the scaled cocycle. The ordinary seed has characters $\psi\varepsilon\eta^{-1},\eta$, with $\eta$ the unramified ordinary quotient, $\bar\eta=1$. Choose $s$ with unramified sign $-1$ and cyclotomic value 4, possible by total ramification. Its graded eigenvalues are distinct since the two families have opposite residual signs and 4 has infinite order. Here $[c]_3\ne0$ since $85\equiv4\bmod9$ has nonzero 3-adic logarithm. Choose $h_3$ in the local cyclotomic kernel with $c(h_3)\ne0$. Otherwise the cocycle descends to the abelian cyclotomic image, where comparing products in both orders with $s$ makes it a coboundary.
+
+Diagonalize the action at $s$ by a filtered change with identity graded maps, keeping the seed bases fixed. The first distance of this change can be taken scalar: conjugate away the scalar shift at $s$ first. The new adjacent reading is
+\[
+ \widetilde c(u)=c(u)-\frac{1-\varepsilon(u)}{1-\varepsilon(s)}c(s).
+\]
+Higher-distance changes do not affect this equation. The change can be made before scaling and then transported by $D_\lambda$, so it preserves the finite family of lattices for sufficiently small common $\lambda$.
+
+A simultaneous endomorphism must be slot diagonal by separation at $s$. The slot blocks $Q_i$ commute with $R(h_3)$ by the diagonal equations. The adjacent equations give
+\[
+ Q_{i+1}\widetilde c(h_3)R(h_3)=\widetilde c(h_3)R(h_3)Q_i.
+\]
+Thus all blocks coincide. A repeated block carrying one lattice to another must preserve the seed lattice by inspection of an untouched odd slot, and hence preserves each lattice individually. The fixed pair works without any nonsplitting assumption on the ordinary seed.
+
+\subsection*{At three: why almost every pair works}
+
+The change of basis at a \emph{varying} first element $g$ need not preserve the lattices uniformly. Instead compare rational centralizers, and only then return to the original lattices.
+
+Almost every $g$ has the property that each positive power has $2k$ distinct graded eigenvalues. Within a character family avoid torsion cyclotomic values. Across families the ratios have the form $\psi\eta^{-2}\varepsilon^j$ in one direction, with $\eta$ the unramified ordinary quotient. For $j\ne0$ this character has infinite image on inertia. For $j=0$ use that the unit root at 3 of the weight-two seed of level 10880 is not a root of unity: its complex absolute values are $\sqrt 3$ by weight-two purity~\cite[\S12.5]{DI}. Thus each ratio has infinite image and the preimage of torsion is null. The residual sign alone would not prove this assertion.
+
+Fix such a $g$. Use an ordinary seed eigenbasis at $g$ in every slot, then the preceding filtered splitting with $g$ in place of $s$. On each cyclotomic fibre the second element's new reading varies over a coset of the nonzero compact additive image of the local cyclotomic kernel. Its zero set is null. Thus for almost every second element the pair centralizer consists of repeated seed diagonal matrices, by the same adjacent calculation.
+
+Here is the remaining point. Every nonscalar repeated seed diagonal generates, together with identity, the same repeated first-character projector $A$. The subgroup on which $A$ commutes with the action is closed. If null, discard it; the generic pair centralizer is then scalar. Otherwise it is open. Choose an open normal subgroup $H$ inside it. For each local $u$,
+\[
+ V(u)A V(u)^{-1}-A
+\]
+commutes with $V(H)$. Its diagonal is zero: all local matrices are block lower triangular with triangular ordinary seed blocks on the diagonal, so conjugating a diagonal projector preserves the diagonal entries. But $H$ contains a positive power of $g$, acting diagonally with distinct eigenvalues. The difference is therefore diagonal, hence zero. This proves that $A$ already commutes with the entire local action. In either case the generic pair has precisely the full local centralizer. This argument handles split and nonsplit ordinary seeds alike. Fubini now gives the asserted product Haar measure, and the fixed-pair argument excludes integral isomorphism between distinct members.
+
+\subsection*{Finite precision}
+
+The fixed pairs above distinguish the family at some common finite precision. For an explicit bound from supplied local matrices, let $A_x,B_x$ be the chosen pair in a lattice basis at index $x$. Form the integral linear operator
+\[
+ Q\longmapsto (QA_x-A_yQ,\ QB_x-B_yQ).
+\]
+Use one more than the largest uniformizer valuation of any nonzero Smith factor, taking the maximum over the chosen places and distinct indices. Indeed, an intertwiner modulo this precision has Smith coordinates divisible by the uniformizer in every direction with nonzero factor. Zeroing those coordinates gives an exact kernel element with the same reduction modulo the uniformizer. An invertible approximate intertwiner would therefore give an invertible exact one. This bound needs the actual matrix data; it is not an absolute number depending only on the length.
+
+At any fixed finite precision, pairs reducing to identity on the entire family have positive measure. The finite-precision probabilities thus cannot equal one. They tend to one by compactness of integral isomorphisms, the exact pair theorem and monotone convergence.
+
+\begin{thebibliography}{7}
+\bibitem[DI]{DI} F. Diamond and J. Im, \href{https://wstein.org/edu/Fall2003/252/references/diamond-im/Diamond-Im-Modular_forms_and_modular_curves.pdf\#page=43}{\emph{Modular forms and modular curves}}, \S12.5.
+\bibitem[JL]{JL} \href{https://github.com/jawest/langlands-atg/blob/7b136f30bfbc2a51364c238ccbb2a14897278aba/research/reductive-reciprocity/jl-monodromy/jl-monodromy.pdf}{\emph{Realizing monodromy after Jacquet--Langlands transfer}}, draft.
+\bibitem[PC]{PC} \href{https://github.com/jawest/langlands-atg/blob/7b136f30bfbc2a51364c238ccbb2a14897278aba/research/reductive-reciprocity/jl-parity-criterion/jl-parity-criterion.pdf}{\emph{The parity criterion for integral Frobenius companions}}, companion draft.
+\bibitem[TC]{TC} \href{https://github.com/jawest/langlands-atg/blob/7b136f30bfbc2a51364c238ccbb2a14897278aba/research/reductive-reciprocity/INNER-SPEH-TWO-COORDINATES.md}{\emph{Two local strings and a bilinear obstruction}}, \S1.
+\bibitem[DM]{DM} \href{https://github.com/jawest/langlands-atg/blob/7b136f30bfbc2a51364c238ccbb2a14897278aba/research/reductive-reciprocity/INNER-SPEH-DEEP-MIXED.md}{\emph{A depth change for two seed conditions in dimension eight}}, \S1.
+\bibitem[Mix]{Mix} \href{https://github.com/jawest/langlands-atg/blob/7b136f30bfbc2a51364c238ccbb2a14897278aba/research/reductive-reciprocity/INNER-SPEH-TWO-CLASSES.md}{\emph{Two Frobenius classes suffice in every length}}, \S\S3--4.
+\end{thebibliography}
+\end{document}
