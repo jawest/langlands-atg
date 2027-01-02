@@ -79,7 +79,7 @@ of an essentially cuspidal representation of $\GL_2(D)$, for $D/\Q$ of
 degree $k$ and full index at $5,17$, split elsewhere.
 For every $k$ at least $\max(2,\lfloor(k-1)/2\rfloor)$ such realizations
 agree as actual Galois representations at every place, including $3$,
-but are pairwise nonisomorphic globally over every finite extension. For $6\mid k$ even the global kernels may differ despite equality of
+but are pairwise nonisomorphic globally over every finite extension. In every even length one can even make a globally indecomposable extension split at every place. For $6\mid k$ we also obtain incomparable global kernels despite equality of
 all local kernels: a prime over three in the intersection has one prolongation in one field and three in the other. For a suitable choice of seed we obtain a realization
 in every length over $\Q_3(i)$, $i^2=-1$, by abandoning the shift
 between the twists. In every length the local strings and a parity argument force the global filtration. In odd length we give a sharp field criterion
@@ -1842,6 +1842,89 @@ slot, and intertwining $N$ on lower vectors forces them to vanish.
 Intertwining on the first higher vector now equates the two-step
 coefficient $-k/(k-2)$ to zero. This contradiction proves the last
 assertion.\hfill$\square$
+
+\section{An extension which splits at every place}\label{parity}
+For even $k$ there is a simpler way to make local twins. Instead of
+shifting every slot, shift only the odd ones. The shift then squares
+to zero, and the local monodromy absorbs the entire change.
+
+\begin{theorem}\label{paritytwins}
+Fix any even $k\ge4$. Already over the seed field there is a realization
+$T=U\oplus U(1)$ of Theorem~\ref{main} and a nonsplit extension
+\[
+                     0\longrightarrow U\longrightarrow V
+                    \longrightarrow U(1)\longrightarrow0
+\]
+which splits on \emph{every} decomposition group. The middle term is
+absolutely indecomposable over every finite extension of $\Q$.
+The field $K_V$ is a $\Z_3$-extension of $K_T$ in which every finite
+prime of $K_T$ splits completely. Here $K_T$ is an infinite extension of
+$\Q$. In addition, there is a single tuple of actual local isomorphism
+classes attained by uncountably many pairwise distinct, absolutely
+indecomposable realizations, still distinct after every finite extension.
+None of this requires the signed lift of \S\ref{onefield}.
+\end{theorem}
+
+\begin{proof}
+Use the even construction of Proposition~\ref{unif}, writing $U$ for
+its even slots. Multiplication by $x$ identifies $U(1)$ with the odd
+slots. Let $A$ multiply by $x$ on the odd slots and vanish on the even
+ones. It commutes with all even matrix polynomials, so
+$T(g)AT(g)^{-1}=\eps(g)A$. Since $A^2=0$, for any Kummer cocycle
+$c=a c_5+b c_{17}$ we have an action
+\[
+                    V_c(g)=(I+c(g)A)T(g)
+\]
+giving an extension as displayed. Changing $c$ by a coboundary changes
+only the splitting of the underlying vector space.
+
+At five and seventeen the local basis changes for $T$ are even matrix
+polynomials and thus preserve $A$. Use a Frobenius lift and choose the
+local Kummer representative to vanish there, possible since the
+cyclotomic value is not one. In the two chains write $u_j,v_j$ for
+the vectors obtained by applying the original logarithm $J$ exactly
+$j$ times to the lowest even and odd vectors respectively,
+$0\le j<k$. By $J^2=x^2 I$ we have $A v_j=u_{j+2}$, with missing
+vectors zero. The new logarithm is $J+dA$ for a scalar $d$. The vectors
+\[
+                     v_j+jd\,u_{j+1},\qquad 0\le j<k,
+\]
+form a complementary chain for $J+dA$, since the next vector is obtained
+by one application of this operator and the last maps to zero.
+They respect Frobenius degrees: both terms have degree $j+1$.
+This gives an actual local splitting, not just a Jordan partition.
+Away from $3,5,17$ the scalar class vanishes locally, also at infinity.
+
+At three the class has finite Kummer coordinate $aL+bM$ in the notation
+of \S\ref{alllocal}. For $c=M c_5-L c_{17}$ this is zero, giving the
+everywhere split assertion. For all nonzero values of $aL+bM$ the
+local representations at three are mutually isomorphic: scale the
+even summand relative to the odd one and remove a coboundary.
+They are crystalline, since the extension is obtained by tensoring the
+crystalline Kummer extension of $1$ by $\eps$ with $U(1)$ and pushing
+out along $A:U(2)\to U$. Thus each $V_c$ realizes the required
+parameters, using exactness on crystalline representations at three.
+
+Globally the two slots $1,2$ give the adjacent extension $cI$.
+This class is detected by half the trace and stays nonzero after finite
+restriction when $(a,b)\ne(0,0)$. Its projective ratio $[a:b]$ is
+intrinsic by the filtration and the scalar action on each graded piece,
+also after restriction and scalar extension as in \S\ref{alllocal}.
+In any decomposition the constituents of each parity must lie together
+by Theorem~\ref{chains}; the nonsplit edge joins the two parities.
+This proves indecomposability and, by varying the ratio off the single
+exceptional point, the uncountability assertion.
+
+Finally $\ker V_c$ is exactly the kernel of $c$ on $\ker T$, by the
+two diagonal blocks and $A\ne0$. The independence argument in
+\S\ref{kernels} applies unchanged: $T$ has the same even determinant-one
+correction, trivialized on wild inertia at two, and the same residual
+seed. Thus $(c_5,c_{17})(\ker T)=\Z_3^2$. For $(a,b)=(M,-L)$ the
+image is a nonzero lattice in $\Q_3$, isomorphic to $\Z_3$. Local
+splitting makes $\ker T$ and $\ker V_c$ coincide on each decomposition
+group of $\Q$, hence every decomposition subgroup in $K_V/K_T$ is
+trivial.
+\end{proof}
 
 \begin{thebibliography}{99}
 \bibitem[ABPS]{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld,
