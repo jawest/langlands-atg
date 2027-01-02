@@ -18,6 +18,8 @@ For the idea, read **Lemma 3** on p. 2 and **Lemma 4** on p. 3. Let the shorter 
 
 **What would recover the missing information?** [Three marked Frobenius lifts](INNER-SPEH-MARKED-TRIPLES.md) give an affine-line test. Even three lifts at 11 can suffice: each pair admits a simultaneous integral change of basis on the same fixed lattices, but the whole triple can fail even over an algebraic closure. This requires relative markings, not just ordinary Frobenius classes.
 
+**How often do two elements suffice?** [The half-trace test](INNER-SPEH-PAIR-PROBABILITY.md) shows why even a pair that works over the field can fail over the integers. For the slopes $j,-j$ with $j^2=-1$ and the indicated split lattice, the failure probability is $9/52$ for independent Haar elements. This is lattice dependent, not a density of unmarked prime pairs. Includes a finite check and an exact first detecting precision.
+
 ## A two-page starting point
 
 [One kernel at every precision (PDF)](jl-integral-companions/jl-integral-companions.pdf) · [TeX](jl-integral-companions/jl-integral-companions.tex). Two group elements separately admit changes of basis, but comparing both in one basis recovers the parameter. This gives an exact count of globally distinct scalar shears with the same congruence kernels and integrally isomorphic local restrictions. With residue field of size nine the first three counts are **6, 54, 486**. The application uses the even construction and Kummer independence below, not the signed higher corrections. Local isomorphism to one another is not local splitting against a fixed reference.
@@ -74,6 +76,9 @@ Each row points to a stand-alone proof module. Its matching test file is one dir
 
 | Proof module | Scope |
 |---|---|
+| [JLOddString](../../lean/reductive-reciprocity/ReductiveReciprocity/JLOddString.lean) | Computes the extreme entry of the actual block operator in odd length. Nonzero defects and the vanishing power force both parities. |
+| [JLLocalPropagation](../../lean/reductive-reciprocity/ReductiveReciprocity/JLLocalPropagation.lean) | Combines the operator and graph proofs. Neither activity on both parities nor exclusion of full variation is assumed; the graph laws and links from steps to local coefficients remain inputs. |
+| [JLHalfTrace](../../lean/reductive-reciprocity/ReductiveReciprocity/JLHalfTrace.lean) | From the adjacent matrix equation, derive the scalar relation and eliminated two- and three-element determinants. The spectral, lattice and Haar arguments are on paper. |
 | [JLParityPropagation](../../lean/reductive-reciprocity/ReductiveReciprocity/JLParityPropagation.lean) | Three explicit graph laws imply propagation, the support rule and conditional odd exclusion. The construction of the labels and the geometric hypotheses are separate. |
 | [JLCommutingShift](../../lean/reductive-reciprocity/ReductiveReciprocity/JLCommutingShift.lean) | Power formula for commuting shifts, obstruction for a full matching with the stated nilpotency index and a truncated control. |
 | [JLNilpotentReading](../../lean/reductive-reciprocity/ReductiveReciprocity/JLNilpotentReading.lean) | Determinant and trace identities for two-sided nilpotent changes of basis, four-arrow relation and middle scaling. The perturbation and compactness argument supplying these matrices is not formalized here. |
