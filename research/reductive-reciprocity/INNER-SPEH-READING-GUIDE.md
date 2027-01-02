@@ -72,12 +72,13 @@ There are two ways to perform the final comparison. The [single weight-twenty ca
 
 ## What the Lean checks mean
 
-Each row points to a stand-alone proof module. Its matching test file is one directory up, with `Test` prefixed to the file name. The paper's modularity, class field theory, Galois cohomology, and transfer arguments are not collectively verified by these checks.
+Each row links to proof modules; some import earlier results in this table. Its matching test file is one directory up, with `Test` prefixed to the file name. The paper's modularity, class field theory, Galois cohomology, and transfer arguments are not collectively verified by these checks.
 
 | Proof module | Scope |
 |---|---|
 | [JLOddString](../../lean/reductive-reciprocity/ReductiveReciprocity/JLOddString.lean) | Computes the extreme entry of the actual block operator in odd length. Nonzero defects and the vanishing power force both parities. |
 | [JLLocalPropagation](../../lean/reductive-reciprocity/ReductiveReciprocity/JLLocalPropagation.lean) | Combines the operator and graph proofs. Neither activity on both parities nor exclusion of full variation is assumed; the graph laws and links from steps to local coefficients remain inputs. |
+| [JLAdjacentComparison](../../lean/reductive-reciprocity/ReductiveReciprocity/JLAdjacentComparison.lean) | Shifted products and the signed commutator recover the ordered readings. This supplies the consecutive ratio law and links it to the local operator. The Galois comparison data, descent, higher labels and distance-three law are inputs. |
 | [JLHalfTrace](../../lean/reductive-reciprocity/ReductiveReciprocity/JLHalfTrace.lean) | From the adjacent matrix equation, derive the scalar relation and eliminated two- and three-element determinants. The spectral, lattice and Haar arguments are on paper. |
 | [JLParityPropagation](../../lean/reductive-reciprocity/ReductiveReciprocity/JLParityPropagation.lean) | Three explicit graph laws imply propagation, the support rule and conditional odd exclusion. The construction of the labels and the geometric hypotheses are separate. |
 | [JLCommutingShift](../../lean/reductive-reciprocity/ReductiveReciprocity/JLCommutingShift.lean) | Power formula for commuting shifts, obstruction for a full matching with the stated nilpotency index and a truncated control. |
