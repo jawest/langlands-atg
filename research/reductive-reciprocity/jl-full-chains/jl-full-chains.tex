@@ -1,0 +1,369 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={Integral rigidity of full chains}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\WD}{WD}
+\DeclareMathOperator{\Fil}{Fil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GQ}{G_{\Q,S}}
+\title[Integral rigidity of full chains]{Integral Frobenius rigidity of full chains\\
+and a Jacquet--Langlands application}
+\author{Working research note}
+\date{Draft for review, 2 January 2027}
+\newcommand{\EndR}{\mathrm{End}_E(R)}
+\begin{document}
+\begin{abstract}
+We compare filtered representations with two-dimensional graded pieces
+$R,R(1),\ldots,R(k-1)$. Suppose each adjacent extension of the first
+representation is nonsplit. Under a reflection and a weight hypothesis
+on the seed, integral conjugacy on a dense set forces global isomorphism
+in characteristic zero, with just one possible exception: both extensions
+are scalar exponentials. We characterize that exception and exclude it
+for the two long monodromy strings arising in the Jacquet--Langlands
+example of~\cite{JL}. The adjacent extensions need not be equal or scalar.
+\end{abstract}
+\maketitle
+
+\section{The distinction between two local questions}
+
+A change of basis at each prime need not come from a single global
+change of basis. Even if all local matrices can be compared over a
+$3$-adic field, the denominators of the changes of basis may grow
+without bound as the prime varies. We ask what happens when one can
+choose a \emph{fixed} lattice on each side and make the comparisons
+integrally. The lattices need not respect the filtrations below.
+
+Let $G$ be profinite, $E/\Q_3$ finite, $R:G\to\GL_2(E)$ and
+$\eps:G\to\Z_3^\times$ continuous. Write $R(i)=R\otimes\eps^i$,
+$P=\ker(R,\eps)$ and $T=\bigoplus_{i=0}^{k-1}R(i)$, where $k\ge3$.
+Let $V,V'$ be continuous representations with descending filtrations
+having these graded pieces in the indicated order. Call $V$ a
+\emph{full chain} if each two-step subquotient is a nonsplit extension
+of $R(i)$ by $R(i+1)$. We assume:
+\begin{enumerate}
+\item There is $w\in\ker\eps$ with $\delta=R(w)$ of eigenvalues $1,-1$.
+In both representations choose filtration-compatible splittings inducing the given graded identifications, with $w$ acting block diagonally. For one
+eigenprojector $e$ of $\delta$, its conjugates by $R(G)$ span $\EndR$.
+\item Some $s\in G$ has $R(s)$ scalar and $\alpha=\eps(s)$ of infinite order.
+\end{enumerate}
+Write $J$ for the shift taking each slot identically to the next and
+killing the last. A scalar exponential is
+\[
+              V_c(g)=\exp(c(g)J)T(g),\qquad c\in Z^1(G,E(1)).
+\]
+The exponential terminates; the cocycle law works because $T$ scales
+$J$ by $\eps$ under conjugation.
+
+\begin{theorem}\label{rig}
+Suppose $V$ is a full chain. If $V(g),V'(g)$ are integrally conjugate
+on fixed stable lattices for a dense subset of $G$, then either
+$V\simeq V'$ over $E$, or both are isomorphic over $E$ to scalar
+exponentials. In fact it suffices that conjugators and their inverses
+are uniformly bounded on that subset.
+\end{theorem}
+
+\noindent
+For Galois groups, density of the union of the Frobenius conjugacy
+classes suffices. The integral condition on stable lattices is invariant
+under conjugation in $G$. In particular a set of primes of density one
+suffices by finite Chebotarev. The conclusion does not identify the
+original lattices. Nor does it require full-chain hypotheses on $V'$.
+
+\section{Two ways to read the first nonzero entry}
+
+Fix the splittings at $w$, and write $V(g)=L(g)T(g)$ with $L$ lower
+block unitriangular, and similarly for $V'$. Distance $m$ means the
+entries in positions $(i+m,i)$. Write $A_i$ for distance one. These
+are cocycles in $\EndR(1)$, where the underlying action on matrices
+is conjugation by $R$. On $P$ both $L,L'$ are homomorphisms.
+Let $P_j$ be their joint kernel through distance $j$ on $P$, with $P_0=P$.
+
+\begin{lemma}\label{weight}
+A continuous cocycle $Z$ in $\EndR(m)$, $m\ge1$, which vanishes on
+$P_{m-1}$ is a coboundary.
+\end{lemma}
+\begin{proof}
+On $P_{j-1}$ the distance-$j$ entries of both representations are
+additive. Conjugating by $g$ transports them by
+$\eps(g)^j\Ad R(g)$: the positive distances of $L(g)$ cannot affect
+the first surviving entry. Hence the $P_j$ are normal and each
+$P_{j-1}/P_j$ is a compact additive subgroup in matrix coordinates,
+with $s$ acting by $\alpha^j$. If $Z$ vanishes on $P_j$ then the map
+it induces on this quotient is continuous and additive, hence
+$\Z_3$-linear. Equivariance gives $\alpha^j Z=\alpha^m Z$ there.
+Descending over $j<m$ gives $Z|_P=0$. In $G/P$ the image of $s$ is
+central, so $(\alpha^m-1)Z(g)=(g-1)Z(s)$, as required.
+\end{proof}
+
+Put $\ell(M)=\tr(eM)$ and $a_i=\ell A_i$, with primes for $V'$.
+On $P$, none of the $a_i$ vanishes identically. Otherwise equivariance
+and the orbit condition would give $A_i|_P=0$, contrary to
+Lemma~\ref{weight} and nonsplitting. Choose $p\in P$ avoiding all
+their kernels: take a product of integer powers of individual witnesses
+and avoid the zero set of the product of the resulting nonzero linear
+forms. Replace $p$ by
+\[
+                             p_0=pwpw^{-1}.
+\]
+Then $A_i(p_0)=A_i(p)+\delta A_i(p)\delta^{-1}$ and likewise for
+the primed matrices. Thus all are diagonal in the reflection basis,
+and $a_i(p_0)=2a_i(p)\ne0$. Averaging over a larger group could
+instead have erased every trace-free component.
+
+The bounded intertwiners extend pointwise to all $G$ by compactness:
+matrices with bounded entries and bounded inverses lie in a compact
+subset of $\GL_{2k}(E)$, and the intertwining equation is closed.
+On the generalized eigenspace of $V(p_0w)$ selected by $e$, the
+nilpotent part has a single block of size $k$: its first subdiagonal,
+after division by the eigenvalue, consists of $a_i(p_0)$. The same
+must hold for $V'$, so all $a'_i(p_0)$ are nonzero. Independent scalar
+changes on the slots give
+\begin{equation}\label{norm}
+                         a_i(p_0)=a'_i(p_0)=1.
+\end{equation}
+All changes so far are fixed, hence preserve uniform boundedness.
+
+\begin{lemma}\label{read}
+Take $2\le m<k$, $h\in P_{m-1}$ and $p\in P$ with every
+$a_j(p),a'_j(p)$ nonzero. For the distance-$m$ entries $Y_{i,m}$
+and $Y'_{i,m}$ one has
+\begin{equation}\label{product}
+ \left(\prod_{j=i}^{i+m-1}a_j(p)\right)\ell(Y'_{i,m}(h))
+ =
+ \left(\prod_{j=i}^{i+m-1}a'_j(p)\right)\ell(Y_{i,m}(h)).
+\end{equation}
+In particular $Y_{i,m}=Y'_{i,m}$ on $P_{m-1}$.
+\end{lemma}
+\begin{proof}
+Compare the actions at $hp^{3^n}w$. The powers of the unipotent
+matrices at $p$ tend to the identity. Separate the two reflection
+eigenvalues by successively removing the off-eigenline entries at
+each positive distance using lower unitriangular basis changes.
+At a given distance this amounts to adding a commutator with $\delta$,
+so it divides only by $\pm2$. These changes and their inverses remain
+bounded and converge, since the input entries converge and there
+are finitely many steps. At the limit the changes below distance $m$
+can be taken to be zero.
+
+On the selected block divide by its eigenvalue and subtract the identity.
+The two strictly lower triangular matrices have first subdiagonals
+$3^n a_j(p),3^n a'_j(p)$, respectively. At distance $m$ their entries
+tend to $\ell(Y_{i,m}(h)),\ell(Y'_{i,m}(h))$: lower distances tend to
+zero and the last commutator has zero diagonal in the reflection basis.
+
+An intertwiner from the first block to the second is lower triangular
+because both nilpotents have the standard full kernel flag. Its diagonal
+entries $q_j$ satisfy $q_{j+1}/q_j=a'_j(p)/a_j(p)$ and are bounded
+away from zero by the inverse bound. Write $N,N'$ for the two nilpotents at index $n$ and $Q$ for
+the block intertwiner. At position $(i+m,i)$ one has
+\[
+ q_{i+m}N_{i+m,i}-q_iN'_{i+m,i}=
+ \sum_{i<l<i+m}(N'_{i+m,l}Q_{l,i}-Q_{i+m,l}N_{l,i}).
+\]
+Every term on the right tends to zero. Divide
+by $q_i$ and pass to the limit to get~\eqref{product}. Now use
+$p=p_0$ and~\eqref{norm}. Apply the resulting equality also to
+$ghg^{-1}$: the first surviving entries are equivariant, so the orbit
+of $e$ gives equality of the full matrices.
+\end{proof}
+
+\section{How the chain remembers the order}
+\begin{proof}[Proof of Theorem~\ref{rig}]
+Since $[p,p_0]\in P_1$, compare its distance-two entries using
+Lemma~\ref{read}. On the first side the entry is
+\[
+          A_{i+1}(p)A_i(p_0)-A_{i+1}(p_0)A_i(p).
+\]
+The matrices at $p_0$ are diagonal and~\eqref{norm} holds. Thus
+$\ell$ reads off $a_{i+1}(p)-a_i(p)$. Consecutive differences
+agree, so $a'_i=a_i+f$ on $P$ for a single additive function $f$.
+
+Suppose a positive distance survives on $P_1$ on either side. Let $m$
+be the first such distance. Then $P_{m-1}=P_1$. By equivariance and
+Lemma~\ref{read}, choose $i,h$ for which the two readings in
+\eqref{product} are equal and nonzero. Substitute $p_0^t p$ for $p$.
+All but finitely many integers $t$ are allowed. Cancelling gives
+\[
+       \prod_{j=i}^{i+m-1}(t+a_j(p))
+            =\prod_{j=i}^{i+m-1}(t+a_j(p)+f(p)).
+\]
+The coefficient of $t^{m-1}$ gives $mf(p)=0$, hence $f=0$.
+The orbit condition recovers $A_i=A'_i$ on $P$. By Lemma~\ref{weight}
+align the adjacent entries globally. Inductively, when lower entries
+agree, the distance-$d$ differences are weight-$d$ cocycles, zero
+on $P_{d-1}$ by Lemma~\ref{read}. Remove them by a distance-$d$
+change of splitting. Such changes preserve the joint filtration
+kernels, and their primitives commute with $\delta$ since the
+differences vanish at $w$. This proves global isomorphism.
+
+Otherwise both actions kill $P_1$. All commutators on $P$ vanish.
+The same difference argument now gives $a_{i+1}=a_i$ on $P$;
+equivariance recovers a single matrix function $A$ on all edges.
+The distance-two commutator gives $[A(p),A(q)]=0$. The trace-free
+projections span a commuting conjugation-stable space. If nonzero
+it is a line, since a nonscalar two-by-two matrix has centralizer
+spanned by itself and the identity. No trace-free line can be invariant:
+if $\delta$ acts on it by $-1$ it is killed by $\ell$ and all its
+conjugates; if by $+1$ it is spanned by $\delta$, forcing the projector
+orbit into the span of $I,\delta$. Both contradict the orbit hypothesis.
+
+Thus $A$ is scalar. Take $c$ to be half the trace of the first adjacent
+cocycle. Lemma~\ref{weight} aligns all edges with $cI$. The remaining
+differences from $V_c$ are removed in succession by the same lemma:
+they vanish on $P_1$, where both actions are trivial, a property
+unchanged by any previous basis adjustment. The primed
+argument is identical.
+\end{proof}
+
+\section{The exception and the application}
+
+\begin{proposition}
+For full scalar exponentials, there exist fixed stable lattices giving
+integral conjugacy at every group element if and only if
+\[
+             |c'(p)|=\lambda |c(p)|\quad(p\in P)
+                     \quad\text{for a fixed }\lambda>0.
+\]
+The representations are globally isomorphic over $E$ if and only if
+$c'|_P$ is a constant nonzero $E$-multiple of $c|_P$.
+\end{proposition}
+\begin{proof}
+On $P$ we have $(V_c(p)-I)^{k-1}=c(p)^{k-1}J^{k-1}$.
+Integral isomorphisms preserve operator norms for the respective
+lattice norms. The two fixed norms of $J^{k-1}$ give the claimed
+constant. Conversely, rescale $c'$ by a constant to make $\lambda=1$,
+using any nonzero reading. The rule $c(p)\mapsto c'(p)$ is an
+additive isometry. Since $C=c(P)$ is compact, it is a $\Z_3$-module
+and its rational span is $\bigcup_{n\ge0}3^{-n}C$. Thus
+$U(3^{-n}c(p))=3^{-n}c'(p)$ defines a $\Q_3$-linear isometry
+between the respective spans. For a $\Q_3$-linear
+projection $\pi$ of $E$ onto the first span, replace $c,c'$ by
+$\pi c,U\pi c$. These remain cocycles since $\eps$ is rational,
+and agree with the original ones on $P$. The weight-one argument
+of Lemma~\ref{weight} makes the changes coboundaries: apply it to
+the scalar matrix cocycle and take half the trace of the primitive.
+Conjugation with a constant exponential implements such a change.
+
+A common sufficiently small rescaling makes both exponentials integral
+on a split lattice, using copies of a stable seed lattice. Rescaling is
+a diagonal change of slot basis. For each $g$ the new cocycles vanish
+together or have unit ratio $u_g$; in the latter case scaling slot $i$
+by $u_g^i$ conjugates the two matrices. Finally a single global
+intertwiner must identify the logarithms $c(p)J,c'(p)J$ on $P$,
+forcing constant proportionality. The converse follows by rescaling
+and the same coboundary argument.
+\end{proof}
+
+\begin{example}
+The exception occurs even for the seed of~\cite{JL}, if one omits
+the prescribed monodromy strings. After adjoining $j^2=-1$ take
+$c=x+jy$, $c'=x-jy$ for the Kummer cocycles of 5 and 17.
+Their restrictions to $P$ have the same absolute values, since for
+$a,b\in\Q_3$ one has $|a\pm jb|=\max(|a|,|b|)$. Yet they are not
+proportional: the averaging argument of~\cite[\S7]{JL} supplies the
+two independent Kummer readings on $P$. These scalar exponentials
+are full chains, since each adjacent class restricts nontrivially to $P$.
+\end{example}
+
+\begin{corollary}
+Assume the fixed seed and filtration results of~\cite{JL}. For every
+$k\ge3$, two globally distinct realizations of the prescribed local
+parameters with all adjacent steps nonsplit in at least one realization
+can be distinguished at some fixed finite precision on a positive-density
+set of good primes, for any fixed pair of stable lattices.
+\end{corollary}
+\begin{proof}
+The filtration in~\cite[\S8]{JL} uses the crystalline condition and
+negative-twist localization; neither is an input to the abstract
+argument. Wild inertia at two gives the dihedral plane and a reflection.
+Its image on the filtered representations is finite, since it is pro-two
+and a sufficiently small congruence subgroup is pro-three. Averaging
+gives the required splittings. The projector orbit spans: averaging
+over the dihedral group gives $I/2$ and the trace-free adjoint is
+irreducible. Indeed the special unipotent at five and a conjugate
+with a different fixed line have logarithms generating
+$\mathfrak{sl}_2$. The scalar element is supplied by the averaging
+argument in~\cite[\S2]{scalar}.
+
+At five take the monodromy logarithm on sufficiently deep inertia,
+with nonzero seed logarithm $N_0$, $N_0^2=0$. A scalar exponential
+would have logarithm $N=I_k\otimes N_0+aJ$ for some $a\in E$.
+If $a=0$ there are $k$ strings of length two; otherwise
+$N^k=k a^{k-1}J^{k-1}(I_k\otimes N_0)\ne0$. Neither is compatible
+with the two strings of length $k$. Theorem~\ref{rig} now gives
+an element admitting no integral conjugator. By compactness this
+already fails at some finite precision. Apply Chebotarev in the
+finite joint image at that precision.
+\end{proof}
+
+Thus any globally distinct pair matching integrally at all good primes
+must have a split step in each chain. This is necessary, not claimed
+sufficient. The even-length examples of~\cite{shear} show why one
+cannot simply omit this boundary.
+
+\begin{thebibliography}{3}
+\bibitem[JL]{JL} \href{https://github.com/jawest/langlands-atg/blob/48aad50b6f1a435d110d5ea67d88b39e0dbabbae/research/reductive-reciprocity/jl-monodromy/jl-monodromy.pdf}{\emph{Realizing monodromy after Jacquet--Langlands transfer}}, draft, 2 January 2027.
+\bibitem[IS]{scalar} \href{https://github.com/jawest/langlands-atg/blob/7d1b824f25dd0a61e01b14f8e6feb321f6a07964/research/reductive-reciprocity/INNER-SPEH-INTEGRAL-RIGIDITY.md}{\emph{Integral Frobenius rigidity for the full exponential family}}, proof supplement.
+\bibitem[OK]{shear} \href{https://github.com/jawest/langlands-atg/blob/2bec6df1f022c847047cf552a426ff58d0fd68a3/research/reductive-reciprocity/jl-integral-companions/jl-integral-companions.pdf}{\emph{One kernel at every precision}}, companion draft, 2 January 2027.
+\end{thebibliography}
+\end{document}
