@@ -1,0 +1,386 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={When a single arrow escapes detection}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\WD}{WD}
+\DeclareMathOperator{\Fil}{Fil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GQ}{G_{\Q,S}}
+\title[When a single arrow escapes detection]{When a single arrow escapes detection:\\
+integral Frobenius companions in dimension eight}
+\author{Working research note}
+\date{Draft for review, 2 January 2027}
+\begin{document}
+\begin{abstract}
+For the fixed Jacquet--Langlands example with four two-dimensional
+constituents we classify the characteristic-zero ambiguity left by
+integral conjugacy of good Frobenius matrices on suitable fixed lattices.
+Only the middle adjacent extension can vary, and it can do so only
+when the three other odd-distance arrows vanish. The equivalence
+relation on the remaining Kummer class is equality of norms up to
+scale. The proof compares three distances simultaneously by letting
+the shorter arrows tend to zero faster than the longer ones.
+\end{abstract}
+\maketitle
+
+\section{Statement and arithmetic inputs}
+Work under the seed and filtration hypotheses of~\cite{JL}, Theorem~2
+and \S8, for $k=4$. Fix a common finite coefficient field $E/\Q_3$
+containing the seed coefficients. Put $S=\{2,3,5,17,\infty\}$,
+$G=G_{\Q,S}$, $R=R_0$, $\eps$ the cyclotomic character and
+$P=\ker(R,\eps)$. Take realizations $V,V'$ crystalline at three,
+with the specified local parameters, in particular two strings of
+length four at five and seventeen. Their ordered graded pieces are
+$R(i)=R\otimes\eps^i$, $0\le i\le3$. We call them \emph{companions}
+if there exists a pair of stable lattices, one fixed on each side,
+on which the Frobenius matrices are integrally conjugate on a
+density-one set of good primes. No common conjugator is required.
+
+Write the action as a lower unitriangular factor times
+$\mathrm{diag}(R(i))$. The six entries of the first factor are
+\[
+ \begin{array}{c|ccc}
+ \text{distance one}& A:0\to1&B:1\to2&C:2\to3\\
+ \text{distance two}& X:0\to2&Y:1\to3&\\
+ \text{distance three}& Z:0\to3&&
+ \end{array}
+\]
+We kill split adjacent entries and take the others scalar. With $A=C=0$
+all products of positive entries vanish, so $B,X,Y,Z$ are cocycles.
+Below, equality to zero or proportionality of arrows in a statement
+about classes means in cohomology.
+
+\begin{theorem}\label{class}
+Two globally nonisomorphic realizations are companions if and only if
+both have $A=C=Z=0$, with the following properties:
+\begin{enumerate}
+\item $X'$ and $Y'$ are nonzero scalar multiples of $X$ and $Y$,
+respectively, as classes in $H^1(G,\Ad^0 R(2))$.
+\item The nonzero middle classes are not proportional, but
+$|B'(p)|=\lambda |B(p)|$ for every $p\in P$ and a constant $\lambda>0$.
+\end{enumerate}
+Equivalently, for $B=b_5\kappa_5+b_{17}\kappa_{17}$ in the Kummer
+basis, compare the norms of $b_5u+b_{17}v$ and $b'_5u+b'_{17}v$
+up to one common scale on $\Z_3^2$.
+\end{theorem}
+
+\noindent
+This is not a classification of integral lattices. In particular, a
+companion need not work on a prescribed pair. For instance, with
+$j^2=-1$ in $E$, the two middle arrows $\kappa_5\pm j\kappa_{17}$
+give the maximum norm on $\Z_3^2$ and distinct projective classes.
+The parity construction of~\cite{OK} gives actual examples.
+
+\smallskip\noindent
+\textit{Inputs.} We recall precisely what we use from the preceding
+arguments. The filtration is forced by~\cite[\S8]{JL}. As in~\cite[\S1]{TC},
+the trace-free adjacent extension belongs to the finite Selmer group
+for $W(1)$, $W=\Ad^0R$: crystallinity at three and local vanishing at
+$2,5,17$ give the local conditions. The dual finite group for $W$
+vanishes by~\cite[Theorem B(1)]{NT} (non-CM by special inertia).
+The dimension difference is $2-2=0$ by Poitou--Tate, from three and
+infinity. Kummer theory leaves just $5,17$ in the scalar part, by
+crystallinity and zero monodromy at two.
+
+Write $a,b,c$ for the adjacent readings at either special prime and
+$x,y$ for the lower-left distance-two logarithm readings of~\cite{TC}.
+The two strings require
+\begin{equation}\label{strings}
+ x-ab\ne0,\qquad y-bc\ne0,\qquad 4abc+2cx+2ay=0.
+\end{equation}
+Indeed in the local model $\left(\begin{smallmatrix}D&I\\L&D\end{smallmatrix}\right)$
+with $D$ the adjacent shift and $L$ the second shift, the kernel
+projects to $\ker(L-D^2)$ and the last expression is the extreme
+entry of the fourth power. Hence $a=0$ if and only if $c=0$ at
+each prime. Thus $A,C$ vanish together globally. The full-chain case
+is rigid by~\cite{FC}. In every other pattern $X,Y$ are cocycles,
+both nonzero at both special primes. We take them trace-free:
+$H^1(G,E(2))=0$, since the residual trivial character has just one
+cubic direction by class field theory ($2,5,17$ contribute none),
+already accounted for by the integral torsion cocycle
+$(\eps^2-1)/3$ modulo three. This calculation is over $\Z_3$ before
+extending scalars. Also $\dim_E H^1(G,E(3))=1$ by the odd-twist argument of~\cite[\S8]{JL} (source lines 1414--1421).
+
+We use two averaging consequences of~\cite[\S2]{IS}:
+$(\kappa_5,\kappa_{17})(P)=\Z_3^2$ and there exists $s$ with $R(s)$
+scalar and $\alpha=\eps(s)\in1+3\Z_3$ of infinite order.
+Recall also weight descent~\cite[Lemma 2]{FC}. Let $P_i$ be the joint
+kernel in $P$ through distance $i$, $P_0=P$. A weight-$d$ cocycle
+in $\End(R)(d)$ vanishing on $P_{d-1}$ is a coboundary. Indeed
+$s$ acts by $\alpha^i$ on each compact additive quotient $P_{i-1}/P_i$,
+so continuity and $\Z_3$-linearity give vanishing back to $P$.
+Then the image of $s$ is central modulo $P$ and $\alpha^d-1$ invertible.
+
+\section{One change of basis for three different scales}
+
+Fix a nontrivial special unipotent $R(\tau)=I+N$, $\eps(\tau)=1$.
+Allow $T$ to be any conjugate of $N$ by $R(G)$ and $\tau_T$ the
+corresponding conjugate of $\tau$. For each $g\in P$, compare
+\[
+                     g\,\tau_T^{3^m}s^{3^m}.
+\]
+Replace $s$ by a fixed power so its scalar is a principal unit.
+Integral comparison extends to all $G$ by Chebotarev and compactness.
+In our splittings the conjugators and inverses are uniformly bounded.
+For every $m$ the four graded eigenvalues are distinct, so the terminal
+flags, sums of generalized eigenspaces, are preserved and each diagonal
+block centralizes $T$. Letting $m\to\infty$ gives a bounded lower
+triangular intertwiner at $g$, with bounded inverse, whose diagonal
+blocks are
+\[
+              D_i=u_i(I+v_iT),\qquad u_i\in E^\times .
+\]
+Indeed $\tau_T$ acts unipotently by the filtration. The action of
+$s$ is diagonalizable since the four scalar diagonal blocks have
+distinct eigenvalues. Thus both powered perturbations tend to the
+identity in both actions. This already shows
+that corresponding adjacent entries vanish together on $P$, hence
+the two global splitting patterns agree.
+
+By multiplication modulo the next distance, $P_i$ is invariant under
+lower unitriangular changes of splitting, as are the distance-$i$
+entries on $P_{i-1}$. These are additive and equivariant under
+$\eps^i\Ad R$. Both limits here use the same compact bounds, not a
+continuous choice of conjugators.
+
+\begin{lemma}\label{sim}
+Given $p\in P$, $v\in P_1$, $h\in P_2$ and $T$ as above, one can
+choose the \emph{same} four blocks $D_i$ so that
+\[
+      F'_{ji}(g_d)=D_j F_{ji}(g_d)D_i^{-1},
+       \qquad d=j-i,\qquad (g_1,g_2,g_3)=(p,v,h),
+\]
+where $F_{ji}$ denotes the corresponding positive entry.
+\end{lemma}
+\begin{proof}
+Apply the preceding construction to $g=h v^{3^n}p^{3^{2n}}$ and
+extract a convergent subsequence of intertwiners. With $\delta=3^n$,
+the first distance is exactly $\delta^2$ times its reading at $p$,
+the second is $\delta$ times its reading at $v$ plus $O(\delta^2)$,
+and the third tends to its reading at $h$. This follows by the finite
+binomial expansion on $P$; for fixed $j>0$, $\binom{t}{j}/t$ is polynomial. Divide the respective block equations by
+$\delta^2,\delta,1$. Every off-diagonal intertwiner term multiplies
+a shorter arrow and disappears. The inverse bound preserves invertibility.
+\end{proof}
+
+\section{Reading the matrix arrows}
+
+For a single pair $F,F'$ in Lemma~\ref{sim}, evaluated on the indicated
+subgroup, set $u=u_j/u_i$. Since $T^2=0$, we have
+\begin{equation}\label{reading}
+       \det F'=u^2\det F,\qquad
+       \tr(TF')=u\tr(TF).
+\end{equation}
+The multiplier may depend on the element and on $T$. For a nonzero
+scalar arrow it is simply the ratio of the scalar values, by taking traces.
+
+\begin{lemma}\label{proj}
+The restrictions of $X',Y'$ to $P_1$ are constant nonzero multiples
+of $X,Y$ respectively. When $A=C=0$, the same holds for $Z',Z$
+on $P_2$, or both vanish there.
+\end{lemma}
+\begin{proof}
+Each pair consists of additive, equivariant maps on the indicated
+subgroup. Use a basis in which $N=E_{12}$ and another conjugate
+is $\gamma E_{21}$, $\gamma\ne0$; distinct kernel lines exist by
+irreducibility. Thus we can test all
+\[
+ T_n=(I+n\gamma E_{21})E_{12}(I-n\gamma E_{21}),\qquad n\in\Z.
+\]
+The three coefficients span $\mathfrak{sl}_2$. On any nonsingular
+value $F$, the identity
+$\det F\,\tr(T_n F')^2=\det F'\,\tr(T_n F)^2$
+as polynomials forces the two linear readings in $T_n$ to be
+proportional with a single factor, by factoring the difference of
+squares over $\overline E$. A nonzero reading puts the factor in $E$.
+Thus the trace-free parts are proportional; scalar inputs have scalar
+outputs, also for zero by Lemma~\ref{sim}.
+
+If the trace-free projection is nonzero its image spans the adjoint:
+the two unipotent subgroups above generate $\mathfrak{sl}_2$ at the
+Lie algebra level. The span of the full values contains the trace-free
+projection, since averaging the conjugates by wild inertia at two gives
+the scalar part (the dihedral plane is absolutely irreducible).
+Hence some actual value is invertible: otherwise the determinant
+vanishes on the integer grid of any finite collection of values,
+and thus on their span. Adding integer multiples of such a witness
+to any value now gives proportionality of trace-free parts in the
+sense of vanishing wedges everywhere, by polynomial continuation.
+For two additive maps with this property and first image spanning
+at least two dimensions, the factor is constant: compare two
+independent values and their sum, then compare each other value to
+one of them. At a zero use both witnesses. The factor is nonzero by
+the nonsingular test and~\eqref{reading}. This proves the claim for
+$X,Y$, nonzero on $P_1$ by weight descent and~\eqref{strings}.
+
+For a mixed $Z$, write $r$ for the trace-free factor. On any scalar
+value $Z(h)$ add $3^n Z(q)$ with $\tr(TZ(q))\ne0$ for one fixed $T$.
+Equation~\eqref{reading} pins $u=r$ at each of these perturbed values.
+The $D_i$ and inverses are uniformly bounded, hence so are their
+normalized unipotent coefficients for this fixed $T$, since $u_i^{\pm1}=\tr(D_i^{\pm1})/2$. Taking a limit
+and tracing gives $Z'(h)=rZ(h)$. Summing over eight wild conjugates
+realizes eight times the scalar part of each value simultaneously
+on both sides, so the factor is $r$ everywhere. If $Z$ is purely
+scalar on $P_2$, so is $Z'$. Weight descent kills both trace-free
+classes; the scalar classes lie in a space of dimension one and
+vanish together by Lemma~\ref{sim} and descent.
+\end{proof}
+
+\section{Closing a cycle, or leaving a free edge}
+
+\begin{proof}[Proof of Theorem~\ref{class}]
+Outside the full chain, apply Lemma~\ref{proj} and weight descent.
+By rescaling slots and changing splittings, align $X,Y$ globally.
+Indeed the arrows $0\to2$ and $1\to3$ are disjoint and the changes
+at distance two do not alter adjacent arrows. In each application
+of Lemma~\ref{sim} below, fix any $T$ and choose $v\in P_1$ with
+both $\tr(TX(v)),\tr(TY(v))$ nonzero. This is possible by the adjoint
+spanning property and additivity. Thus
+\[
+                         u_2=u_0,\qquad u_3=u_1 .
+\]
+
+\smallskip\noindent
+\textit{Outer arrows present, middle absent.}
+Some $h_0\in P_2$ has $Z(h_0)\ne0$. Otherwise the image of $P$
+is abelian, since its commutators are supported only at distance
+three and belong to the joint kernel through distance two.
+Choose a special prime with $a,c\ne0$ and $p$ with its Kummer basis
+vector. Commuting $p$ with all $v\in P_1$ gives
+$cX(v)-aY(v)=0$. Weight descent and localization give $cx-ay=0$,
+whereas~\eqref{strings} gives $cx+ay=0$ with both terms nonzero.
+
+For a suitable fixed $T$, the top arrow at $h_0$ fixes $u_3/u_0=r$
+independently of $p$: use a nonzero trace pairing, or the scalar
+ratio if the arrow is scalar. Thus $A'=rA$ and $C'=rC$ on $P$.
+Rescale both odd slots of $V$ by this common factor and align the adjacent
+cocycles by descent. The two outer changes of splitting have zero
+products with each other and do not affect $X,Y$.
+
+Now fix $p$ with $A(p)\ne0$. For every $T$ and every $h\in P_2$
+we have $u_3/u_0=1$ by the aligned lower arrows, choosing $v$ anew
+as needed. Hence the top readings agree for every $T$, giving
+equality of trace-free parts. For scalar values the ratio is also
+one; average over wild conjugates as before to recover the scalar
+parts. Here $Z|_{P_2}$ is additive and equivariant even though $Z$
+need not be a cocycle. The difference $Z'-Z$ is now a cocycle since
+the lower entries agree. Descent removes it.
+
+\smallskip\noindent
+\textit{Both outer arrows absent.}
+If $Z|_{P_2}$ is nonzero, Lemma~\ref{proj} and descent align the
+top class by a common odd-slot scaling and a change at distance three.
+Scaling the odd slots by $r$ sends $(Z,B)$ to $(rZ,r^{-1}B)$.
+Choose $h$ and $T$ with a nonzero top reading, using the scalar ratio
+if necessary. Then $u_3=u_0$, hence also $u_2=u_1$.
+Thus $B'=B$ on $P$, and descent finishes. The point is that the
+three fixed arrows connect all four slots: no independent rescaling
+of the two parities remains.
+
+Otherwise kill both top arrows by descent. A zero middle class gives
+global isomorphism, as do proportional middle classes by odd-slot
+scaling. Conversely a global isomorphism preserves the unique
+filtration and acts on each graded piece by a scalar; hence the
+middle classes must be proportional. The normalizations here are
+intrinsic up to these scalings and coboundaries: a triangular change
+preserving zero outer entries has zero entries there because the
+corresponding graded pieces have no intertwiners. All remaining
+positive positions have pairwise zero products.
+
+For necessity of the norm test, on $P$ the joint additive image of
+$(B,B',X,Y)$ is a compact $\Z_3$-module. Apply conjugation by $s$
+minus $\alpha^2$ times the identity on this image. Both distance-two
+entries disappear and the middle readings are multiplied by the same
+nonzero $\alpha-\alpha^2$. At the resulting group element the action
+minus identity on each side is a scalar times a fixed matrix unit
+with two-dimensional identity block. Integral conjugacy preserves
+operator norms for the respective lattice norms. Cancelling the common
+factor gives precisely the constant ratio asserted.
+
+Conversely take actual Kummer combinations on both sides, by
+coboundary changes in the middle position. Rescale the odd slots to
+make $\lambda=1$ using one nonzero value. Since the two Kummer
+coordinates on $P$ fill $\Z_3^2$, equality of absolute values holds
+at every $g\in G$. Take a common split lattice in these coordinates,
+using a stable seed lattice and rescaling the slots to clear the
+bounded denominators of the finitely many arrows in both actions.
+For each $g$, scaling the even slots by the unit $B'(g)/B(g)$,
+or by one if both vanish, preserves $X,Y$ and conjugates the two
+actions at $g$. This proves sufficiency.
+\end{proof}
+
+\noindent
+Thus in dimension eight, once the fixed seed inputs hold, the ambiguity
+is exactly the freedom to change one Kummer direction without changing
+its norm up to scale. The argument does not classify higher lengths,
+or assert that all finite-precision companions lift to characteristic zero.
+
+\begin{thebibliography}{6}
+\bibitem[JL]{JL} \href{https://github.com/jawest/langlands-atg/blob/48aad50b6f1a435d110d5ea67d88b39e0dbabbae/research/reductive-reciprocity/jl-monodromy/jl-monodromy.pdf}{\emph{Realizing monodromy after Jacquet--Langlands transfer}}, draft.
+\bibitem[TC]{TC} \href{https://github.com/jawest/langlands-atg/blob/4fcc3cd5dc6643ee55d5fa3298dfbef604e14933/research/reductive-reciprocity/INNER-SPEH-TWO-COORDINATES.md}{\emph{Two local strings and a bilinear obstruction}}, \S1.
+\bibitem[NT]{NT} J. Newton and J. A. Thorne, \href{https://arxiv.org/pdf/1912.11265\#page=2}{\emph{Adjoint Selmer groups of unitary type}}, Theorem B(1).
+\bibitem[FC]{FC} \href{https://github.com/jawest/langlands-atg/blob/32f976e61dbaa15b0fe2d43036a5b496a69fd56f/research/reductive-reciprocity/jl-full-chains/jl-full-chains.pdf}{\emph{Integral Frobenius rigidity of full chains}}, companion draft.
+\bibitem[IS]{IS} \href{https://github.com/jawest/langlands-atg/blob/7d1b824f25dd0a61e01b14f8e6feb321f6a07964/research/reductive-reciprocity/INNER-SPEH-INTEGRAL-RIGIDITY.md}{\emph{Integral Frobenius rigidity for the full exponential family}}, \S2.
+\bibitem[OK]{OK} \href{https://github.com/jawest/langlands-atg/blob/2bec6df1f022c847047cf552a426ff58d0fd68a3/research/reductive-reciprocity/jl-integral-companions/jl-integral-companions.pdf}{\emph{One kernel at every precision}}, companion draft.
+\end{thebibliography}
+\end{document}
