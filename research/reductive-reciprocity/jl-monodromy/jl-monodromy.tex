@@ -161,6 +161,8 @@ We allow a finite coefficient extension depending on $k$. The theorem
 concerns existence, not a canonical extension or a realization in the
 cohomology of a specified variety. Theorem~\ref{many} below distinguishes the resulting extensions and
 determines their minimal coefficient fields relative to the seed.
+Section~\ref{even} gives a second construction over the seed field in
+every even length and a linear criterion for a possible extension to odd lengths.
 The term geometric means unramified
 outside finitely many places and de Rham at the coefficient prime.
 The construction uses classical results for modular forms and inner
@@ -573,7 +575,7 @@ At $5$ and $17$, the local conjugacies give Lemma~\ref{Jordan} and
 The construction is finite for each $k$. The coefficient $z$ governing
 the local correction was chosen using $k$ before making any global lift.
 No compatibility between the resulting representations for different
-$k$, nor any bound on their fields of definition, is asserted.
+$k$, nor any uniform bound on their fields of definition, is asserted here.
 \end{remark}
 
 
@@ -691,6 +693,162 @@ variation in $t$ is a statement about individual geometric representations;
 we do not produce a family of motives or assert a new multiplicity in
 the automorphic spectrum.
 
+
+\section{A uniform even tower and the cost of commutation}\label{even}
+
+Is the growth in coefficient fields necessary? For every even length
+one can dispense with the Kummer factor altogether. In odd length there
+is an obstruction even if we allow different coefficients on successive
+steps, provided the two shifts commute.
+
+\begin{proposition}\label{unif}
+Over the fixed seed field $E_0$ there is a single system of representations
+with compatible truncation maps realizing Theorem~\ref{main} for all even
+$k\ge4$. Each such realization splits into two representations of dimension
+$k$, with the even and odd seed twists respectively.
+\end{proposition}
+\begin{proof}
+Omit $\exp(c(g)x)$ from \eqref{start}, and at both special primes use
+\[
+                     N=\begin{pmatrix}0&1\\x^2&0\end{pmatrix}.
+\]
+This time $N^2=x^2I$. Starting with $e_1$ and $xe_1$ gives two strings
+of length $k$ in even length, with the required initial degrees $0,1$.
+The correction \eqref{localcurve} with $z=1$ still lies in the same even
+determinant-one groups; the earlier exclusion of $z=1$ concerned a
+different logarithm, with $xI$ present. The action on these groups in
+\S\ref{glue} does not involve $c$. Apply the same first-class surjection,
+lifting and crystallinity argument, now with a split scalar representation.
+The local models truncate compatibly. Choose the global cocycles
+successively, keeping each previous choice under truncation. All matrices
+preserve polynomial parity, giving the asserted splitting. This is a
+system of finite-dimensional representations, with no assertion about
+a lattice uniform in the length.
+\end{proof}
+
+We give a precise limit of this approach. Over a characteristic-zero
+field $E$, let $P$ have basis $p_0,\ldots,p_{k-1}$ in consecutive degrees.
+Take homogeneous shifts $A,B$ of degrees one and two respectively. The
+monodromy model on $P^2$ is
+\[
+                 N=\begin{pmatrix}A&I\\ B&A\end{pmatrix},
+\]
+where the first copy has its degrees raised by one. Commutation of $A$
+and $B$ is what allows a scalar exponential in $A$ to cancel out of
+conjugation on polynomial corrections in $B$.
+
+\begin{proposition}\label{commute}
+For odd $k\ge3$ there exist commuting shifts over $E$ with Jordan type
+$(k,k)$ if and only if $\mathcal Z_k\cap E\ne\varnothing$.
+\end{proposition}
+\begin{proof}
+The kernel consists of $(p,-Ap)$ with $(B-A^2)p=0$. Consequently every
+available coefficient of the degree-two shift $C=B-A^2$ is nonzero.
+Rescale the basis successively within each parity to make $C$ the
+unit two-step shift. Since $AC=CA$, the coefficients in
+$Ap_i=a_i p_{i+1}$ satisfy $a_{i+2}=a_i$ whenever both are defined.
+Writing $h=a_0a_1$ gives $A^2=hC$ and $B=(1+h)C$.
+
+Write $k=2m+1$. The upper right block of $N^k$ is
+\[
+          C^m\sum_{j=0}^m \binom{k}{2j+1}h^{m-j}(1+h)^j .
+\]
+It must vanish, while $C^m\ne0$. Neither $h=0$ nor $h=-1$ makes the
+sum zero. Divide by $h^m$ and take $u^2=(1+h)/h$ in an algebraic closure.
+The resulting equation is $(1+u)^k=(1-u)^k$, with $u\ne0,\pm1$.
+Thus $(1+u)/(1-u)$ is a $k$th root other than $\pm1$, proving
+$(1+h)/h\in\mathcal Z_k\cap E$. Conversely take the unit one-step shift
+$A$ and $B=zA^2$ for such a $z$. Lemma~\ref{Jordan} applies after scalar
+extension, and the ranks descend.
+\end{proof}
+
+\begin{example}\label{sparse}
+The commutation proviso matters. Take the unit one-step shift $A$ and set
+\[
+           Bp_0=-\frac{k}{k-2}p_2,\qquad Bp_i=0\quad(i>0).
+\]
+This works over $\Q$ for all $k\ge3$. Indeed $B-A^2$ has full possible
+rank, and $N^k$ can only map the bottom degree to the top one. Starting
+in the second copy, there are $k$ paths using just one change of copy,
+each of weight one. A path using $B$ must first change to the first
+copy and immediately use $B$ before any shift. There are $k-2$ choices
+for the return to the first copy. Thus the total is zero.
+This is a local calculation: it does not globalize the noncommuting shifts.
+\end{example}
+
+\subsection{A linear criterion beyond the commuting model}
+The preceding example can be tested without solving a nonabelian lifting
+problem. Use the Kummer class of $85$ in \eqref{start} and set
+\[
+     M_d=W(2)\otimes P_d,\quad d\ge1,
+\]
+where $P_d$ carries the scalar Kummer action of \S\ref{strings}.
+Let $I_d$ be the image of the following map: take classes in $H^1(\GQ,M_d)$
+finite at three, project to the constant term $W(2)$ and restrict at
+$5,17$. Thus
+\[
+              I_d\subset H^1(\Q_5,W(2))\oplus H^1(\Q_{17},W(2)).
+\]
+Each summand is one-dimensional by local duality and Euler characteristic.
+Normalize its generator $\ell_q$ by the degree-two correction
+\eqref{localcurve} with $z=1$ and the chosen tame coordinate. This
+is nonzero: on differentiating on inertia its $E_{10}$ coefficient
+is one, whereas a coboundary differentiates to a commutator with $E_{01}$
+and has zero $E_{10}$ coefficient.
+
+\begin{proposition}\label{gate}
+The sparse local corrections of Example~\ref{sparse} can be matched
+by a global trace-zero correction from the constant term to degrees
+$\ge2$, finite at three, if and only if
+$(\ell_5,\ell_{17})\in I_{k-2}$. A positive test realizes
+Theorem~\ref{main} over $E_0$. The $I_d$ form a decreasing sequence
+starting with the full plane, and a strict drop from $I_{d-1}$ to
+$I_d$ requires $d+1$ odd and $H^2(\GQ,W(d+1))\ne0$.
+\end{proposition}
+\begin{proof}
+Maps on $R_0\otimes P_k$ factoring through the constant quotient and
+landing in $R_0\otimes x^2P_k$ multiply pairwise to zero. Conjugation
+by \eqref{start} on their trace-zero matrix coefficients is precisely
+$M_{k-2}$: the quotient has no scalar shift and the target retains
+the Kummer action. Thus multiplying \eqref{start} on the left by
+$I+F(g)$ requires just an additive cocycle in this module.
+
+Locally replace $N_0=xI+E_{01}$ by $N_0+U$ where $U$ sends the first
+basis vector in polynomial slot zero to the second in polynomial slot two times
+$-k/(k-2)$ and is zero elsewhere. The correction on inertia is
+\[
+   \exp(t(N_0+U))\exp(-tN_0)-I
+      =\int_0^t \exp(sN_0)U\exp(-sN_0)\,ds ,
+\]
+a polynomial identity because all products of two conjugates vanish.
+The integrand has trace-zero matrix coefficients: the scalar shift
+acts on the target only and the matrix factor is a conjugate of
+$E_{10}$. The correction is zero on a normalized Frobenius lift;
+its leading class is $-k\ell_q/(k-2)$. Removing any local unramified
+Kummer shift changes basis but leaves this leading term unchanged.
+
+For $q=5,17$ and $m\ge3$ all local cohomology in degrees zero, one
+and two of $W(m)$ vanishes by the monodromy line calculation and
+local duality. Thus projection to $W(2)$ induces an isomorphism on
+local $H^1$. At two the entire correction is locally trivial by the
+same argument with wild inertia. Finiteness at three gives an actual
+$B_{\rm cris}$ change of basis since the correction ideal is square-zero.
+The preceding local computation and the unchanged filtration prove
+the asserted criterion and the parameter comparison.
+
+Finally $I_1$ is the full plane by \S\ref{glue}. For $d\ge2$ the
+kernel of $M_d\to M_{d-1}$ is $W(d+1)$. When its global $H^2$
+vanishes every class lifts. The lift remains finite at three:
+a finite local lift exists by right exactness on crystalline coefficients
+and all of $H^1(\Q_3,W(d+1))$ is finite by the same weight calculation
+as in \S\ref{glue}. Apply Proposition~\ref{van} for the even twists.
+\end{proof}
+
+Thus at most two strict drops can occur, although dimension alone
+gives no bound on their positions. The question left by this construction
+is whether the indicated line survives in $\bigcap_d I_d$.
+A negative answer would rule out this particular sparse prescription,
+not the existence of other fixed-field realizations.
 \begin{thebibliography}{99}
 \bibitem[ABPS]{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld,
 \emph{The local Langlands correspondence for inner forms of $\SL_n$},
