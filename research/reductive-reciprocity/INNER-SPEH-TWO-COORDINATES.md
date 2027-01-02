@@ -23,21 +23,21 @@ $$
 
 for every $a,y$. This is a special *global* factorization, not the local cup at $q$ (the latter has zero target).
 
-**Proposition (conditional lifting and a converse).** Use the ordered extensions of $R_0(0),\ldots,R_0(k-1)$ with higher indices subobjects and prescribed ramification and crystallinity as in the note. The adjacent classes are automatically scalar Kummer classes $c(a_i)I$, allowing a different pair $a_i$ at every step (see below).
+**Proposition (conditional lifting and a converse).** Consider **all** realizations for the fixed seed as in Theorem 2 of the note. Its [Theorem 14](jl-monodromy/jl-monodromy.pdf#page=10) forces the ordered filtration by $R_0(0),\ldots,R_0(k-1)$ with higher indices subobjects. This step uses no hypothesis on odd obstruction groups. The adjacent classes are automatically scalar Kummer classes $c(a_i)I$, allowing a different pair $a_i$ at every step (see below).
 
 * If $C_3$ is not diagonal at one place, the degree-three obstruction can be killed with the desired local strings, for every odd $k\ge3$, over $E$ itself. More precisely we construct global actions modulo arrows of distance four or more, matching truncations of the full local models.
 * For every odd $m\ge5$ with nonzero target, suppose $C_m$ is not the zero pairing. Then the preceding constructions lift to genuine crystalline-at-three realizations of the theorem of the note, still over $E$. This is a finite list of hypotheses by the odd-twist calculation. For a single $k$ only $m<k$ matter.
-* If $C_3$ is diagonal at one place, then **even without the higher-cup hypothesis**, an odd length $k$ realization in this ordered scalar-adjacent class requires $E$ to contain some $((\zeta-1)/(\zeta+1))^2$ for a nontrivial $k$th root of unity $\zeta$. This is also sufficient by the shifted construction. Thus no one finite coefficient field works in this case for all odd primes $k$.
+* If $C_3$ is diagonal at one place, then **even without the higher-cup hypothesis**, any odd length $k$ realization for this seed requires $E$ to contain some $((\zeta-1)/(\zeta+1))^2$ for a nontrivial $k$th root of unity $\zeta$. This is also sufficient by the shifted construction. Thus no one finite coefficient field works in this case for all odd primes $k$.
 
-Even lengths were already realized over $E$. The hypotheses above have not been resolved for this seed. The negative branch of the proposition is not an obstruction to arbitrary filtrations.
+Even lengths were already realized over $E$. The hypotheses above have not been resolved for this seed. The negative branch would now be an obstruction for every realization in Theorem 2, not just for the polynomial construction. It does not address a change of seed.
 
 ## 1. The obstruction in coordinates
 
 First consider the trace-zero part of an adjacent extension. Its class lies in $H^1_f(\mathbf Q,W(1))$: it is finite at three by crystallinity, and local $H^1$ at $2,5,17$ is zero by the invariant calculations for $W(1)$ and $W$. This Selmer group is zero. Indeed the dual finite Selmer group for $W$ vanishes by [Newton–Thorne, Theorem B(1)](https://arxiv.org/pdf/1912.11265#page=2) as in the companion calculation. The Poitou–Tate dimension formula for the difference of finite Selmer dimensions has zero global invariant terms, zero contributions away from three and infinity, and contributions
-$
+$$
   \dim D_{\rm dR}(W(1))/\mathrm{Fil}^0=2,\qquad
   -\dim W(1)^{c_\infty=1}=-2
-$
+$$
 at three and infinity respectively (oddness of the seed). The scalar part is Kummer, with no valuation at three by crystallinity and none at two by the zero monodromy there. Indeed a nonzero scalar monodromy on this subquotient would contradict the vanishing on the whole representation. This proves the assertion for actual realizations; the truncated constructions below choose precisely such classes.
 
 Number the slots $0,\ldots,k-1$ and filter the strictly triangular matrices by distance. The kernel at distance $r$ is a direct sum over $i\to i+r$ of $(E\oplus W)(r)$, with the action from the diagonal. The obstruction at each stage is the class of the multiplicativity defect of any lift; it is a two-cocycle by associativity, and changing the lift changes it by a coboundary. All splittings of coordinates here are continuous.
