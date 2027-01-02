@@ -75,11 +75,13 @@
 \date{Draft for independent review, 2 January 2027}
 \begin{document}
 \begin{abstract}
-We propose a proof of the five-factor formula of Prasad for the induction of
-two essentially discrete series of $\GL_2(\R)$ with separated integral
-parameters. Two translations detect two and four factors respectively,
+We give a two-wall proof of Speh's five-factor calculation for
+two essentially discrete series of $\GL_2(\R)$, later formulated
+as a conjecture by Prasad. Two translations detect two and four factors respectively,
 with one common survivor. Moving an extreme coordinate rules out any
-further factors. We apply the resulting inequalities to a different
+further factors. In every real rank we show that occurrence of a
+Langlands quotient forces domination of its entire standard class.
+We apply the resulting inequalities to a different
 question. If at every place we replace an automorphic representation
 of an inner form of $\GL_n$ by the split representation with the same
 ordinary local parameter, is the result automorphic? We give an
@@ -128,10 +130,10 @@ that distinguishes the two answers.
 
 At finite places a triangular
 argument suffices. For $\GL_m(\HH)$ we compare entire classes of standard
-modules by using only four coordinates at a time. This leads to a proof
-of the formula proposed in \cite[Conjecture~3(1)]{P}. The formula itself
-is Prasad's; he notes possible overlap with Speh's thesis. We make no
-claim of priority. The proof of Theorem~\ref{glob} when $D$ splits at
+modules by using only four coordinates at a time. The calculation in \cite[Conjecture~3(1)]{P}
+is already in Speh's thesis \cite[II.C, Thm.~10(a), pp.~143--145]{Sp}.
+Section~\ref{moves} explains the relation of Speh's reduction to
+Prasad's Conjecture~4. We make no claim of priority. The proof of Theorem~\ref{glob} when $D$ splits at
 infinity uses only \S\S\ref{finite} and~\ref{global}. For essentially
 discrete input the same is true without any restriction on $D$.
 
@@ -206,6 +208,17 @@ The induction $C$ is irreducible, $[B]=[J(B)]+[C]$, and
 \]
 All five terms are distinct and each occurs once.
 \end{theorem}
+
+\subsection{Reading the thesis}
+In Speh's notation take $n_1=a-b$, $n_2=c-d$ and
+$v=(a+b-c-d)/2$ after removing the common centre. If necessary
+dualize and reorder to arrange $n_1\ge n_2$. Then
+$v-(n_1+n_2)/2=b-c>0$. The statement of II.C.10(a) bounds
+the kernel by a union, but the proof on p.~145 gives length five
+and a diagram. At gaps $(1,1,1)$ the outer rows have pair
+differences $(3,1)$ and $(1,1)$; the middle has $(2,2)$ and
+the two signs with one pair of difference three. This is precisely
+the list above. We give a separate proof in parameter notation.
 
 \subsection{Translation conventions}
 We work with finite-length Harish-Chandra modules. We use the
@@ -344,6 +357,113 @@ zero. In rank two the compact weight strings starting at $\pm2$ tensor
 with weights $\pm1$; the outward discrete series starts at $\pm3$,
 leaving each odd weight once in the inward translation. The other
 component exchanges the two limits.
+\end{remark}
+
+\section{What the small calculations imply in every real rank}\label{moves}
+
+Here is a version of Speh's procedure which keeps track of an inequality
+rather than only a set. Write $d$ for a multiset of real essentially
+discrete entries, $I(d)$ for its standard module and $L(d)$ for its
+Langlands quotient. A \emph{pair move} replaces two entries $p$ by
+the list $q$ of a nonleading constituent $L(q)$ of $I(p)$. The other
+entries are left alone. Thus a move uses at most four dimensions, but
+can change the number of entries. Write $d\rightsquigarrow e$ for
+a finite sequence, possibly empty, of these moves.
+
+\begin{theorem}\label{supportreal}
+For $\GL_n(\R)$, with arbitrary infinitesimal character, the following
+are equivalent:
+\[
+ L(e)\text{ occurs in } I(d)
+ \quad\Longleftrightarrow\quad d\rightsquigarrow e
+ \quad\Longleftrightarrow\quad [I(d)]\ge [I(e)] .
+\]
+For a nonempty sequence the last inequality is strict.
+\end{theorem}
+
+In particular occurrence is transitive and one can equivalently allow
+all replacements of total dimension at most four as in \cite[\S\S5--6]{P}.
+Here transitivity has the direction of the implication in Conjecture~2;
+occurrence is not symmetric. The procedure is Speh's
+\cite[I.F, pp.~50--53; II.C, p.~146]{Sp}. We give details because the
+kernel of a composite need not account for every factor of every
+individual kernel by formal exactness alone. The class inequality proves
+the converse without this inference. It does not count paths as
+multiplicities.
+
+\subsection{A local check on each move}
+We claim $[I(p)]>[I(q)]$ for every pair move. The reducibility
+criterion of Speh \cite[II.A--C]{Sp}, in the notation of
+\cite[\S4]{P}, leaves just the following cases; nonintegrally related
+segments and nested segments involving a discrete pair give no move.
+
+\begin{enumerate}
+\item For two characters the other constituent, when present, is
+essentially discrete. For a discrete pair and an exterior singleton
+on the same integral line the sole other constituent pairs the extremes
+and leaves the middle coordinate with sign fixed by the central
+character \cite[II.B, Thms.~6--7, pp.~96--99]{Sp}. That induction is
+irreducible by nesting. These are strict class inequalities.
+\item For two crossing discrete pairs with distinct endpoints the
+calculation is $[B]=[J(B)]+[C]$. If the inside endpoints coincide,
+the middle-wall calculation gives the same identity with $C$ interpreted
+using the two opposite characters at the common point. More explicitly,
+lift the common coordinate to two adjacent coordinates in a strictly
+decreasing list, keeping the other endpoints strictly outside them,
+and translate back. The two source factors survive: the outside pair
+with the two middle characters is irreducible by nesting and the
+rank-one criterion, whereas the product of the two touching pairs is
+reducible \cite[II.C, Thms.~9--10]{Sp}. The latter has a different
+Langlands quotient. Thus the second constituent again has irreducible
+standard module.
+\item For separated pairs, $B$ and $C$ are covered by \eqref{chain}.
+For either remaining list let
+$E=D(a,d)\times\nu^b\omega^e\times\nu^c\omega^f$ with the signs in
+Theorem~\ref{five}. Then
+\[
+                              [E]=[J(E)]+[C].
+\]
+Indeed at $(3,2,1,0)$ the two signs agree. Their rank-one induction
+has factors $D(2,1)$ and a character of $\GL_2$ of exponent $3/2$.
+Multiplying each by $D(3,0)$ gives an irreducible, by unitarity
+after twisting. The second is $J(E)$ by U(4). Regular translation
+gives the identity for either allowed sign choice in general.
+Thus the whole class of $E$ occurs in $A$, not just its quotient.
+\end{enumerate}
+
+\subsection{From two entries to a list}
+Exact induction and reordering propagate each strict inequality to
+the full list: a nonzero positive difference stays nonzero under induction.
+Consequently a path implies class domination, which implies occurrence.
+
+Conversely suppose $L(e)$ occurs and $e\ne d$. Reverse the list in
+standard order by adjacent swaps, crossing each pair once, so each
+pair is in standard order just before it crosses. At each swap take
+the map to the reversed pair with image its Langlands quotient,
+induced together with the remaining factors. These maps exist by
+\cite[Thm.~3.3]{BR}; ties pose no problem since tempered induction
+is irreducible after a common twist.
+
+The key point is that the composite is nonzero. Every intermediate
+list has the original class, in which $L(d)$ occurs once. Each
+individual image contains $L(d)$, by repeated U(4) applied to the
+pair quotient and the other entries \cite[\S7.2]{BR}. Thus no
+individual kernel contains $L(d)$ as a composition factor. Neither
+does the kernel of the composite: for two maps the quotient of
+$\ker(gf)$ by $\ker f$ embeds in $\ker g$. The composite therefore
+has image $L(d)$ by \cite[Thm.~3.3(ii)]{BR}.
+
+It follows that $L(e)$ occurs in an individual kernel. By exactness
+it occurs in the product of the remaining entries with some nonleading
+pair factor $L(q)$. Replacing $L(q)$ by $I(q)$ retains occurrence,
+so we have made one pair move to a list $d'$ still containing the
+desired factor in $I(d')$. Its standard length is strictly smaller.
+Induction on length proves Theorem~\ref{supportreal}.\hfill$\square$
+
+\begin{remark}
+For example, each of the three middle labels of $A$ leads to $C$,
+which occurs just once. The class bound is for each destination
+separately; the three copies of $[C]$ cannot be added.
 \end{remark}
 
 \section{The quaternionic comparison}\label{real}
@@ -518,5 +638,7 @@ puts both inside the original cuspidal-string induction.
 \href{https://publications.ias.edu/sites/default/files/on-the-notion-of-an-automorphic-representation_rpl.pdf}{\emph{On the notion of an automorphic representation}}, Proc. Symp. Pure Math. \textbf{33}, part 1 (1979), 203--207.
 \bibitem[P]{P} D. Prasad,
 \href{https://arxiv.org/pdf/1705.01445\#page=10}{\emph{Reducible principal series representations, and Langlands parameters for real groups}}, arXiv:1705.01445v2.
+\bibitem[Sp]{Sp} B. E. M. Speh,
+\href{https://hdl.handle.net/1721.1/111039}{\emph{Some results on principal series for $\GL(n,\R)$}}, MIT Ph.D. thesis, 1977, I.F and II.A--C.
 \end{thebibliography}
 \end{document}
