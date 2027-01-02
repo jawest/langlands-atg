@@ -1,8 +1,8 @@
 # When is the space of locally split extensions as large as possible?
 
-**Conditional worksheet, 2 January 2027.** This separates an elementary classification of list spaces from their arithmetic realization. It uses the signed seed over $E=\mathbf Q_3(i)$, not a varying coefficient field. The [corrected mixed calculation at five](INNER-SPEH-THREE-BOUND.md) is still under review. No new Lean verification is asserted here.
+**Conditional worksheet, 2 January 2027.** This separates an elementary classification of list spaces from their arithmetic realization. It uses the signed seed over $E=\mathbf Q_3(i)$, not a varying coefficient field. The [Lean classification](../../lean/reductive-reciprocity/ReductiveReciprocity/JLMaximalWindows.lean) proves the list-space characterization under the dimension, palindrome and excluded-vector hypotheses. It does not prove the arithmetic inputs.
 
-The example of quadratic lists is not isolated. Under the inputs below, **every parameter in $E$ except possibly eight** occurs in a tower attaining the upper bound in every length. The eight are not asserted to fail: they are the exact points at which changing the newest correction stops controlling an obstruction. The distinction is between list spaces, not between automorphic representations.
+The example of quadratic lists is not isolated. Under the inputs below, **every parameter in $E$ except possibly eight** occurs in a tower attaining the upper bound in every length. These eight are the exact points at which changing the newest correction stops controlling an obstruction. With the additional [order-four calculation](INNER-SPEH-ORDER-FOUR.md), one is excluded ($t=1$), leaving **seven undecided**. The distinction is between list spaces, not between automorphic representations.
 
 ## Hypotheses and conclusion
 
@@ -64,6 +64,6 @@ $$
  v_i=\frac{\alpha^i-\alpha^{-i}}{\alpha-\alpha^{-1}}
  \quad(0\le i\le m).
 $$
-It is defined over $E$ by the recurrence with $v_0=0,v_1=1$. Its endpoints are zero. If its relative obstruction vanishes then every admissible degree-$m$ choice works at that step, but choices may matter at later multiples of $m$. The first case, $t=1$, tests $(0,1,0,-1,0)$. Equation (3) alone gives no verdict.
+It is defined over $E$ by the recurrence with $v_0=0,v_1=1$. Its endpoints are zero. If its relative obstruction vanishes then every admissible degree-$m$ choice works at that step, but choices may matter at later multiples of $m$. The first case, $t=1$, tests $(0,1,0,-1,0)$. Equation (3) alone gives no verdict. The [twist-nine calculation at five](INNER-SPEH-ORDER-FOUR.md) gives a nonzero reading of two modulo three in this case, assuming the [third correction](INNER-SPEH-THIRD-CORRECTION.md) and its inputs. Thus the order-four dimensions from length three onwards are $3,3,2,1,1,\ldots$.
 
 If the first failure occurs at degree $d$ divisible by $m$, then the dimension drops from three to two at length $d+1$ and to one thereafter. Indeed only the palindromes survive at length $d+1$. At the next length both overlapping windows must be palindromes. Composing the two reflections forces $s_i=s_{i+2}$ for $0\le i\le d-1$. A two-periodic solution of (1) is constant unless $t=-1$, which has already been excluded here. Windows and the constant line finish the argument.
