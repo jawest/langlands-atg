@@ -228,7 +228,46 @@ Jacquet--Langlands data, not an everywhere split extension of the fixed
 lattices. Absolute indecomposability in characteristic zero follows
 from the parity-block argument there: the nonsplit adjacent scalar
 extension joins the two chains, also after finite restriction.
-No indecomposability assertion about the reductions is needed.
+
+\begin{proposition}
+For each fixed even $m$ one can choose the lattice so that \emph{all}
+the residual representations in Theorem~\ref{thm} are absolutely
+indecomposable.
+\end{proposition}
+\begin{proof}
+Write $X$ for the polynomial shift, $B=X^2$ on $U$. In the wild
+normalization at two the dihedral group of order eight acts on each
+slot by the seed plane. Choose a lift $\sigma$ of a reflection there
+and a $\sigma$-fixed vector $v$ projecting nontrivially to $U/BU$
+(use $(1+\sigma)/2$). Put $L=\mathcal O[G]v$. Compactness bounds the
+orbit. Its span over $E$ surjects onto the irreducible seed quotient
+and is stable under $B$: it is stable under a special inertia logarithm,
+whose square is $B$ up to nonzero scalar by~\cite[\S8]{JL}.
+The local polynomial basis change commutes with $B$. Nilpotence of
+$B$ now implies that the span is $U$, so $L$ is a lattice.
+
+All composition factors of $\bar L$ over an algebraic closure of $k$
+are the residual seed plane $\bar R$: intersect with the slot filtration
+and use $\bar\eps^2=1$ and absolute irreducibility of the residual seed.
+A map from $\bar L$ to $\bar R$ is determined by the image of the
+generator, in the one-dimensional fixed line of the reflection.
+Thus $\bar L$ cannot be a sum of two nonzero modules, each of which
+would have a simple quotient.
+
+Take $a$ maximal with $BL\subseteq\varpi^a L$ and use
+$L\oplus\varpi^{-a}XL$. Then $A$ is primitive. The odd block is a
+twist of the even one; their residual constituents are disjoint since
+$\bar R$ and $\bar R\bar\eps$ agree on the absolutely irreducible wild
+plane, forcing any intertwiner to be scalar, but $\bar\eps$ is nontrivial.
+An idempotent commuting with $V_t$ commutes with $A$ by $g_1$, hence
+also with $T$. Modulo $\varpi$ it therefore acts block diagonally,
+by zero or identity on each block. Commuting with $\bar A\ne0$ forces
+the same choice on both. This proves the assertion.
+\end{proof}
+It follows also that the higher reductions are indecomposable, since
+an idempotent reducing to zero or identity is zero or identity.
+Unlike characteristic-zero distinctness, this cannot persist on
+every open subgroup.
 
 For example, in dimension eight, if the chosen residue field is $\F_9$, one obtains
 $6,54,486$ distinct classes at the first three precisions. All have
