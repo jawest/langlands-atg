@@ -1,0 +1,522 @@
+\documentclass[10pt,leqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+% Compact single-column A4 layout matching tor-lifting.tex.
+\usepackage[a4paper,textwidth=6.18in,top=0.62in,bottom=0.59in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\linespread{0.95}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\definecolor{WarmAccent}{HTML}{9C4221}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{4.5pt plus 2pt minus 1pt}%
+}
+\hypersetup{pdftitle={Two walls for real GL(4) and split companions for inner forms}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\mw}{mw}
+\DeclareMathOperator{\EPR}{EPR}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\unit}[1]{\langle #1\rangle}
+\newcommand{\restr}{\le}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\WD}{WD}
+\DeclareMathOperator{\Fil}{Fil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GQ}{G_{\Q,S}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\MW}{\mathrm{MW}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\cl}[1]{\left[#1\right]}
+\title[Two walls and split companions]{Two walls for real $\GL_4$ and split companions for inner forms}
+\author{Working research note}
+\date{Draft for independent review, 2 January 2027}
+\begin{document}
+\begin{abstract}
+We propose a proof of the five-factor formula of Prasad for the induction of
+two essentially discrete series of $\GL_2(\R)$ with separated integral
+parameters. Two translations detect two and four factors respectively,
+with one common survivor. Moving an extreme coordinate rules out any
+further factors. We apply the resulting inequalities to a different
+question. If at every place we replace an automorphic representation
+of an inner form of $\GL_n$ by the split representation with the same
+ordinary local parameter, is the result automorphic? We give an
+affirmative argument in the category of automorphic subquotients.
+The finite-place argument is independent of the calculation over $\R$.
+\end{abstract}
+\maketitle
+
+\section{Two ways of passing to the split group}
+
+Let $D$ be a central division algebra of degree $d$ over a number field $F$.
+Put $H=\GL_m(D)$ and $G=\GL_{md}$. There are two natural operations on a
+discrete automorphic representation of $H$. The global Jacquet--Langlands
+correspondence gives a discrete representation of $G$. Alternatively,
+at each place $v$ take the irreducible representation of $G(F_v)$
+with the same ordinary local Langlands parameter as the input. Call the
+latter local operation $Q_v$. It is defined on \emph{every} irreducible,
+not just the discrete series.
+
+The two answers can differ. At a quaternionic real place the trivial
+representation of $\HH^\times$ goes under $Q_v$ to the weight-two discrete
+series of $\GL_2(\R)$. The global trivial representation of the multiplicative
+group of a quaternion division algebra goes by discrete transfer to the
+trivial representation of $\GL_2$. At a finite division place in the same
+example, $Q_v$ chooses Steinberg rather than the trivial representation.
+The two local choices occur in the same reducible induction.
+
+\begin{theorem}\label{glob}
+Let $\pi'$ be an irreducible automorphic representation of $H(\mathbf A_F)$
+in the sense of Borel--Jacquet and Langlands, allowing nonunitary twists
+and arbitrary automorphic constituents. Then
+\[
+                    Q(\pi')=\bigotimes\nolimits_v' Q_v(\pi'_v)
+\]
+is automorphic on $G(\mathbf A_F)$ in the same sense. This gives an
+injection on isomorphism classes, with exact local parameters, including
+finite-place monodromy.
+\end{theorem}
+
+The point is to enlarge the discrete transfer to the \emph{whole induction}
+of its split cuspidal data before selecting constituents. We do not assert
+preservation of discreteness, multiplicity or unitarity. Nor does the
+theorem produce a global Galois representation: passing to the global
+semisimplification of a proposed realization can lose the very monodromy
+that distinguishes the two answers.
+
+At finite places a triangular
+argument suffices. For $\GL_m(\HH)$ we compare entire classes of standard
+modules by using only four coordinates at a time. This leads to a proof
+of the formula proposed in \cite[Conjecture~3(1)]{P}. The formula itself
+is Prasad's; he notes possible overlap with Speh's thesis. We make no
+claim of priority. The proof of Theorem~\ref{glob} when $D$ splits at
+infinity uses only \S\S\ref{finite} and~\ref{global}. For essentially
+discrete input the same is true without any restriction on $D$.
+
+\section{A finite-place support lemma}\label{finite}
+
+Use normalized induction, written $\times$, and $\nu$ for absolute value
+through determinant or reduced norm. Write $[X]\ge[Y]$ when the difference
+of the Grothendieck classes is a nonnegative sum of irreducible classes.
+Induction is exact in each factor and reordering does not change a class
+\cite[Prop.~2.4]{BR}. We write $S(\alpha)$ for the standard module
+with Langlands quotient $\alpha$, and $J(S)$ for the quotient of a
+standard module $S$. We also write $J$ on a list, sorting the entries
+into standard order first. Use primes for inner data.
+
+On standard modules let $M$ replace each essentially square-integrable
+entry by its split correspondent. Thus
+\[
+                  Q_v(\tau')=J(M(S'(\tau'))).
+\]
+This description is the construction of the ordinary local correspondence
+by discrete series transfer and Langlands classification; see
+\cite[\S2]{ABPS} for the finite case and \cite[\S\S9,13]{BR} for the real
+discrete factors. At split places take the identity. In particular the map
+is injective. The operation in the other direction on \emph{virtual}
+representations is the extended transfer $\mathrm{LJ}_v$. At finite places
+use the convention of \cite[\S2.7]{Ba}, absorbing the overall character sign.
+
+\begin{lemma}\label{support}
+Let $v$ be finite. Suppose $X$ is an integral combination of constituents
+of $S(\alpha)$ and $\beta'$ has nonzero coefficient in $\mathrm{LJ}_v(X)$.
+Then $Q_v(\beta')$ occurs in $S(\alpha)$.
+\end{lemma}
+\begin{proof}
+Define $\gamma\le\alpha$ by occurrence of $\gamma$ in $S(\alpha)$.
+This is already a partial order, including transitivity, on either form
+\cite[\S\S2.3--2.5, Prop.~2.3]{Ba}. The standard basis is unitriangular
+in the irreducible basis \cite[Prop.~6.1]{BR}. Thus $X$ is an integral
+combination of $[S(\gamma)]$ with $\gamma\le\alpha$, by inversion on
+a finite lower set.
+
+Transfer kills standard basis elements outside the image of $M$ and
+takes $[M(S')]$ to $[S']$. Moreover $Q_v$ preserves the order, by
+the paragraph preceding \cite[Thm.~2.7]{Ba}. At least one contributing
+term therefore has $S(\gamma)=M(S')$ with $\beta'$ in $S'$. Hence
+\[
+               Q_v(\beta')\le Q_v(J(S'))=\gamma\le\alpha .
+\]
+This is actual occurrence. Cancellation in the virtual transfer cannot
+create a term outside this lower set.
+\end{proof}
+
+\section{Five factors for real rank four}\label{four}
+
+In this section $D(x,y)$ denotes an essentially discrete series of
+$\GL_2(\R)$, not a division algebra. Here $x-y$ is a positive integer;
+the Weil parameter restricts to the characters $z^x\bar z^y$ and
+$z^y\bar z^x$ of $\C^\times$. Set $\omega=\sgn$. Let $a>b>c>d$ lie
+in one coset of $\Z$ in $\C$, ordered by real part. Consider
+\[
+ \begin{aligned}
+ A&=D(a,b)\times D(c,d),&
+ B&=D(a,c)\times D(b,d),&
+ C&=D(a,d)\times D(b,c).
+ \end{aligned}
+\]
+\begin{theorem}\label{five}
+The induction $C$ is irreducible, $[B]=[J(B)]+[C]$, and
+\[
+ [A]=[J(A)]+[J(B)]+[C]+
+ \sum_{\substack{e,f\in\{0,1\}\\ e+f\equiv b-c+1\pmod 2}}
+ [J(D(a,d),\nu^b\omega^e,\nu^c\omega^f)] .
+\]
+All five terms are distinct and each occurs once.
+\end{theorem}
+
+\subsection{Translation conventions}
+We work with finite-length Harish-Chandra modules. We use the
+translation principle in \cite[(16.8), Cor.~16.9, (16.10)]{AVTV}.
+Translation from a regular point to a face of the chamber is exact.
+It takes irreducibles to irreducibles or zero, and no two distinct
+surviving irreducibles have the same image. Standard modules go to
+weak standard modules. In the lists here the paired coordinates move
+individually, with the convention
+\[
+                    D(t,t)=\nu^t\times(\omega\nu^t)
+\]
+for a collapsed \emph{real} pair \cite[p.~26]{BR}. In particular the
+limit is not zero. A determinant sign twist does not distinguish two
+discrete series with the same pair.
+
+Inside a regular chamber multiplicities in corresponding standard
+modules are unchanged. Remove a common shift by twisting, then translate
+integrally. We may work at $(3,2,1,0)$, or enlarge any of the three gaps
+by an integer. One can compare two such lists by lifting both to a
+regular list with larger successive gaps. No pair collapses, so the
+pairing patterns agree, although signs on singletons can change.
+
+\subsection{Why there are at most five possible labels}
+Suppose a constituent left the largest coordinate on a one-dimensional
+block. Transport the calculation to $(3+2N,2,1,0)$ for arbitrarily large
+$N$. In the standard module for that constituent the restriction to
+$K=\mathrm O(4)$ has only finitely many possibilities, independent of
+$N$. Indeed the compact picture of induction sees only a sign on the
+first singleton and all other coordinates are fixed.
+The lowest $K$-types of this standard module occur in its Langlands
+quotient \cite[Prop.~6.6(2)]{AVTV}. A type from a fixed finite set would
+therefore occur for arbitrarily large $N$.
+
+Yet every $K$-type in the translated $A$ must contain on the first
+rotation circle a weight of absolute value at least $2+2N$. This follows
+by compact Frobenius reciprocity from the lowest absolute rotation
+weight of $D(3+2N,2)$. Restriction to $K$ is exact, and a fixed finite
+set of types has bounded weights. This contradiction excludes the top
+singleton. Moving the smallest coordinate to $-2N$ and using the second
+circle excludes the bottom one.
+
+There remain three pairings, or the extremes paired together and two
+middle singletons. Since $-I$ acts on $D(x,y)$ by $(-1)^{x-y+1}$,
+the latter signs satisfy exactly the stated parity constraint.
+This gives at most five \emph{distinct} labels. It gives no bound yet
+on their multiplicities.
+
+\subsection{The middle wall}
+At $(3,2,1,0)$, subtracting the common centre $3/2$ makes $C$ a
+product of unitary discrete series, hence irreducible. Throughout we use
+unitary irreducibility and property U(4) as in \cite[\S\S7,12]{BR}.
+The two-term Johnson resolution for the length-two Speh representation
+on the weight-three discrete series gives
+\begin{equation}\label{johnson}
+                          [B]=[J(B)]+[C].
+\end{equation}
+Indeed in \cite[(6.2.2)--(6.2.4)]{AMR} take $n=p=2$. Restoring the centre,
+the identity permutation gives $(3,1),(2,0)$ and the transposition gives
+$(3,0),(2,1)$. The other irreducible is the Speh representation, hence
+$J(B)$. This calculation uses classes only and is independent of the
+submodule or quotient convention in the resolution.
+
+Translate by $T$ to $(2,1,1,0)$ using the dual exterior square of the
+defining representation. Subtracting $(1,1,0,0)$ gives
+\[
+ [TA]=[TB]=[D(2,1)\times D(1,0)],\qquad
+ [TC]=[D(2,0)\times D(1,1)].
+\]
+After subtracting the common centre $1$, $TC$ is irreducible tempered,
+whereas $TB$ has a nontempered quotient with exponents $1/2,-1/2$.
+Thus $T J(B)\ne0$. Both factors of $B$ survive, so equality of
+the translated classes forces both to occur in $A$, each once.
+In particular
+\begin{equation}\label{chain}
+                             [A]\ge[B]\ge[C].
+\end{equation}
+These inequalities alone suffice for the global application.
+
+\subsection{The two outer walls}
+Translate by $U$ to $(1,1,0,0)$, subtracting $(2,1,1,0)$. Then
+\[
+             [UB]=[UC]=[D(1,0)\times D(1,0)],\qquad
+             [UA]=[D(1,1)\times D(0,0)].
+\]
+In particular $UJ(B)=0$. Expand the two limits in $UA$ and regroup
+as $\nu\times 1$ and $(\nu\omega)\times\omega$ in the Grothendieck ring.
+The real rank-one calculation \cite[pp.~2--3]{P} gives
+\[
+       [UA]=([D(1,0)]+[P_+])([D(1,0)]+[P_-]),\qquad
+       P_+=|\det|^{1/2},\quad P_-=P_+\,\sgn(\det),
+\]
+with multiplication by induction. After subtracting the centre $1/2$
+every inducing factor is unitary. The four products are therefore
+irreducible. They are distinct: their Langlands lists contain respectively
+two discrete pairs, one pair and two characters of trivial sign, one pair
+and two characters of nontrivial sign, or four characters. Indeed U(4)
+puts the quotient for the union of the two lists in the product, which
+identifies the product when irreducible.
+
+Thus $UA$ has four different factors, once each. At most five labels
+were available for $A$, and $J(B)$ dies under $U$. All four other
+candidates must occur and survive with multiplicity one. The middle
+wall already supplied the multiplicity of $J(B)$.
+Regular translation gives the result in general: the two singleton
+labels stay distinct and exhaust the allowed signs. This proves
+Theorem~\ref{five}.\hfill$\square$
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+& $J(A)$ & $J(B)$ & $C$ & first sign choice & second sign choice\\
+\midrule
+Middle wall $T$ & 0 & survives & survives & 0 & 0\\
+Outer face $U$ & survives & 0 & survives & survives & survives\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}
+The second shift is not minuscule. Here is a check that no interior
+weight gives an additional term. Write $\lambda,\mu$ for the source
+and destination in decreasing order. For a weight $\zeta$ of the
+tensor factor contributing to the required infinitesimal character,
+$\lambda+\zeta=w\mu$ for a permutation $w$. Hence
+\[
+ \|\zeta\|^2=\|\lambda\|^2+\|\mu\|^2-2\langle\lambda,w\mu\rangle
+                    \ge \|\lambda-\mu\|^2.
+\]
+The opposite inequality follows from the convex hull of extremal
+weights. Since $\lambda$ is strictly decreasing, $w\mu=\mu$. The only
+possible weight is the extremal $\mu-\lambda$ of multiplicity one.
+For $UA$ the subtractions on the two pairs are $(2,1)$ and $(1,0)$.
+Up to determinant twists both are the translation of difference one to
+zero. In rank two the compact weight strings starting at $\pm2$ tensor
+with weights $\pm1$; the outward discrete series starts at $\pm3$,
+leaving each odd weight once in the inward translation. The other
+component exchanges the two limits.
+\end{remark}
+
+\section{The quaternionic comparison}\label{real}
+
+\begin{proposition}\label{quat}
+Let $S'$ be a standard module of $\GL_n(\HH)$. For each constituent
+$\tau'$ separately one has the inequality of classes on $\GL_{2n}(\R)$
+\[
+                     [M(S')]\ge[M(S'(\tau'))].
+\]
+In particular $Q_v(\tau')$ occurs in $M(S')$.
+\end{proposition}
+\begin{proof}
+At regular infinitesimal character a quaternionic label is a matching
+into pairs of distinct coordinates of integral difference.
+A constituent label is reached by elementary moves from the inducing
+label \cite[Prop.~6.1 and Def.~9.9]{BR}. In the integral root description
+preceding that definition a move exchanges adjacent coordinates in one
+integral class from different pairs; their partners occur in the same
+decreasing order as the coordinates themselves.
+
+Consider the four involved entries alone. In the first matching $A$
+of \S\ref{four}, exchanging the middle two gives $B$. In $B$ exchanging
+the top two or bottom two gives $C$; the middle two have partners in
+the reverse order. In $C$ no such move is possible. Other entries can
+prevent adjacency but cannot introduce a new kind of move. Thus on
+passing to the split group each step decreases the entire standard
+class by \eqref{chain}, using exact induction on the remaining factors.
+These inequalities compose. This does not require transitivity of
+occurrence in real split standard modules.
+
+For singular infinitesimal character use the multiplicity comparison
+\cite[(16.10)]{AVTV} on the quaternionic group. Lift the source and
+target labels simultaneously to a regular infinitesimal character
+as there. One can use the sum of the positive roots for a real dominant
+ordering with ties resolved once. The lifted target occurs in the
+lifted source standard module with the original multiplicity.
+
+Apply the regular inequality and then exact translation back to the wall
+on the \emph{split} group. To see that the two split standard classes
+translate correctly, note that the shift is algebraic on both groups.
+For each of the two lifted labels, unshifting the paired coordinates
+returns the original quaternionic pairs by
+\cite[Cor.~16.9(6)--(8)]{AVTV}. None collapses, since every original
+quaternionic pair has strictly positive difference. Discrete transfer
+retains the two infinitesimal coordinates. Thus on the split side the
+weak standard after translation has exactly the original transferred
+discrete factors. Reordering leaves its class unchanged. We have not
+commuted transfer with translation for a collapsing pair: such a pair
+would give zero on the quaternionic factor but a nonzero limit over
+$\R$.
+\end{proof}
+
+\section{Reassembling the global representation}\label{global}
+
+\subsection{Two inductions}
+Choose a normalized induction $I'=\mathop{\times}_i\pi'_i\nu^{x_i}$
+containing $\pi'$ with $\pi'_i$ unitary inner cuspidal and $x_i$ real,
+as in \cite[Lemma~1 and Prop.~2]{L}. By the global discrete
+correspondence \cite[Thm.~18.1, Prop.~18.2]{BR}, write the discrete
+transfer of $\pi'_i$ as $\Omega_i=\MW(\Sigma_i,k_i)$, a M\oe glin--Waldspurger
+string on a unitary split cusp $\Sigma_i$. Put
+$T_k=\{(1-k)/2,(3-k)/2,\ldots,(k-1)/2\}$ and form
+\[
+      X=\mathop{\times}_i\Omega_i\nu^{x_i},\qquad
+      Y=\mathop{\times}_{i,\ t\in T_{k_i}}\Sigma_i\nu^{x_i+t}.
+\]
+Here $X$ has discrete inducing data, whereas $Y$ has cuspidal inducing
+data. By the split discrete classification recalled in \cite[\S18]{BR}
+each $\Omega_{i,v}$ is a subquotient of its local string induction.
+Thus $X_v$ is a subquotient of $Y_v$. At every split place we already
+have $X_v=I'_v$ and can choose $\pi'_v$ itself.
+
+\subsection{The nonsplit finite places}
+The class of $Y_v$ is the class of a single standard module $S(\alpha_v)$.
+Indeed $\Sigma_{i,v}$ is generic unitary, hence is a full irreducible
+induction of essentially square-integrable factors, not just a quotient
+\cite[\S15]{BR}. Expand each factor, induce in stages and reorder
+in the Grothendieck ring. There is no inference of invertibility for a
+singular intertwiner.
+
+The extended transfer satisfies
+\[
+                       \mathrm{LJ}_v([X_v])=\pm[I'_v].
+\]
+Each discrete factor transfers to its inner partner up to sign, twists
+commute with transfer and the Levi block sizes are divisible by the
+local index. Apply compatibility with induction \cite[\S2.7]{Ba}.
+This is an identity for the whole induced class. The coefficient of
+$\pi'_v$ on the right is nonzero. Lemma~\ref{support} puts $Q_v(\pi'_v)$
+in $Y_v$, not necessarily in $X_v$.
+
+\subsection{The nonsplit real places}
+Expand the generic factors of $Y_v$ as above. Let $S'$ be the inner
+standard module formed from the union of the Langlands lists of the
+$\pi'_{i,v}\nu^{x_i}$. Then $\pi'_v$ occurs in $S'$ by exact induction
+and reordering. We first show
+\begin{equation}\label{pair}
+                             [Y_v]\ge[M(S')].
+\end{equation}
+For one $\Sigma_{i,v}$ consider an essentially square-integrable entry
+$\delta$ and the $k=k_i$ consecutive twists on it in $Y_v$. Omit common
+norm twists. By \cite[Cor.~13.7, Thm.~13.8 and \S\S15,18]{BR} the
+following rules give the transferred list after replacing the
+quaternionic entries by their discrete split correspondents.
+
+If $\delta$ has degree two, retain its entire list of twists. If it is
+a character $\chi$, then $k=2h$ is even. Group the twists in consecutive
+pairs starting at the lowest exponent. Replace
+$\chi\nu^{u-1/2},\chi\nu^{u+1/2}$ by the weight-two discrete series
+twisted by $\chi\nu^u$ through determinant, for
+$u=1-h,3-h,\ldots,h-1$.
+Indeed the character string transfers to a character through reduced
+norm on $\GL_h(\HH)$. The half modulus has step two in reduced-norm
+exponents since the root spaces are quaternionic, and the trivial
+representation on $\HH^\times$ corresponds to the weight-two discrete
+series. A sign twist disappears. These are the ordinary local lists,
+not just a match of infinitesimal characters; compare also the explicit
+rectangle calculation in \cite{ATC}.
+
+For clarity, the local string rule applies to each unitary discrete
+factor and to each complementary pair with opposite twists of size
+less than $1/2$. The latter are grouped before applying unitary
+irreducibility. The transferred products are irreducible and their
+Langlands lists are the unions by U(4), also with repeated factors.
+Each replacement of two characters is available as an actual
+subquotient by the real rank-one calculation in \S\ref{four}.
+Inducing the entries and reordering proves \eqref{pair} for the
+\emph{entire standard class}, before taking any final quotient.
+
+If the global input is essentially discrete, we may instead start with
+its single discrete transfer and allow any compatible string length.
+Then $S'=S'(\pi'_v)$, so \eqref{pair} suffices. For an arbitrary
+constituent apply Proposition~\ref{quat}:
+\[
+        [Y_v]\ge[M(S')]\ge[M(S'(\pi'_v))]\ge[Q_v(\pi'_v)].
+\]
+
+\subsection{Conclusion}
+Almost everywhere the chosen constituents are spherical. Langlands's
+constituent theorem \cite[Lemma~1 and Prop.~2]{L} applied to $Y$
+therefore gives automorphy of the indicated restricted tensor product.
+Local injectivity gives global injectivity. This proves
+Theorem~\ref{glob}.\hfill$\square$
+
+\begin{remark}
+The passage through $Y$ matters even for a single discrete input.
+For example, at a place of division index $k\ge3$, a length-$k$
+Speh string on a Steinberg factor of rank two has $k$ Deligne blocks
+of length two. The intrinsic inner parameter has two of length $k$
+by \cite[Prop.~3.6(b), (3.9)]{Ba}. On returning to the split group
+the Weil action has not changed, but the conductor exponent for an
+unramified character line has risen from $k$ to $2k-2$. The two
+irreducibles cannot be each other's subquotients. The support lemma
+puts both inside the original cuspidal-string induction.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem[ABPS]{ABPS} A.-M. Aubert, P. Baum, R. Plymen and M. Solleveld,
+\href{https://arxiv.org/abs/1305.2638}{\emph{The local Langlands correspondence for inner forms of $\SL_n$}}, \S2.
+\bibitem[AMR]{AMR} N. Arancibia, C. M\oe glin and D. Renard,
+\href{https://arxiv.org/pdf/1507.01432\#page=18}{\emph{Paquets d'Arthur des groupes classiques et unitaires}}, \S6.2.
+\bibitem[ATC]{ATC} \emph{The arithmetic tensor curve}, preprint XIX,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.tex\#L12163-L12334}{transfer of a rectangle and cuspidal strings}, December 2026. Used for comparison only.
+\bibitem[AVTV]{AVTV} J. Adams, M. van Leeuwen, P. Trapa and D. A. Vogan, Jr.,
+\href{https://math.mit.edu/~dav/hermitianFormsSMFref.pdf}{\emph{Unitary representations of real reductive groups}}, \S\S6,16.
+\bibitem[Ba]{Ba} A. I. Badulescu, with an appendix by N. Grbac,
+\href{https://arxiv.org/pdf/0704.2920}{\emph{Global Jacquet--Langlands correspondence, multiplicity one and classification of automorphic representations}}, preprint numbering.
+\bibitem[BR]{BR} A. I. Badulescu and D. Renard,
+\href{https://arxiv.org/pdf/0905.4143}{\emph{Unitary dual of $\GL(n)$ at archimedean places and global Jacquet--Langlands correspondence}}, preprint numbering.
+\bibitem[L]{L} R. P. Langlands,
+\href{https://publications.ias.edu/sites/default/files/on-the-notion-of-an-automorphic-representation_rpl.pdf}{\emph{On the notion of an automorphic representation}}, Proc. Symp. Pure Math. \textbf{33}, part 1 (1979), 203--207.
+\bibitem[P]{P} D. Prasad,
+\href{https://arxiv.org/pdf/1705.01445\#page=10}{\emph{Reducible principal series representations, and Langlands parameters for real groups}}, arXiv:1705.01445v2.
+\end{thebibliography}
+\end{document}
