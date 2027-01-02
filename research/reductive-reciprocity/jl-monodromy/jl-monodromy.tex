@@ -79,7 +79,8 @@ of an essentially cuspidal representation of $\GL_2(D)$, for $D/\Q$ of
 degree $k$ and full index at $5,17$, split elsewhere.
 For every $k$ at least $\max(2,\lfloor(k-1)/2\rfloor)$ such realizations
 agree as actual Galois representations at every place, including $3$,
-but are pairwise nonisomorphic globally over every finite extension. Separately, one realization in every even length is obtained over the
+but are pairwise nonisomorphic globally over every finite extension. For $6\mid k$ even the global kernels may differ despite equality of
+all local kernels. Separately, one realization in every even length is obtained over the
 same coefficient field. In odd length we give a sharp field criterion
 in the presence of a Tate shift.
 The arithmetic input is a single four-dimensional localization
@@ -929,6 +930,189 @@ This is a failure of determination by local restrictions for
 \emph{nonsemisimple} representations with prescribed monodromy.
 It concerns neither a failure of semisimple reconstruction by
 Frobenius classes nor distinct copies in the automorphic spectrum.
+
+
+\subsection{Identical local kernels, different global fields}\label{kernels}
+For the two-row construction of Theorem~\ref{twins}, call the
+representations $V,V'$ and their fixed fields $K_V,K_{V'}$ (the fields
+cut out by their kernels, in the same algebraic closure of $\Q$).
+Put
+\[
+       T(g)=F(g)R_0(g)D_{\eps(g)},\qquad
+       K_T=\overline{\Q}^{\,\ker T}.
+\]
+Here $T$ is an auxiliary representation, not the scalar tensor factor
+of Lemma~1. We take the same $F$ in both rows, before any rescaling.
+
+\begin{theorem}\label{fields}
+The two kernels intersect every decomposition group in exactly the same
+subgroup. Nevertheless, if $6\mid k$ we may take $z=-3$, $z'=-1/3$
+and $b=3$, in which case
+\[
+ K_V\cap K_{V'}=K_T,\qquad
+ K_V K_{V'}=K_T(5^{1/3^\infty},17^{1/3^\infty}),\qquad
+ \mathrm{Gal}(K_V K_{V'}/K_T)\simeq\Z_3^2 .
+\]
+The individual fields are independent $\Z_3$-extensions of $K_T$.
+For all other unordered pairs $\{z,z'\}$ in the two-row construction
+the global kernels coincide. This last assertion concerns that construction
+alone.
+\end{theorem}
+
+\begin{proof}
+The assertion on decomposition groups follows from local isomorphism.
+On the graded pieces an element of either kernel must have $R_0(g)=I$
+and $\eps(g)=1$. Its polynomial matrix then has determinant
+$\exp(2c(g)x)$, with $c$ the scalar cocycle of its row. Consequently
+the two kernels are the kernels on $\ker T$ of the two linear forms
+\begin{equation}\label{rows}
+     (s,t)\longmapsto s/L+bt/M,\qquad
+     (s,t)\longmapsto bs/L+t/M
+\end{equation}
+in the integral Kummer coordinates $(s,t)=(c_5,c_{17})$.
+Choose compatible roots to define the integral cocycles. These coordinates
+are additive on $\ker\eps$, and $K_T$ contains the cyclotomic tower.
+
+\smallskip\noindent\textit{Independence from the matrix part.}
+We claim that $(c_5,c_{17})(\ker T)=\Z_3^2$.
+On wild inertia at two make the even correction trivial by the local
+change of basis of \S\ref{glue}. Then $T$ there is the constant
+dihedral group $\Delta$ of order eight in its absolutely irreducible
+plane representation. The two Kummer coordinates vanish there.
+Choose a stable seed lattice and, for this calculation, replace $x$
+by a sufficiently small nonzero multiple so that the positive-degree
+coefficients of $F$ are in the maximal ideal $\mathfrak m$ of the
+coefficient ring. Compactness permits one choice throughout; this
+conjugation changes neither $\ker T$ nor the integral coordinates.
+
+Start with tame inertia at five of coordinates $(1,0)$, or at seventeen
+of coordinates $(0,1)$. Such elements exist by the uniformizer valuations.
+They lie in $\ker\eps$, and $T$ on either has determinant one as a
+polynomial matrix and is the identity modulo $\mathfrak m$, since
+the residual seed is unramified at these primes. On the subgroup
+of $\ker\eps$ with these determinant and congruence conditions, write
+$T(g)=I+A$ with $A\equiv0\bmod\mathfrak m^n$, $n\ge1$.
+Replace $g$ by the product of its eight conjugates by chosen lifts of
+$\Delta$, in any fixed order. Its Kummer vector is multiplied by eight,
+while its matrix modulo $\mathfrak m^{2n}$ is
+\[
+         I+\sum_{\delta\in\Delta}\delta A\delta^{-1}
+                = I+4\tr(A)I\equiv I\pmod{\mathfrak m^{2n}} .
+\]
+Here Schur's lemma is applied coefficient by coefficient and
+$\tr(A)=-\det A$ by the determinant condition. Iterate, taking a
+subsequence of iteration counts $2\cdot3^j$ so that the factors
+$8^{2\cdot3^j}$ tend to one. The simultaneous image is compact.
+It thus contains the identity matrix with each of the two original
+coordinate vectors. Closedness and additivity prove the claim.
+
+\smallskip\noindent\textit{The two lines.}
+If $b\notin\Q_3$, each form in \eqref{rows} has zero kernel on
+$\Z_3^2$. For $b=3$, their kernel lines have primitive generators
+\[
+           (-3L/M,1),\qquad(1,-3M/L).
+\]
+Indeed $v_3(L)=1$ and $v_3(M)=2$, by the logarithms of $-5$ and
+$-17$. The determinant is $8$, a unit. They therefore generate all
+of $\Z_3^2$ and meet trivially. Exchanging the rows or changing the sign
+of $b$ does not change these conclusions. Galois correspondence gives
+the field assertions.
+
+\smallskip\noindent\textit{Why six?}
+Put $f(y)=(y-1)/(y+1)$. Write $b=f(y)/f(y')$ for two $k$th roots
+different from $\pm1$, inverting one if necessary. Suppose $b\in\Q_3$
+and $b^2\ne1$. If both orders are prime to three, Frobenius acts by
+cubing. The formula
+\[
+             \frac{f(y^3)}{f(y)}
+                 =\frac{3+f(y)^2}{1+3f(y)^2}
+\]
+would force $f(y)^2=f(y')^2$, since the fractional linear map is
+injective. Otherwise let $3^a$ be the largest three-part of the two
+orders. Use inertia acting on $\mu_{3^a}$ by $1+3^{a-1}$ and fixing
+the prime-to-three roots. Both orders must have this full three-part;
+otherwise only one argument changes. Inverting one argument if needed,
+the action multiplies both by the same primitive cube root $\omega$.
+Now
+\[
+       f(\omega y)/f(y)=f(\omega y')/f(y')
+       \quad\Longrightarrow\quad y=y'\quad\text{or}\quad yy'=-1/\omega
+\]
+by cross multiplication. If $a\ge2$, using $1+2\cdot3^{a-1}$ instead
+would also give $yy'=-1/\omega^2$, impossible. For $a=1$ write
+$y=\omega\eta$, $y'=-\omega/\eta$ with $\eta$ of order prime to three.
+Then $b=(1+u)/(1-u)$ with $u=\eta+\eta^{-1}$. Thus $u\in\Q_3$,
+so $\eta^3=\eta^{\pm1}$ and $\eta^4=1$. Order four gives $b=1$.
+The remaining choices $\eta=\pm1$ give exactly the two labels
+$-3,-1/3$, from orders three and six.
+\end{proof}
+
+In particular an element can act trivially on one representation
+and nontrivially on the other, although the representations are
+isomorphic on each decomposition group. There is no conflict with
+Chebotarev: similarity of nonsemisimple matrices is not a closed relation.
+
+
+\begin{proposition}\label{inertia}
+In the degree-divisible-by-six example every finite prime of $K_T$
+away from three splits completely in $K_V K_{V'}$. At three the
+decomposition group in the two Kummer coordinates is a rank-one
+closed subgroup of the line $t=(M/L)s$, and equals its inertia
+subgroup. Each individual $\Z_3$-extension therefore has open
+inertia above three.
+\end{proposition}
+\begin{proof}
+At a prime over $q\ne3$, membership in $\ker T$ forces
+$\eps=1$. The Kummer classes of local units
+vanish in rational cohomology. Thus away from $3,5,17$
+they vanish on this kernel. At $5,17$ the relevant uniformizer class
+is detected by the special seed: its inertia logarithm is the tame
+coordinate, and an element acting trivially on the seed and with
+$\eps=1$ has zero such coordinate. Equivalently the extension of the
+two seed characters represents a nonzero multiple of the local
+uniformizer class. This proves splitting.
+
+At three the logarithms give the stated line on $\ker T$. We verify
+that the image is not zero. Otherwise the nonzero local Kummer class
+of five would descend to a continuous cocycle on the matrix image
+$T(G_{\Q_3})$. The ordinary seed has diagonal characters
+$\psi\eps\chi^{-1},\chi$, with $\chi$ unramified and
+$\chi^2\ne\psi$. Here $\chi$ is the actual ordinary quotient character,
+not the witness used in \S\ref{seed}. Indeed the ordinary line of type A
+\cite[\S2.1]{Sn} descends from a finite normal extension by its unique
+inertial cyclotomic weight, and the weight-zero crystalline quotient
+is unramified. Its reduction is the unique unramified constituent
+of $1\oplus\psi\omega$, hence trivial, whereas $\psi(3)=-1$.
+
+Take the common kernel of $\eps$ and both diagonal characters in
+this matrix image. On it the descended cocycle would restrict to an
+equivariant additive homomorphism to $E(1)$. This kernel has a finite
+filtration: first take the upper unipotent entry of the constant
+matrix, then the even polynomial degrees. The first quotient has
+character $\theta=\psi\eps\chi^{-2}$, and subsequent quotients are
+subgroups of the adjoint layers with characters
+\[
+                  \eps^{2j},\quad
+                  \eps^{2j}\theta,\quad
+                  \eps^{2j}\theta^{-1}\qquad(j\ge1).
+\]
+Indeed the first nontrivial coefficient of a determinant-one matrix
+is trace zero; conjugation by the constant matrix and dilation of $x$
+give the asserted action. These compact additive subgroups may be
+tensored with $\Q_3$ to test continuous homomorphisms. None of the
+characters, even after coefficient conjugation, equals $\eps$:
+compare inertia exponents and then use $\chi^2\ne\psi$.
+Thus the homomorphism is zero, by induction up the filtration.
+The cocycle would factor through the abelian diagonal quotient, where
+it is a coboundary by commuting with any element on which $\eps\ne1$.
+This contradicts $L\ne0$.
+
+Finally the image from the local kernel is already obtained on inertia.
+Indeed conjugation by an inertia element with $\eps=-1$ negates its
+Kummer vector, so the commutator gives $-2$ times the vector on inertia.
+As $-2$ is a $3$-adic unit the images coincide. Both forms in
+\eqref{rows} are nonzero on this line.
+\end{proof}
 
 \section{A uniform even tower and the cost of a shift}\label{even}
 
